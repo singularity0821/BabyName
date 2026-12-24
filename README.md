@@ -54,7 +54,7 @@ right. The app preserves the original run in its private recovery-backups direct
 ## Screenshots
 
 <p align="center">
-<img src="metadata/en-US/images/phoneScreenshots/main_screen.png" alt="Saved runs" width="200"> <img src="metadata/en-US/images/phoneScreenshots/edit_screen.png" alt="Create a name run" width="200"> <img src="metadata/en-US/images/phoneScreenshots/flip_search_screen.png" alt="Flip review with quick reactions" width="200"> <img src="metadata/en-US/images/phoneScreenshots/scroll_search_screen.png" alt="Scroll review with quick reactions" width="200">
+<img src="https://raw.githubusercontent.com/singularity0821/BabyName/d5524efa4215bd1ba9ba20f8aa1d8a0be800ab64/metadata/en-US/images/phoneScreenshots/main_screen.png" alt="Saved runs" width="200"> <img src="https://raw.githubusercontent.com/singularity0821/BabyName/d5524efa4215bd1ba9ba20f8aa1d8a0be800ab64/metadata/en-US/images/phoneScreenshots/edit_screen.png" alt="Create a name run" width="200"> <img src="https://raw.githubusercontent.com/singularity0821/BabyName/d5524efa4215bd1ba9ba20f8aa1d8a0be800ab64/metadata/en-US/images/phoneScreenshots/flip_search_screen.png" alt="Flip review with quick reactions" width="200"> <img src="https://raw.githubusercontent.com/singularity0821/BabyName/d5524efa4215bd1ba9ba20f8aa1d8a0be800ab64/metadata/en-US/images/phoneScreenshots/scroll_search_screen.png" alt="Scroll review with quick reactions" width="200">
 </p>
 
 ## Credits and license
