@@ -79,7 +79,6 @@ internal fun EditScreen(
     isNewProject: Boolean,
     origins: List<String>,
     existingNexts: List<Int>,
-    existingScores: Map<Int, Float>,
     onCancel: () -> Unit,
     onSave: (EditFormState) -> Unit
 ) {
@@ -130,13 +129,7 @@ internal fun EditScreen(
             )
         }
     }
-    val matchingCount = matchingNameIds?.let { matches ->
-        if (keepExistingNames) {
-            (matches + existingNexts + existingScores.keys).distinct().size
-        } else {
-            matches.distinct().size
-        }
-    }
+    val matchingCount = matchingNameIds?.distinct()?.size
 
     Scaffold(
         topBar = {
