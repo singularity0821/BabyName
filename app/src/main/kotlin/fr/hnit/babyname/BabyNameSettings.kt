@@ -8,9 +8,7 @@ package fr.hnit.babyname
 import android.content.Context
 import android.util.AtomicFile
 import org.json.JSONObject
-import java.io.ByteArrayOutputStream
 import java.io.File
-import java.io.FileInputStream
 import java.io.FileOutputStream
 import java.io.IOException
 
@@ -74,38 +72,40 @@ class BabyNameSettings() {
 
         fun fileExists(ctx: Context, fileName: String) : Boolean {
             val file = File(ctx.filesDir, fileName)
-            return file.exists() && file.isFile
+            return file.isFile || File(ctx.filesDir, "$fileName.bak").isFile
         }
 
         fun writeInternalFile(ctx: Context, fileName: String, vararg dataArrays: ByteArray) {
             val file = File(ctx.filesDir, fileName)
-            if (file.exists() && file.isFile) {
-                if (!file.delete()) {
-                    throw IOException("Failed to delete existing file: $fileName")
+            writeInternalFile(file) { output ->
+                for (dataArray in dataArrays) {
+                    output.write(dataArray)
                 }
             }
-            file.createNewFile()
-            val fos = FileOutputStream(file)
-            for (dataArray in dataArrays) {
-                fos.write(dataArray)
+        }
+
+        internal fun writeInternalFile(file: File, write: (FileOutputStream) -> Unit) {
+            val atomicFile = AtomicFile(file)
+            val output = atomicFile.startWrite()
+            try {
+                write(output)
+                atomicFile.finishWrite(output)
+            } catch (e: Throwable) {
+                try {
+                    atomicFile.failWrite(output)
+                } catch (cleanupError: Throwable) {
+                    e.addSuppressed(cleanupError)
+                }
+                throw e
             }
-            fos.close()
         }
 
         fun readInternalFile(ctx: Context, fileName: String): ByteArray {
             val file = File(ctx.filesDir, fileName)
-            if (!file.exists() || !file.isFile) {
+            if (!file.isFile && !File(ctx.filesDir, "$fileName.bak").isFile) {
                 throw IOException("File does not exist: $fileName")
             }
-            val fis = FileInputStream(file)
-            var nRead: Int
-            val dataArray = ByteArray(16384)
-            val buffer = ByteArrayOutputStream()
-            while (fis.read(dataArray, 0, dataArray.size).also { nRead = it } != -1) {
-                buffer.write(dataArray, 0, nRead)
-            }
-            fis.close()
-            return buffer.toByteArray()
+            return AtomicFile(file).openRead().use { it.readBytes() }
         }
 	}
 }

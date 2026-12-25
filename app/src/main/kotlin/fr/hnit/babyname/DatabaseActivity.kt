@@ -9,7 +9,6 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.provider.OpenableColumns
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.compose.setContent
@@ -19,10 +18,14 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.mutableStateOf
 import fr.hnit.babyname.BabyNameDatabase.Companion.DATABASE_PATH
 import fr.hnit.babyname.BabyNameSettings.Companion.readInternalFile
-import java.io.ByteArrayOutputStream
+import java.io.IOException
+import java.io.InputStream
 import java.text.SimpleDateFormat
 import java.util.Date
 import kotlin.concurrent.thread
+
+internal fun readStreamFully(inputStream: InputStream): ByteArray =
+    inputStream.use { it.readBytes() }
 
 class DatabaseActivity : AppCompatActivity() {
     private lateinit var builder: AlertDialog.Builder
@@ -184,25 +187,10 @@ class DatabaseActivity : AppCompatActivity() {
     }
 
     companion object {
-        private fun getFileSize(ctx: Context, uri: Uri?): Long {
-            val cursor = ctx.contentResolver.query(uri!!, null, null, null, null)
-            cursor!!.moveToFirst()
-            val size = cursor.getLong(cursor.getColumnIndex(OpenableColumns.SIZE).coerceAtLeast(0))
-            cursor.close()
-            return size
-        }
-
         private fun readFile(ctx: Context, uri: Uri): ByteArray {
-            val size = getFileSize(ctx, uri).toInt()
-            val iStream = ctx.contentResolver.openInputStream(uri)
-            val buffer = ByteArrayOutputStream()
-            var nRead: Int
-            val data = ByteArray(size)
-            while (iStream!!.read(data, 0, data.size).also { nRead = it } != -1) {
-                buffer.write(data, 0, nRead)
-            }
-            iStream.close()
-            return data
+            val inputStream = ctx.contentResolver.openInputStream(uri)
+                ?: throw IOException("Unable to open database file")
+            return readStreamFully(inputStream)
         }
     }
 }
