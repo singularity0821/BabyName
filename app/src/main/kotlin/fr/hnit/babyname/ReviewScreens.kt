@@ -21,8 +21,6 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -34,6 +32,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.items
@@ -271,8 +270,6 @@ internal fun FlipReviewScreen(
         MutableTransitionState(detailsVisible)
     }
     detailsVisibilityState.targetState = detailsVisible
-    val expandCard = details.isNotBlank() &&
-        (detailsVisibilityState.currentState || detailsVisibilityState.targetState)
     val slideOffset = remember { Animatable(0f) }
     val slideDistance = with(LocalDensity.current) { 56.dp.toPx() }
     var displayedName by remember { mutableStateOf(name) }
@@ -326,7 +323,24 @@ internal fun FlipReviewScreen(
                 }
             }
         }
-    ) { _ ->
+    ) { snackbarHostState ->
+        val swipeScope = rememberCoroutineScope()
+        val removedMessage = stringResource(R.string.name_was_removed)
+        val undoLabel = stringResource(R.string.undo)
+        val removeWithUndo: () -> Unit = {
+            val undo = onRemove()
+            swipeScope.launch {
+                val result = snackbarHostState.showSnackbar(
+                    message = removedMessage,
+                    actionLabel = undoLabel,
+                    duration = SnackbarDuration.Short
+                )
+                if (result == SnackbarResult.ActionPerformed) {
+                    undo()
+                }
+            }
+            Unit
+        }
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -357,51 +371,40 @@ internal fun FlipReviewScreen(
                         .padding(top = 8.dp)
                 )
                 Spacer(Modifier.height(20.dp))
-                AppSurfaceCard(
-                    modifier = (if (expandCard) {
-                        Modifier.fillMaxWidth().weight(1f)
-                    } else {
-                        Modifier.fillMaxWidth().heightIn(min = 240.dp)
-                    })
-                        .offset { IntOffset(slideOffset.value.roundToInt(), 0) }
-                        .pointerInput(name, canGoPrevious, canGoNext) {
-                            var dragDistance = 0f
-                            detectHorizontalDragGestures(
-                                onHorizontalDrag = { change, amount ->
-                                    dragDistance += amount
-                                    change.consume()
-                                },
-                                onDragEnd = {
-                                    val threshold = 64.dp.toPx()
-                                    when {
-                                        dragDistance <= -threshold && canGoNext -> onNext()
-                                        dragDistance >= threshold && canGoPrevious -> onPrevious()
-                                    }
-                                    dragDistance = 0f
-                                },
-                                onDragCancel = { dragDistance = 0f }
-                            )
+                val previousDescription = stringResource(R.string.review_previous_name)
+                val nextDescription = stringResource(R.string.review_next_name)
+                val reactionSwipeEnabled =
+                    judgmentMode == ReviewJudgmentMode.REACTIONS && name != null
+                val navigationThreshold = with(LocalDensity.current) { 64.dp.toPx() }
+                ReviewSwipeContainer(
+                    reactionMode = reactionSwipeEnabled,
+                    onReaction = onReactionChange,
+                    onRemove = removeWithUndo,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f)
+                        .offset { IntOffset(slideOffset.value.roundToInt(), 0) },
+                    testTag = if (reactionSwipeEnabled) "flipReactionSwipe" else "flipNavigationCard",
+                    onNavigate = when {
+                        judgmentMode == ReviewJudgmentMode.STARS -> { dragDistance ->
+                            when {
+                                dragDistance <= -navigationThreshold && canGoNext -> onNext()
+                                dragDistance >= navigationThreshold && canGoPrevious -> onPrevious()
+                            }
                         }
-                        .testTag("flipNavigationCard")
+                        name == null -> { _ -> Unit }
+                        else -> null
+                    }
                 ) {
-                    val previousDescription = stringResource(R.string.review_previous_name)
-                    val nextDescription = stringResource(R.string.review_next_name)
+                    AppSurfaceCard(modifier = Modifier.fillMaxSize()) {
                     Box(
-                        modifier = if (expandCard) {
-                            Modifier.fillMaxSize()
-                        } else {
-                            Modifier
-                                .fillMaxWidth()
-                                .height(IntrinsicSize.Min)
-                                .heightIn(min = 240.dp)
-                        }
+                        modifier = Modifier.fillMaxSize()
                     ) {
                         Column(
                             modifier = Modifier
                                 .fillMaxSize()
                                 .padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 8.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.SpaceBetween
+                            horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             if (name == null) {
                                 Box(
@@ -432,82 +435,102 @@ internal fun FlipReviewScreen(
                                         textAlign = TextAlign.Center
                                     )
                                     Spacer(Modifier.height(4.dp))
-                                    Row(
+                                    Box(
                                         modifier = Modifier
                                             .fillMaxWidth()
                                             .testTag("flipHeaderActions"),
-                                        horizontalArrangement = Arrangement.Center,
-                                        verticalAlignment = Alignment.CenterVertically
+                                        contentAlignment = Alignment.Center
                                     ) {
-                                        GenderIndicator(genderIcon, large = true)
-                                        SpeakNameButton(
-                                            name = name,
-                                            onSpeak = onSpeak,
-                                            modifier = Modifier.testTag("flipSpeakButton")
-                                        )
+                                        Row(
+                                            modifier = Modifier.testTag("flipHeaderActionGroup"),
+                                            verticalAlignment = Alignment.CenterVertically
+                                        ) {
+                                            if (genderIcon != null) {
+                                                Box(
+                                                    modifier = Modifier.size(48.dp),
+                                                    contentAlignment = Alignment.Center
+                                                ) {
+                                                    GenderIndicator(genderIcon, large = true)
+                                                }
+                                            }
+                                            SpeakNameButton(
+                                                name = name,
+                                                onSpeak = onSpeak,
+                                                modifier = Modifier
+                                                    .size(48.dp)
+                                                    .testTag("flipSpeakButton")
+                                            )
+                                        }
                                     }
                                 }
                                 Spacer(Modifier.height(8.dp))
                                 Column(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .padding(horizontal = 40.dp)
-                                        .then(
-                                            if (expandCard) Modifier.weight(1f)
-                                            else Modifier.heightIn(
-                                                min = if (details.isNotBlank()) 112.dp else 56.dp
-                                            )
-                                        )
-                                        .padding(bottom = if (details.isNotBlank()) 56.dp else 0.dp),
+                                        .weight(1f)
+                                        .verticalScroll(rememberScrollState())
+                                        .testTag("flipMeaningOriginScroll"),
                                     horizontalAlignment = Alignment.CenterHorizontally
                                 ) {
-                                    meaning?.let { match ->
-                                        Box(
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .heightIn(max = 96.dp)
-                                                .verticalScroll(rememberScrollState())
-                                                .testTag("flipMeaningScroll")
-                                        ) {
-                                            MeaningText(match)
+                                    Column(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(horizontal = 40.dp),
+                                        horizontalAlignment = Alignment.CenterHorizontally
+                                    ) {
+                                        meaning?.let { match ->
+                                            Box(
+                                                modifier = Modifier
+                                                    .fillMaxWidth()
+                                                    .testTag("flipMeaningScroll")
+                                            ) {
+                                                MeaningText(match)
+                                            }
                                         }
-                                    }
-                                    if (meaning == null) {
-                                        TextButton(
-                                            onClick = { onSearchWiktionary(name) },
-                                            modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
-                                        ) {
-                                            Text(stringResource(R.string.review_search_wiktionary), textAlign = TextAlign.Center)
+                                        if (meaning == null) {
+                                            TextButton(
+                                                onClick = { onSearchWiktionary(name) },
+                                                modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                                            ) {
+                                                Text(
+                                                    stringResource(R.string.review_search_wiktionary),
+                                                    textAlign = TextAlign.Center
+                                                )
+                                            }
                                         }
-                                    }
-                                    if (details.isNotBlank()) {
-                                        if (expandCard) {
-                                            FlipOriginDetails(
-                                                details,
-                                                detailsVisibilityState,
-                                                modifier = Modifier.weight(1f).fillMaxWidth()
+                                        if (details.isNotBlank()) {
+                                            ReviewOriginDetails(
+                                                details = details,
+                                                onToggle = { showDetails = !showDetails },
+                                                visibilityState = detailsVisibilityState,
+                                                testTagPrefix = "flip"
                                             )
                                         }
                                     }
                                 }
                             }
-                        }
-                        if (name != null && details.isNotBlank()) {
-                            TextButton(
-                                onClick = { showDetails = !showDetails },
+                            Spacer(Modifier.height(8.dp))
+                            Box(
                                 modifier = Modifier
-                                    .align(Alignment.BottomCenter)
-                                    .padding(start = 56.dp, end = 56.dp, bottom = 8.dp)
                                     .fillMaxWidth()
-                                    .heightIn(min = 48.dp)
-                                    .testTag("flipOriginDetailsToggle")
+                                    .testTag("flipJudgmentFooter")
                             ) {
-                                Text(stringResource(
-                                    if (detailsVisibilityState.currentState ||
-                                        detailsVisibilityState.targetState
-                                    ) R.string.review_details_hide
-                                    else R.string.review_details_show
-                                ))
+                                if (judgmentMode == ReviewJudgmentMode.STARS) {
+                                    FlipRatingControl(
+                                        rating = rating,
+                                        revision = revision,
+                                        enabled = name != null,
+                                        name = name.orEmpty(),
+                                        onRatingChange = onRatingChange
+                                    )
+                                } else {
+                                    ReactionControl(
+                                        name.orEmpty(),
+                                        reaction,
+                                        name != null,
+                                        onReactionChange
+                                    )
+                                }
                             }
                         }
                         Box(Modifier.matchParentSize().testTag("flipNavigationArea")) {
@@ -533,35 +556,39 @@ internal fun FlipReviewScreen(
                             }
                         }
                     }
-                }
-                if (!expandCard) Spacer(Modifier.weight(1f))
-                if (judgmentMode == ReviewJudgmentMode.STARS) {
-                    FlipRatingControl(
-                        rating = rating,
-                        revision = revision,
-                        enabled = name != null,
-                        name = name.orEmpty(),
-                        onRatingChange = onRatingChange
-                    )
-                } else {
-                    Spacer(Modifier.height(20.dp))
-                    ReactionControl(name.orEmpty(), reaction, name != null, onReactionChange)
+                    }
                 }
             }
     }
 }
 
 @Composable
-private fun FlipOriginDetails(
+private fun ReviewOriginDetails(
     details: String,
+    onToggle: () -> Unit,
     visibilityState: MutableTransitionState<Boolean>,
-    modifier: Modifier = Modifier
+    testTagPrefix: String
 ) {
+    TextButton(
+        onClick = onToggle,
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .testTag("${testTagPrefix}OriginDetailsToggle")
+    ) {
+        Text(stringResource(
+            if (visibilityState.currentState || visibilityState.targetState) {
+                R.string.review_details_hide
+            } else {
+                R.string.review_details_show
+            }
+        ))
+    }
     AnimatedVisibility(
         visibleState = visibilityState,
-        modifier = modifier
+        modifier = Modifier
             .fillMaxWidth()
-            .testTag("flipOriginDetails"),
+            .testTag("${testTagPrefix}OriginDetails"),
         enter = slideInVertically(
             animationSpec = tween(220, easing = FastOutSlowInEasing)
         ) { height -> height / 3 } + fadeIn(
@@ -575,15 +602,14 @@ private fun FlipOriginDetails(
     ) {
         Column(
             modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
+                .fillMaxWidth()
                 .padding(horizontal = 8.dp, vertical = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Top
         ) {
             Text(
                 text = details.trimEnd(),
-                modifier = Modifier.testTag("flipOriginDetailsText"),
+                modifier = Modifier.testTag("${testTagPrefix}OriginDetailsText"),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
@@ -603,7 +629,7 @@ private fun FlipSideNavigationButton(
     Box(
         modifier = Modifier
             .width(52.dp)
-            .fillMaxHeight()
+            .height(56.dp)
             .clip(RoundedCornerShape(14.dp))
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .semantics { this.contentDescription = contentDescription }
@@ -919,7 +945,12 @@ internal fun ListReviewScreen(
                                 }
                             }
                         ) {
-                            AppSurfaceCard(modifier = Modifier.fillMaxWidth()) {
+                            AppSurfaceCard(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clickable { detailId = item.id }
+                                    .testTag("reviewListItemCard-${item.id}")
+                            ) {
                                 Column(
                                     modifier = Modifier
                                         .fillMaxWidth()
@@ -946,8 +977,7 @@ internal fun ListReviewScreen(
                                                 Text(
                                                     text = highlightedName(item.name, item.matchRanges),
                                                     modifier = Modifier
-                                                        .weight(1f, fill = false)
-                                                        .clickable { detailId = item.id },
+                                                        .weight(1f, fill = false),
                                                     style = MaterialTheme.typography.titleLarge,
                                                     textAlign = TextAlign.Center,
                                                     maxLines = 1,
@@ -1005,51 +1035,112 @@ private fun ReviewDetailOverlay(
     onRatingChange: (Float) -> Unit,
     onReactionChange: (Reaction) -> Unit
 ) {
+    var showDetails by rememberSaveable { mutableStateOf(false) }
+    val detailsVisibilityState = remember { MutableTransitionState(false) }
+    detailsVisibilityState.targetState = showDetails && item.details.isNotBlank()
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         AppSurfaceCard(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp)
                 .heightIn(max = 560.dp)
+                .padding(16.dp)
+                .testTag("reviewDetailOverlayCard")
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 24.dp, vertical = 28.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = item.name,
-                        modifier = Modifier.weight(1f, fill = false).padding(end = 8.dp),
-                        style = MaterialTheme.typography.headlineLarge,
-                        fontWeight = FontWeight.SemiBold,
-                        textAlign = TextAlign.Center
-                    )
-                    GenderIndicator(item.genderIcon)
-                    SpeakNameButton(name = item.name, onSpeak = onSpeak)
-                }
-                item.meaning?.let { MeaningText(it) }
-                if (item.details.isNotBlank()) {
-                    Text(
-                        text = item.details.trimEnd(),
-                        modifier = Modifier.padding(top = 12.dp),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Center
-                    )
-                }
-                if (judgmentMode == ReviewJudgmentMode.STARS) {
-                    FlipRatingControl(item.score, item.id, true, item.name) {
-                        onRatingChange(it)
-                        onDismiss()
+            Box(Modifier.fillMaxWidth().wrapContentHeight()) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 8.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("reviewDetailHeader"),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Text(
+                            text = item.name,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("reviewDetailName"),
+                            softWrap = true,
+                            style = MaterialTheme.typography.headlineLarge,
+                            fontWeight = FontWeight.SemiBold,
+                            textAlign = TextAlign.Center
+                        )
+                        Spacer(Modifier.height(4.dp))
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("reviewDetailHeaderActions"),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Row(
+                                modifier = Modifier.testTag("reviewDetailHeaderActionGroup"),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                if (item.genderIcon != null) {
+                                    Box(
+                                        modifier = Modifier.size(48.dp),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        GenderIndicator(item.genderIcon, large = true)
+                                    }
+                                }
+                                SpeakNameButton(
+                                    name = item.name,
+                                    onSpeak = onSpeak,
+                                    modifier = Modifier
+                                        .size(48.dp)
+                                        .testTag("reviewDetailSpeakButton")
+                                )
+                            }
+                        }
                     }
-                } else {
-                    Spacer(Modifier.height(12.dp))
-                    ReactionControl(item.name, item.reaction, true) {
-                        onReactionChange(it)
-                        onDismiss()
+                    Spacer(Modifier.height(8.dp))
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f, fill = false)
+                            .verticalScroll(rememberScrollState())
+                            .testTag("reviewDetailContentScroll"),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 40.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            item.meaning?.let { MeaningText(it) }
+                            if (item.details.isNotBlank()) {
+                                ReviewOriginDetails(
+                                    details = item.details,
+                                    onToggle = { showDetails = !showDetails },
+                                    visibilityState = detailsVisibilityState,
+                                    testTagPrefix = "reviewDetail"
+                                )
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("reviewDetailJudgmentFooter")
+                    ) {
+                        if (judgmentMode == ReviewJudgmentMode.STARS) {
+                            FlipRatingControl(item.score, item.id, true, item.name) {
+                                onRatingChange(it)
+                                onDismiss()
+                            }
+                        } else {
+                            ReactionControl(item.name, item.reaction, true) {
+                                onReactionChange(it)
+                                onDismiss()
+                            }
+                        }
                     }
                 }
             }
@@ -1085,9 +1176,12 @@ private fun ReviewSwipeContainer(
     reactionMode: Boolean,
     onReaction: (Reaction) -> Unit,
     onRemove: () -> Unit,
+    modifier: Modifier = Modifier,
+    testTag: String = "reactionSwipe",
+    onNavigate: ((Float) -> Unit)? = null,
     content: @Composable () -> Unit
 ) {
-    if (!reactionMode) {
+    if (!reactionMode && onNavigate == null) {
         val dismissState = rememberSwipeToDismissBoxState()
         val currentRemove by rememberUpdatedState(onRemove)
         LaunchedEffect(dismissState.currentValue) {
@@ -1099,6 +1193,7 @@ private fun ReviewSwipeContainer(
         val removing = dismissState.targetValue == SwipeToDismissBoxValue.EndToStart
         SwipeToDismissBox(
             state = dismissState,
+            modifier = modifier,
             enableDismissFromStartToEnd = false,
             backgroundContent = {
                 Box(
@@ -1114,6 +1209,24 @@ private fun ReviewSwipeContainer(
                 }
             }
         ) { content() }
+    } else if (!reactionMode) {
+        var dragDistance = 0f
+        val currentNavigate by rememberUpdatedState(onNavigate)
+        Box(
+            modifier.fillMaxWidth().testTag(testTag).pointerInput(Unit) {
+                detectHorizontalDragGestures(
+                    onHorizontalDrag = { change, amount ->
+                        dragDistance += amount
+                        change.consume()
+                    },
+                    onDragEnd = {
+                        currentNavigate?.invoke(dragDistance)
+                        dragDistance = 0f
+                    },
+                    onDragCancel = { dragDistance = 0f }
+                )
+            }
+        ) { content() }
     } else {
         var width by remember { mutableIntStateOf(0) }
         var offset by remember { mutableFloatStateOf(0f) }
@@ -1121,7 +1234,7 @@ private fun ReviewSwipeContainer(
         val currentRemove by rememberUpdatedState(onRemove)
         val action = swipeReactionAction(offset, width.toFloat())
         Box(
-            Modifier.fillMaxWidth().testTag("reactionSwipe").onSizeChanged { width = it.width }
+            modifier.fillMaxWidth().testTag(testTag).onSizeChanged { width = it.width }
                 .pointerInput(Unit) {
                     detectHorizontalDragGestures(
                         onHorizontalDrag = { change, amount ->
@@ -1192,7 +1305,7 @@ internal fun ReactionControl(
     onChange: (Reaction) -> Unit
 ) {
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        listOf(Reaction.PASS, Reaction.MAYBE, Reaction.LOVE).forEach { value ->
+        listOf(Reaction.LOVE, Reaction.MAYBE, Reaction.PASS).forEach { value ->
             val label = stringResource(reactionLabel(value))
             val description = stringResource(R.string.reaction_accessibility, label, name)
             FilterChip(
