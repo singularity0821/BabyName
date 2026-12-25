@@ -52,12 +52,25 @@ class SavedRunsScreenTest {
         )
     }
 
-    private fun showScreen(projects: List<BabyNameProject>, onNewRun: () -> Unit) {
+    @Test
+    fun loadingStateShowsAccessibleSpinnerInsteadOfLoadingText() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        showScreen(emptyList(), {}, projectsLoaded = false)
+
+        compose.onNodeWithContentDescription(context.getString(R.string.loading)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.loading)).assertDoesNotExist()
+    }
+
+    private fun showScreen(
+        projects: List<BabyNameProject>,
+        onNewRun: () -> Unit,
+        projectsLoaded: Boolean = true
+    ) {
         compose.setContent {
             SavedRunsScreen(
                 projects = projects,
                 projectRevision = 0,
-                projectsLoaded = true,
+                projectsLoaded = projectsLoaded,
                 onReviewNames = { _ -> },
                 onEditFilters = {},
                 onClone = {},

@@ -77,4 +77,31 @@ class ScrollReviewSortingTest {
         assertEquals(listOf(2, 3, 1), sorted(ReviewSort.RATING_ASCENDING))
         assertEquals(listOf(1, 2, 3), sorted(ReviewSort.RELEVANCE))
     }
+
+    @Test
+    fun similarityUsesSharedOriginNameDespiteFrequencyAndGenderDifferences() {
+        val source = BabyName(
+            1, "Amina",
+            arrayOf(BabyName.Origin(
+                "Arabic", BabyName.Gender.FEMALE, BabyName.Frequency.FREQUENCY_1
+            ))
+        )
+        val matchingOrigin = BabyName(
+            2, "Amira",
+            arrayOf(BabyName.Origin(
+                "Arabic", BabyName.Gender.MALE, BabyName.Frequency.FREQUENCY_13
+            ))
+        )
+        val differentOrigin = name(3, "Elena", "Greek" to BabyName.Gender.FEMALE)
+        val matchingSoundex = name(4, "Amina", "Greek" to BabyName.Gender.FEMALE)
+
+        val scores = buildReviewSimilarityScores(
+            listOf(matchingOrigin, differentOrigin, matchingSoundex),
+            listOf(source to 4f)
+        )
+
+        assertEquals(8, scores.getValue(matchingOrigin.id).origin)
+        assertEquals(0, scores.getValue(differentOrigin.id).origin)
+        assertEquals(8, scores.getValue(matchingSoundex.id).soundex)
+    }
 }
