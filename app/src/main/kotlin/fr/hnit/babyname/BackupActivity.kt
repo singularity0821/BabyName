@@ -11,6 +11,7 @@ import android.net.Uri
 import android.os.Bundle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -23,6 +24,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -202,19 +204,29 @@ class BackupActivity : AppCompatActivity() {
         }
     }
 
+    @OptIn(ExperimentalMaterial3Api::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         supportActionBar?.hide()
         setContent {
             BabyNameTheme {
                 BackHandler(enabled = model.busy) { }
-                Scaffold { padding ->
+                Scaffold(
+                    topBar = {
+                        androidx.compose.material3.TopAppBar(
+                            title = { Text(stringResource(R.string.backup_title)) },
+                            navigationIcon = {
+                                BackButton(onClick = { finish() }, enabled = !model.busy)
+                            }
+                        )
+                    }
+                ) { padding ->
                     Column(
                         modifier = Modifier.fillMaxSize().padding(padding)
                             .verticalScroll(rememberScrollState()).padding(18.dp),
                         verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
-                        Text(stringResource(R.string.backup_title), style = MaterialTheme.typography.headlineSmall)
                         Text(stringResource(R.string.backup_description))
                         if (model.busy) LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
                         Button(
@@ -225,9 +237,6 @@ class BackupActivity : AppCompatActivity() {
                             enabled = !model.busy,
                             onClick = { openBackup.launch(arrayOf("application/zip", "application/octet-stream")) }
                         ) { Text(stringResource(R.string.backup_restore)) }
-                        TextButton(enabled = !model.busy, onClick = { finish() }) {
-                            Text(stringResource(R.string.backup_back))
-                        }
                     }
                 }
                 model.preview?.let { preview ->

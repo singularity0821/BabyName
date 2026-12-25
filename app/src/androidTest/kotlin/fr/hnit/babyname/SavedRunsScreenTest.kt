@@ -55,7 +55,7 @@ class SavedRunsScreenTest {
     @Test
     fun loadingStateShowsAccessibleSpinnerInsteadOfLoadingText() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        showScreen(emptyList(), {}, projectsLoaded = false)
+        showScreen(emptyList(), onNewRun = {}, projectsLoaded = false)
 
         compose.onNodeWithContentDescription(context.getString(R.string.loading)).assertIsDisplayed()
         compose.onNodeWithText(context.getString(R.string.loading)).assertDoesNotExist()

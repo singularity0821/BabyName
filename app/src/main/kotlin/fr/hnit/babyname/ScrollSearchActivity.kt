@@ -170,6 +170,7 @@ class ScrollSearchActivity : AppCompatActivity() {
                     },
                     matchCount = matchCount,
                     total = nexts.size,
+                    ratedCount = reviewedNamesCount(nexts, scores),
                     sortRevision = sortRevision.intValue,
                     items = visibleIds,
                     itemForId = itemForId,
@@ -287,12 +288,12 @@ class ScrollSearchActivity : AppCompatActivity() {
         return ReviewListItem(
             id = nameId,
             name = babyName.name,
-            origins = project.getShortOriginsString(applicationContext, babyName),
             details = project.getLongOriginsString(applicationContext, babyName),
             score = scores[nameId] ?: 0f,
             matchRanges = getMatches(babyName.name, sortPattern),
             reaction = ratingReaction(scores[nameId] ?: 0f),
-            meaning = nameMeaningDatabase.find(babyName.name)
+            meaning = nameMeaningDatabase.find(babyName.name),
+            genderIcon = reviewGenderIcon(babyName)
         )
     }
 
@@ -329,8 +330,8 @@ class ScrollSearchActivity : AppCompatActivity() {
     private fun removalState() = ReviewRemovalState(nexts, scores, removedNames)
 
     private fun showRemovedNames() {
-        showRestoreNamesDialog(this, removedNames.keys) { id ->
-            if (removalState().restore(id)) {
+        showRestoreNamesDialog(this, removedNames.keys) { ids ->
+            if (removalState().restoreAll(ids) > 0) {
                 needSaving = true
                 sortNexts()
                 refreshScreen(listChanged = true)

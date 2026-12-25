@@ -5,6 +5,11 @@
 
 package fr.hnit.babyname
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
@@ -15,8 +20,9 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -27,6 +33,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.items
@@ -40,6 +47,7 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
@@ -53,6 +61,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.SwipeToDismissBoxValue
@@ -62,6 +71,10 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -75,6 +88,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.geometry.Offset
@@ -82,8 +96,10 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
@@ -151,13 +167,64 @@ internal fun reviewMenuActions(mode: NameReviewMode): List<ReviewMenuAction> = w
 internal data class ReviewListItem(
     val id: Int,
     val name: String,
-    val origins: String,
     val details: String,
     val score: Float,
     val matchRanges: List<ReviewMatch>,
     val reaction: Reaction? = null,
-    val meaning: NameMeaningMatch? = null
+    val meaning: NameMeaningMatch? = null,
+    val genderIcon: ReviewGenderIcon? = null
 )
+
+internal enum class ReviewGenderIcon {
+    MALE, FEMALE, UNISEX
+}
+
+internal fun reviewGenderIcon(name: BabyName): ReviewGenderIcon? {
+    if (name.origins.isEmpty()) return null
+    val genders = name.origins.map { it.gender }
+    return when {
+        genders.all { it == BabyName.Gender.MALE || it == BabyName.Gender.MOSTLY_MALE } ->
+            ReviewGenderIcon.MALE
+        genders.all { it == BabyName.Gender.FEMALE || it == BabyName.Gender.MOSTLY_FEMALE } ->
+            ReviewGenderIcon.FEMALE
+        else -> ReviewGenderIcon.UNISEX
+    }
+}
+
+@Composable
+private fun reviewSortLabel(sort: ReviewSort, judgmentMode: ReviewJudgmentMode): String {
+    val resource = when (sort) {
+        ReviewSort.RELEVANCE -> R.string.review_sort_relevance
+        ReviewSort.NAME_ASCENDING -> R.string.review_sort_name_ascending
+        ReviewSort.NAME_DESCENDING -> R.string.review_sort_name_descending
+        ReviewSort.RATING_DESCENDING -> if (judgmentMode == ReviewJudgmentMode.STARS) {
+            R.string.review_sort_rating_descending
+        } else {
+            R.string.review_sort_reactions_descending
+        }
+        ReviewSort.RATING_ASCENDING -> if (judgmentMode == ReviewJudgmentMode.STARS) {
+            R.string.review_sort_rating_ascending
+        } else {
+            R.string.review_sort_reactions_ascending
+        }
+    }
+    return stringResource(resource)
+}
+
+@Composable
+private fun ReviewProgressIndicator(ratedCount: Int, total: Int) {
+    Text(
+        text = stringResource(R.string.review_percent_complete, reviewedPercent(ratedCount, total)),
+        modifier = Modifier.fillMaxWidth(),
+        style = MaterialTheme.typography.titleSmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = TextAlign.End
+    )
+    LinearProgressIndicator(
+        progress = { reviewedFraction(ratedCount, total) },
+        modifier = Modifier.fillMaxWidth()
+    )
+}
 
 internal fun findReviewCandidates(candidates: List<Pair<Int, String>>, query: String): List<Pair<Int, String>> {
     val trimmed = query.trim()
@@ -170,11 +237,11 @@ internal fun findReviewCandidates(candidates: List<Pair<Int, String>>, query: St
 internal fun FlipReviewScreen(
     title: String,
     name: String?,
-    origins: String,
     details: String,
     meaning: NameMeaningMatch?,
     position: Int,
     total: Int,
+    ratedCount: Int = 0,
     revision: Int,
     rating: Float,
     judgmentMode: ReviewJudgmentMode,
@@ -194,11 +261,34 @@ internal fun FlipReviewScreen(
     onReactionChange: (Reaction) -> Unit,
     onMenuAction: (ReviewMenuAction) -> Unit,
     viewMode: NameReviewMode = NameReviewMode.FLIP,
-    onViewModeChange: (NameReviewMode) -> Unit = {}
+    onViewModeChange: (NameReviewMode) -> Unit = {},
+    genderIcon: ReviewGenderIcon? = null,
+    navigationDirection: Int = 1
 ) {
+    var showDetails by rememberSaveable { mutableStateOf(false) }
+    val detailsVisible = showDetails && details.isNotBlank()
+    val detailsVisibilityState = remember {
+        MutableTransitionState(detailsVisible)
+    }
+    detailsVisibilityState.targetState = detailsVisible
+    val expandCard = details.isNotBlank() &&
+        (detailsVisibilityState.currentState || detailsVisibilityState.targetState)
+    val slideOffset = remember { Animatable(0f) }
+    val slideDistance = with(LocalDensity.current) { 56.dp.toPx() }
+    var displayedName by remember { mutableStateOf(name) }
+    LaunchedEffect(name) {
+        if (displayedName != name) {
+            displayedName = name
+            slideOffset.snapTo(if (navigationDirection >= 0) slideDistance else -slideDistance)
+            slideOffset.animateTo(
+                targetValue = 0f,
+                animationSpec = tween(durationMillis = 240, easing = FastOutSlowInEasing)
+            )
+        }
+    }
     ReviewSurface(
         title = title,
-        subtitle = stringResource(R.string.review_visible_count, if (name == null) 0 else 1, total),
+        subtitle = pluralStringResource(R.plurals.review_total_count, total),
         onBack = onBack,
         menuActions = reviewMenuActions(NameReviewMode.FLIP),
         onMenuAction = onMenuAction,
@@ -211,29 +301,16 @@ internal fun FlipReviewScreen(
             val scope = rememberCoroutineScope()
             val removedMessage = stringResource(R.string.name_was_removed)
             val undoLabel = stringResource(R.string.undo)
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 18.dp, vertical = 12.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                OutlinedButton(
-                    onClick = onPrevious,
-                    enabled = canGoPrevious,
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 48.dp),
-                    shape = RoundedCornerShape(13.dp)
-                ) {
-                    Text(stringResource(R.string.previous))
-                }
+            Column {
+                SnackbarHost(snackbarHostState)
                 OutlinedButton(
                     onClick = {
                         val undo = onRemove()
                         scope.launch {
                             val result = snackbarHostState.showSnackbar(
                                 message = removedMessage,
-                                actionLabel = undoLabel
+                                actionLabel = undoLabel,
+                                duration = SnackbarDuration.Short
                             )
                             if (result == SnackbarResult.ActionPerformed) {
                                 undo()
@@ -242,34 +319,20 @@ internal fun FlipReviewScreen(
                     },
                     enabled = name != null,
                     modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 48.dp),
-                    shape = RoundedCornerShape(13.dp)
+                        .fillMaxWidth()
+                        .padding(horizontal = 18.dp, vertical = 12.dp)
                 ) {
                     Text(stringResource(R.string.remove))
-                }
-                Button(
-                    onClick = onNext,
-                    enabled = canGoNext,
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 48.dp),
-                    shape = RoundedCornerShape(13.dp)
-                ) {
-                    Text(stringResource(R.string.next))
                 }
             }
         }
     ) { _ ->
-        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
-                    .heightIn(min = maxHeight)
-                    .padding(horizontal = 18.dp, vertical = 16.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 18.dp, vertical = 16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
@@ -281,86 +344,198 @@ internal fun FlipReviewScreen(
                     Text(
                         text = stringResource(
                             R.string.review_percent_complete,
-                            if (total == 0) 0 else (100 * position) / total
+                            reviewedPercent(ratedCount, total)
                         ),
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
                 LinearProgressIndicator(
-                    progress = { if (total == 0) 0f else position.toFloat() / total },
+                    progress = { reviewedFraction(ratedCount, total) },
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = 8.dp)
                 )
                 Spacer(Modifier.height(20.dp))
                 AppSurfaceCard(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 180.dp, max = 320.dp)
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .verticalScroll(rememberScrollState())
-                            .padding(horizontal = 24.dp, vertical = 28.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center
-                    ) {
-                        if (name == null) {
-                            Text(
-                                text = stringResource(R.string.review_empty_restore_hint),
-                                style = MaterialTheme.typography.titleLarge,
-                                textAlign = TextAlign.Center
+                    modifier = (if (expandCard) {
+                        Modifier.fillMaxWidth().weight(1f)
+                    } else {
+                        Modifier.fillMaxWidth().heightIn(min = 240.dp)
+                    })
+                        .offset { IntOffset(slideOffset.value.roundToInt(), 0) }
+                        .pointerInput(name, canGoPrevious, canGoNext) {
+                            var dragDistance = 0f
+                            detectHorizontalDragGestures(
+                                onHorizontalDrag = { change, amount ->
+                                    dragDistance += amount
+                                    change.consume()
+                                },
+                                onDragEnd = {
+                                    val threshold = 64.dp.toPx()
+                                    when {
+                                        dragDistance <= -threshold && canGoNext -> onNext()
+                                        dragDistance >= threshold && canGoPrevious -> onPrevious()
+                                    }
+                                    dragDistance = 0f
+                                },
+                                onDragCancel = { dragDistance = 0f }
                             )
+                        }
+                        .testTag("flipNavigationCard")
+                ) {
+                    val previousDescription = stringResource(R.string.review_previous_name)
+                    val nextDescription = stringResource(R.string.review_next_name)
+                    Box(
+                        modifier = if (expandCard) {
+                            Modifier.fillMaxSize()
                         } else {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(
-                                    text = name,
-                                    modifier = Modifier.weight(1f, fill = false),
-                                    style = MaterialTheme.typography.headlineLarge,
-                                    fontWeight = FontWeight.SemiBold,
-                                    textAlign = TextAlign.Center
-                                )
-                                SpeakNameButton(name = name, onSpeak = onSpeak)
-                            }
-                            meaning?.let { MeaningText(it) }
-                            if (meaning == null) {
-                                TextButton(
-                                    onClick = { onSearchWiktionary(name) },
-                                    modifier = Modifier.padding(top = 8.dp)
+                            Modifier
+                                .fillMaxWidth()
+                                .height(IntrinsicSize.Min)
+                                .heightIn(min = 240.dp)
+                        }
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 8.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            if (name == null) {
+                                Box(
+                                    modifier = Modifier.weight(1f).fillMaxWidth(),
+                                    contentAlignment = Alignment.Center
                                 ) {
-                                    Text(stringResource(R.string.review_search_wiktionary), textAlign = TextAlign.Center)
+                                    Text(
+                                        text = stringResource(R.string.review_empty_restore_hint),
+                                        style = MaterialTheme.typography.titleLarge,
+                                        textAlign = TextAlign.Center
+                                    )
+                                }
+                            } else {
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .testTag("flipCardHeader"),
+                                    horizontalAlignment = Alignment.CenterHorizontally
+                                ) {
+                                    Text(
+                                        text = name,
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .testTag("flipCardName"),
+                                        softWrap = true,
+                                        style = MaterialTheme.typography.headlineLarge,
+                                        fontWeight = FontWeight.SemiBold,
+                                        textAlign = TextAlign.Center
+                                    )
+                                    Spacer(Modifier.height(4.dp))
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .testTag("flipHeaderActions"),
+                                        horizontalArrangement = Arrangement.Center,
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        GenderIndicator(genderIcon, large = true)
+                                        SpeakNameButton(
+                                            name = name,
+                                            onSpeak = onSpeak,
+                                            modifier = Modifier.testTag("flipSpeakButton")
+                                        )
+                                    }
+                                }
+                                Spacer(Modifier.height(8.dp))
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 40.dp)
+                                        .then(
+                                            if (expandCard) Modifier.weight(1f)
+                                            else Modifier.heightIn(
+                                                min = if (details.isNotBlank()) 112.dp else 56.dp
+                                            )
+                                        )
+                                        .padding(bottom = if (details.isNotBlank()) 56.dp else 0.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally
+                                ) {
+                                    meaning?.let { match ->
+                                        Box(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .heightIn(max = 96.dp)
+                                                .verticalScroll(rememberScrollState())
+                                                .testTag("flipMeaningScroll")
+                                        ) {
+                                            MeaningText(match)
+                                        }
+                                    }
+                                    if (meaning == null) {
+                                        TextButton(
+                                            onClick = { onSearchWiktionary(name) },
+                                            modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                                        ) {
+                                            Text(stringResource(R.string.review_search_wiktionary), textAlign = TextAlign.Center)
+                                        }
+                                    }
+                                    if (details.isNotBlank()) {
+                                        if (expandCard) {
+                                            FlipOriginDetails(
+                                                details,
+                                                detailsVisibilityState,
+                                                modifier = Modifier.weight(1f).fillMaxWidth()
+                                            )
+                                        }
+                                    }
                                 }
                             }
-                            if (details.isNotBlank()) {
-                                Text(
-                                    text = details.trimEnd(),
-                                    modifier = Modifier.padding(top = 12.dp),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    textAlign = TextAlign.Center
-                                )
+                        }
+                        if (name != null && details.isNotBlank()) {
+                            TextButton(
+                                onClick = { showDetails = !showDetails },
+                                modifier = Modifier
+                                    .align(Alignment.BottomCenter)
+                                    .padding(start = 56.dp, end = 56.dp, bottom = 8.dp)
+                                    .fillMaxWidth()
+                                    .heightIn(min = 48.dp)
+                                    .testTag("flipOriginDetailsToggle")
+                            ) {
+                                Text(stringResource(
+                                    if (detailsVisibilityState.currentState ||
+                                        detailsVisibilityState.targetState
+                                    ) R.string.review_details_hide
+                                    else R.string.review_details_show
+                                ))
                             }
-                            if (origins.isNotBlank()) {
-                                Text(
-                                    text = origins,
-                                    modifier = Modifier.padding(top = 8.dp),
-                                    style = MaterialTheme.typography.titleMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    textAlign = TextAlign.Center
+                        }
+                        Box(Modifier.matchParentSize().testTag("flipNavigationArea")) {
+                            Row(
+                                modifier = Modifier.fillMaxSize().padding(horizontal = 4.dp),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                FlipSideNavigationButton(
+                                    contentDescription = previousDescription,
+                                    icon = R.drawable.ic_chevron_left,
+                                    testTag = "flipPreviousSideButton",
+                                    enabled = canGoPrevious,
+                                    onClick = onPrevious
+                                )
+                                FlipSideNavigationButton(
+                                    contentDescription = nextDescription,
+                                    icon = R.drawable.ic_chevron_right,
+                                    testTag = "flipNextSideButton",
+                                    enabled = canGoNext,
+                                    onClick = onNext
                                 )
                             }
                         }
                     }
                 }
-                Spacer(Modifier.weight(1f))
+                if (!expandCard) Spacer(Modifier.weight(1f))
                 if (judgmentMode == ReviewJudgmentMode.STARS) {
-                    Text(
-                        text = stringResource(R.string.review_rating_label),
-                        modifier = Modifier.padding(top = 20.dp),
-                        style = MaterialTheme.typography.titleMedium
-                    )
                     FlipRatingControl(
                         rating = rating,
                         revision = revision,
@@ -373,7 +548,76 @@ internal fun FlipReviewScreen(
                     ReactionControl(name.orEmpty(), reaction, name != null, onReactionChange)
                 }
             }
+    }
+}
+
+@Composable
+private fun FlipOriginDetails(
+    details: String,
+    visibilityState: MutableTransitionState<Boolean>,
+    modifier: Modifier = Modifier
+) {
+    AnimatedVisibility(
+        visibleState = visibilityState,
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag("flipOriginDetails"),
+        enter = slideInVertically(
+            animationSpec = tween(220, easing = FastOutSlowInEasing)
+        ) { height -> height / 3 } + fadeIn(
+            animationSpec = tween(220, easing = FastOutSlowInEasing)
+        ),
+        exit = slideOutVertically(
+            animationSpec = tween(220, easing = FastOutSlowInEasing)
+        ) { height -> height / 3 } + fadeOut(
+            animationSpec = tween(220, easing = FastOutSlowInEasing)
+        )
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 8.dp, vertical = 12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Top
+        ) {
+            Text(
+                text = details.trimEnd(),
+                modifier = Modifier.testTag("flipOriginDetailsText"),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
+            )
         }
+    }
+}
+
+@Composable
+private fun FlipSideNavigationButton(
+    contentDescription: String,
+    icon: Int,
+    testTag: String,
+    enabled: Boolean,
+    onClick: () -> Unit
+) {
+    Box(
+        modifier = Modifier
+            .width(52.dp)
+            .fillMaxHeight()
+            .clip(RoundedCornerShape(14.dp))
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .semantics { this.contentDescription = contentDescription }
+            .testTag(testTag),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            painter = painterResource(icon),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(
+                alpha = if (enabled) 1f else 0.38f
+            ),
+            modifier = Modifier.testTag("${testTag}Icon")
+        )
     }
 }
 
@@ -449,11 +693,6 @@ internal fun FlipRatingControl(
             }
         }
     }
-    Text(
-        text = stringResource(R.string.review_rating_draft, draft),
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
-    )
 }
 
 internal fun ratingForPosition(x: Float, width: Float, rtl: Boolean): Float {
@@ -502,6 +741,7 @@ internal fun ListReviewScreen(
     origins: List<String>,
     matchCount: Int,
     total: Int,
+    ratedCount: Int = 0,
     sortRevision: Int,
     items: List<Int>,
     itemForId: (Int) -> ReviewListItem,
@@ -561,12 +801,13 @@ internal fun ListReviewScreen(
         }
         val removedMessage = stringResource(R.string.name_was_removed)
         val undoLabel = stringResource(R.string.undo)
+        val goToTopDescription = stringResource(R.string.review_go_to_top)
         var showFilters by rememberSaveable { mutableStateOf(false) }
+        var showSort by rememberSaveable { mutableStateOf(false) }
         if (showFilters) {
             ReviewFilterSheet(
                 filters = filters,
                 origins = origins,
-                judgmentMode = judgmentMode,
                 onChange = onFiltersChange,
                 onDismiss = { showFilters = false }
             )
@@ -576,12 +817,58 @@ internal fun ListReviewScreen(
                 .fillMaxSize()
                 .padding(horizontal = 18.dp, vertical = 12.dp)
         ) {
-            OutlinedButton(
-                onClick = { showFilters = true },
-                modifier = Modifier.heightIn(min = 48.dp)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Text(stringResource(if (filters.hasChanges()) R.string.review_filters_active else R.string.review_filters))
+                OutlinedButton(
+                    onClick = { showFilters = true },
+                    modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                ) {
+                    Text(stringResource(
+                        if (filters.hasFilterChanges()) R.string.review_filters_active
+                        else R.string.review_filters
+                    ))
+                }
+                Box(modifier = Modifier.weight(1f)) {
+                    OutlinedButton(
+                        onClick = { showSort = true },
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                    ) {
+                        Text(stringResource(
+                            R.string.review_sort_button,
+                            reviewSortLabel(filters.sort, judgmentMode)
+                        ), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                    DropdownMenu(
+                        expanded = showSort,
+                        onDismissRequest = { showSort = false }
+                    ) {
+                        ReviewSort.entries.forEach { sort ->
+                            DropdownMenuItem(
+                                text = {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        RadioButton(
+                                            selected = filters.sort == sort,
+                                            onClick = null
+                                        )
+                                        Text(
+                                            reviewSortLabel(sort, judgmentMode),
+                                            modifier = Modifier.padding(start = 8.dp)
+                                        )
+                                    }
+                                },
+                                onClick = {
+                                    onFiltersChange(filters.copy(sort = sort))
+                                    showSort = false
+                                }
+                            )
+                        }
+                    }
+                }
             }
+            Spacer(Modifier.height(8.dp))
+            ReviewProgressIndicator(ratedCount, total)
             Spacer(Modifier.height(8.dp))
             if (total == 0) {
                 Text(
@@ -605,103 +892,103 @@ internal fun ListReviewScreen(
                     style = MaterialTheme.typography.bodyLarge
                 )
             }
-            LazyColumn(
-                state = listState,
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                itemsIndexed(items = items, key = { _, id -> id }) { index, id ->
-                    val item = itemForId(id)
-                    ReviewSwipeContainer(
-                        reactionMode = judgmentMode == ReviewJudgmentMode.REACTIONS,
-                        onReaction = { onReactionChange(item.id, it) },
-                        onRemove = {
-                            val undo = onRemove(item.id)
-                            if (undo != null) {
-                                scope.launch {
-                                    val result = snackbarHostState.showSnackbar(
-                                        message = removedMessage,
-                                        actionLabel = undoLabel
-                                    )
-                                    if (result == SnackbarResult.ActionPerformed) {
-                                        undo()
-                                    }
-                                }
-                            }
-                        }
-                    ) {
-                        AppSurfaceCard(modifier = Modifier.fillMaxWidth()) {
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 16.dp, vertical = 12.dp)
-                            ) {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Text(
-                                        text = "${index + 1}.",
-                                        style = MaterialTheme.typography.titleMedium,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                    Text(
-                                        text = highlightedName(item.name, item.matchRanges),
-                                        modifier = Modifier
-                                            .weight(1f)
-                                                .clickable {
-                                                    detailId = item.id
-                                                }
-                                            .padding(horizontal = 12.dp),
-                                        style = MaterialTheme.typography.titleLarge,
-                                        textAlign = TextAlign.Center
-                                    )
-                                    SpeakNameButton(name = item.name, onSpeak = onSpeak)
-                                    if (judgmentMode == ReviewJudgmentMode.STARS) {
-                                        Text(
-                                            text = stringResource(R.string.review_rating_value, item.score),
-                                            style = MaterialTheme.typography.labelLarge
+            Box(modifier = Modifier.weight(1f)) {
+                LazyColumn(
+                    state = listState,
+                    modifier = Modifier.fillMaxSize(),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    itemsIndexed(items = items, key = { _, id -> id }) { index, id ->
+                        val item = itemForId(id)
+                        ReviewSwipeContainer(
+                            reactionMode = judgmentMode == ReviewJudgmentMode.REACTIONS,
+                            onReaction = { onReactionChange(item.id, it) },
+                            onRemove = {
+                                val undo = onRemove(item.id)
+                                if (undo != null) {
+                                    scope.launch {
+                                        val result = snackbarHostState.showSnackbar(
+                                            message = removedMessage,
+                                            actionLabel = undoLabel,
+                                            duration = SnackbarDuration.Short
                                         )
+                                        if (result == SnackbarResult.ActionPerformed) {
+                                            undo()
+                                        }
                                     }
                                 }
-                                item.meaning?.let { MeaningText(it) }
-                                if (item.details.isNotBlank()) {
-                                    Text(
-                                        text = item.details.trimEnd(),
-                                        modifier = Modifier.fillMaxWidth()
-                                            .clickable { detailId = item.id }
-                                            .padding(top = 8.dp),
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        textAlign = TextAlign.Center
-                                    )
-                                }
-                                if (item.origins.isNotBlank()) {
-                                    Text(
-                                        text = item.origins,
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .clickable {
-                                                detailId = item.id
+                            }
+                        ) {
+                            AppSurfaceCard(modifier = Modifier.fillMaxWidth()) {
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 16.dp, vertical = 12.dp)
+                                ) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Text(
+                                            text = "${index + 1}.",
+                                            style = MaterialTheme.typography.titleMedium,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                        Box(
+                                            modifier = Modifier.weight(1f),
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            Row(
+                                                modifier = Modifier.fillMaxWidth(),
+                                                horizontalArrangement = Arrangement.Center,
+                                                verticalAlignment = Alignment.CenterVertically
+                                            ) {
+                                                Text(
+                                                    text = highlightedName(item.name, item.matchRanges),
+                                                    modifier = Modifier
+                                                        .weight(1f, fill = false)
+                                                        .clickable { detailId = item.id },
+                                                    style = MaterialTheme.typography.titleLarge,
+                                                    textAlign = TextAlign.Center,
+                                                    maxLines = 1,
+                                                    overflow = TextOverflow.Ellipsis
+                                                )
+                                                GenderIndicator(
+                                                    item.genderIcon,
+                                                    Modifier.padding(start = 8.dp)
+                                                )
                                             }
-                                            .padding(top = 4.dp),
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        textAlign = TextAlign.Center
-                                    )
-                                }
-                                if (judgmentMode == ReviewJudgmentMode.STARS) {
-                                    FlipRatingControl(item.score, item.id, true, item.name) {
-                                        onRatingChange(item.id, it)
+                                        }
+                                        SpeakNameButton(name = item.name, onSpeak = onSpeak)
                                     }
-                                } else {
-                                    Spacer(Modifier.height(8.dp))
-                                    ReactionControl(item.name, item.reaction, true) {
-                                        onReactionChange(item.id, it)
+                                    item.meaning?.let { MeaningText(it) }
+                                    if (judgmentMode == ReviewJudgmentMode.STARS) {
+                                        FlipRatingControl(item.score, item.id, true, item.name) {
+                                            onRatingChange(item.id, it)
+                                        }
+                                    } else {
+                                        Spacer(Modifier.height(8.dp))
+                                        ReactionControl(item.name, item.reaction, true) {
+                                            onReactionChange(item.id, it)
+                                        }
                                     }
                                 }
                             }
                         }
+                    }
+                }
+                if (listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 0) {
+                    FloatingActionButton(
+                        onClick = { scope.launch { listState.animateScrollToItem(0) } },
+                        modifier = Modifier
+                            .align(Alignment.BottomEnd)
+                            .padding(16.dp)
+                            .semantics { contentDescription = goToTopDescription }
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_chevron_up),
+                            contentDescription = null
+                        )
                     }
                 }
             }
@@ -735,11 +1022,12 @@ private fun ReviewDetailOverlay(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         text = item.name,
-                        modifier = Modifier.weight(1f, fill = false),
+                        modifier = Modifier.weight(1f, fill = false).padding(end = 8.dp),
                         style = MaterialTheme.typography.headlineLarge,
                         fontWeight = FontWeight.SemiBold,
                         textAlign = TextAlign.Center
                     )
+                    GenderIndicator(item.genderIcon)
                     SpeakNameButton(name = item.name, onSpeak = onSpeak)
                 }
                 item.meaning?.let { MeaningText(it) }
@@ -752,27 +1040,43 @@ private fun ReviewDetailOverlay(
                         textAlign = TextAlign.Center
                     )
                 }
-                if (item.origins.isNotBlank()) {
-                    Text(
-                        text = item.origins,
-                        modifier = Modifier.padding(top = 8.dp),
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Center
-                    )
-                }
                 if (judgmentMode == ReviewJudgmentMode.STARS) {
-                    FlipRatingControl(item.score, item.id, true, item.name, onRatingChange)
+                    FlipRatingControl(item.score, item.id, true, item.name) {
+                        onRatingChange(it)
+                        onDismiss()
+                    }
                 } else {
                     Spacer(Modifier.height(12.dp))
-                    ReactionControl(item.name, item.reaction, true, onReactionChange)
-                }
-                TextButton(onClick = onDismiss, modifier = Modifier.padding(top = 8.dp)) {
-                    Text(stringResource(R.string.ok))
+                    ReactionControl(item.name, item.reaction, true) {
+                        onReactionChange(it)
+                        onDismiss()
+                    }
                 }
             }
         }
     }
+}
+
+@Composable
+private fun GenderIndicator(
+    gender: ReviewGenderIcon?,
+    modifier: Modifier = Modifier,
+    large: Boolean = false
+) {
+    if (gender == null) return
+    val (symbol, description) = when (gender) {
+        ReviewGenderIcon.MALE -> "♂" to stringResource(R.string.gender_male)
+        ReviewGenderIcon.FEMALE -> "♀" to stringResource(R.string.gender_female)
+        ReviewGenderIcon.UNISEX -> "⚥" to stringResource(R.string.gender_unisex)
+    }
+    Text(
+        text = symbol,
+        modifier = modifier
+            .padding(bottom = if (large && gender == ReviewGenderIcon.MALE) 2.dp else 0.dp)
+            .semantics { contentDescription = description },
+        style = if (large) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.titleLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant
+    )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -919,11 +1223,15 @@ internal fun reactionLabel(reaction: Reaction): Int = when (reaction) {
 }
 
 @Composable
-private fun SpeakNameButton(name: String, onSpeak: (String) -> Unit) {
+private fun SpeakNameButton(
+    name: String,
+    onSpeak: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
     val description = stringResource(R.string.speak_name_accessibility, name)
     IconButton(
         onClick = { onSpeak(name) },
-        modifier = Modifier.semantics { contentDescription = description }
+        modifier = modifier.semantics { contentDescription = description }
     ) {
         Icon(painterResource(R.drawable.ic_review_speak), contentDescription = null)
     }
@@ -949,7 +1257,6 @@ private fun MeaningText(match: NameMeaningMatch) {
 private fun ReviewFilterSheet(
     filters: ReviewFilters,
     origins: List<String>,
-    judgmentMode: ReviewJudgmentMode,
     onChange: (ReviewFilters) -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -964,14 +1271,6 @@ private fun ReviewFilterSheet(
         ) {
             Text(stringResource(R.string.review_filters), style = MaterialTheme.typography.headlineSmall)
             Text(stringResource(R.string.review_filter_scope), style = MaterialTheme.typography.bodySmall)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TextButton(onClick = { onChange(ReviewFilters()) }) {
-                    Text(stringResource(R.string.review_clear_filters))
-                }
-                TextButton(onClick = onDismiss) {
-                    Text(stringResource(R.string.ok))
-                }
-            }
             OutlinedTextField(
                 value = filters.pattern,
                 onValueChange = { onChange(filters.copy(pattern = it)) },
@@ -1049,31 +1348,16 @@ private fun ReviewFilterSheet(
                 onSelectedOriginsChange = { onChange(filters.copy(origins = it)) },
                 maxHeight = 240.dp
             )
-            Text(stringResource(R.string.button_sort), style = MaterialTheme.typography.titleMedium)
-            ReviewSort.entries.forEach { sort ->
-                val label = when (sort) {
-                    ReviewSort.RELEVANCE -> R.string.review_sort_relevance
-                    ReviewSort.NAME_ASCENDING -> R.string.review_sort_name_ascending
-                    ReviewSort.NAME_DESCENDING -> R.string.review_sort_name_descending
-                    ReviewSort.RATING_DESCENDING -> if (judgmentMode == ReviewJudgmentMode.STARS)
-                        R.string.review_sort_rating_descending else R.string.review_sort_reactions_descending
-                    ReviewSort.RATING_ASCENDING -> if (judgmentMode == ReviewJudgmentMode.STARS)
-                        R.string.review_sort_rating_ascending else R.string.review_sort_reactions_ascending
-                }
-                Row(
-                    Modifier.fillMaxWidth().selectable(
-                        selected = filters.sort == sort,
-                        role = Role.RadioButton,
-                        onClick = { onChange(filters.copy(sort = sort)) }
-                    ).heightIn(min = 48.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    RadioButton(selected = filters.sort == sort, onClick = null)
-                    Text(stringResource(label), modifier = Modifier.padding(start = 8.dp))
-                }
-            }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TextButton(onClick = { onChange(ReviewFilters()) }) {
+                TextButton(onClick = {
+                    onChange(filters.copy(
+                        pattern = "",
+                        gender = BabyNameProject.GenderSelection.ALL,
+                        includeNeutral = false,
+                        origins = emptySet(),
+                        originsLogic = BabyNameProject.OriginsLogic.OR
+                    ))
+                }) {
                     Text(stringResource(R.string.review_clear_filters))
                 }
                 TextButton(onClick = onDismiss) {
@@ -1088,7 +1372,7 @@ private fun ReviewFilterSheet(
 @Composable
 private fun ReviewSurface(
     title: String,
-    subtitle: String,
+    subtitle: String?,
     onBack: () -> Unit,
     menuActions: List<ReviewMenuAction>,
     onMenuAction: (ReviewMenuAction) -> Unit,
@@ -1097,7 +1381,7 @@ private fun ReviewSurface(
     candidates: List<Pair<Int, String>>,
     onSelectCandidate: (Int) -> Unit,
     onAddCandidate: (String) -> Boolean,
-    bottomBar: @Composable (SnackbarHostState) -> Unit = {},
+    bottomBar: @Composable (SnackbarHostState) -> Unit = { SnackbarHost(it) },
     content: @Composable (SnackbarHostState) -> Unit
 ) {
     var menuExpanded by remember { mutableStateOf(false) }
@@ -1108,20 +1392,21 @@ private fun ReviewSurface(
     Scaffold(
         modifier = Modifier.imePadding(),
         containerColor = MaterialTheme.colorScheme.surface,
-        snackbarHost = { SnackbarHost(snackbarHostState) },
         bottomBar = { bottomBar(snackbarHostState) },
         topBar = {
             TopAppBar(
                 title = {
                     Column {
                         Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Text(
-                            subtitle,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+                        subtitle?.let {
+                            Text(
+                                it,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
                     }
                 },
                 navigationIcon = {

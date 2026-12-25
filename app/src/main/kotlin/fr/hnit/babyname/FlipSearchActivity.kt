@@ -31,6 +31,7 @@ open class FlipSearchActivity : AppCompatActivity() {
     private var removedNames = HashMap<Int, RemovedName>()
     private var nextsIndex = -1
     private var needSaving = false
+    private var navigationDirection = 1
     private var handoff = ReviewEditHandoff()
     private var carriedReviewFilters = ReviewFilters()
     private val screenRevision = mutableIntStateOf(0)
@@ -91,15 +92,14 @@ open class FlipSearchActivity : AppCompatActivity() {
                 FlipReviewScreen(
                     title = project.getDisplayTitle(this),
                     name = babyName?.name,
-                    origins = babyName?.let {
-                        project.getShortOriginsString(applicationContext, it)
-                    }.orEmpty(),
                     details = babyName?.let {
                         project.getLongOriginsString(applicationContext, it)
                     }.orEmpty(),
                     meaning = babyName?.let { nameMeaningDatabase.find(it.name) },
+                    genderIcon = babyName?.let(::reviewGenderIcon),
                     position = nextsIndex + 1,
                     total = nexts.size,
+                    ratedCount = reviewedNamesCount(nexts, scores),
                     revision = revision,
                     rating = babyName?.let { scores[it.id] } ?: 0f,
                     judgmentMode = MainActivity.settings.judgmentMode,
@@ -108,7 +108,9 @@ open class FlipSearchActivity : AppCompatActivity() {
                     canGoNext = nextsIndex + 1 < nexts.size,
                     candidates = nexts.map { it to MainActivity.database.getName(it).name },
                     onSelectCandidate = { id ->
-                        nextsIndex = nexts.indexOf(id)
+                        val selectedIndex = nexts.indexOf(id)
+                        navigationDirection = if (selectedIndex < nextsIndex) -1 else 1
+                        nextsIndex = selectedIndex
                         needSaving = true
                         updateName()
                     },
@@ -127,7 +129,8 @@ open class FlipSearchActivity : AppCompatActivity() {
                     onRatingChange = { rating -> updateRating(rating) },
                     onReactionChange = { reaction -> updateReaction(reaction) },
                     onMenuAction = { action -> onReviewMenuAction(action) },
-                    onViewModeChange = { mode -> switchView(mode) }
+                    onViewModeChange = { mode -> switchView(mode) },
+                    navigationDirection = navigationDirection
                 )
             }
         }
@@ -208,6 +211,7 @@ open class FlipSearchActivity : AppCompatActivity() {
     }
 
     private fun nextName() {
+        navigationDirection = 1
         currentBabyName = getNextName()
         updateName()
     }
@@ -235,10 +239,10 @@ open class FlipSearchActivity : AppCompatActivity() {
     private fun removalState() = ReviewRemovalState(nexts, scores, removedNames)
 
     private fun showRemovedNames() {
-        showRestoreNamesDialog(this, removedNames.keys) { id ->
+        showRestoreNamesDialog(this, removedNames.keys) { ids ->
             val currentId = getCurrentName()?.id
-            if (removalState().restore(id)) {
-                nextsIndex = nexts.indexOf(currentId ?: id)
+            if (removalState().restoreAll(ids) > 0) {
+                nextsIndex = nexts.indexOf(currentId ?: nexts.first())
                 needSaving = true
                 updateName()
             }
@@ -273,6 +277,7 @@ open class FlipSearchActivity : AppCompatActivity() {
     }
 
     private fun previousName() {
+        navigationDirection = -1
         currentBabyName = getPreviousName()
         updateName()
     }

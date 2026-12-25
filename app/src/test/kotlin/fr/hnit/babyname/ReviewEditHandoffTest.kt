@@ -95,8 +95,13 @@ class ReviewEditHandoffTest {
 
             assertEquals(id, project.iD)
             assertEquals("Updated", project.title)
-            assertEquals(if (keep) setOf(1, 2, 3) else setOf(3), project.nexts.toSet())
-            assertEquals(if (keep) mapOf(1 to 4f) else emptyMap<Int, Float>(), project.scores)
+            assertEquals(setOf(3), project.nexts.toSet())
+            assertEquals(emptyMap<Int, Float>(), project.scores)
+            assertEquals(
+                if (keep) mapOf(1 to RemovedName(4f, 0), 2 to RemovedName(null, 1))
+                else emptyMap(),
+                project.removedNames
+            )
             assertEquals(-1, project.nextsIndex)
         }
     }
@@ -131,7 +136,10 @@ class ReviewEditHandoffTest {
         val edited = project.cloneProject()
         updateProjectCandidates(edited, listOf(3), true, project.nexts, project.scores)
         applyEditedProject(project, edited)
-        assertTrue(project.removedNames.isEmpty())
+        assertEquals(
+            mapOf(1 to RemovedName(null, 0), 2 to RemovedName(null, 1), 4 to RemovedName(3f, 2)),
+            project.removedNames
+        )
         assertEquals(4f, project.scores[3])
         assertTrue(3 in project.nexts)
 
