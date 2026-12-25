@@ -24,7 +24,7 @@ class SavedRunsScreenTest {
     fun emptyStateExplainsHowToStartAndUsesItsOwnAction() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         var started = false
-        showScreen(emptyList()) { started = true }
+        showScreen(emptyList(), onNewRun = { started = true })
 
         compose.onNodeWithText(context.getString(R.string.saved_runs_empty)).assertIsDisplayed()
         compose.onNodeWithText(context.getString(R.string.saved_runs_empty_description)).assertIsDisplayed()
@@ -40,7 +40,7 @@ class SavedRunsScreenTest {
     fun existingShortlistKeepsBottomActionWithoutDuplicateMenuAction() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val project = BabyNameProject().apply { title = "Sample shortlist" }
-        showScreen(listOf(project)) {}
+        showScreen(listOf(project), onNewRun = {})
 
         compose.onNodeWithText(context.getString(R.string.saved_runs_new_run)).assertIsDisplayed()
         compose.onNodeWithText(context.getString(R.string.saved_runs_empty_description)).assertDoesNotExist()

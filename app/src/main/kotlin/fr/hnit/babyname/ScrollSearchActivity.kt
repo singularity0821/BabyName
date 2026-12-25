@@ -236,7 +236,6 @@ class ScrollSearchActivity : AppCompatActivity() {
             nexts,
             scores,
             removedNames,
-            reactions,
             currentNameId = currentId
         )
         needSaving = true

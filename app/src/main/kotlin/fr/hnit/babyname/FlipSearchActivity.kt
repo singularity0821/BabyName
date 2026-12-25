@@ -159,7 +159,7 @@ open class FlipSearchActivity : AppCompatActivity() {
             Toast.makeText(this, R.string.review_search_filters_cleared, Toast.LENGTH_LONG).show()
         }
 
-        saveFlipReview(project, nexts, scores, nextsIndex, removedNames, reactions)
+        saveFlipReview(project, nexts, scores, nextsIndex, removedNames)
         needSaving = true
         if (!BabyNameProject.storeProject(project, this)) {
             Toast.makeText(this, R.string.review_save_failed, Toast.LENGTH_LONG).show()

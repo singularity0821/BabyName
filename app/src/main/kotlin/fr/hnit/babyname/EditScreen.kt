@@ -10,7 +10,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -18,8 +17,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
@@ -318,7 +315,13 @@ internal fun EditScreen(
                         modifier = Modifier.weight(1f)
                     )
                 }
-                LazyColumn(
+                OriginTreePicker(
+                    origins = origins,
+                    selectedOrigins = selectedOrigins,
+                    onSelectedOriginsChange = {
+                        selectedOrigins = it
+                        refreshGeneratedTitle()
+                    },
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(280.dp)
@@ -326,38 +329,8 @@ internal fun EditScreen(
                         .border(
                             BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                             RoundedCornerShape(12.dp)
-                        ),
-                    contentPadding = PaddingValues(vertical = 4.dp)
-                ) {
-                    items(origins, key = { it }) { origin ->
-                        val checked = origin in selectedOrigins
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .toggleable(
-                                    value = checked,
-                                    role = Role.Checkbox,
-                                    onValueChange = { selected ->
-                                        selectedOrigins = if (selected) {
-                                            selectedOrigins + origin
-                                        } else {
-                                            selectedOrigins - origin
-                                        }
-                                        refreshGeneratedTitle()
-                                    }
-                                )
-                                .padding(horizontal = 12.dp, vertical = 2.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Checkbox(checked = checked, onCheckedChange = null)
-                            Text(
-                                Origins.getLocaleOriginName(context, origin),
-                                modifier = Modifier.padding(start = 8.dp),
-                                style = MaterialTheme.typography.bodyLarge
-                            )
-                        }
-                    }
-                }
+                        )
+                )
             }
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
