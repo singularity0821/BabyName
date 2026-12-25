@@ -70,6 +70,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.AbsoluteAlignment
@@ -102,6 +103,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.platform.LocalLayoutDirection
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 import kotlin.math.PI
 import kotlin.math.abs
@@ -190,7 +192,9 @@ internal fun FlipReviewScreen(
     onSearchWiktionary: (String) -> Unit,
     onRatingChange: (Float) -> Unit,
     onReactionChange: (Reaction) -> Unit,
-    onMenuAction: (ReviewMenuAction) -> Unit
+    onMenuAction: (ReviewMenuAction) -> Unit,
+    viewMode: NameReviewMode = NameReviewMode.FLIP,
+    onViewModeChange: (NameReviewMode) -> Unit = {}
 ) {
     ReviewSurface(
         title = title,
@@ -198,6 +202,8 @@ internal fun FlipReviewScreen(
         onBack = onBack,
         menuActions = reviewMenuActions(NameReviewMode.FLIP),
         onMenuAction = onMenuAction,
+        viewMode = viewMode,
+        onViewModeChange = onViewModeChange,
         candidates = candidates,
         onSelectCandidate = onSelectCandidate,
         onAddCandidate = onAddCandidate,
@@ -509,7 +515,10 @@ internal fun ListReviewScreen(
     onReactionChange: (Int, Reaction) -> Unit,
     onSpeak: (String) -> Unit,
     onRemove: (Int) -> (() -> Unit)?,
-    onMenuAction: (ReviewMenuAction) -> Unit
+    onMenuAction: (ReviewMenuAction) -> Unit,
+    viewMode: NameReviewMode = NameReviewMode.SCROLL,
+    onViewModeChange: (NameReviewMode) -> Unit = {},
+    onActiveNameChange: (Int?) -> Unit = {}
 ) {
     ReviewSurface(
         title = title,
@@ -517,6 +526,8 @@ internal fun ListReviewScreen(
         onBack = onBack,
         menuActions = reviewMenuActions(NameReviewMode.SCROLL),
         onMenuAction = onMenuAction,
+        viewMode = viewMode,
+        onViewModeChange = onViewModeChange,
         candidates = candidates,
         onSelectCandidate = onSelectCandidate,
         onAddCandidate = onAddCandidate
@@ -540,6 +551,10 @@ internal fun ListReviewScreen(
         LaunchedEffect(scrollTarget) {
             val index = items.indexOfFirst { it.id == scrollTarget?.first }
             if (index >= 0) listState.scrollToItem(index)
+        }
+        LaunchedEffect(items, listState) {
+            snapshotFlow { items.getOrNull(listState.firstVisibleItemIndex)?.id }
+                .collect(onActiveNameChange)
         }
         val removedMessage = stringResource(R.string.name_was_removed)
         val undoLabel = stringResource(R.string.undo)
@@ -1086,6 +1101,8 @@ private fun ReviewSurface(
     onBack: () -> Unit,
     menuActions: List<ReviewMenuAction>,
     onMenuAction: (ReviewMenuAction) -> Unit,
+    viewMode: NameReviewMode,
+    onViewModeChange: (NameReviewMode) -> Unit,
     candidates: List<Pair<Int, String>>,
     onSelectCandidate: (Int) -> Unit,
     onAddCandidate: (String) -> Boolean,
@@ -1167,12 +1184,37 @@ private fun ReviewSurface(
             )
         }
     ) { padding ->
-        Box(
+        Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
         ) {
-            content(snackbarHostState)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 18.dp, vertical = 6.dp),
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                FilterChip(
+                    selected = viewMode == NameReviewMode.SCROLL,
+                    onClick = { onViewModeChange(NameReviewMode.SCROLL) },
+                    label = { Text(stringResource(R.string.review_view_list)) }
+                )
+                Spacer(Modifier.size(8.dp))
+                FilterChip(
+                    selected = viewMode == NameReviewMode.FLIP,
+                    onClick = { onViewModeChange(NameReviewMode.FLIP) },
+                    label = { Text(stringResource(R.string.review_view_flip)) }
+                )
+            }
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+            ) {
+                content(snackbarHostState)
+            }
         }
     }
     if (searchOpen) {

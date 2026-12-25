@@ -33,6 +33,7 @@ open class FlipSearchActivity : AppCompatActivity() {
     private var nextsIndex = -1
     private var needSaving = false
     private var handoff = ReviewEditHandoff()
+    private var carriedReviewFilters = ReviewFilters()
     private val screenRevision = mutableIntStateOf(0)
     private lateinit var builder: AlertDialog.Builder
     private var speechPreview: NameSpeechPreview? = null
@@ -64,8 +65,14 @@ open class FlipSearchActivity : AppCompatActivity() {
         scores = HashMap(project.scores)
         reactions = HashMap(project.reactions)
         removedNames = HashMap(project.removedNames)
-        nextsIndex = project.nextsIndex
+        val requestedNameId = intent.getIntExtra(REVIEW_ACTIVE_NAME_ID_EXTRA, -1)
+        nextsIndex = if (requestedNameId in nexts) {
+            nexts.indexOf(requestedNameId)
+        } else {
+            project.nextsIndex
+        }
         needSaving = project.needSaving
+        carriedReviewFilters = reviewFiltersFrom(intent.extras)
 
         if ((nextsIndex < 0 || nextsIndex >= nexts.size) && nexts.isNotEmpty()) {
             nextsIndex = 0
@@ -121,7 +128,8 @@ open class FlipSearchActivity : AppCompatActivity() {
                     onSearchWiktionary = { name -> searchWiktionary(name) },
                     onRatingChange = { rating -> updateRating(rating) },
                     onReactionChange = { reaction -> updateReaction(reaction) },
-                    onMenuAction = { action -> onReviewMenuAction(action) }
+                    onMenuAction = { action -> onReviewMenuAction(action) },
+                    onViewModeChange = { mode -> switchView(mode) }
                 )
             }
         }
@@ -129,6 +137,46 @@ open class FlipSearchActivity : AppCompatActivity() {
 
     private fun refreshScreen() {
         screenRevision.intValue += 1
+    }
+
+    private fun switchView(mode: NameReviewMode) {
+        if (mode != NameReviewMode.SCROLL) return
+        val projectIndex = MainActivity.projects.indexOf(project)
+        if (projectIndex < 0) {
+            Toast.makeText(this, R.string.review_project_unavailable, Toast.LENGTH_LONG).show()
+            finish()
+            return
+        }
+
+        val currentId = nexts.getOrNull(nextsIndex)
+        if (currentId != null && !carriedReviewFilters.matcher()(
+                MainActivity.database.getName(currentId)
+            )
+        ) {
+            carriedReviewFilters = carriedReviewFilters.copy(
+                gender = BabyNameProject.GenderSelection.ALL,
+                includeNeutral = false,
+                origins = emptySet()
+            )
+            Toast.makeText(this, R.string.review_search_filters_cleared, Toast.LENGTH_LONG).show()
+        }
+
+        saveFlipReview(project, nexts, scores, nextsIndex, removedNames, reactions)
+        needSaving = true
+        if (!BabyNameProject.storeProject(project, this)) {
+            Toast.makeText(this, R.string.review_save_failed, Toast.LENGTH_LONG).show()
+            return
+        }
+
+        needSaving = false
+        MainActivity.instance?.updateView()
+        ReviewModePreference.set(this, mode)
+        val intent = Intent(this, ScrollSearchActivity::class.java)
+            .putExtra(MainActivity.PROJECT_EXTRA, projectIndex)
+        currentId?.let { intent.putExtra(REVIEW_ACTIVE_NAME_ID_EXTRA, it) }
+        carriedReviewFilters.putInto(intent)
+        startActivity(intent)
+        finish()
     }
 
     private fun addCandidate(name: String): Boolean {

@@ -66,12 +66,9 @@ class MainActivity : UpdateViewListener, AppCompatActivity() {
                         projects = projects,
                         projectRevision = projectRevision.intValue,
                         projectsLoaded = projects_isLoaded,
-                        onReviewNames = { project, mode ->
+                        onReviewNames = { project ->
                             if (settingsReady()) {
-                                when (mode) {
-                                    NameReviewMode.SCROLL -> doScrollSearch(project)
-                                    NameReviewMode.FLIP -> doFlipSearch(project)
-                                }
+                                doReviewNames(project)
                             }
                         },
                         onEditFilters = { project -> doEditProject(project) },
@@ -291,14 +288,11 @@ class MainActivity : UpdateViewListener, AppCompatActivity() {
         startActivity(TopNamesActivity.createIntent(this, project))
     }
 
-    fun doFlipSearch(project: BabyNameProject) {
-        val intent = Intent(this, FlipSearchActivity::class.java)
-        intent.putExtra(PROJECT_EXTRA, projects.indexOf(project))
-        startActivity(intent)
-    }
-
-    fun doScrollSearch(project: BabyNameProject) {
-        val intent = Intent(this, ScrollSearchActivity::class.java)
+    private fun doReviewNames(project: BabyNameProject) {
+        val intent = when (ReviewModePreference.get(this)) {
+            NameReviewMode.SCROLL -> Intent(this, ScrollSearchActivity::class.java)
+            NameReviewMode.FLIP -> Intent(this, FlipSearchActivity::class.java)
+        }
         intent.putExtra(PROJECT_EXTRA, projects.indexOf(project))
         startActivity(intent)
     }
