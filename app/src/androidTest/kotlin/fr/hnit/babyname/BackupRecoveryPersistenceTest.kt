@@ -47,7 +47,8 @@ class BackupRecoveryPersistenceTest {
             val (pending, history) = BackupRecoveryData.read(root)
             assertEquals(snapshot.pending, pending)
             assertEquals(snapshot.history.single().filename, history.single().filename)
-            assertEquals(mapOf(1 to Reaction.LOVE), history.single().project.reactions)
+            assertEquals(mapOf(1 to 7f), history.single().project.scores)
+            assertEquals(emptyMap<Int, Reaction>(), history.single().project.reactions)
             assertEquals(0, BackupRecoveryData.readLocalProject(File(root, "legacy.baby")).nameIdLayoutVersion)
             assertFalse(File(root, ".backup-restore").exists())
         } finally {

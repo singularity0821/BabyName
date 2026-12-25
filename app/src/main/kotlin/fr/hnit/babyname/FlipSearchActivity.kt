@@ -28,11 +28,11 @@ open class FlipSearchActivity : AppCompatActivity() {
 
     private var nexts = ArrayList<Int>()
     private var scores = HashMap<Int, Float>()
-    private var reactions = HashMap<Int, Reaction>()
     private var removedNames = HashMap<Int, RemovedName>()
     private var nextsIndex = -1
     private var needSaving = false
     private var handoff = ReviewEditHandoff()
+    private var carriedReviewFilters = ReviewFilters()
     private val screenRevision = mutableIntStateOf(0)
     private lateinit var builder: AlertDialog.Builder
     private var speechPreview: NameSpeechPreview? = null
@@ -62,10 +62,15 @@ open class FlipSearchActivity : AppCompatActivity() {
 
         nexts = ArrayList(project.nexts)
         scores = HashMap(project.scores)
-        reactions = HashMap(project.reactions)
         removedNames = HashMap(project.removedNames)
-        nextsIndex = project.nextsIndex
+        val requestedNameId = intent.getIntExtra(REVIEW_ACTIVE_NAME_ID_EXTRA, -1)
+        nextsIndex = if (requestedNameId in nexts) {
+            nexts.indexOf(requestedNameId)
+        } else {
+            project.nextsIndex
+        }
         needSaving = project.needSaving
+        carriedReviewFilters = reviewFiltersFrom(intent.extras)
 
         if ((nextsIndex < 0 || nextsIndex >= nexts.size) && nexts.isNotEmpty()) {
             nextsIndex = 0
@@ -98,7 +103,7 @@ open class FlipSearchActivity : AppCompatActivity() {
                     revision = revision,
                     rating = babyName?.let { scores[it.id] } ?: 0f,
                     judgmentMode = MainActivity.settings.judgmentMode,
-                    reaction = babyName?.let { reactions[it.id] },
+                    reaction = babyName?.let { ratingReaction(scores[it.id] ?: 0f) },
                     canGoPrevious = nextsIndex > 0,
                     canGoNext = nextsIndex + 1 < nexts.size,
                     candidates = nexts.map { it to MainActivity.database.getName(it).name },
@@ -121,7 +126,8 @@ open class FlipSearchActivity : AppCompatActivity() {
                     onSearchWiktionary = { name -> searchWiktionary(name) },
                     onRatingChange = { rating -> updateRating(rating) },
                     onReactionChange = { reaction -> updateReaction(reaction) },
-                    onMenuAction = { action -> onReviewMenuAction(action) }
+                    onMenuAction = { action -> onReviewMenuAction(action) },
+                    onViewModeChange = { mode -> switchView(mode) }
                 )
             }
         }
@@ -129,6 +135,46 @@ open class FlipSearchActivity : AppCompatActivity() {
 
     private fun refreshScreen() {
         screenRevision.intValue += 1
+    }
+
+    private fun switchView(mode: NameReviewMode) {
+        if (mode != NameReviewMode.SCROLL) return
+        val projectIndex = MainActivity.projects.indexOf(project)
+        if (projectIndex < 0) {
+            Toast.makeText(this, R.string.review_project_unavailable, Toast.LENGTH_LONG).show()
+            finish()
+            return
+        }
+
+        val currentId = nexts.getOrNull(nextsIndex)
+        if (currentId != null && !carriedReviewFilters.matcher()(
+                MainActivity.database.getName(currentId)
+            )
+        ) {
+            carriedReviewFilters = carriedReviewFilters.copy(
+                gender = BabyNameProject.GenderSelection.ALL,
+                includeNeutral = false,
+                origins = emptySet()
+            )
+            Toast.makeText(this, R.string.review_search_filters_cleared, Toast.LENGTH_LONG).show()
+        }
+
+        saveFlipReview(project, nexts, scores, nextsIndex, removedNames, reactions)
+        needSaving = true
+        if (!BabyNameProject.storeProject(project, this)) {
+            Toast.makeText(this, R.string.review_save_failed, Toast.LENGTH_LONG).show()
+            return
+        }
+
+        needSaving = false
+        MainActivity.instance?.updateView()
+        ReviewModePreference.set(this, mode)
+        val intent = Intent(this, ScrollSearchActivity::class.java)
+            .putExtra(MainActivity.PROJECT_EXTRA, projectIndex)
+        currentId?.let { intent.putExtra(REVIEW_ACTIVE_NAME_ID_EXTRA, it) }
+        carriedReviewFilters.putInto(intent)
+        startActivity(intent)
+        finish()
     }
 
     private fun addCandidate(name: String): Boolean {
@@ -186,7 +232,7 @@ open class FlipSearchActivity : AppCompatActivity() {
         }
     }
 
-    private fun removalState() = ReviewRemovalState(nexts, scores, removedNames, reactions)
+    private fun removalState() = ReviewRemovalState(nexts, scores, removedNames)
 
     private fun showRemovedNames() {
         showRestoreNamesDialog(this, removedNames.keys) { id ->
@@ -246,7 +292,7 @@ open class FlipSearchActivity : AppCompatActivity() {
 
     private fun updateReaction(reaction: Reaction) {
         val babyName = currentBabyName ?: return
-        reactions[babyName.id] = reaction
+        scores[babyName.id] = reaction.toRating()
         needSaving = true
         refreshScreen()
         scheduleAdvance(babyName)
@@ -269,7 +315,7 @@ open class FlipSearchActivity : AppCompatActivity() {
     }
 
     private fun dropUnratedDialog() {
-        val judgments = activeJudgmentScores(MainActivity.settings.judgmentMode, scores, reactions)
+        val judgments = activeJudgmentScores(scores)
         val amountToRemove = nexts.count { !judgments.containsKey(it) }
         builder.setTitle(R.string.dialog_drop_unrated_title)
         builder.setMessage(
@@ -293,7 +339,7 @@ open class FlipSearchActivity : AppCompatActivity() {
     }
 
     private fun drop20PCDialog() {
-        val judgments = activeJudgmentScores(MainActivity.settings.judgmentMode, scores, reactions)
+        val judgments = activeJudgmentScores(scores)
         val amountToRemove = DROP_RATE_PERCENT * nexts.size / 100
         builder.setTitle(R.string.dialog_drop_worst_title)
         builder.setMessage(
@@ -356,7 +402,7 @@ open class FlipSearchActivity : AppCompatActivity() {
             )
             ReviewMenuAction.TOP_NAMES -> {
                 if (needSaving) {
-                    saveFlipReview(project, nexts, scores, nextsIndex, removedNames, reactions)
+                    saveFlipReview(project, nexts, scores, nextsIndex, removedNames)
                     if (!BabyNameProject.storeProject(project, this)) {
                         Toast.makeText(this, R.string.review_save_failed, Toast.LENGTH_LONG).show()
                         return
@@ -377,7 +423,7 @@ open class FlipSearchActivity : AppCompatActivity() {
             return
         }
         if (needSaving) {
-            saveFlipReview(project, nexts, scores, nextsIndex, removedNames, reactions)
+            saveFlipReview(project, nexts, scores, nextsIndex, removedNames)
             if (!BabyNameProject.storeProject(project, this)) {
                 Toast.makeText(this, R.string.review_save_failed, Toast.LENGTH_LONG).show()
                 return
@@ -395,7 +441,6 @@ open class FlipSearchActivity : AppCompatActivity() {
     private fun reloadReview() {
         nexts = ArrayList(project.nexts)
         scores = HashMap(project.scores)
-        reactions = HashMap(project.reactions)
         removedNames = HashMap(project.removedNames)
         nextsIndex = project.nextsIndex
         if ((nextsIndex < 0 || nextsIndex >= nexts.size) && nexts.isNotEmpty()) {
@@ -424,7 +469,7 @@ open class FlipSearchActivity : AppCompatActivity() {
         speechPreview?.close()
         speechPreview = null
         if (needSaving && !handoff.editorOpen) {
-            saveFlipReview(project, nexts, scores, nextsIndex, removedNames, reactions)
+            saveFlipReview(project, nexts, scores, nextsIndex, removedNames)
             if (BabyNameProject.storeProject(project, this)) {
                 needSaving = false
             } else {

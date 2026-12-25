@@ -66,12 +66,9 @@ class MainActivity : UpdateViewListener, AppCompatActivity() {
                         projects = projects,
                         projectRevision = projectRevision.intValue,
                         projectsLoaded = projects_isLoaded,
-                        onReviewNames = { project, mode ->
+                        onReviewNames = { project ->
                             if (settingsReady()) {
-                                when (mode) {
-                                    NameReviewMode.SCROLL -> doScrollSearch(project)
-                                    NameReviewMode.FLIP -> doFlipSearch(project)
-                                }
+                                doReviewNames(project)
                             }
                         },
                         onEditFilters = { project -> doEditProject(project) },
@@ -235,12 +232,11 @@ class MainActivity : UpdateViewListener, AppCompatActivity() {
     }
 
     private fun doResetScores(project: BabyNameProject) {
-        val mode = settings.judgmentMode
-        builder.setTitle(if (mode == ReviewJudgmentMode.STARS) R.string.reset_question_title else R.string.reset_reactions_title)
-        builder.setMessage(if (mode == ReviewJudgmentMode.STARS) R.string.reset_stars_message else R.string.reset_reactions_message)
+        builder.setTitle(R.string.reset_question_title)
+        builder.setMessage(R.string.reset_stars_message)
 
         builder.setPositiveButton(R.string.yes) { dialog, _ ->
-            if (mode == ReviewJudgmentMode.STARS) project.resetScores() else project.resetReactions()
+            project.resetScores()
             project.needSaving = true
             updateView()
             if (!BabyNameProject.storeProject(project, this@MainActivity)) {
@@ -291,14 +287,11 @@ class MainActivity : UpdateViewListener, AppCompatActivity() {
         startActivity(TopNamesActivity.createIntent(this, project))
     }
 
-    fun doFlipSearch(project: BabyNameProject) {
-        val intent = Intent(this, FlipSearchActivity::class.java)
-        intent.putExtra(PROJECT_EXTRA, projects.indexOf(project))
-        startActivity(intent)
-    }
-
-    fun doScrollSearch(project: BabyNameProject) {
-        val intent = Intent(this, ScrollSearchActivity::class.java)
+    private fun doReviewNames(project: BabyNameProject) {
+        val intent = when (ReviewModePreference.get(this)) {
+            NameReviewMode.SCROLL -> Intent(this, ScrollSearchActivity::class.java)
+            NameReviewMode.FLIP -> Intent(this, FlipSearchActivity::class.java)
+        }
         intent.putExtra(PROJECT_EXTRA, projects.indexOf(project))
         startActivity(intent)
     }

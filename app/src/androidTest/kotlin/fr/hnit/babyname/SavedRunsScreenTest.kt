@@ -58,7 +58,7 @@ class SavedRunsScreenTest {
                 projects = projects,
                 projectRevision = 0,
                 projectsLoaded = true,
-                onReviewNames = { _, _ -> },
+                onReviewNames = { _ -> },
                 onEditFilters = {},
                 onClone = {},
                 onResetScores = {},

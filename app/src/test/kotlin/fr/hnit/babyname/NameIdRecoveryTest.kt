@@ -7,6 +7,7 @@ package fr.hnit.babyname
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class NameIdRecoveryTest {
@@ -27,9 +28,9 @@ class NameIdRecoveryTest {
         remapRecoveredProject(project, faulty, corrected)
         assertEquals(listOf(2, 0), project.nexts)
         assertEquals(0, project.nextsIndex)
-        assertEquals(mapOf(2 to 4f), project.scores)
-        assertEquals(mapOf(2 to Reaction.LOVE, 0 to Reaction.PASS), project.reactions)
-        assertEquals(mapOf(1 to RemovedName(3f, 1, Reaction.MAYBE)), project.removedNames)
+        assertEquals(mapOf(2 to 4f, 0 to 1f), project.scores)
+        assertTrue(project.reactions.isEmpty())
+        assertEquals(mapOf(1 to RemovedName(3f, 1)), project.removedNames)
         assertEquals(1, project.nameIdLayoutVersion)
     }
 
@@ -41,7 +42,7 @@ class NameIdRecoveryTest {
     }
 
     @Test
-    fun previewIncludesActiveRemovedAndReactionOnlyEntries() {
+    fun previewShowsMigratedRatingsForActiveRemovedAndReactionOnlyEntries() {
         val project = BabyNameProject().apply {
             nexts = listOf(1)
             reactions[1] = Reaction.LOVE
@@ -51,10 +52,11 @@ class NameIdRecoveryTest {
         val preview = previewNameIdRecovery(
             project, faulty, corrected,
             unknownName = { "unknown $it" },
-            candidateRow = { _, name, _, reaction -> "$name:$reaction" },
-            removedRow = { _, name, _, reaction -> "removed $name:$reaction" }
+            candidateRow = { _, name, rating -> "$name:$rating" },
+            removedRow = { _, name, rating -> "removed $name:$rating" }
         )
-        assertEquals(listOf("Zoë:LOVE", "removed Bob:MAYBE", "Alice:PASS"), preview.rows)
+        assertEquals(listOf("Zoë:7.0", "removed Bob:4.0", "Alice:1.0"), preview.rows)
+        assertTrue(project.reactions.isNotEmpty())
         assertEquals(true, preview.canRecover)
     }
 
