@@ -10,8 +10,8 @@ android {
         targetSdk 35
         compileSdk 35
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-        versionCode 205
-        versionName "2.0.5"
+        versionCode 206
+        versionName "3.0.0-alpha"
     }
 
     buildTypes {
