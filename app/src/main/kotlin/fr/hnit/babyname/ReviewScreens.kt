@@ -953,7 +953,6 @@ private fun ReviewFilterSheet(
     onChange: (ReviewFilters) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val context = LocalContext.current
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
             modifier = Modifier
@@ -1044,24 +1043,12 @@ private fun ReviewFilterSheet(
                     )
                 }
             }
-            Column(Modifier.heightIn(max = 240.dp).verticalScroll(rememberScrollState())) {
-                origins.forEach { origin ->
-                    val checked = origin in filters.origins
-                    Row(
-                        Modifier.fillMaxWidth().toggleable(
-                            value = checked,
-                            role = Role.Checkbox,
-                            onValueChange = { selected ->
-                                onChange(filters.copy(origins = if (selected) filters.origins + origin else filters.origins - origin))
-                            }
-                        ).heightIn(min = 48.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Checkbox(checked = checked, onCheckedChange = null)
-                        Text(Origins.getLocaleOriginName(context, origin), modifier = Modifier.padding(start = 8.dp))
-                    }
-                }
-            }
+            OriginTreePicker(
+                origins = origins,
+                selectedOrigins = filters.origins,
+                onSelectedOriginsChange = { onChange(filters.copy(origins = it)) },
+                maxHeight = 240.dp
+            )
             Text(stringResource(R.string.button_sort), style = MaterialTheme.typography.titleMedium)
             ReviewSort.entries.forEach { sort ->
                 val label = when (sort) {
