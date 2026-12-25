@@ -378,6 +378,7 @@ internal fun FlipRatingControl(
     onRatingChange: (Float) -> Unit
 ) {
     var draft by remember(revision, rating) { mutableFloatStateOf(rating) }
+    val currentOnRatingChange by rememberUpdatedState(onRatingChange)
     val description = stringResource(R.string.review_rating_accessibility, name)
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     Row(
@@ -391,7 +392,7 @@ internal fun FlipRatingControl(
                 else setProgress { value ->
                     val next = (value.coerceIn(0f, 7f) * 2).roundToInt() / 2f
                     draft = next
-                    onRatingChange(next)
+                    currentOnRatingChange(next)
                     true
                 }
             }
@@ -423,7 +424,7 @@ internal fun FlipRatingControl(
                                 if (!change.pressed) {
                                     change.consume()
                                     draft = ratingForPosition(position.x, size.width.toFloat(), rtl)
-                                    onRatingChange(draft)
+                                    currentOnRatingChange(draft)
                                     finished = true
                                 }
                             }
