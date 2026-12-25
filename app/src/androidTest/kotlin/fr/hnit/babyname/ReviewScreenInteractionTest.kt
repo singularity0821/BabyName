@@ -53,7 +53,6 @@ class ReviewScreenInteractionTest {
                     onFiltersChange = {},
                     onRatingChange = { _, _ -> },
                     onReactionChange = { _, _ -> },
-                    onDetails = { _, _ -> },
                     onSpeak = {},
                     onRemove = { null },
                     onMenuAction = {},
@@ -101,7 +100,6 @@ class ReviewScreenInteractionTest {
                         onFiltersChange = {},
                         onRatingChange = { _, value -> saved.add(value) },
                         onReactionChange = { _, _ -> },
-                        onDetails = { _, _ -> },
                         onSpeak = {},
                         onRemove = { removed = true; null },
                         onMenuAction = {}
@@ -177,7 +175,7 @@ class ReviewScreenInteractionTest {
                     onSelectCandidate = {}, onAddCandidate = { false }, onBack = {},
                     onFiltersChange = {}, onRatingChange = { _, _ -> },
                     onReactionChange = { _, reaction -> reactions.add(reaction) },
-                    onDetails = { _, _ -> }, onSpeak = {},
+                    onSpeak = {},
                     onRemove = { removed = true; { removed = false } }, onMenuAction = {}
                 )
             }
@@ -228,7 +226,7 @@ class ReviewScreenInteractionTest {
                     candidates = emptyList(), scrollTarget = target.value,
                     onSelectCandidate = {}, onAddCandidate = { false }, onBack = {},
                     onFiltersChange = {}, onRatingChange = { _, _ -> },
-                    onReactionChange = { _, _ -> }, onDetails = { _, _ -> },
+                    onReactionChange = { _, _ -> },
                     onSpeak = {}, onRemove = { null }, onMenuAction = {}
                 )
             }
