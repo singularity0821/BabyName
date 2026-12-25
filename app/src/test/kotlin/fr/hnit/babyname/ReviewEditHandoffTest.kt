@@ -66,6 +66,23 @@ class ReviewEditHandoffTest {
     }
 
     @Test
+    fun scrollToFlipHandoffKeepsTheVisibleNameSelected() {
+        val project = BabyNameProject()
+        project.nexts = listOf(1, 2, 3)
+        project.nextsIndex = 0
+
+        saveScrollReview(
+            project,
+            nexts = listOf(3, 1, 2),
+            scores = mapOf(2 to 4f),
+            currentNameId = 2
+        )
+
+        assertEquals(2, project.nexts[project.nextsIndex])
+        assertEquals(mapOf(2 to 4f), project.scores)
+    }
+
+    @Test
     fun editorSaveUsesSnapshotAndPreservesProjectIdentity() {
         for (keep in listOf(true, false)) {
             val project = BabyNameProject()

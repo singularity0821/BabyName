@@ -34,6 +34,8 @@
     <string name="review_sort_reactions_descending">Love to Pass</string>
     <string name="review_sort_reactions_ascending">Pass to Love</string>
     <string name="review_search_action">Find</string>
+    <string name="review_view_list">List</string>
+    <string name="review_view_flip">Flip</string>
     <string name="review_search_title">Find a review name</string>
     <string name="review_search_label">Name</string>
     <string name="review_search_no_matches">No names found in this review.</string>
@@ -182,8 +184,6 @@
     <string name="saved_runs_review_names">Review names</string>
     <string name="saved_runs_edit_filters">Edit filters</string>
     <string name="review_project_unavailable">This run is no longer available.</string>
-    <string name="saved_runs_review_scroll">Scroll review</string>
-    <string name="saved_runs_review_flip">Flip review</string>
     <string name="saved_runs_new_run">New name run</string>
     <string name="saved_runs_clone">Clone run</string>
     <string name="saved_runs_reset_scores">Reset scores</string>
