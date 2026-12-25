@@ -30,6 +30,49 @@ class ReviewScreenInteractionTest {
     @get:Rule val compose = createComposeRule()
 
     @Test
+    fun reviewViewSelectorSwitchesModeAndTracksTheVisibleName() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val activeNameId = mutableStateOf<Int?>(null)
+        var selectedMode = NameReviewMode.SCROLL
+        compose.setContent {
+            MaterialTheme {
+                ListReviewScreen(
+                    title = "Review",
+                    filters = ReviewFilters(),
+                    origins = emptyList(),
+                    matchCount = 1,
+                    total = 1,
+                    sortRevision = 0,
+                    items = listOf(ReviewListItem(7, "Alex", "", "", 0f, emptyList())),
+                    judgmentMode = ReviewJudgmentMode.STARS,
+                    candidates = emptyList(),
+                    scrollTarget = null,
+                    onSelectCandidate = {},
+                    onAddCandidate = { false },
+                    onBack = {},
+                    onFiltersChange = {},
+                    onRatingChange = { _, _ -> },
+                    onReactionChange = { _, _ -> },
+                    onDetails = { _, _ -> },
+                    onSpeak = {},
+                    onRemove = { null },
+                    onMenuAction = {},
+                    viewMode = NameReviewMode.SCROLL,
+                    onViewModeChange = { selectedMode = it },
+                    onActiveNameChange = { activeNameId.value = it }
+                )
+            }
+        }
+
+        compose.onNodeWithText(context.getString(R.string.review_view_list)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.review_view_flip)).performClick()
+        compose.runOnIdle {
+            assertEquals(NameReviewMode.FLIP, selectedMode)
+            assertEquals(7, activeNameId.value)
+        }
+    }
+
+    @Test
     fun scrollRatingDragDoesNotDismissAndMeaningPrecedesOrigins() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val saved = mutableListOf<Float>()
