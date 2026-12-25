@@ -503,7 +503,8 @@ internal fun ListReviewScreen(
     matchCount: Int,
     total: Int,
     sortRevision: Int,
-    items: List<ReviewListItem>,
+    items: List<Int>,
+    itemForId: (Int) -> ReviewListItem,
     judgmentMode: ReviewJudgmentMode,
     candidates: List<Pair<Int, String>>,
     scrollTarget: Pair<Int, Int>?,
@@ -535,7 +536,8 @@ internal fun ListReviewScreen(
         val scope = rememberCoroutineScope()
         val listState = rememberLazyListState()
         var detailId by remember { mutableStateOf<Int?>(null) }
-        items.firstOrNull { it.id == detailId }?.let { item ->
+        items.firstOrNull { it == detailId }?.let { nameId ->
+            val item = itemForId(nameId)
             ReviewDetailOverlay(
                 item = item,
                 judgmentMode = judgmentMode,
@@ -549,11 +551,12 @@ internal fun ListReviewScreen(
             listState.scrollToItem(0)
         }
         LaunchedEffect(scrollTarget) {
-            val index = items.indexOfFirst { it.id == scrollTarget?.first }
+            val targetId = scrollTarget?.first
+            val index = if (targetId == null) -1 else items.indexOf(targetId)
             if (index >= 0) listState.scrollToItem(index)
         }
         LaunchedEffect(items, listState) {
-            snapshotFlow { items.getOrNull(listState.firstVisibleItemIndex)?.id }
+            snapshotFlow { items.getOrNull(listState.firstVisibleItemIndex) }
                 .collect(onActiveNameChange)
         }
         val removedMessage = stringResource(R.string.name_was_removed)
@@ -607,7 +610,8 @@ internal fun ListReviewScreen(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                itemsIndexed(items = items, key = { _, item -> item.id }) { index, item ->
+                itemsIndexed(items = items, key = { _, id -> id }) { index, id ->
+                    val item = itemForId(id)
                     ReviewSwipeContainer(
                         reactionMode = judgmentMode == ReviewJudgmentMode.REACTIONS,
                         onReaction = { onReactionChange(item.id, it) },

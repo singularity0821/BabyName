@@ -24,6 +24,51 @@ import kotlin.concurrent.thread
 
 internal data class ReviewMatch(val begin: Int, val length: Int)
 
+internal data class ReviewSimilarityScore(val soundex: Int, val origin: Int)
+
+internal fun buildReviewSimilarityScores(
+    candidates: List<BabyName>,
+    sources: List<Pair<BabyName, Float>>
+): Map<Int, ReviewSimilarityScore> {
+    if (sources.isEmpty()) return emptyMap()
+
+    val candidateIdsByOrigin = HashMap<String, MutableList<Int>>()
+    for (candidate in candidates) {
+        for (originName in candidate.origins.map { it.name }.toSet()) {
+            candidateIdsByOrigin.getOrPut(originName) { mutableListOf() }.add(candidate.id)
+        }
+    }
+
+    val soundexScores = HashMap<Int, Int>()
+    val originScores = HashMap<Int, Int>()
+    for ((source, rating) in sources) {
+        val sourceScore = (rating * 2f).toInt()
+        if (sourceScore > (soundexScores[source.soundex] ?: 0)) {
+            soundexScores[source.soundex] = sourceScore
+        }
+
+        val sourceOriginScores = HashMap<Int, Int>()
+        for (originName in source.origins.map { it.name }.toSet()) {
+            for (candidateId in candidateIdsByOrigin[originName].orEmpty()) {
+                sourceOriginScores[candidateId] =
+                    (sourceOriginScores[candidateId] ?: 0) + sourceScore
+            }
+        }
+        for ((candidateId, score) in sourceOriginScores) {
+            if (score > (originScores[candidateId] ?: 0)) {
+                originScores[candidateId] = score
+            }
+        }
+    }
+
+    return candidates.associate { candidate ->
+        candidate.id to ReviewSimilarityScore(
+            soundexScores[candidate.soundex] ?: 0,
+            originScores[candidate.id] ?: 0
+        )
+    }
+}
+
 internal fun sortReviewSnapshot(
     ids: List<Int>,
     comparator: (Int, Int) -> Int
@@ -49,6 +94,7 @@ class ScrollSearchActivity : AppCompatActivity() {
         get() = if (filters.pattern.isEmpty()) emptyList() else filters.pattern.split("\\s".toRegex())
     private var sortGeneration = 0
     private val screenRevision = mutableIntStateOf(0)
+    private val listRevision = mutableIntStateOf(0)
     private val sortRevision = mutableIntStateOf(0)
     private var scrollTarget by mutableStateOf<Pair<Int, Int>?>(null)
     private var pendingHandoffNameId: Int? = null
@@ -103,13 +149,18 @@ class ScrollSearchActivity : AppCompatActivity() {
         setContent {
             BabyNameTheme {
                 val revision = screenRevision.intValue
+                val currentListRevision = listRevision.intValue
                 val activeFilters = filters
-                val visibleIds = remember(revision, activeFilters) {
+                val visibleIds = remember(currentListRevision, activeFilters) {
                     val matches = activeFilters.matcher()
                     nexts.filter { matches(MainActivity.database.getName(it)) }
                 }
-                val matchCount = remember(revision, activeFilters) { getMatchCount(visibleIds) }
-                val reviewItems = remember(revision, activeFilters) { getReviewListItems(visibleIds) }
+                val matchCount = remember(visibleIds, activeFilters.pattern) {
+                    getMatchCount(visibleIds)
+                }
+                val itemForId = remember(revision) {
+                    { nameId: Int -> getReviewListItem(nameId) }
+                }
                 ListReviewScreen(
                     title = project.getDisplayTitle(this),
                     filters = activeFilters,
@@ -120,9 +171,10 @@ class ScrollSearchActivity : AppCompatActivity() {
                     matchCount = matchCount,
                     total = nexts.size,
                     sortRevision = sortRevision.intValue,
-                    items = reviewItems,
+                    items = visibleIds,
+                    itemForId = itemForId,
                     judgmentMode = MainActivity.settings.judgmentMode,
-                    candidates = remember(revision) {
+                    candidates = remember(currentListRevision) {
                         nexts.map { it to MainActivity.database.getName(it).name }
                     },
                     scrollTarget = scrollTarget,
@@ -164,8 +216,9 @@ class ScrollSearchActivity : AppCompatActivity() {
         sortNexts(resetPosition = false)
     }
 
-    private fun refreshScreen() {
+    private fun refreshScreen(listChanged: Boolean = false) {
         screenRevision.intValue += 1
+        if (listChanged) listRevision.intValue += 1
     }
 
     private fun switchView(mode: NameReviewMode) {
@@ -208,7 +261,7 @@ class ScrollSearchActivity : AppCompatActivity() {
             val candidate = MainActivity.database.addCustomName(applicationContext, name)
             if (candidate.id !in nexts && !removalState().restore(candidate.id)) nexts.add(candidate.id)
             needSaving = true
-            refreshScreen()
+            refreshScreen(listChanged = true)
             selectCandidate(candidate.id)
             sortNexts(resetPosition = false)
             true
@@ -230,9 +283,9 @@ class ScrollSearchActivity : AppCompatActivity() {
         scrollTarget = id to ++scrollRequest
     }
 
-    private fun getReviewListItems(ids: List<Int>): List<ReviewListItem> = ids.map { nameId ->
+    private fun getReviewListItem(nameId: Int): ReviewListItem {
         val babyName = MainActivity.database.getName(nameId)
-        ReviewListItem(
+        return ReviewListItem(
             id = nameId,
             name = babyName.name,
             origins = project.getShortOriginsString(applicationContext, babyName),
@@ -261,14 +314,14 @@ class ScrollSearchActivity : AppCompatActivity() {
         val removedEntry = removedNames[nameId]
         speechPreview?.stop()
         needSaving = true
-        refreshScreen()
+        refreshScreen(listChanged = true)
         sortNexts(resetPosition = false)
 
         return undo@{
             if (generation != handoff.generation || isFinishing || isDestroyed) return@undo
             if (removedNames[nameId] === removedEntry && removalState().restore(nameId)) {
                 needSaving = true
-                refreshScreen()
+                refreshScreen(listChanged = true)
                 sortNexts(resetPosition = false)
             }
         }
@@ -281,7 +334,7 @@ class ScrollSearchActivity : AppCompatActivity() {
             if (removalState().restore(id)) {
                 needSaving = true
                 sortNexts()
-                refreshScreen()
+                refreshScreen(listChanged = true)
             }
         }
     }
@@ -298,7 +351,7 @@ class ScrollSearchActivity : AppCompatActivity() {
                 removalState().removeAll(nexts.filter { !judgments.containsKey(it) }.toSet())
                 needSaving = true
                 sortRevision.intValue += 1
-                refreshScreen()
+                refreshScreen(listChanged = true)
                 sortNexts(resetPosition = false)
             }
             dialog.dismiss()
@@ -324,7 +377,7 @@ class ScrollSearchActivity : AppCompatActivity() {
                 removalState().removeAll(dropSet)
                 needSaving = true
                 sortRevision.intValue += 1
-                refreshScreen()
+                refreshScreen(listChanged = true)
                 sortNexts(resetPosition = false)
             }
             dialog.dismiss()
@@ -361,9 +414,22 @@ class ScrollSearchActivity : AppCompatActivity() {
         val generation = ++sortGeneration
         val advanceRequest = if (advanceTo != null) ++scrollRequest else null
         thread(start = true) {
+            val candidateNamesById = if (sortChoice == ReviewSort.RELEVANCE) {
+                nextsCopy.associateWith { MainActivity.database.getName(it) }
+            } else {
+                emptyMap()
+            }
+            val similarityScoresByName = if (sortChoice == ReviewSort.RELEVANCE) {
+                val similaritySources = similarityScores.map { (id, rating) ->
+                    MainActivity.database.getName(id) to rating
+                }
+                buildReviewSimilarityScores(candidateNamesById.values.toList(), similaritySources)
+            } else {
+                emptyMap()
+            }
             val sortedNexts = sortReviewSnapshot(nextsCopy) { i, j ->
-                val a = MainActivity.database.getName(i)
-                val b = MainActivity.database.getName(j)
+                val a = candidateNamesById[i] ?: MainActivity.database.getName(i)
+                val b = candidateNamesById[j] ?: MainActivity.database.getName(j)
                 compareReviewItems(sortChoice, a, b, scoresCopy[i] ?: 0f, scoresCopy[j] ?: 0f) {
                     val aMatchLength = getMatchPercent(a.name, sortPatternCopy)
                     val bMatchLength = getMatchPercent(b.name, sortPatternCopy)
@@ -376,12 +442,14 @@ class ScrollSearchActivity : AppCompatActivity() {
                         if (aScore != bScore) {
                             bScore - aScore
                         } else {
-                            val aSoundexScore = getSoundexScore(similarityScores, a)
-                            val bSoundexScore = getSoundexScore(similarityScores, b)
-                            if (aSoundexScore != bSoundexScore) {
-                                bSoundexScore - aSoundexScore
+                            val aSimilarity = similarityScoresByName[a.id]
+                                ?: ReviewSimilarityScore(0, 0)
+                            val bSimilarity = similarityScoresByName[b.id]
+                                ?: ReviewSimilarityScore(0, 0)
+                            if (aSimilarity.soundex != bSimilarity.soundex) {
+                                bSimilarity.soundex - aSimilarity.soundex
                             } else {
-                                getOriginScore(similarityScores, b) - getOriginScore(similarityScores, a)
+                                bSimilarity.origin - aSimilarity.origin
                             }
                         }
                     }
@@ -399,9 +467,10 @@ class ScrollSearchActivity : AppCompatActivity() {
                 ) {
                     return@runOnUiThread
                 }
+                val orderChanged = nexts != sortedNexts
                 nexts = ArrayList(sortedNexts)
                 if (resetPosition) sortRevision.intValue += 1
-                refreshScreen()
+                refreshScreen(listChanged = orderChanged)
                 pendingHandoffNameId?.let { nameId ->
                     pendingHandoffNameId = null
                     if (nameId in nexts) scrollTarget = nameId to ++scrollRequest
@@ -487,7 +556,7 @@ class ScrollSearchActivity : AppCompatActivity() {
             finish()
             return
         }
-        refreshScreen()
+        refreshScreen(listChanged = true)
         sortNexts()
     }
 
@@ -519,33 +588,6 @@ class ScrollSearchActivity : AppCompatActivity() {
             if (patterns.isEmpty()) return 0
             val matches = getMatches(value, patterns)
             return ((10000 * matches.sumOf { it.length }) / value.length) / 100
-        }
-
-        private fun getOriginScore(scores: HashMap<Int, Float>, target: BabyName): Int {
-            var maxScore = 0
-            for (id in scores.keys) {
-                var score = 0
-                val source = MainActivity.database.getName(id)
-                for (targetOrigin in target.origins) {
-                    if (targetOrigin in source.origins) {
-                        score += ((scores[id] ?: 0f) * 2f).toInt()
-                    }
-                }
-                if (score > maxScore) maxScore = score
-            }
-            return maxScore
-        }
-
-        private fun getSoundexScore(scores: HashMap<Int, Float>, target: BabyName): Int {
-            var maxScore = 0
-            for (id in scores.keys) {
-                val source = MainActivity.database.getName(id)
-                if (target.soundex == source.soundex) {
-                    val score = ((scores[id] ?: 0f) * 2f).toInt()
-                    if (score > maxScore) maxScore = score
-                }
-            }
-            return maxScore
         }
 
         internal fun getMatches(value: String, patterns: List<String>): List<ReviewMatch> {

@@ -43,7 +43,7 @@ def translatePopulation(population):
     if population in ['', 'General population', 'Babies born', 'Babies born among Finnish speakers']:
         return None
 
-    if population in ['Christian Arab boys' 'Christian Arab girls']:
+    if population in ['Christian Arab boys', 'Christian Arab girls']:
         return "Christian Arab"
 
     if population in ['Druze boys', 'Druze girls']:

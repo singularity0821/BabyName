@@ -23,6 +23,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -256,13 +257,18 @@ internal fun SavedRunsScreen(
 
                 when {
                     !projectsLoaded -> {
+                        val loadingDescription = stringResource(R.string.loading)
                         Box(
                             modifier = Modifier
                                 .weight(1f)
                                 .fillMaxWidth(),
                             contentAlignment = Alignment.Center
                         ) {
-                            Text(stringResource(R.string.loading))
+                            CircularProgressIndicator(
+                                modifier = Modifier.semantics {
+                                    contentDescription = loadingDescription
+                                }
+                            )
                         }
                     }
 

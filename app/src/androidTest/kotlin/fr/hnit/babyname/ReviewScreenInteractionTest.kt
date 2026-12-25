@@ -43,7 +43,8 @@ class ReviewScreenInteractionTest {
                     matchCount = 1,
                     total = 1,
                     sortRevision = 0,
-                    items = listOf(ReviewListItem(7, "Alex", "", "", 0f, emptyList())),
+                    items = listOf(7),
+                    itemForId = { ReviewListItem(it, "Alex", "", "", 0f, emptyList()) },
                     judgmentMode = ReviewJudgmentMode.STARS,
                     candidates = emptyList(),
                     scrollTarget = null,
@@ -86,11 +87,15 @@ class ReviewScreenInteractionTest {
                         matchCount = 1,
                         total = 1,
                         sortRevision = 0,
-                        items = listOf(ReviewListItem(
-                            id = 1, name = "Alex", origins = "Origin", details = "Country: Male (1:100)",
-                            score = 0f, matchRanges = emptyList(),
-                            meaning = NameMeaningMatch("Alex", "Defender", NameMeaningMatchType.DIRECT)
-                        )),
+                        items = listOf(1),
+                        itemForId = {
+                            ReviewListItem(
+                                id = it, name = "Alex", origins = "Origin",
+                                details = "Country: Male (1:100)", score = 0f,
+                                matchRanges = emptyList(),
+                                meaning = NameMeaningMatch("Alex", "Defender", NameMeaningMatchType.DIRECT)
+                            )
+                        },
                         judgmentMode = ReviewJudgmentMode.STARS,
                         candidates = emptyList(),
                         scrollTarget = null,
@@ -169,7 +174,8 @@ class ReviewScreenInteractionTest {
                 ListReviewScreen(
                     title = "Review", filters = ReviewFilters(), origins = emptyList(),
                     matchCount = 1, total = 1, sortRevision = 0,
-                    items = listOf(ReviewListItem(1, "Alex", "", "", 0f, emptyList())),
+                    items = listOf(1),
+                    itemForId = { ReviewListItem(it, "Alex", "", "", 0f, emptyList()) },
                     judgmentMode = ReviewJudgmentMode.REACTIONS,
                     candidates = emptyList(), scrollTarget = null,
                     onSelectCandidate = {}, onAddCandidate = { false }, onBack = {},
@@ -213,16 +219,18 @@ class ReviewScreenInteractionTest {
 
     @Test
     fun scrollTargetUsesCurrentSortedItems() {
-        val items = mutableStateOf((1..12).map {
-            ReviewListItem(it, "Name $it", "", "", 0f, emptyList())
-        })
+        val items = mutableStateOf((1..12).toList())
+        val itemForId = { id: Int ->
+            ReviewListItem(id, "Name $id", "", "", 0f, emptyList())
+        }
         val target = mutableStateOf<Pair<Int, Int>?>(null)
         compose.setContent {
             MaterialTheme {
                 ListReviewScreen(
                     title = "Review", filters = ReviewFilters(), origins = emptyList(),
                     matchCount = 12, total = 12, sortRevision = 0,
-                    items = items.value, judgmentMode = ReviewJudgmentMode.REACTIONS,
+                    items = items.value,
+                    itemForId = itemForId, judgmentMode = ReviewJudgmentMode.REACTIONS,
                     candidates = emptyList(), scrollTarget = target.value,
                     onSelectCandidate = {}, onAddCandidate = { false }, onBack = {},
                     onFiltersChange = {}, onRatingChange = { _, _ -> },
@@ -236,5 +244,46 @@ class ReviewScreenInteractionTest {
             target.value = 6 to 1
         }
         compose.onNodeWithText("Name 6").assertIsDisplayed()
+    }
+
+    @Test
+    fun createsReviewModelsOnlyForLazilyComposedRows() {
+        val ids = (1..200).toList()
+        val createdIds = mutableSetOf<Int>()
+        compose.setContent {
+            MaterialTheme {
+                ListReviewScreen(
+                    title = "Review",
+                    filters = ReviewFilters(),
+                    origins = emptyList(),
+                    matchCount = ids.size,
+                    total = ids.size,
+                    sortRevision = 0,
+                    items = ids,
+                    itemForId = { id ->
+                        createdIds.add(id)
+                        ReviewListItem(id, "Name $id", "", "", 0f, emptyList())
+                    },
+                    judgmentMode = ReviewJudgmentMode.STARS,
+                    candidates = emptyList(),
+                    scrollTarget = null,
+                    onSelectCandidate = {},
+                    onAddCandidate = { false },
+                    onBack = {},
+                    onFiltersChange = {},
+                    onRatingChange = { _, _ -> },
+                    onReactionChange = { _, _ -> },
+                    onSpeak = {},
+                    onRemove = { null },
+                    onMenuAction = {}
+                )
+            }
+        }
+
+        compose.waitForIdle()
+        compose.runOnIdle {
+            assertTrue(createdIds.isNotEmpty())
+            assertTrue(createdIds.size < ids.size)
+        }
     }
 }
