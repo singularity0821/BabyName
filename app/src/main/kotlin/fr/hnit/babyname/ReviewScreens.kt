@@ -198,11 +198,61 @@ internal fun FlipReviewScreen(
         onMenuAction = onMenuAction,
         candidates = candidates,
         onSelectCandidate = onSelectCandidate,
-        onAddCandidate = onAddCandidate
-    ) { snackbarHostState ->
-        val scope = rememberCoroutineScope()
-        val removedMessage = stringResource(R.string.name_was_removed)
-        val undoLabel = stringResource(R.string.undo)
+        onAddCandidate = onAddCandidate,
+        bottomBar = { snackbarHostState ->
+            val scope = rememberCoroutineScope()
+            val removedMessage = stringResource(R.string.name_was_removed)
+            val undoLabel = stringResource(R.string.undo)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 18.dp, vertical = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                OutlinedButton(
+                    onClick = onPrevious,
+                    enabled = canGoPrevious,
+                    modifier = Modifier
+                        .weight(1f)
+                        .heightIn(min = 48.dp),
+                    shape = RoundedCornerShape(13.dp)
+                ) {
+                    Text(stringResource(R.string.previous))
+                }
+                OutlinedButton(
+                    onClick = {
+                        val undo = onRemove()
+                        scope.launch {
+                            val result = snackbarHostState.showSnackbar(
+                                message = removedMessage,
+                                actionLabel = undoLabel
+                            )
+                            if (result == SnackbarResult.ActionPerformed) {
+                                undo()
+                            }
+                        }
+                    },
+                    enabled = name != null,
+                    modifier = Modifier
+                        .weight(1f)
+                        .heightIn(min = 48.dp),
+                    shape = RoundedCornerShape(13.dp)
+                ) {
+                    Text(stringResource(R.string.remove))
+                }
+                Button(
+                    onClick = onNext,
+                    enabled = canGoNext,
+                    modifier = Modifier
+                        .weight(1f)
+                        .heightIn(min = 48.dp),
+                    shape = RoundedCornerShape(13.dp)
+                ) {
+                    Text(stringResource(R.string.next))
+                }
+            }
+        }
+    ) { _ ->
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
             Column(
                 modifier = Modifier
@@ -313,54 +363,6 @@ internal fun FlipReviewScreen(
                 } else {
                     Spacer(Modifier.height(20.dp))
                     ReactionControl(name.orEmpty(), reaction, name != null, onReactionChange)
-                }
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    OutlinedButton(
-                        onClick = onPrevious,
-                        enabled = canGoPrevious,
-                        modifier = Modifier
-                            .weight(1f)
-                            .heightIn(min = 48.dp),
-                        shape = RoundedCornerShape(13.dp)
-                    ) {
-                        Text(stringResource(R.string.previous))
-                    }
-                    OutlinedButton(
-                        onClick = {
-                            val undo = onRemove()
-                            scope.launch {
-                                val result = snackbarHostState.showSnackbar(
-                                    message = removedMessage,
-                                    actionLabel = undoLabel
-                                )
-                                if (result == SnackbarResult.ActionPerformed) {
-                                    undo()
-                                }
-                            }
-                        },
-                        enabled = name != null,
-                        modifier = Modifier
-                            .weight(1f)
-                            .heightIn(min = 48.dp),
-                        shape = RoundedCornerShape(13.dp)
-                    ) {
-                        Text(stringResource(R.string.remove))
-                    }
-                    Button(
-                        onClick = onNext,
-                        enabled = canGoNext,
-                        modifier = Modifier
-                            .weight(1f)
-                            .heightIn(min = 48.dp),
-                        shape = RoundedCornerShape(13.dp)
-                    ) {
-                        Text(stringResource(R.string.next))
-                    }
                 }
             }
         }
@@ -1008,6 +1010,7 @@ private fun ReviewSurface(
     candidates: List<Pair<Int, String>>,
     onSelectCandidate: (Int) -> Unit,
     onAddCandidate: (String) -> Boolean,
+    bottomBar: @Composable (SnackbarHostState) -> Unit = {},
     content: @Composable (SnackbarHostState) -> Unit
 ) {
     var menuExpanded by remember { mutableStateOf(false) }
@@ -1019,6 +1022,7 @@ private fun ReviewSurface(
         modifier = Modifier.imePadding(),
         containerColor = MaterialTheme.colorScheme.surface,
         snackbarHost = { SnackbarHost(snackbarHostState) },
+        bottomBar = { bottomBar(snackbarHostState) },
         topBar = {
             TopAppBar(
                 title = {
