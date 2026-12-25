@@ -42,7 +42,6 @@ class EditActivity : AppCompatActivity() {
                     isNewProject = isNewProject,
                     origins = origins,
                     existingNexts = existingNexts,
-                    existingScores = existingScores,
                     onCancel = ::finish,
                     onSave = ::saveProject
                 )

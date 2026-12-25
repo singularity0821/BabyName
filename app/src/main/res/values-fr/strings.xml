@@ -36,7 +36,7 @@
     <string name="review_sort_reactions_ascending">De Passer à J’adore</string>
     <string name="review_search_action">Chercher</string>
     <string name="review_view_list">Liste</string>
-    <string name="review_view_flip">Cartes</string>
+    <string name="review_view_flip">Carte</string>
     <string name="review_search_title">Chercher un prénom à évaluer</string>
     <string name="review_search_label">Prénom</string>
     <string name="review_search_no_matches">Aucun prénom trouvé dans cette liste.</string>
@@ -45,6 +45,9 @@
     <string name="review_add_failed">Impossible d’ajouter le prénom : %1$s</string>
     <string name="restore_removed_names">Restaurer les prénoms retirés</string>
     <string name="no_removed_names">Aucun prénom retiré à restaurer.</string>
+    <string name="restore_selected">Restaurer la sélection</string>
+    <string name="select_all">Tout sélectionner</string>
+    <string name="deselect_all">Tout désélectionner</string>
     <string name="review_empty_restore_hint">Il ne reste aucun prénom. Utilisez le menu pour restaurer des prénoms retirés.</string>
     <string name="review_save_failed">Impossible d’enregistrer les modifications de la revue.</string>
     <string name="backup_title">Sauvegarde et restauration</string>
@@ -168,9 +171,9 @@
     <string name="origin_item_welsh_mythology">Mythologie galloise</string>
     <string name="include_neutral_names">Inclure aussi les prénoms neutres</string>
     <string name="include_neutral_names_description">Inclut les prénoms unisexes et plutôt masculins ou féminins avec ce genre.</string>
-    <string name="keep_existing_names_description">Conserver les prénoms et les notes, et ajouter les prénoms correspondant aux nouveaux filtres. Désactivez cette option pour reconstruire la liste et effacer les notes.</string>
-    <string name="keep_existing_names_status">Les prénoms et les notes seront conservés.</string>
-    <string name="reset_existing_names_status">La liste sera reconstruite et ses notes effacées.</string>
+    <string name="keep_existing_names_description">Conserver les notes des prénoms qui correspondent encore aux filtres, ajouter les nouveaux prénoms correspondants et placer les autres dans « Prénoms retirés » pour pouvoir les restaurer. Désactivez cette option pour reconstruire la liste et effacer toutes les notes.</string>
+    <string name="keep_existing_names_status">Les notes des prénoms correspondants seront conservées ; les autres pourront être restaurés.</string>
+    <string name="reset_existing_names_status">L\'enregistrement reconstruit la liste et efface toutes les notes.</string>
     <string name="finish_round_message">Fin du tour, retirer %d%% des prénoms et trier ?</string>
     <string name="finish_round_title">Fin</string>
     <string name="gender_all">Tous</string>
@@ -194,7 +197,7 @@
     <string name="girl_name">Une file dont le nom</string>
     <string name="go">C\'est parti !</string>
     <string name="home_text">Projets de nom de bébé \n(cliquer sur \'Nouveau\' pour commencer)</string>
-    <string name="keep_existing_names">Garder %d des prénoms :</string>
+    <string name="keep_existing_names">Conserver les notes de %d prénoms existants :</string>
     <string name="loading">Chargement…</string>
     <string name="menu_abort">Annuler</string>
     <string name="menu_about">À propos</string>
@@ -325,6 +328,10 @@
     <string name="review_more_actions">Autres actions d’évaluation</string>
     <string name="review_name_progress">Prénom %1$d sur %2$d</string>
     <string name="review_percent_complete">%1$d%% évalués</string>
+    <plurals name="review_total_count">
+        <item quantity="one">%d prénom au total</item>
+        <item quantity="other">%d prénoms au total</item>
+    </plurals>
     <string name="review_name_meaning">Signification : %1$s</string>
     <string name="review_name_meaning_variant">Sens de la variante apparentée %1$s : %2$s</string>
     <string name="review_search_wiktionary">Rechercher sur le Wiktionnaire</string>
@@ -344,10 +351,16 @@
     <string name="speech_unavailable">La synthèse vocale est indisponible. Vérifiez les paramètres de synthèse vocale de votre appareil, puis réessayez.</string>
     <string name="name_meaning_sources">Significations et alias issus de bluzi/name-db (licence MIT ; copyright 2017 Eliran Pe\'er) : https://github.com/bluzi/name-db. Relations de variante issues des jeux de données Onomaverse v2026.10 (CC BY 4.0). Names data from Onomaverse (https://onomaverse.com/datasets), licensed CC BY 4.0.</string>
     <string name="review_match_count">%1$d prénoms correspondants sur %2$d</string>
-    <string name="review_filters">Filtres et tri</string>
-    <string name="review_filters_active">Filtres et tri · actifs</string>
+    <string name="review_filters">Filtres</string>
+    <string name="review_filters_active">Filtres · actifs</string>
     <string name="review_filter_scope">Les filtres modifient seulement l\'affichage. Les actions de suppression concernent toujours toute la liste.</string>
-    <string name="review_clear_filters">Réinitialiser les filtres et le tri</string>
+    <string name="review_clear_filters">Réinitialiser les filtres</string>
+    <string name="review_sort_button">Trier : %1$s</string>
+    <string name="review_details_show">Afficher les détails des origines</string>
+    <string name="review_details_hide">Masquer les détails des origines</string>
+    <string name="review_go_to_top">Revenir en haut</string>
+    <string name="review_previous_name">Prénom précédent</string>
+    <string name="review_next_name">Prénom suivant</string>
     <string name="review_pattern_help">Les mots séparés par des espaces surlignent les correspondances et les classent par pertinence sans masquer les autres prénoms.</string>
     <string name="review_visible_count">%1$d affichés · %2$d au total</string>
     <string name="review_pattern_count">%1$d des %2$d prénoms affichés correspondent au motif</string>

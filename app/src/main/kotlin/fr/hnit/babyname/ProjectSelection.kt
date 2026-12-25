@@ -13,25 +13,41 @@ internal fun updateProjectCandidates(
     existingScores: Map<Int, Float>
 ) {
     project.migrateLegacyRatings()
-    val selectedIds = if (keepExistingNames) {
-        matchingNameIds + existingNexts + existingScores.keys
-    } else {
-        matchingNameIds
-    }
-
-    project.nexts = selectedIds.distinct().shuffled()
     if (keepExistingNames) {
-        project.scores = HashMap(existingScores)
-        for (id in project.nexts) {
+        val scoresToPreserve = existingScores + project.scores
+        val selectedIds = matchingNameIds.distinct()
+        val selectedIdSet = selectedIds.toSet()
+        val previousNextIds = existingNexts.toSet()
+        val previousIds = (
+            existingNexts + (scoresToPreserve.keys - previousNextIds).sorted()
+        ).distinct()
+        val previousPositions = previousIds.withIndex().associate { (position, id) ->
+            id to position
+        }
+
+        previousIds.filterNot { it in selectedIdSet }.forEach { id ->
+            val previousRemoved = project.removedNames[id]
+            project.removedNames[id] = RemovedName(
+                score = scoresToPreserve[id] ?: previousRemoved?.score,
+                position = previousRemoved?.position ?: previousPositions.getValue(id)
+            )
+        }
+
+        val preservedScores = scoresToPreserve.filterKeys { it in selectedIdSet }.toMutableMap()
+        for (id in selectedIds) {
             val removed = project.removedNames.remove(id)
-            if (removed?.score != null && id !in project.scores) {
-                project.scores[id] = removed.score
+            if (removed?.score != null && id !in preservedScores) {
+                preservedScores[id] = removed.score
             }
-            if (removed?.reaction != null && id !in project.scores) {
-                project.scores[id] = removed.reaction.toRating()
+            if (removed?.reaction != null && id !in preservedScores) {
+                preservedScores[id] = removed.reaction.toRating()
             }
         }
+
+        project.nexts = selectedIds.shuffled()
+        project.scores = HashMap(preservedScores)
     } else {
+        project.nexts = matchingNameIds.distinct().shuffled()
         project.scores.clear()
         project.reactions.clear()
         project.removedNames.clear()

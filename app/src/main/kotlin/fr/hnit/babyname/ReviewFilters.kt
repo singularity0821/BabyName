@@ -59,6 +59,8 @@ internal data class ReviewFilters(
     }
 
     fun hasChanges(): Boolean = this != ReviewFilters()
+
+    fun hasFilterChanges(): Boolean = copy(sort = ReviewSort.RELEVANCE) != ReviewFilters()
 }
 
 internal fun reviewFiltersFrom(bundle: Bundle?): ReviewFilters {
