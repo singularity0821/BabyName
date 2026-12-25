@@ -103,15 +103,14 @@ internal fun remapRecoveredProject(
         targetIds[name] ?: throw IllegalArgumentException("Name is missing: $name")
     }
     require(mapping.values.toSet().size == mapping.size) { "Multiple saved IDs resolve to the same name" }
+    project.migrateLegacyRatings()
     fun mapId(id: Int) = mapping.getValue(id)
     val nexts = project.nexts.map(::mapId)
     val nextIds = nexts.toHashSet()
     val scoreIds = project.scores.keys.map(::mapId)
-    val reactionIds = project.reactions.keys.map(::mapId)
     val removedIds = project.removedNames.keys.map(::mapId)
     require(nextIds.size == nexts.size &&
         scoreIds.distinct().size == scoreIds.size &&
-        reactionIds.distinct().size == reactionIds.size &&
         removedIds.distinct().size == removedIds.size &&
         removedIds.none { it in nextIds }
     ) { "Multiple saved IDs resolve to the same name" }
@@ -119,7 +118,7 @@ internal fun remapRecoveredProject(
 
     project.nexts = nexts
     project.scores = HashMap(project.scores.mapKeys { mapId(it.key) })
-    project.reactions = HashMap(project.reactions.mapKeys { mapId(it.key) })
+    project.reactions.clear()
     project.removedNames = HashMap(project.removedNames.mapKeys { mapId(it.key) })
     project.nameIdLayoutVersion = BabyNameProject.CURRENT_NAME_ID_LAYOUT_VERSION
     project.needSaving = false
@@ -130,16 +129,21 @@ internal fun previewNameIdRecovery(
     sourceNames: List<String>,
     targetNames: List<String>,
     unknownName: (Int) -> String,
-    candidateRow: (Int, String, String, Reaction?) -> String,
-    removedRow: (Int, String, String, Reaction?) -> String
+    candidateRow: (Int, String, String) -> String,
+    removedRow: (Int, String, String) -> String
 ): NameIdRecoveryPreview {
+    fun rating(id: Int): Float? = project.scores[id] ?: project.reactions[id]?.toRating()
     val candidateIds = project.nexts.toHashSet()
     val rows = project.nexts.map { id ->
-        candidateRow(id, sourceNames.getOrNull(id) ?: unknownName(id), project.scores[id]?.toString() ?: "—", project.reactions[id])
+        candidateRow(id, sourceNames.getOrNull(id) ?: unknownName(id), rating(id)?.toString() ?: "—")
     } + project.removedNames.entries.sortedBy { it.value.position }.map { (id, removed) ->
-        removedRow(id, sourceNames.getOrNull(id) ?: unknownName(id), removed.score?.toString() ?: "—", removed.reaction)
-    } + (project.scores.keys + project.reactions.keys).filter { it !in candidateIds }.sorted().map { id ->
-        candidateRow(id, sourceNames.getOrNull(id) ?: unknownName(id), project.scores[id]?.toString() ?: "—", project.reactions[id])
+        removedRow(
+            id,
+            sourceNames.getOrNull(id) ?: unknownName(id),
+            (removed.score ?: removed.reaction?.toRating())?.toString() ?: "—"
+        )
+    } + (project.scores.keys + project.reactions.keys).filter { it !in candidateIds }.distinct().sorted().map { id ->
+        candidateRow(id, sourceNames.getOrNull(id) ?: unknownName(id), rating(id)?.toString() ?: "—")
     }
     val canRecover = try {
         val copy = copyProject(project)

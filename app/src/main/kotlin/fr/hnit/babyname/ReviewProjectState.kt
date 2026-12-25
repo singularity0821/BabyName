@@ -33,6 +33,7 @@ internal fun saveFlipReview(
     project.nexts = nexts.toList()
     project.scores = HashMap(scores)
     project.reactions = HashMap(reactions)
+    project.migrateLegacyRatings()
     project.removedNames = HashMap(removedNames)
     project.nextsIndex = nextsIndex
     project.needSaving = true
@@ -53,6 +54,7 @@ internal fun saveScrollReview(
     project.nextsIndex = oldCurrentId?.let(retained::indexOf) ?: -1
     project.scores = HashMap(scores)
     project.reactions = HashMap(reactions)
+    project.migrateLegacyRatings()
     project.removedNames = HashMap(removedNames)
     project.needSaving = true
 }

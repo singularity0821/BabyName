@@ -269,6 +269,8 @@ internal object BackupRestoreTransaction {
         current: BackupSnapshot,
         operations: RestoreFileOperations = AndroidFileOperations
     ) {
+        (snapshot.projects + current.projects + snapshot.history.map { it.project } +
+            current.history.map { it.project }).forEach { it.migrateLegacyRatings() }
         BackupArchive.validate(snapshot)
         BackupArchive.validate(current)
         recover(files, operations)

@@ -40,7 +40,8 @@ class TopNamesActivity : AppCompatActivity() {
                         name = babyName.name,
                         origins = project.getShortOriginsString(applicationContext, babyName),
                         score = project.scores[id] ?: 0f,
-                        reaction = if (mode == ReviewJudgmentMode.REACTIONS) project.reactions[id] else null
+                        reaction = if (mode == ReviewJudgmentMode.REACTIONS)
+                            ratingReaction(project.scores[id] ?: 0f) else null
                     )
                 }
                 TopNamesScreen(
