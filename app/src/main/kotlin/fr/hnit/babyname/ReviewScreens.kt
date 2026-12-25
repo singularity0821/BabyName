@@ -288,7 +288,7 @@ internal fun FlipReviewScreen(
     }
     ReviewSurface(
         title = title,
-        subtitle = pluralStringResource(R.plurals.review_total_count, total),
+        subtitle = pluralStringResource(R.plurals.review_total_count, total, total),
         onBack = onBack,
         menuActions = reviewMenuActions(NameReviewMode.FLIP),
         onMenuAction = onMenuAction,
