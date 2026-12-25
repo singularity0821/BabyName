@@ -150,7 +150,6 @@ class ScrollSearchActivity : AppCompatActivity() {
                         refreshScreen()
                         sortNexts(resetPosition = false, advanceTo = nextId)
                     },
-                    onDetails = { name, details -> showNameDetails(name, details) },
                     onSpeak = { name ->
                         val preview = speechPreview ?: createNameSpeechPreview(this).also {
                             speechPreview = it
@@ -385,15 +384,6 @@ class ScrollSearchActivity : AppCompatActivity() {
         outState.putString("reviewOriginsLogic", filters.originsLogic.name)
         outState.putString("reviewSort", filters.sort.name)
         super.onSaveInstanceState(outState)
-    }
-
-    private fun showNameDetails(name: String, details: String) {
-        builder
-            .setTitle(name)
-            .setMessage(details)
-            .setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
-            .create()
-            .show()
     }
 
     private fun onReviewMenuAction(action: ReviewMenuAction) {
