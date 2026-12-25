@@ -113,7 +113,7 @@ internal fun SavedRunsScreen(
                                 text = stringResource(R.string.saved_runs_subtitle),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 1,
+                                maxLines = 2,
                                 overflow = TextOverflow.Ellipsis
                             )
                         }
@@ -138,13 +138,6 @@ internal fun SavedRunsScreen(
                                 expanded = appMenuExpanded,
                                 onDismissRequest = { appMenuExpanded = false }
                             ) {
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(R.string.saved_runs_new_run)) },
-                                    onClick = {
-                                        appMenuExpanded = false
-                                        onNewRun()
-                                    }
-                                )
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.menu_settings)) },
                                     onClick = {
@@ -172,16 +165,18 @@ internal fun SavedRunsScreen(
                 )
             },
             bottomBar = {
-                Button(
-                    onClick = onNewRun,
-                    modifier = Modifier
-                        .navigationBarsPadding()
-                        .fillMaxWidth()
-                        .padding(horizontal = 18.dp, vertical = 10.dp)
-                        .heightIn(min = 52.dp),
-                    shape = RoundedCornerShape(17.dp)
-                ) {
-                    Text(stringResource(R.string.saved_runs_new_run))
+                if (!projectsLoaded || runs.isNotEmpty()) {
+                    Button(
+                        onClick = onNewRun,
+                        modifier = Modifier
+                            .navigationBarsPadding()
+                            .fillMaxWidth()
+                            .padding(horizontal = 18.dp, vertical = 10.dp)
+                            .heightIn(min = 52.dp),
+                        shape = RoundedCornerShape(17.dp)
+                    ) {
+                        Text(stringResource(R.string.saved_runs_new_run))
+                    }
                 }
             }
         ) { contentPadding ->
@@ -275,6 +270,9 @@ internal fun SavedRunsScreen(
                     runs.isEmpty() -> {
                         EmptyRunsMessage(
                             message = stringResource(R.string.saved_runs_empty),
+                            description = stringResource(R.string.saved_runs_empty_description),
+                            actionLabel = stringResource(R.string.saved_runs_new_run),
+                            onAction = onNewRun,
                             modifier = Modifier.weight(1f)
                         )
                     }
@@ -520,18 +518,37 @@ private fun ReviewNamesButton(
 }
 
 @Composable
-private fun EmptyRunsMessage(message: String, modifier: Modifier = Modifier) {
-    Box(
+private fun EmptyRunsMessage(
+    message: String,
+    modifier: Modifier = Modifier,
+    description: String? = null,
+    actionLabel: String? = null,
+    onAction: (() -> Unit)? = null
+) {
+    Column(
         modifier = modifier
             .fillMaxSize()
             .padding(24.dp),
-        contentAlignment = Alignment.Center
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
     ) {
         Text(
             text = message,
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+        if (description != null) {
+            Text(
+                text = description,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        if (actionLabel != null && onAction != null) {
+            Button(onClick = onAction) {
+                Text(actionLabel)
+            }
+        }
     }
 }
 
