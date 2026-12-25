@@ -30,7 +30,6 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -68,7 +67,7 @@ internal fun SavedRunsScreen(
     projects: List<BabyNameProject>,
     projectRevision: Int,
     projectsLoaded: Boolean,
-    onReviewNames: (BabyNameProject, NameReviewMode) -> Unit,
+    onReviewNames: (BabyNameProject) -> Unit,
     onEditFilters: (BabyNameProject) -> Unit,
     onClone: (BabyNameProject) -> Unit,
     onResetScores: (BabyNameProject) -> Unit,
@@ -314,7 +313,7 @@ internal fun SavedRunsScreen(
 @Composable
 private fun SavedRunCard(
     run: SavedRunItem,
-    onReviewNames: (BabyNameProject, NameReviewMode) -> Unit,
+    onReviewNames: (BabyNameProject) -> Unit,
     onEditFilters: (BabyNameProject) -> Unit,
     onClone: (BabyNameProject) -> Unit,
     onResetScores: (BabyNameProject) -> Unit,
@@ -383,10 +382,7 @@ private fun SavedRunCard(
                             }
                         )
                         DropdownMenuItem(
-                            text = { Text(stringResource(
-                                if (MainActivity.settings.judgmentMode == ReviewJudgmentMode.STARS)
-                                    R.string.saved_runs_reset_scores else R.string.reset_reactions_action
-                            )) },
+                            text = { Text(stringResource(R.string.saved_runs_reset_scores)) },
                             onClick = {
                                 runMenuExpanded = false
                                 onResetScores(project)
@@ -452,67 +448,17 @@ private fun SavedRunCard(
                 )
             }
 
-            Row(
+            Button(
+                onClick = { onReviewNames(project) },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 12.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    .padding(top = 12.dp)
+                    .heightIn(min = 48.dp),
+                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
+                shape = RoundedCornerShape(13.dp)
             ) {
-                ReviewNamesButton(
-                    project = project,
-                    mode = NameReviewMode.SCROLL,
-                    onReviewNames = onReviewNames,
-                    modifier = Modifier.weight(1f)
-                )
-                ReviewNamesButton(
-                    project = project,
-                    mode = NameReviewMode.FLIP,
-                    onReviewNames = onReviewNames,
-                    modifier = Modifier.weight(1f)
-                )
+                Text(stringResource(R.string.saved_runs_review_names))
             }
-        }
-    }
-}
-
-@Composable
-private fun ReviewNamesButton(
-    project: BabyNameProject,
-    mode: NameReviewMode,
-    onReviewNames: (BabyNameProject, NameReviewMode) -> Unit,
-    modifier: Modifier
-) {
-    val isScroll = mode == NameReviewMode.SCROLL
-    val label = stringResource(
-        if (isScroll) R.string.saved_runs_review_scroll else R.string.saved_runs_review_flip
-    )
-    if (isScroll) {
-        Button(
-            onClick = { onReviewNames(project, mode) },
-            modifier = modifier
-                .fillMaxWidth()
-                .heightIn(min = 48.dp),
-            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
-            shape = RoundedCornerShape(13.dp)
-        ) {
-            Text(
-                text = label,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-        }
-    } else {
-        OutlinedButton(
-            onClick = { onReviewNames(project, mode) },
-            modifier = modifier.heightIn(min = 48.dp),
-            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
-            shape = RoundedCornerShape(13.dp)
-        ) {
-            Text(
-                text = label,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
         }
     }
 }
@@ -578,7 +524,7 @@ private fun BabyNameProject.toSavedRunSummary(context: android.content.Context):
         title = title,
         criteria = criteria,
         totalNames = nexts.size,
-        ratedNames = activeJudgmentScores(MainActivity.settings.judgmentMode, scores, reactions).size,
+        ratedNames = activeJudgmentScores(scores).size,
         bestName = if (MainActivity.database.isLoaded) getBest(MainActivity.settings.judgmentMode)?.name else null
     )
 }

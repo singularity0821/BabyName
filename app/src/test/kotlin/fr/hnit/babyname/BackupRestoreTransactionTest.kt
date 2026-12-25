@@ -78,7 +78,8 @@ class BackupRestoreTransactionTest {
         }
         BackupRestoreTransaction.recover(folder.root, LocalOperations())
         assertEquals("Alice", readProject("old").title)
-        assertEquals(mapOf(0 to Reaction.LOVE), readProject("old").reactions)
+        assertEquals(mapOf(0 to 4.5f), readProject("old").scores)
+        assertTrue(readProject("old").reactions.isEmpty())
         assertTrue(File(folder.root, "settings.json").readText().contains("\"judgment_mode\":\"REACTIONS\""))
         assertFalse(File(folder.root, "new.baby").exists())
         assertTrue(File(folder.root, "babynames.csv").readBytes().contentEquals(old.database))
@@ -169,9 +170,9 @@ class BackupRestoreTransactionTest {
         }
         BackupRestoreTransaction.restore(folder.root, incoming, old, LocalOperations())
         assertEquals("[\"Zoe\"]", File(folder.root, "custom_names.json").readText())
-        assertEquals(mapOf(0 to RemovedName(3f, 0, Reaction.MAYBE)), readProject("new").removedNames)
+        assertEquals(mapOf(0 to RemovedName(3f, 0)), readProject("new").removedNames)
         assertEquals(mapOf(1 to 4f), readProject("new").scores)
-        assertEquals(mapOf(1 to Reaction.LOVE), readProject("new").reactions)
+        assertTrue(readProject("new").reactions.isEmpty())
         assertTrue(File(folder.root, "settings.json").readText().contains("\"judgment_mode\":\"REACTIONS\""))
     }
 
@@ -238,7 +239,8 @@ class BackupRestoreTransactionTest {
         val (pending, history) = BackupRecoveryData.read(folder.root)
         assertEquals(incoming.pending, pending)
         assertEquals(incoming.history.single().filename, history.single().filename)
-        assertEquals(mapOf(1 to Reaction.LOVE), history.single().project.reactions)
+        assertEquals(mapOf(1 to 7f), history.single().project.scores)
+        assertTrue(history.single().project.reactions.isEmpty())
         assertEquals(0, readProject("legacy").nameIdLayoutVersion)
     }
 
@@ -261,7 +263,8 @@ class BackupRestoreTransactionTest {
         val (pending, history) = BackupRecoveryData.read(folder.root)
         assertEquals(old.pending, pending)
         assertEquals(old.history.single().filename, history.single().filename)
-        assertEquals(mapOf(1 to Reaction.LOVE), readProject("legacy").reactions)
+        assertEquals(mapOf(1 to 7f), readProject("legacy").scores)
+        assertTrue(readProject("legacy").reactions.isEmpty())
         assertFalse(File(folder.root, "new.baby").exists())
     }
 

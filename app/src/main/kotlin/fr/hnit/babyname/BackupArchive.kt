@@ -104,7 +104,7 @@ internal object BackupArchive {
                 .put("project", encodeProject(it.project)).put("metadata", JSONObject(it.metadata)))
         }
         val contents = linkedMapOf(
-            "manifest.json" to JSONObject().put("format", 4)
+            "manifest.json" to JSONObject().put("format", 5)
                 .put("producer", BuildConfig.VERSION_NAME).toString().toByteArray(Charsets.UTF_8),
             "babynames.csv" to snapshot.database,
             "custom_names.json" to JSONArray(snapshot.customNames).toString().toByteArray(Charsets.UTF_8),
@@ -120,6 +120,7 @@ internal object BackupArchive {
     }
 
     private fun encodeProject(project: BabyNameProject): JSONObject {
+            project.migrateLegacyRatings()
             val scores = JSONArray()
             project.scores.toSortedMap().forEach { (id, score) ->
                 scores.put(JSONObject().put("id", id).put("score", score.toDouble()))
@@ -127,12 +128,7 @@ internal object BackupArchive {
             val removed = JSONArray()
             project.removedNames.toSortedMap().forEach { (id, entry) ->
                 removed.put(JSONObject().put("id", id).put("position", entry.position)
-                    .put("score", entry.score?.toDouble() ?: JSONObject.NULL)
-                    .put("reaction", entry.reaction?.name ?: JSONObject.NULL))
-            }
-            val reactions = JSONArray()
-            project.reactions.toSortedMap().forEach { (id, reaction) ->
-                reactions.put(JSONObject().put("id", id).put("reaction", reaction.name))
+                    .put("score", entry.score?.toDouble() ?: JSONObject.NULL))
             }
             return JSONObject()
                 .put("id", project.iD)
@@ -144,7 +140,6 @@ internal object BackupArchive {
                 .put("pattern", project.pattern.pattern())
                 .put("patternFlags", project.pattern.flags())
                 .put("scores", scores)
-                .put("reactions", reactions)
                 .put("removed", removed)
                 .put("nexts", JSONArray(project.nexts))
                 .put("nextsIndex", project.nextsIndex)
@@ -225,7 +220,7 @@ internal object BackupArchive {
         manifest.requireFields("format", "producer")
         val format = integer(manifest.get("format"))
         require((format == 1 && contents.keys == legacyEntries) ||
-            (format in 2..3 && contents.keys == oldEntries) || (format == 4 && contents.keys == entries)) {
+            (format in 2..3 && contents.keys == oldEntries) || (format in 4..5 && contents.keys == entries)) {
             "Unsupported backup format"
         }
         manifest.string("producer")
@@ -237,6 +232,7 @@ internal object BackupArchive {
             val projectFields = arrayOf("id", "title", "gender", "includeNeutral", "origins", "originsLogic",
                 "pattern", "patternFlags", "scores", "nexts", "nextsIndex")
             json.requireFields(*(when (format) {
+                5 -> projectFields + arrayOf("removed", "nameIdLayoutVersion", "needSaving")
                 4 -> projectFields + arrayOf("removed", "reactions", "nameIdLayoutVersion", "needSaving")
                 3 -> projectFields + arrayOf("removed", "reactions")
                 2 -> projectFields + "removed"
@@ -279,7 +275,7 @@ internal object BackupArchive {
                 val removed = json.getJSONArray("removed")
                 for (j in 0 until removed.length()) {
                     val entry = removed.getJSONObject(j)
-                    entry.requireFields(*(if (format >= 3) arrayOf("id", "position", "score", "reaction")
+                    entry.requireFields(*(if (format in 3..4) arrayOf("id", "position", "score", "reaction")
                         else arrayOf("id", "position", "score")))
                     val id = integer(entry.get("id"))
                     require(id !in project.removedNames) { "Duplicate removed name" }
@@ -293,13 +289,13 @@ internal object BackupArchive {
                         }
                         floatValue
                     }
-                    val reaction = if (format >= 3 && !entry.isNull("reaction")) {
+                    val reaction = if (format in 3..4 && !entry.isNull("reaction")) {
                         Reaction.valueOf(entry.string("reaction"))
                     } else null
                     project.removedNames[id] = RemovedName(score, integer(entry.get("position")), reaction)
                 }
             }
-            if (format >= 3) {
+            if (format in 3..4) {
                 val reactions = json.getJSONArray("reactions")
                 for (j in 0 until reactions.length()) {
                     val entry = reactions.getJSONObject(j)
@@ -309,6 +305,7 @@ internal object BackupArchive {
                     project.reactions[id] = Reaction.valueOf(entry.string("reaction"))
                 }
             }
+            project.migrateLegacyRatings()
             return project
         }
         val projectsJson = JSONArray(text("projects.json"))
@@ -321,7 +318,7 @@ internal object BackupArchive {
         } else emptyList()
         val pending = ArrayList<BackupPendingRecovery>()
         val history = ArrayList<BackupRecoveryHistory>()
-        if (format == 4) {
+        if (format >= 4) {
             val recovery = JSONObject(text("recovery.json"))
             recovery.requireFields("pending", "history")
             val pendingJson = recovery.getJSONArray("pending")
@@ -341,7 +338,7 @@ internal object BackupArchive {
                 val item = historyJson.getJSONObject(i)
                 item.requireFields("filename", "project", "metadata")
                 history.add(BackupRecoveryHistory(item.string("filename"),
-                    decodeProject(item.getJSONObject("project"), 4), item.getJSONObject("metadata").toString()))
+                    decodeProject(item.getJSONObject("project"), format), item.getJSONObject("metadata").toString()))
             }
         }
         val snapshot = BackupSnapshot(contents.getValue("babynames.csv"), settings.boolean("nextOnRating"),

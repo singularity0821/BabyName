@@ -5,8 +5,33 @@
 
 package fr.hnit.babyname
 
+import android.content.Context
+import android.content.Intent
+import android.os.Bundle
+
 internal enum class ReviewSort {
     RELEVANCE, NAME_ASCENDING, NAME_DESCENDING, RATING_DESCENDING, RATING_ASCENDING
+}
+
+internal const val REVIEW_ACTIVE_NAME_ID_EXTRA = "reviewActiveNameId"
+
+internal object ReviewModePreference {
+    private const val PREFERENCES_NAME = "review_view_preferences"
+    private const val LAST_MODE_KEY = "last_mode"
+
+    fun get(context: Context): NameReviewMode {
+        val savedMode = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
+            .getString(LAST_MODE_KEY, null)
+        return NameReviewMode.entries.firstOrNull { it.name == savedMode }
+            ?: NameReviewMode.SCROLL
+    }
+
+    fun set(context: Context, mode: NameReviewMode) {
+        context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
+            .edit()
+            .putString(LAST_MODE_KEY, mode.name)
+            .apply()
+    }
 }
 
 internal data class ReviewFilters(
@@ -34,6 +59,31 @@ internal data class ReviewFilters(
     }
 
     fun hasChanges(): Boolean = this != ReviewFilters()
+}
+
+internal fun reviewFiltersFrom(bundle: Bundle?): ReviewFilters {
+    if (bundle == null) return ReviewFilters()
+    return ReviewFilters(
+        pattern = bundle.getString("reviewPattern", ""),
+        gender = BabyNameProject.GenderSelection.valueOf(
+            bundle.getString("reviewGender", BabyNameProject.GenderSelection.ALL.name)
+        ),
+        includeNeutral = bundle.getBoolean("reviewIncludeNeutral"),
+        origins = bundle.getStringArrayList("reviewOrigins")?.toSet() ?: emptySet(),
+        originsLogic = BabyNameProject.OriginsLogic.valueOf(
+            bundle.getString("reviewOriginsLogic", BabyNameProject.OriginsLogic.OR.name)
+        ),
+        sort = ReviewSort.valueOf(bundle.getString("reviewSort", ReviewSort.RELEVANCE.name))
+    )
+}
+
+internal fun ReviewFilters.putInto(intent: Intent) {
+    intent.putExtra("reviewPattern", pattern)
+    intent.putExtra("reviewGender", gender.name)
+    intent.putExtra("reviewIncludeNeutral", includeNeutral)
+    intent.putStringArrayListExtra("reviewOrigins", ArrayList(origins))
+    intent.putExtra("reviewOriginsLogic", originsLogic.name)
+    intent.putExtra("reviewSort", sort.name)
 }
 
 internal fun compareReviewItems(
