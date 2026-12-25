@@ -135,11 +135,51 @@ class BabyNameProjectTest {
             existingScores = previousScores
         )
 
-        assertEquals(setOf(1, 2, 3, 4, 5), project.nexts.toSet())
-        assertEquals(previousScores + (1 to 4.5f), project.scores)
-        assertEquals(setOf(8), project.removedNames.keys)
+        assertEquals(setOf(1, 2, 4), project.nexts.toSet())
+        assertEquals(mapOf(1 to 4.5f, 4 to 3.5f), project.scores)
+        assertEquals(
+            mapOf(
+                3 to RemovedName(null, 1),
+                5 to RemovedName(2.0f, 3),
+                8 to RemovedName(null, 1)
+            ),
+            project.removedNames
+        )
         assertEquals(-1, project.nextsIndex)
         assertTrue(project.needSaving)
+    }
+
+    @Test
+    fun excludedRatedAndUnratedNamesCanBeRestoredWithTheirRatings() {
+        val project = BabyNameProject()
+        project.nexts = listOf(10, 11, 12, 13)
+        project.scores[11] = 5f
+
+        updateProjectCandidates(
+            project,
+            matchingNameIds = listOf(10, 13),
+            keepExistingNames = true,
+            existingNexts = project.nexts,
+            existingScores = project.scores.toMap()
+        )
+
+        assertEquals(setOf(10, 13), project.nexts.toSet())
+        assertEquals(mapOf(11 to RemovedName(5f, 1), 12 to RemovedName(null, 2)), project.removedNames)
+
+        val restoredNexts = project.nexts.toMutableList()
+        val restoredScores = project.scores.toMutableMap()
+        val restoredNames = project.removedNames.toMutableMap()
+        val restoredCount = ReviewRemovalState(
+            restoredNexts,
+            restoredScores,
+            restoredNames
+        ).restoreAll(listOf(11, 12))
+
+        assertEquals(2, restoredCount)
+        assertEquals(setOf(10, 11, 12, 13), restoredNexts.toSet())
+        assertEquals(5f, restoredScores[11])
+        assertFalse(12 in restoredScores)
+        assertTrue(restoredNames.isEmpty())
     }
 
     @Test
@@ -471,7 +511,7 @@ class BabyNameProjectTest {
         project.scores[1] = 4f
         project.reactions[1] = Reaction.MAYBE
         val edited = project.cloneProject()
-        updateProjectCandidates(edited, listOf(2, 3), true, project.nexts, project.scores)
+        updateProjectCandidates(edited, listOf(1, 2, 3), true, project.nexts, project.scores)
         applyEditedProject(project, edited)
         assertEquals(4f, project.scores[1])
         assertTrue(project.reactions.isEmpty())

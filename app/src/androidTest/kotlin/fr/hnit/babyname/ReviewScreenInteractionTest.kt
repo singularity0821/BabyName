@@ -12,6 +12,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -44,7 +46,7 @@ class ReviewScreenInteractionTest {
                     total = 1,
                     sortRevision = 0,
                     items = listOf(7),
-                    itemForId = { ReviewListItem(it, "Alex", "", "", 0f, emptyList()) },
+                    itemForId = { ReviewListItem(it, "Alex", "", 0f, emptyList()) },
                     judgmentMode = ReviewJudgmentMode.STARS,
                     candidates = emptyList(),
                     scrollTarget = null,
@@ -63,7 +65,6 @@ class ReviewScreenInteractionTest {
                 )
             }
         }
-
         compose.onNodeWithText(context.getString(R.string.review_view_list)).assertIsDisplayed()
         compose.onNodeWithText(context.getString(R.string.review_view_flip)).performClick()
         compose.runOnIdle {
@@ -73,7 +74,51 @@ class ReviewScreenInteractionTest {
     }
 
     @Test
-    fun scrollRatingDragDoesNotDismissAndMeaningPrecedesOrigins() {
+    fun filterAndSortUseSeparateControls() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val filters = mutableStateOf(ReviewFilters())
+        compose.setContent {
+            MaterialTheme {
+                ListReviewScreen(
+                    title = "Review",
+                    filters = filters.value,
+                    origins = emptyList(),
+                    matchCount = 1,
+                    total = 1,
+                    sortRevision = 0,
+                    items = listOf(1),
+                    itemForId = { ReviewListItem(it, "Alex", "", 0f, emptyList()) },
+                    judgmentMode = ReviewJudgmentMode.STARS,
+                    candidates = emptyList(),
+                    scrollTarget = null,
+                    onSelectCandidate = {},
+                    onAddCandidate = { false },
+                    onBack = {},
+                    onFiltersChange = { filters.value = it },
+                    onRatingChange = { _, _ -> },
+                    onReactionChange = { _, _ -> },
+                    onSpeak = {},
+                    onRemove = { null },
+                    onMenuAction = {}
+                )
+            }
+        }
+
+        compose.onNodeWithText(context.getString(R.string.review_filters)).performClick()
+        compose.onNodeWithText(context.getString(R.string.ok)).performClick()
+        compose.onNodeWithText(context.getString(
+                R.string.review_sort_button,
+                context.getString(R.string.review_sort_relevance)
+        )).performClick()
+        compose.onNodeWithText(context.getString(R.string.review_sort_name_ascending)).performClick()
+        compose.onNodeWithText(context.getString(
+                R.string.review_sort_button,
+                context.getString(R.string.review_sort_name_ascending)
+        )).assertIsDisplayed()
+    }
+
+    @Test
+    fun listRowsKeepMeaningAndGenderIconButHideOriginDetails() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val saved = mutableListOf<Float>()
         var removed = false
@@ -90,10 +135,11 @@ class ReviewScreenInteractionTest {
                         items = listOf(1),
                         itemForId = {
                             ReviewListItem(
-                                id = it, name = "Alex", origins = "Origin",
-                                details = "Country: Male (1:100)", score = 0f,
+                                id = it, name = "Alex",
+                                details = "Country: Male (1:100)", score = 3.5f,
                                 matchRanges = emptyList(),
-                                meaning = NameMeaningMatch("Alex", "Defender", NameMeaningMatchType.DIRECT)
+                                meaning = NameMeaningMatch("Alex", "Defender", NameMeaningMatchType.DIRECT),
+                                genderIcon = ReviewGenderIcon.MALE
                             )
                         },
                         judgmentMode = ReviewJudgmentMode.STARS,
@@ -116,10 +162,22 @@ class ReviewScreenInteractionTest {
         val origin = compose.onNodeWithText("Origin")
         val details = compose.onNodeWithText("Country: Male (1:100)")
         meaning.assertIsDisplayed()
-        origin.assertIsDisplayed()
-        details.assertIsDisplayed()
-        assertTrue(meaning.getUnclippedBoundsInRoot().top < details.getUnclippedBoundsInRoot().top)
-        assertTrue(details.getUnclippedBoundsInRoot().top < origin.getUnclippedBoundsInRoot().top)
+        origin.assertDoesNotExist()
+        details.assertDoesNotExist()
+        compose.onNodeWithText(context.getString(R.string.review_rating_value, 3.5f))
+            .assertDoesNotExist()
+        val nameBounds = compose.onNodeWithText("Alex").getUnclippedBoundsInRoot()
+        val genderBounds = compose.onNodeWithContentDescription(
+            context.getString(R.string.gender_male)
+        ).getUnclippedBoundsInRoot()
+        assertTrue(genderBounds.left >= nameBounds.right)
+        assertTrue(
+            kotlin.math.abs(
+                (nameBounds.top + nameBounds.bottom).value / 2f -
+                    (genderBounds.top + genderBounds.bottom).value / 2f
+            ) <= 1f
+        )
+        compose.onNodeWithText(context.getString(R.string.review_percent_complete, 0)).assertIsDisplayed()
         compose.onNodeWithText(context.getString(R.string.review_visible_count, 1, 1)).assertIsDisplayed()
         compose.onNodeWithText(context.getString(R.string.review_title)).assertDoesNotExist()
         compose.onNodeWithContentDescription(context.getString(R.string.review_rating_accessibility, "Alex"))
@@ -135,33 +193,272 @@ class ReviewScreenInteractionTest {
     }
 
     @Test
-    fun flipShowsCountsAndDetailsBeforeOriginsWithoutReactionHeader() {
+    fun flipHidesShownCountAndCollapsesOriginDetails() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         compose.setContent {
             MaterialTheme {
                 FlipReviewScreen(
                     title = "A very long review title that should not overlap the action icons",
                     name = "Alex",
-                    origins = "Origin",
                     details = "Country: Male (1:100)",
                     meaning = NameMeaningMatch("Alex", "Defender", NameMeaningMatchType.DIRECT),
-                    position = 1, total = 4, revision = 0, rating = 0f,
+                    position = 1, total = 4, ratedCount = 2, revision = 0, rating = 0f,
                     judgmentMode = ReviewJudgmentMode.REACTIONS, reaction = null,
                     canGoPrevious = false, canGoNext = true,
                     candidates = emptyList(), onSelectCandidate = {}, onAddCandidate = { false },
                     onBack = {}, onPrevious = {}, onNext = {}, onRemove = { {} },
                     onSpeak = {}, onSearchWiktionary = {}, onRatingChange = {},
+                    onReactionChange = {}, onMenuAction = {},
+                    genderIcon = ReviewGenderIcon.UNISEX
+                )
+            }
+        }
+        compose.onNodeWithText(
+            context.resources.getQuantityString(R.plurals.review_total_count, 4, 4)
+        ).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.review_percent_complete, 50)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.review_visible_count, 1, 4)).assertDoesNotExist()
+        compose.onNodeWithText(context.getString(R.string.settings_reactions)).assertDoesNotExist()
+        val details = compose.onNodeWithText("Country: Male (1:100)")
+        val origins = compose.onNodeWithText("Origin")
+        details.assertDoesNotExist()
+        origins.assertDoesNotExist()
+        val nameBounds = compose.onNodeWithText("Alex").getUnclippedBoundsInRoot()
+        val genderBounds = compose.onNodeWithContentDescription(
+            context.getString(R.string.gender_unisex)
+        ).getUnclippedBoundsInRoot()
+        val speakerBounds = compose.onNodeWithTag("flipSpeakButton").getUnclippedBoundsInRoot()
+        assertTrue(genderBounds.top >= nameBounds.bottom)
+        assertTrue(speakerBounds.top >= nameBounds.bottom)
+        val actionsBounds = compose.onNodeWithTag("flipHeaderActions").getUnclippedBoundsInRoot()
+        val actionCenter = (actionsBounds.left.value + actionsBounds.right.value) / 2f
+        val cardCenter = (nameBounds.left.value + nameBounds.right.value) / 2f
+        assertTrue(kotlin.math.abs(actionCenter - cardCenter) <= 1f)
+        val genderCenterY = (genderBounds.top.value + genderBounds.bottom.value) / 2f
+        val speakerCenterY = (speakerBounds.top.value + speakerBounds.bottom.value) / 2f
+        assertTrue(kotlin.math.abs(genderCenterY - speakerCenterY) <= 1f)
+        val navigationBounds = compose.onNodeWithTag("flipNavigationArea").getUnclippedBoundsInRoot()
+        val showToggleBounds = compose.onNodeWithTag("flipOriginDetailsToggle").getUnclippedBoundsInRoot()
+        assertTrue(
+            kotlin.math.abs((navigationBounds.bottom - showToggleBounds.bottom).value - 8f) <= 1f
+        )
+        compose.onNodeWithText(context.getString(R.string.review_details_show)).performClick()
+        details.assertIsDisplayed()
+        val expandedNavigationBounds = compose.onNodeWithTag("flipNavigationArea").getUnclippedBoundsInRoot()
+        val hideToggleBounds = compose.onNodeWithTag("flipOriginDetailsToggle").getUnclippedBoundsInRoot()
+        assertTrue(
+            kotlin.math.abs((expandedNavigationBounds.bottom - hideToggleBounds.bottom).value - 8f) <= 1f
+        )
+        origins.assertDoesNotExist()
+        compose.onNodeWithContentDescription(context.getString(R.string.review_search_action)).performClick()
+        compose.onNodeWithText(context.getString(R.string.review_search_title)).assertIsDisplayed()
+    }
+
+    @Test
+    fun cardKeepsLongNameMeaningAndHeaderWhileSideNavigationFillsExpandedArea() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val name = "Alexandria-Marguerite-Beatrice-Catherine-Dominique"
+        compose.setContent {
+            MaterialTheme {
+                FlipReviewScreen(
+                    title = "Review",
+                    name = name,
+                    details = "Origin: Greek",
+                    meaning = NameMeaningMatch(
+                        name,
+                        "A very long meaning that continues across many lines to remain readable " +
+                            "without taking space away from the name or navigation controls. ".repeat(5),
+                        NameMeaningMatchType.DIRECT
+                    ),
+                    position = 1,
+                    total = 1,
+                    revision = 0,
+                    rating = 0f,
+                    judgmentMode = ReviewJudgmentMode.STARS,
+                    reaction = null,
+                    canGoPrevious = false,
+                    canGoNext = true,
+                    candidates = emptyList(),
+                    onSelectCandidate = {},
+                    onAddCandidate = { false },
+                    onBack = {},
+                    onPrevious = {},
+                    onNext = {},
+                    onRemove = { {} },
+                    onSpeak = {},
+                    onSearchWiktionary = {},
+                    onRatingChange = {},
+                    onReactionChange = {},
+                    onMenuAction = {},
+                    genderIcon = ReviewGenderIcon.MALE
+                )
+            }
+        }
+
+        compose.onNodeWithText(name).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.review_rating_label)).assertDoesNotExist()
+        compose.onNodeWithText(context.getString(R.string.review_rating_draft, 0f)).assertDoesNotExist()
+        val cardBounds = compose.onNodeWithTag("flipNavigationCard").getUnclippedBoundsInRoot()
+        val nameBounds = compose.onNodeWithTag("flipCardName").getUnclippedBoundsInRoot()
+        assertTrue(
+            nameBounds.right - nameBounds.left >
+                (cardBounds.right - cardBounds.left) * 0.8f
+        )
+        assertTrue(nameBounds.bottom - nameBounds.top > 48.dp)
+        compose.onNodeWithTag("flipMeaningScroll").assert(hasScrollAction())
+        val genderBounds = compose.onNodeWithContentDescription(
+            context.getString(R.string.gender_male)
+        ).getUnclippedBoundsInRoot()
+        val headerActionsBounds = compose.onNodeWithTag("flipHeaderActions").getUnclippedBoundsInRoot()
+        assertTrue(genderBounds.top >= nameBounds.bottom)
+        val headerBounds = compose.onNodeWithTag("flipCardHeader").getUnclippedBoundsInRoot()
+        val speakerBounds = compose.onNodeWithTag("flipSpeakButton").getUnclippedBoundsInRoot()
+        assertTrue(speakerBounds.top >= nameBounds.bottom)
+        assertTrue(genderBounds.left < speakerBounds.left)
+        val genderCenterY = (genderBounds.top.value + genderBounds.bottom.value) / 2f
+        val speakerCenterY = (speakerBounds.top.value + speakerBounds.bottom.value) / 2f
+        assertTrue(kotlin.math.abs(genderCenterY - speakerCenterY) <= 1.5f)
+        val actionCenter = (headerActionsBounds.left.value + headerActionsBounds.right.value) / 2f
+        val headerCenter = (headerBounds.left.value + headerBounds.right.value) / 2f
+        assertTrue(kotlin.math.abs(actionCenter - headerCenter) <= 1f)
+        assertTrue(headerBounds.left >= cardBounds.left)
+        assertTrue(headerBounds.right <= cardBounds.right)
+
+        compose.onNodeWithText(context.getString(R.string.review_details_show)).performClick()
+        compose.onNodeWithText("Origin: Greek").assertIsDisplayed()
+        val expandedCardBounds = compose.onNodeWithTag("flipNavigationCard").getUnclippedBoundsInRoot()
+        val navigationBounds = compose.onNodeWithTag("flipNavigationArea").getUnclippedBoundsInRoot()
+        val previousBounds = compose.onNodeWithTag("flipPreviousSideButton").getUnclippedBoundsInRoot()
+        val nextBounds = compose.onNodeWithTag("flipNextSideButton").getUnclippedBoundsInRoot()
+        val previousIconBounds = compose.onNodeWithTag("flipPreviousSideButtonIcon").getUnclippedBoundsInRoot()
+        val nextIconBounds = compose.onNodeWithTag("flipNextSideButtonIcon").getUnclippedBoundsInRoot()
+        val meaningBounds = compose.onNodeWithTag("flipMeaningScroll").getUnclippedBoundsInRoot()
+        val toggleBounds = compose.onNodeWithTag("flipOriginDetailsToggle").getUnclippedBoundsInRoot()
+        val detailsBounds = compose.onNodeWithTag("flipOriginDetails").getUnclippedBoundsInRoot()
+        val detailsTextBounds = compose.onNodeWithTag("flipOriginDetailsText").getUnclippedBoundsInRoot()
+        assertTrue(kotlin.math.abs((previousBounds.top - navigationBounds.top).value) <= 1f)
+        assertTrue(kotlin.math.abs((previousBounds.bottom - navigationBounds.bottom).value) <= 1f)
+        assertTrue(kotlin.math.abs((nextBounds.top - navigationBounds.top).value) <= 1f)
+        assertTrue(kotlin.math.abs((nextBounds.bottom - navigationBounds.bottom).value) <= 1f)
+        val navigationCenterY = (navigationBounds.top.value + navigationBounds.bottom.value) / 2f
+        val cardCenterY = (expandedCardBounds.top.value + expandedCardBounds.bottom.value) / 2f
+        assertTrue(kotlin.math.abs(navigationCenterY - cardCenterY) <= 1f)
+        assertTrue(
+            kotlin.math.abs(
+                (previousIconBounds.top.value + previousIconBounds.bottom.value) / 2f -
+                    navigationCenterY
+            ) <= 1f
+        )
+        assertTrue(
+            kotlin.math.abs(
+                (nextIconBounds.top.value + nextIconBounds.bottom.value) / 2f -
+                    navigationCenterY
+            ) <= 1f
+        )
+        assertTrue(toggleBounds.left >= previousBounds.right)
+        assertTrue(toggleBounds.right <= nextBounds.left)
+        assertTrue(detailsBounds.left >= previousBounds.right)
+        assertTrue(detailsBounds.right <= nextBounds.left)
+        assertTrue(meaningBounds.top > navigationBounds.top)
+        assertTrue(meaningBounds.bottom <= detailsBounds.top)
+        assertTrue(detailsBounds.bottom <= toggleBounds.top)
+        assertTrue(detailsTextBounds.top >= detailsBounds.top)
+        assertTrue((detailsTextBounds.top - detailsBounds.top).value <= 20f)
+        assertTrue(detailsTextBounds.top < (detailsBounds.top + detailsBounds.bottom) / 2f)
+        assertTrue(
+            kotlin.math.abs((navigationBounds.bottom - toggleBounds.bottom).value - 8f) <= 1f
+        )
+    }
+
+    @Test
+    fun flipUndoSnackbarIsBriefAndDoesNotOverlapTheRatingControl() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        var undoCount = 0
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            MaterialTheme {
+                FlipReviewScreen(
+                    title = "Review",
+                    name = "Alex",
+                    details = "",
+                    meaning = null,
+                    position = 1, total = 1, revision = 0, rating = 0f,
+                    judgmentMode = ReviewJudgmentMode.STARS, reaction = null,
+                    canGoPrevious = false, canGoNext = true,
+                    candidates = emptyList(), onSelectCandidate = {}, onAddCandidate = { false },
+                    onBack = {}, onPrevious = {}, onNext = {},
+                    onRemove = { { undoCount++ } },
+                    onSpeak = {}, onSearchWiktionary = {}, onRatingChange = {},
                     onReactionChange = {}, onMenuAction = {}
                 )
             }
         }
-        compose.onNodeWithText(context.getString(R.string.review_visible_count, 1, 4)).assertIsDisplayed()
-        compose.onNodeWithText(context.getString(R.string.settings_reactions)).assertDoesNotExist()
-        val details = compose.onNodeWithText("Country: Male (1:100)")
-        val origins = compose.onNodeWithText("Origin")
-        assertTrue(details.getUnclippedBoundsInRoot().top < origins.getUnclippedBoundsInRoot().top)
-        compose.onNodeWithContentDescription(context.getString(R.string.review_search_action)).performClick()
-        compose.onNodeWithText(context.getString(R.string.review_search_title)).assertIsDisplayed()
+
+        compose.onNodeWithText(context.getString(R.string.remove)).performClick()
+        compose.mainClock.advanceTimeBy(500)
+        val snackbar = compose.onNodeWithText(context.getString(R.string.name_was_removed))
+        snackbar.assertIsDisplayed()
+        val snackbarBounds = snackbar.getUnclippedBoundsInRoot()
+        val ratingBounds = compose.onNodeWithContentDescription(
+            context.getString(R.string.review_rating_accessibility, "Alex")
+        ).getUnclippedBoundsInRoot()
+        assertTrue(snackbarBounds.top >= ratingBounds.bottom)
+        compose.onNodeWithText(context.getString(R.string.undo)).performClick()
+        compose.runOnIdle { assertEquals(1, undoCount) }
+        compose.onNodeWithText(context.getString(R.string.remove)).performClick()
+        compose.mainClock.advanceTimeBy(500)
+        compose.mainClock.advanceTimeBy(5000)
+        snackbar.assertDoesNotExist()
+    }
+
+    @Test
+    fun cardUsesChevronButtonsAndSwipeToNavigate() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val name = mutableStateOf("Alex")
+        val direction = mutableStateOf(1)
+        compose.setContent {
+            MaterialTheme {
+                FlipReviewScreen(
+                    title = "Review",
+                    name = name.value,
+                    details = "Country: Male (1:100)",
+                    meaning = null,
+                    position = if (name.value == "Alex") 1 else 2,
+                    total = 2,
+                    revision = if (name.value == "Alex") 1 else 2,
+                    rating = 0f,
+                    judgmentMode = ReviewJudgmentMode.STARS,
+                    reaction = null,
+                    canGoPrevious = name.value == "Bea",
+                    canGoNext = name.value == "Alex",
+                    candidates = emptyList(),
+                    onSelectCandidate = {},
+                    onAddCandidate = { false },
+                    onBack = {},
+                    onPrevious = { direction.value = -1; name.value = "Alex" },
+                    onNext = { direction.value = 1; name.value = "Bea" },
+                    onRemove = { {} },
+                    onSpeak = {},
+                    onSearchWiktionary = {},
+                    onRatingChange = {},
+                    onReactionChange = {},
+                    onMenuAction = {},
+                    navigationDirection = direction.value
+                )
+            }
+        }
+
+        compose.onNodeWithText(context.getString(R.string.review_details_show)).performClick()
+        compose.onNodeWithText("Country: Male (1:100)").assertIsDisplayed()
+        compose.onNodeWithContentDescription(context.getString(R.string.review_next_name)).performClick()
+        compose.onNodeWithText("Bea").assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.review_details_hide)).assertIsDisplayed()
+        compose.onNodeWithTag("flipNavigationCard").performTouchInput {
+            down(Offset(width * 0.2f, height / 2f))
+            moveTo(Offset(width * 0.8f, height / 2f))
+            up()
+        }
+        compose.onNodeWithText("Alex").assertIsDisplayed()
     }
 
     @Test
@@ -175,7 +472,7 @@ class ReviewScreenInteractionTest {
                     title = "Review", filters = ReviewFilters(), origins = emptyList(),
                     matchCount = 1, total = 1, sortRevision = 0,
                     items = listOf(1),
-                    itemForId = { ReviewListItem(it, "Alex", "", "", 0f, emptyList()) },
+                    itemForId = { ReviewListItem(it, "Alex", "", 0f, emptyList()) },
                     judgmentMode = ReviewJudgmentMode.REACTIONS,
                     candidates = emptyList(), scrollTarget = null,
                     onSelectCandidate = {}, onAddCandidate = { false }, onBack = {},
@@ -219,9 +516,10 @@ class ReviewScreenInteractionTest {
 
     @Test
     fun scrollTargetUsesCurrentSortedItems() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
         val items = mutableStateOf((1..12).toList())
         val itemForId = { id: Int ->
-            ReviewListItem(id, "Name $id", "", "", 0f, emptyList())
+            ReviewListItem(id, "Name $id", "", 0f, emptyList())
         }
         val target = mutableStateOf<Pair<Int, Int>?>(null)
         compose.setContent {
@@ -244,6 +542,8 @@ class ReviewScreenInteractionTest {
             target.value = 6 to 1
         }
         compose.onNodeWithText("Name 6").assertIsDisplayed()
+        compose.onNodeWithContentDescription(context.getString(R.string.review_go_to_top)).performClick()
+        compose.onNodeWithText("Name 1").assertIsDisplayed()
     }
 
     @Test
@@ -262,7 +562,7 @@ class ReviewScreenInteractionTest {
                     items = ids,
                     itemForId = { id ->
                         createdIds.add(id)
-                        ReviewListItem(id, "Name $id", "", "", 0f, emptyList())
+                        ReviewListItem(id, "Name $id", "", 0f, emptyList())
                     },
                     judgmentMode = ReviewJudgmentMode.STARS,
                     candidates = emptyList(),

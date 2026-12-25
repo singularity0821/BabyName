@@ -64,4 +64,9 @@ internal class ReviewRemovalState(
         return true
     }
 
+    fun restoreAll(ids: Collection<Int>): Int {
+        return ids.distinct()
+            .sortedBy { removed[it]?.position ?: Int.MAX_VALUE }
+            .count(::restore)
+    }
 }

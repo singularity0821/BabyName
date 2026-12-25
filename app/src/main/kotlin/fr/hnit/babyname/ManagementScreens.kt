@@ -341,10 +341,11 @@ private fun DatabaseAction(
 }
 
 @Composable
-private fun BackButton(onClick: () -> Unit) {
+internal fun BackButton(onClick: () -> Unit, enabled: Boolean = true) {
     val backDescription = stringResource(R.string.navigate_back)
     androidx.compose.material3.IconButton(
         onClick = onClick,
+        enabled = enabled,
         modifier = Modifier.semantics {
             contentDescription = backDescription
         }
