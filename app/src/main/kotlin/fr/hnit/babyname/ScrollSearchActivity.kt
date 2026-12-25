@@ -5,6 +5,7 @@
 
 package fr.hnit.babyname
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -44,12 +45,14 @@ class ScrollSearchActivity : AppCompatActivity() {
     private var needSaving = false
     private var handoff = ReviewEditHandoff()
     private var filters by mutableStateOf(ReviewFilters())
+    private var activeReviewNameId: Int? = null
     private val sortPattern: List<String>
         get() = if (filters.pattern.isEmpty()) emptyList() else filters.pattern.split("\\s".toRegex())
     private var sortGeneration = 0
     private val screenRevision = mutableIntStateOf(0)
     private val sortRevision = mutableIntStateOf(0)
     private var scrollTarget by mutableStateOf<Pair<Int, Int>?>(null)
+    private var pendingHandoffNameId: Int? = null
     private var scrollRequest = 0
     private lateinit var builder: AlertDialog.Builder
     private var speechPreview: NameSpeechPreview? = null
@@ -88,20 +91,16 @@ class ScrollSearchActivity : AppCompatActivity() {
         removedNames = HashMap(project.removedNames)
         needSaving = project.needSaving
         nameMeaningDatabase = NameMeaningDatabase.load(this)
-        if (savedInstanceState != null) {
-            filters = ReviewFilters(
-                pattern = savedInstanceState.getString("reviewPattern", ""),
-                gender = BabyNameProject.GenderSelection.valueOf(
-                    savedInstanceState.getString("reviewGender", BabyNameProject.GenderSelection.ALL.name)
-                ),
-                includeNeutral = savedInstanceState.getBoolean("reviewIncludeNeutral"),
-                origins = savedInstanceState.getStringArrayList("reviewOrigins")?.toSet() ?: emptySet(),
-                originsLogic = BabyNameProject.OriginsLogic.valueOf(
-                    savedInstanceState.getString("reviewOriginsLogic", BabyNameProject.OriginsLogic.OR.name)
-                ),
-                sort = ReviewSort.valueOf(savedInstanceState.getString("reviewSort", ReviewSort.RELEVANCE.name))
-            )
+        val filterState = if (savedInstanceState?.containsKey("reviewPattern") == true) {
+            savedInstanceState
+        } else {
+            intent.extras
         }
+        filters = reviewFiltersFrom(filterState)
+        activeReviewNameId = savedInstanceState?.getInt(REVIEW_ACTIVE_NAME_ID_EXTRA, -1)
+            ?.takeIf { it in nexts }
+            ?: intent.getIntExtra(REVIEW_ACTIVE_NAME_ID_EXTRA, -1).takeIf { it in nexts }
+        pendingHandoffNameId = activeReviewNameId
 
         setContent {
             BabyNameTheme {
@@ -158,7 +157,9 @@ class ScrollSearchActivity : AppCompatActivity() {
                         preview.preview(name)
                     },
                     onRemove = { nameId -> removeName(nameId) },
-                    onMenuAction = { action -> onReviewMenuAction(action) }
+                    onMenuAction = { action -> onReviewMenuAction(action) },
+                    onViewModeChange = { mode -> switchView(mode) },
+                    onActiveNameChange = { id -> activeReviewNameId = id }
                 )
             }
         }
@@ -168,6 +169,41 @@ class ScrollSearchActivity : AppCompatActivity() {
 
     private fun refreshScreen() {
         screenRevision.intValue += 1
+    }
+
+    private fun switchView(mode: NameReviewMode) {
+        if (mode != NameReviewMode.FLIP) return
+        val projectIndex = MainActivity.projects.indexOf(project)
+        if (projectIndex < 0) {
+            Toast.makeText(this, R.string.review_project_unavailable, Toast.LENGTH_LONG).show()
+            finish()
+            return
+        }
+
+        val currentId = activeReviewNameId
+        saveScrollReview(
+            project,
+            nexts,
+            scores,
+            removedNames,
+            reactions,
+            currentNameId = currentId
+        )
+        needSaving = true
+        if (!BabyNameProject.storeProject(project, this)) {
+            Toast.makeText(this, R.string.review_save_failed, Toast.LENGTH_LONG).show()
+            return
+        }
+
+        needSaving = false
+        MainActivity.instance?.updateView()
+        ReviewModePreference.set(this, mode)
+        val intent = Intent(this, FlipSearchActivity::class.java)
+            .putExtra(MainActivity.PROJECT_EXTRA, projectIndex)
+        currentId?.let { intent.putExtra(REVIEW_ACTIVE_NAME_ID_EXTRA, it) }
+        filters.putInto(intent)
+        startActivity(intent)
+        finish()
     }
 
     private fun addCandidate(name: String): Boolean {
@@ -369,6 +405,10 @@ class ScrollSearchActivity : AppCompatActivity() {
                 nexts = ArrayList(sortedNexts)
                 if (resetPosition) sortRevision.intValue += 1
                 refreshScreen()
+                pendingHandoffNameId?.let { nameId ->
+                    pendingHandoffNameId = null
+                    if (nameId in nexts) scrollTarget = nameId to ++scrollRequest
+                }
                 if (advanceTo != null && advanceRequest != null && advanceRequest == scrollRequest) {
                     scrollTarget = advanceTo to advanceRequest
                 }
@@ -384,6 +424,7 @@ class ScrollSearchActivity : AppCompatActivity() {
         outState.putStringArrayList("reviewOrigins", ArrayList(filters.origins))
         outState.putString("reviewOriginsLogic", filters.originsLogic.name)
         outState.putString("reviewSort", filters.sort.name)
+        activeReviewNameId?.let { outState.putInt(REVIEW_ACTIVE_NAME_ID_EXTRA, it) }
         super.onSaveInstanceState(outState)
     }
 
