@@ -286,11 +286,14 @@ class BabyNameProjectTest {
         assertEquals(project.originsSelectionLogic, restored.originsSelectionLogic)
         assertEquals(project.pattern.toString(), restored.pattern.toString())
         assertEquals(project.scores, restored.scores)
-        assertEquals(project.reactions, restored.reactions)
+        assertTrue(restored.reactions.isEmpty())
         assertEquals(project.nexts, restored.nexts)
         assertEquals(project.nextsIndex, restored.nextsIndex)
         assertEquals(BabyNameProject.CURRENT_NAME_ID_LAYOUT_VERSION, restored.nameIdLayoutVersion)
-        assertEquals(project.removedNames, restored.removedNames)
+        assertEquals(mapOf(
+            8 to RemovedName(3.5f, 2),
+            9 to RemovedName(1f, 0)
+        ), restored.removedNames)
     }
 
     @Test
@@ -406,17 +409,18 @@ class BabyNameProjectTest {
     }
 
     @Test
-    fun reactionRankingAndResetDoNotAlterStars() {
+    fun reactionRankingUsesUnifiedRatingsAndResetClearsThem() {
         val project = BabyNameProject()
         project.scores.putAll(mapOf(1 to 5f, 2 to 3f))
         project.reactions.putAll(mapOf(1 to Reaction.PASS, 2 to Reaction.MAYBE, 3 to Reaction.LOVE))
         project.removedNames[4] = RemovedName(4f, 0, Reaction.LOVE)
 
-        assertEquals(listOf(3, 2), project.getTop10(ReviewJudgmentMode.REACTIONS))
-        assertEquals(listOf(1, 2), project.getTop10(ReviewJudgmentMode.STARS))
+        project.migrateLegacyRatings()
+        assertEquals(listOf(3), project.getTop10(ReviewJudgmentMode.REACTIONS))
+        assertEquals(listOf(3, 1, 2), project.getTop10(ReviewJudgmentMode.STARS))
         project.resetReactions()
-        assertEquals(mapOf(1 to 5f, 2 to 3f), project.scores)
-        assertEquals(RemovedName(4f, 0), project.removedNames[4])
+        assertTrue(project.scores.isEmpty())
+        assertEquals(RemovedName(null, 0), project.removedNames[4])
     }
 
     @Test
@@ -431,20 +435,20 @@ class BabyNameProjectTest {
         assertTrue(reactions.isEmpty())
         assertTrue(state.restore(1))
         assertEquals(4f, scores[1])
-        assertEquals(Reaction.PASS, reactions[1])
+        assertTrue(reactions.isEmpty())
     }
 
     @Test
-    fun clonedAndRemappedReactionsRemainIndependent() {
+    fun clonedAndRemappedLegacyReactionsBecomeRatings() {
         val project = BabyNameProject()
         project.nexts = listOf(1, 2)
         project.scores.putAll(mapOf(1 to 2f, 2 to 4f))
         project.reactions.putAll(mapOf(1 to Reaction.LOVE, 2 to Reaction.MAYBE))
         val clone = project.cloneProject()
-        clone.reactions.remove(1)
-        assertEquals(Reaction.LOVE, project.reactions[1])
+        assertTrue(clone.reactions.isEmpty())
+        assertTrue(project.reactions.isEmpty())
         project.updateIDs(hashMapOf(1 to 7))
-        assertEquals(mapOf(7 to Reaction.LOVE, 2 to Reaction.MAYBE), project.reactions)
+        assertTrue(project.reactions.isEmpty())
         assertEquals(mapOf(7 to 2f, 2 to 4f), project.scores)
     }
 
@@ -461,7 +465,7 @@ class BabyNameProjectTest {
     }
 
     @Test
-    fun editingAndSavingAReviewPreservesBothModes() {
+    fun editingAndSavingAReviewKeepsOneUnifiedRating() {
         val project = BabyNameProject()
         project.nexts = listOf(1, 2)
         project.scores[1] = 4f
@@ -470,12 +474,12 @@ class BabyNameProjectTest {
         updateProjectCandidates(edited, listOf(2, 3), true, project.nexts, project.scores)
         applyEditedProject(project, edited)
         assertEquals(4f, project.scores[1])
-        assertEquals(Reaction.MAYBE, project.reactions[1])
+        assertTrue(project.reactions.isEmpty())
 
         saveFlipReview(project, listOf(1, 2), project.scores, 0, project.removedNames, project.reactions)
         saveScrollReview(project, listOf(1, 2), project.scores, project.removedNames, project.reactions)
         assertEquals(4f, project.scores[1])
-        assertEquals(Reaction.MAYBE, project.reactions[1])
+        assertTrue(project.reactions.isEmpty())
     }
 
     @Test
