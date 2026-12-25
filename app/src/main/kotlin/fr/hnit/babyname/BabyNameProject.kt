@@ -37,7 +37,13 @@ class BabyNameProject() : Serializable {
     internal var nameIdLayoutVersion = CURRENT_NAME_ID_LAYOUT_VERSION
     // Missing reference fields deserialize as null in projects saved before this field existed.
     private var removedNamesData: HashMap<Int, RemovedName>? = HashMap()
+    // Kept for Java serialization compatibility; legacy values are migrated on read.
     private var reactionsData: HashMap<Int, Reaction>? = HashMap()
+
+    private fun readObject(input: ObjectInputStream) {
+        input.defaultReadObject()
+        migrateLegacyRatings()
+    }
 
     internal var removedNames: HashMap<Int, RemovedName>
         get() = removedNamesData ?: HashMap<Int, RemovedName>().also { removedNamesData = it }
@@ -46,6 +52,22 @@ class BabyNameProject() : Serializable {
     internal var reactions: HashMap<Int, Reaction>
         get() = reactionsData ?: HashMap<Int, Reaction>().also { reactionsData = it }
         set(value) { reactionsData = value }
+
+    internal fun migrateLegacyRatings(): Boolean {
+        var changed = false
+        reactions.toMap().forEach { (id, reaction) ->
+            if (id !in scores) scores[id] = reaction.toRating()
+            changed = true
+        }
+        reactions.clear()
+        for ((id, removed) in removedNames.toMap()) {
+            val reaction = removed.reaction ?: continue
+            removedNames[id] = removed.copy(score = removed.score ?: reaction.toRating(), reaction = null)
+            changed = true
+        }
+        if (changed) needSaving = true
+        return changed
+    }
 
     fun getDisplayTitle(context: Context): String {
         return resolveRunTitle(title) {
@@ -74,6 +96,7 @@ class BabyNameProject() : Serializable {
     }
 
     fun cloneProject(): BabyNameProject {
+        migrateLegacyRatings()
         val project = BabyNameProject()
         project.genderSelection = genderSelection
         project.includeNeutralNames = includeNeutralNames
@@ -92,19 +115,18 @@ class BabyNameProject() : Serializable {
 
     fun resetScores() {
         scores.clear()
+        reactions.clear()
         for ((id, entry) in removedNames.toMap()) {
-            removedNames[id] = entry.copy(score = null)
+            removedNames[id] = entry.copy(score = null, reaction = null)
         }
     }
 
     internal fun resetReactions() {
-        reactions.clear()
-        for ((id, entry) in removedNames.toMap()) {
-            removedNames[id] = entry.copy(reaction = null)
-        }
+        resetScores()
     }
 
     internal fun getBest(mode: ReviewJudgmentMode = ReviewJudgmentMode.STARS): BabyName? {
+        migrateLegacyRatings()
         if (mode == ReviewJudgmentMode.REACTIONS) {
             return getTop10(mode).firstOrNull()?.let { MainActivity.database.getName(it) }
         }
@@ -127,6 +149,7 @@ class BabyNameProject() : Serializable {
 
     // fix name ids when the database changes
     fun updateIDs(changeMap: HashMap<Int, Int>) {
+        migrateLegacyRatings()
         val newNexts = ArrayList<Int>()
         for (next in nexts) {
             val newIndex = changeMap.get(next)
@@ -304,9 +327,11 @@ class BabyNameProject() : Serializable {
     }
 
     internal fun getTop10(mode: ReviewJudgmentMode = ReviewJudgmentMode.STARS): List<Int> {
-        val activeScores = activeJudgmentScores(mode, scores, reactions)
+        migrateLegacyRatings()
+        val activeScores = scores
         val names = activeScores.keys.filter {
-            mode != ReviewJudgmentMode.REACTIONS || reactions[it] != Reaction.PASS
+            mode != ReviewJudgmentMode.REACTIONS ||
+                ratingReaction(activeScores[it] ?: 0f) in setOf(Reaction.MAYBE, Reaction.LOVE)
         }.toMutableList()
 
         //Log.d("names before sort: "+names+" scores: "+scores);

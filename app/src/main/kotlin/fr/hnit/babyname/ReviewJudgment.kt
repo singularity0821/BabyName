@@ -16,6 +16,19 @@ internal enum class Reaction {
     LOVE
 }
 
+internal fun Reaction.toRating(): Float = when (this) {
+    Reaction.PASS -> 1f
+    Reaction.MAYBE -> 4f
+    Reaction.LOVE -> 7f
+}
+
+internal fun ratingReaction(rating: Float): Reaction? = when (rating) {
+    1f -> Reaction.PASS
+    4f -> Reaction.MAYBE
+    7f -> Reaction.LOVE
+    else -> null
+}
+
 internal fun initialJudgmentMode(hasExistingData: Boolean): ReviewJudgmentMode =
     if (hasExistingData) ReviewJudgmentMode.STARS else ReviewJudgmentMode.REACTIONS
 
@@ -28,17 +41,4 @@ internal fun projectFileName(name: String): String? = when {
     else -> null
 }
 
-internal fun activeJudgmentScores(
-    mode: ReviewJudgmentMode,
-    scores: Map<Int, Float>,
-    reactions: Map<Int, Reaction>
-): Map<Int, Float> = when (mode) {
-    ReviewJudgmentMode.STARS -> scores
-    ReviewJudgmentMode.REACTIONS -> reactions.mapValues { (_, reaction) ->
-        when (reaction) {
-            Reaction.PASS -> 1f
-            Reaction.MAYBE -> 2f
-            Reaction.LOVE -> 3f
-        }
-    }
-}
+internal fun activeJudgmentScores(scores: Map<Int, Float>): Map<Int, Float> = scores
