@@ -5,7 +5,6 @@
 
 package fr.hnit.babyname
 
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -34,26 +33,6 @@ class WindowInsetsLayoutTest {
             }
         )
 
-        val viewLayouts = listOf("activity_about.xml")
-        for (layout in viewLayouts) {
-            val root = parseXml(File(appDirectory, "src/main/res/layout/$layout")).documentElement
-            assertEquals(
-                "$layout root should fit system insets",
-                "true",
-                root.getAttributeNS(ANDROID_NAMESPACE, "fitsSystemWindows")
-            )
-            assertEquals(
-                "$layout root should fill the available width",
-                "match_parent",
-                root.getAttributeNS(ANDROID_NAMESPACE, "layout_width")
-            )
-            assertEquals(
-                "$layout root should fill the available height",
-                "match_parent",
-                root.getAttributeNS(ANDROID_NAMESPACE, "layout_height")
-            )
-        }
-
         val edgeToEdgeActivities = listOf(
             "AboutActivity.kt",
             "DatabaseActivity.kt",
@@ -73,6 +52,12 @@ class WindowInsetsLayoutTest {
                 source.contains("enableEdgeToEdge()")
             )
         }
+        val aboutScreen = File(
+            appDirectory,
+            "src/main/kotlin/fr/hnit/babyname/AboutActivity.kt"
+        ).readText()
+        assertTrue("AboutActivity should use Compose content", aboutScreen.contains("setContent {"))
+        assertFalse("AboutActivity should not host legacy Android views", aboutScreen.contains("AndroidView"))
     }
 
     private fun findAppDirectory(): File =
@@ -85,7 +70,4 @@ class WindowInsetsLayoutTest {
             isNamespaceAware = true
         }.newDocumentBuilder().parse(file)
 
-    private companion object {
-        const val ANDROID_NAMESPACE = "http://schemas.android.com/apk/res/android"
-    }
 }

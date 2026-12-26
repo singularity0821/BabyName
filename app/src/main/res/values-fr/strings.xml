@@ -110,6 +110,7 @@
     <string name="delete">Effacer</string>
     <string name="delete_question_content">Voulez vous vraiment vraimen vraiment supprimer cette recherche?</string>
     <string name="delete_question_title">Supprimer la recherche</string>
+    <string name="delete_question_confirm">Supprimer la recherche</string>
     <string name="description_best_match_is">Le meilleur prénom est \'%s\'.</string>
     <string name="description_matches_with">match avec \'%s\'.</string>
     <string name="description_origin_are">les origines sont %s</string>

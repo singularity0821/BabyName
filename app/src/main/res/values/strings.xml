@@ -109,6 +109,7 @@
     <string name="delete">Delete</string>
     <string name="delete_question_content">Do you really really really want to delete this search?</string>
     <string name="delete_question_title">Delete search</string>
+    <string name="delete_question_confirm">Delete search</string>
     <string name="description_best_match_is">Best match is \'%s\'.</string>
     <string name="description_matches_with">Matches with \'%s\'.</string>
     <string name="description_origin_are">origins are %s.</string>

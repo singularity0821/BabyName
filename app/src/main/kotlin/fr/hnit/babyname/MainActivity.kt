@@ -13,12 +13,13 @@ import android.util.AtomicFile
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.compose.setContent
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.window.DialogProperties
 import fr.hnit.babyname.ui.theme.BabyNameTheme
 import java.io.File
 import java.io.ByteArrayInputStream
@@ -30,9 +31,19 @@ interface UpdateViewListener {
     fun reloadProjects()
 }
 
+private data class PendingDestructiveConfirmation(
+    val titleResId: Int,
+    val messageResId: Int,
+    val confirmLabelResId: Int,
+    val onConfirm: () -> Unit
+)
+
 class MainActivity : UpdateViewListener, AppCompatActivity() {
     private val projectRevision = mutableIntStateOf(0)
-    private lateinit var builder: AlertDialog.Builder
+    private val destructiveConfirmation = mutableStateOf<PendingDestructiveConfirmation?>(null)
+    private val messageDialog = mutableStateOf<MessageDialogRequest?>(null)
+    private val recoveryLayoutChoice = mutableStateOf<NameIdRecoveryLayoutChoice?>(null)
+    private val recoveryConfirmation = mutableStateOf<NameIdRecoveryConfirmation?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -41,16 +52,30 @@ class MainActivity : UpdateViewListener, AppCompatActivity() {
                 BackupRestoreTransaction.recover(filesDir)
             } catch (e: Exception) {
                 restoreNeedsReload.value = true
-                AlertDialog.Builder(this).setTitle(R.string.backup_error_title)
-                    .setMessage(e.localizedMessage).setCancelable(false)
-                    .setPositiveButton(android.R.string.ok) { _, _ -> finish() }.show()
+                enableEdgeToEdge()
+                supportActionBar?.hide()
+                setContent {
+                    BabyNameTheme {
+                        MessageDialog(
+                            MessageDialogRequest(
+                                title = getString(R.string.backup_error_title),
+                                message = e.localizedMessage,
+                                confirmLabel = getString(android.R.string.ok),
+                                onConfirm = { finish() },
+                                onDismissRequest = { finish() },
+                                properties = DialogProperties(
+                                    dismissOnBackPress = false,
+                                    dismissOnClickOutside = false
+                                )
+                            )
+                        )
+                    }
+                }
                 return
             }
         }
         enableEdgeToEdge()
         supportActionBar?.hide()
-
-        builder = AlertDialog.Builder(this, R.style.AlertDialogTheme)
 
         setContent {
             BabyNameTheme {
@@ -88,6 +113,50 @@ class MainActivity : UpdateViewListener, AppCompatActivity() {
                         }
                     )
                 }
+                destructiveConfirmation.value?.let { request ->
+                    DestructiveConfirmationDialog(
+                        title = stringResource(request.titleResId),
+                        message = stringResource(request.messageResId),
+                        confirmLabel = stringResource(request.confirmLabelResId),
+                        cancelLabel = stringResource(R.string.cancel),
+                        onDismissRequest = { destructiveConfirmation.value = null },
+                        onConfirm = {
+                            destructiveConfirmation.value = null
+                            request.onConfirm()
+                        }
+                    )
+                }
+                recoveryConfirmation.value?.let { request ->
+                    NameIdRecoveryPreviewDialog(
+                        request = request,
+                        onChooseAgain = {
+                            recoveryConfirmation.value = null
+                            request.onChooseAgain()
+                        },
+                        onFinished = { recovered ->
+                            recoveryConfirmation.value = null
+                            request.onFinished(recovered)
+                        }
+                    )
+                }
+                recoveryLayoutChoice.value?.let { choice ->
+                    NameIdRecoveryLayoutDialog(
+                        choice = choice,
+                        onPreview = {
+                            recoveryLayoutChoice.value = null
+                            recoveryConfirmation.value = it
+                        },
+                        onChooseAgain = {
+                            recoveryConfirmation.value = null
+                            recoveryLayoutChoice.value = choice
+                        },
+                        onFinished = { recovered ->
+                            recoveryLayoutChoice.value = null
+                            choice.onFinished(recovered)
+                        }
+                    )
+                }
+                messageDialog.value?.let { MessageDialog(it) }
             }
         }
 
@@ -148,9 +217,17 @@ class MainActivity : UpdateViewListener, AppCompatActivity() {
             updateView()
             restoreNeedsReload.value = false
         } catch (e: Exception) {
-            AlertDialog.Builder(this).setTitle(R.string.backup_error_title)
-                .setMessage(e.localizedMessage).setCancelable(false)
-                .setPositiveButton(android.R.string.ok) { _, _ -> finish() }.show()
+            messageDialog.value = MessageDialogRequest(
+                title = getString(R.string.backup_error_title),
+                message = e.localizedMessage,
+                confirmLabel = getString(android.R.string.ok),
+                onConfirm = { finish() },
+                onDismissRequest = { finish() },
+                properties = DialogProperties(
+                    dismissOnBackPress = false,
+                    dismissOnClickOutside = false
+                )
+            )
         }
     }
 
@@ -208,9 +285,14 @@ class MainActivity : UpdateViewListener, AppCompatActivity() {
                     return
                 }
                 val (filename, project, snapshot) = pending[index]
-                showNameIdRecovery(
-                    this, filename, project, snapshot.beforeReload,
-                    snapshot.afterReload, database.namesInIdOrder(), snapshot.originalSha256
+                recoveryLayoutChoice.value = NameIdRecoveryLayoutChoice(
+                    activity = this,
+                    filename = filename,
+                    project = project,
+                    beforeReload = snapshot.beforeReload,
+                    afterReload = snapshot.afterReload,
+                    target = database.namesInIdOrder(),
+                    originalSha256 = snapshot.originalSha256
                 ) { recovered ->
                     if (recovered != null) {
                         try {
@@ -219,7 +301,7 @@ class MainActivity : UpdateViewListener, AppCompatActivity() {
                         } catch (e: Exception) {
                             Toast.makeText(this, getString(R.string.recovery_save_failed, e.localizedMessage), Toast.LENGTH_LONG).show()
                             finish()
-                            return@showNameIdRecovery
+                            return@NameIdRecoveryLayoutChoice
                         }
                     } else {
                         Toast.makeText(this, R.string.recovery_deferred, Toast.LENGTH_LONG).show()
@@ -232,10 +314,11 @@ class MainActivity : UpdateViewListener, AppCompatActivity() {
     }
 
     private fun doResetScores(project: BabyNameProject) {
-        builder.setTitle(R.string.reset_question_title)
-        builder.setMessage(R.string.reset_stars_message)
-
-        builder.setPositiveButton(R.string.yes) { dialog, _ ->
+        destructiveConfirmation.value = PendingDestructiveConfirmation(
+            titleResId = R.string.reset_question_title,
+            messageResId = R.string.reset_stars_message,
+            confirmLabelResId = R.string.reset_reactions_action
+        ) {
             project.resetScores()
             project.needSaving = true
             updateView()
@@ -246,15 +329,7 @@ class MainActivity : UpdateViewListener, AppCompatActivity() {
                     Toast.LENGTH_LONG
                 ).show()
             }
-            dialog.dismiss()
         }
-
-        builder.setNegativeButton(R.string.no) { dialog, _ ->
-            dialog.dismiss()
-        }
-
-        val alert = builder.create()
-        alert.show()
     }
 
     private fun doCloneProject(project: BabyNameProject) {
@@ -265,22 +340,15 @@ class MainActivity : UpdateViewListener, AppCompatActivity() {
     }
 
     fun doDeleteProject(project: BabyNameProject) {
-        builder.setTitle(R.string.delete_question_title)
-        builder.setMessage(R.string.delete_question_content)
-
-        builder.setPositiveButton(R.string.yes) { dialog, _ ->
+        destructiveConfirmation.value = PendingDestructiveConfirmation(
+            titleResId = R.string.delete_question_title,
+            messageResId = R.string.delete_question_content,
+            confirmLabelResId = R.string.delete_question_confirm
+        ) {
             projects.remove(project)
             AtomicFile(File(filesDir, project.iD + ".baby")).delete()
             updateView()
-            dialog.dismiss()
         }
-
-        builder.setNegativeButton(R.string.no) { dialog, _ ->
-            dialog.dismiss()
-        }
-
-        val alert = builder.create()
-        alert.show()
     }
 
     fun doShowTop10(project: BabyNameProject) {
