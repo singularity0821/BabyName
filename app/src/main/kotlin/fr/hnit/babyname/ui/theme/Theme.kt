@@ -1,12 +1,18 @@
 package fr.hnit.babyname.ui.theme
 
+import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 
 private val BabyNameLightColors = lightColorScheme(
     primary = Color(0xFF514B8A),
@@ -38,16 +44,66 @@ private val BabyNameDarkColors = darkColorScheme(
     onBackground = Color(0xFFE6E1E9)
 )
 
-internal fun babyNameColorScheme(darkTheme: Boolean): ColorScheme =
-    if (darkTheme) BabyNameDarkColors else BabyNameLightColors
+private fun ColorScheme.withBabyNameDarkNeutrals(): ColorScheme = copy(
+    background = BabyNameDarkColors.background,
+    onBackground = BabyNameDarkColors.onBackground,
+    surface = BabyNameDarkColors.surface,
+    onSurface = BabyNameDarkColors.onSurface,
+    surfaceVariant = BabyNameDarkColors.surfaceVariant,
+    onSurfaceVariant = BabyNameDarkColors.onSurfaceVariant,
+    inverseSurface = BabyNameDarkColors.inverseSurface,
+    inverseOnSurface = BabyNameDarkColors.inverseOnSurface,
+    outline = BabyNameDarkColors.outline,
+    outlineVariant = BabyNameDarkColors.outlineVariant,
+    scrim = BabyNameDarkColors.scrim,
+    surfaceBright = BabyNameDarkColors.surfaceBright,
+    surfaceDim = BabyNameDarkColors.surfaceDim,
+    surfaceContainer = BabyNameDarkColors.surfaceContainer,
+    surfaceContainerHigh = BabyNameDarkColors.surfaceContainerHigh,
+    surfaceContainerHighest = BabyNameDarkColors.surfaceContainerHighest,
+    surfaceContainerLow = BabyNameDarkColors.surfaceContainerLow,
+    surfaceContainerLowest = BabyNameDarkColors.surfaceContainerLowest
+)
+
+internal fun babyNameColorScheme(
+    darkTheme: Boolean,
+    dynamicColorSupported: Boolean = false,
+    dynamicLightColors: ColorScheme? = null,
+    dynamicDarkColors: ColorScheme? = null
+): ColorScheme = when {
+    dynamicColorSupported && darkTheme ->
+        dynamicDarkColors?.withBabyNameDarkNeutrals() ?: BabyNameDarkColors
+    dynamicColorSupported -> dynamicLightColors ?: BabyNameLightColors
+    darkTheme -> BabyNameDarkColors
+    else -> BabyNameLightColors
+}
 
 @Composable
 fun BabyNameTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit,
 ) {
+    val context = LocalContext.current
+    val configuration = LocalConfiguration.current
+    val dynamicColorSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+    val dynamicLightColors = if (dynamicColorSupported) {
+        remember(context, configuration) { dynamicLightColorScheme(context) }
+    } else {
+        null
+    }
+    val dynamicDarkColors = if (dynamicColorSupported) {
+        remember(context, configuration) { dynamicDarkColorScheme(context) }
+    } else {
+        null
+    }
+
     MaterialTheme(
-        colorScheme = babyNameColorScheme(darkTheme),
+        colorScheme = babyNameColorScheme(
+            darkTheme = darkTheme,
+            dynamicColorSupported = dynamicColorSupported,
+            dynamicLightColors = dynamicLightColors,
+            dynamicDarkColors = dynamicDarkColors
+        ),
         content = content,
     )
 }
