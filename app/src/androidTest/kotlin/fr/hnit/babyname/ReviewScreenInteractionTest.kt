@@ -268,7 +268,6 @@ class ReviewScreenInteractionTest {
                         onRatingChange = { _, _ -> },
                         onReactionChange = { _, _ -> },
                         onSpeak = {},
-                        onRemove = { null },
                         onMenuAction = {}
                     )
                 }

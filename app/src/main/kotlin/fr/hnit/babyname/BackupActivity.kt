@@ -245,18 +245,15 @@ class BackupActivity : AppCompatActivity() {
                     }
                 }
                 model.preview?.let { preview ->
-                    AlertDialog(
+                    DestructiveConfirmationDialog(
                         onDismissRequest = model::dismissPreview,
-                        title = { Text(stringResource(R.string.backup_confirm_title)) },
-                        text = { Text(pluralStringResource(
+                        title = stringResource(R.string.backup_confirm_title),
+                        message = pluralStringResource(
                             R.plurals.backup_confirm_message, preview.projects.size, preview.projects.size
-                        )) },
-                        confirmButton = {
-                            TextButton(onClick = model::restore) { Text(stringResource(R.string.backup_restore)) }
-                        },
-                        dismissButton = {
-                            TextButton(onClick = model::dismissPreview) { Text(stringResource(android.R.string.cancel)) }
-                        }
+                        ),
+                        confirmLabel = stringResource(R.string.backup_restore),
+                        cancelLabel = stringResource(android.R.string.cancel),
+                        onConfirm = model::restore
                     )
                 }
                 model.error?.let { error ->
