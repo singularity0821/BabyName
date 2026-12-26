@@ -6,9 +6,11 @@
 package fr.hnit.babyname
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.platform.app.InstrumentationRegistry
@@ -16,6 +18,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import java.util.regex.Pattern
 
 class SavedRunsScreenTest {
     @get:Rule val compose = createComposeRule()
@@ -59,6 +62,92 @@ class SavedRunsScreenTest {
 
         compose.onNodeWithContentDescription(context.getString(R.string.loading)).assertIsDisplayed()
         compose.onNodeWithText(context.getString(R.string.loading)).assertDoesNotExist()
+    }
+
+    @Test
+    fun longCardTitleUsesTheSameSingleLineHeightAsShortTitle() {
+        val shortTitle = BabyNameProject().apply {
+            title = "Short"
+        }
+        val longTitle = BabyNameProject().apply {
+            title = "A".repeat(200)
+        }
+        showScreen(listOf(shortTitle, longTitle), onNewRun = {})
+
+        val shortTitleBounds = compose
+            .onNodeWithTag("savedRunTitle-${shortTitle.iD}")
+            .getUnclippedBoundsInRoot()
+        val longTitleBounds = compose
+            .onNodeWithTag("savedRunTitle-${longTitle.iD}")
+            .getUnclippedBoundsInRoot()
+
+        assertEquals(
+            shortTitleBounds.bottom.value - shortTitleBounds.top.value,
+            longTitleBounds.bottom.value - longTitleBounds.top.value,
+            0.1f
+        )
+    }
+
+    @Test
+    fun criteriaStartsOnOneLineAndExpandsToTheFullText() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val project = BabyNameProject().apply {
+            title = "Custom shortlist"
+            pattern = Pattern.compile("A".repeat(160))
+        }
+        showScreen(listOf(project), onNewRun = {})
+
+        val criteria = compose.onNodeWithTag("savedRunCriteria-${project.iD}")
+        val collapsedBounds = criteria.getUnclippedBoundsInRoot()
+        val collapsedHeight = collapsedBounds.bottom.value - collapsedBounds.top.value
+        val expandLabel = context.getString(R.string.saved_runs_expand_criteria)
+        val collapseLabel = context.getString(R.string.saved_runs_collapse_criteria)
+        compose.onNodeWithText(expandLabel).assertIsDisplayed()
+
+        compose.onNodeWithText(expandLabel).performClick()
+        compose.onNodeWithText(collapseLabel).assertIsDisplayed()
+        val expandedBounds = criteria.getUnclippedBoundsInRoot()
+        val expandedHeight = expandedBounds.bottom.value - expandedBounds.top.value
+        assertTrue("Expanded criteria should show more than the collapsed line", expandedHeight > collapsedHeight)
+
+        compose.onNodeWithText(collapseLabel).performClick()
+        compose.onNodeWithText(expandLabel).assertIsDisplayed()
+        val collapsedAgainBounds = criteria.getUnclippedBoundsInRoot()
+        assertEquals(
+            collapsedHeight,
+            collapsedAgainBounds.bottom.value - collapsedAgainBounds.top.value,
+            0.1f
+        )
+    }
+
+    @Test
+    fun collapsedCriteriaAreaKeepsCardsTheSameHeightWhenCriteriaIsBlank() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val generatedTitle = BabyNameProject.buildRunTitle(
+            context,
+            BabyNameProject.GenderSelection.ALL,
+            emptyList(),
+            BabyNameProject.OriginsLogic.OR,
+            ".*"
+        )
+        val blankCriteria = BabyNameProject()
+        val longCriteria = BabyNameProject().apply {
+            title = generatedTitle
+            pattern = Pattern.compile("B".repeat(160))
+        }
+        showScreen(listOf(longCriteria, blankCriteria), onNewRun = {})
+
+        compose.onNodeWithText(context.getString(R.string.saved_runs_expand_criteria)).assertIsDisplayed()
+        val longCardHeight = compose
+            .onNodeWithTag("savedRunCard-${longCriteria.iD}")
+            .getUnclippedBoundsInRoot()
+            .let { it.bottom.value - it.top.value }
+        val blankCardHeight = compose
+            .onNodeWithTag("savedRunCard-${blankCriteria.iD}")
+            .getUnclippedBoundsInRoot()
+            .let { it.bottom.value - it.top.value }
+
+        assertEquals(longCardHeight, blankCardHeight, 0.1f)
     }
 
     private fun showScreen(

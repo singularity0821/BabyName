@@ -214,6 +214,8 @@
     <string name="saved_runs_run_menu">Autres actions pour %1$s</string>
     <string name="saved_runs_any_origin">Toute origine</string>
     <string name="saved_runs_pattern">Correspondance : %1$s</string>
+    <string name="saved_runs_expand_criteria">Afficher tous les critères</string>
+    <string name="saved_runs_collapse_criteria">Afficher moins de critères</string>
     <string name="saved_runs_review_names">Découvrir les prénoms</string>
     <string name="saved_runs_edit_filters">Modifier les filtres</string>
     <string name="review_project_unavailable">Cette recherche n’est plus disponible.</string>
