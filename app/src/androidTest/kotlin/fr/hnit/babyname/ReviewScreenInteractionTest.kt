@@ -268,7 +268,6 @@ class ReviewScreenInteractionTest {
                         onRatingChange = { _, _ -> },
                         onReactionChange = { _, _ -> },
                         onSpeak = {},
-                        onRemove = { null },
                         onMenuAction = {}
                     )
                 }
@@ -734,6 +733,177 @@ class ReviewScreenInteractionTest {
             assertEquals(listOf(Reaction.LOVE, Reaction.PASS), reactions)
             assertEquals(0, navigationCount)
         }
+    }
+
+    @Test
+    fun reactionSwipesExitInGestureDirectionBeforeAdvancing() {
+        val name = mutableStateOf("Alex")
+        val swipes = mutableListOf<Pair<Reaction, Int>>()
+        compose.setContent {
+            MaterialTheme {
+                FlipReviewScreen(
+                    title = "Review",
+                    name = name.value,
+                    details = "",
+                    meaning = null,
+                    position = 1,
+                    total = 3,
+                    revision = 0,
+                    rating = 0f,
+                    judgmentMode = ReviewJudgmentMode.REACTIONS,
+                    reaction = null,
+                    canGoPrevious = true,
+                    canGoNext = true,
+                    candidates = emptyList(),
+                    filters = ReviewFilters(),
+                    origins = emptyList(),
+                    onSelectCandidate = {},
+                    onAddCandidate = { false },
+                    onFiltersChange = {},
+                    onBack = {},
+                    onPrevious = {},
+                    onNext = {},
+                    onSpeak = {},
+                    onSearchWiktionary = {},
+                    onRatingChange = {},
+                    onReactionChange = {},
+                    onMenuAction = {},
+                    autoAdvanceOnRating = true,
+                    onReactionSwipe = { reaction, direction ->
+                        swipes.add(reaction to direction)
+                        name.value = if (name.value == "Alex") "Bea" else "Cam"
+                    }
+                )
+            }
+        }
+
+        compose.onNodeWithTag("flipReactionSwipe").performTouchInput {
+            down(Offset(width * 0.1f, height * 0.5f))
+            moveTo(Offset(width * 0.55f, height * 0.5f))
+            up()
+        }
+        compose.onNodeWithText("Bea").assertIsDisplayed()
+        compose.onNodeWithTag("flipReactionSwipe").performTouchInput {
+            down(Offset(width * 0.9f, height * 0.5f))
+            moveTo(Offset(width * 0.45f, height * 0.5f))
+            up()
+        }
+        compose.onNodeWithText("Cam").assertIsDisplayed()
+        compose.runOnIdle {
+            assertEquals(
+                listOf(Reaction.LOVE to 1, Reaction.PASS to -1),
+                swipes
+            )
+        }
+    }
+
+    @Test
+    fun reactionSwipeDoesNotAdvanceWhenAutoAdvanceIsDisabled() {
+        val reactions = mutableListOf<Reaction>()
+        var swipeAdvanced = false
+        compose.setContent {
+            MaterialTheme {
+                FlipReviewScreen(
+                    title = "Review",
+                    name = "Alex",
+                    details = "",
+                    meaning = null,
+                    position = 1,
+                    total = 2,
+                    revision = 0,
+                    rating = 0f,
+                    judgmentMode = ReviewJudgmentMode.REACTIONS,
+                    reaction = null,
+                    canGoPrevious = false,
+                    canGoNext = true,
+                    candidates = emptyList(),
+                    filters = ReviewFilters(),
+                    origins = emptyList(),
+                    onSelectCandidate = {},
+                    onAddCandidate = { false },
+                    onFiltersChange = {},
+                    onBack = {},
+                    onPrevious = {},
+                    onNext = {},
+                    onSpeak = {},
+                    onSearchWiktionary = {},
+                    onRatingChange = {},
+                    onReactionChange = { reactions.add(it) },
+                    onMenuAction = {},
+                    autoAdvanceOnRating = false,
+                    onReactionSwipe = { _, _ -> swipeAdvanced = true }
+                )
+            }
+        }
+
+        compose.onNodeWithTag("flipReactionSwipe").performTouchInput {
+            down(Offset(width * 0.1f, height * 0.5f))
+            moveTo(Offset(width * 0.55f, height * 0.5f))
+            up()
+        }
+        compose.onNodeWithText("Alex").assertIsDisplayed()
+        compose.runOnIdle {
+            assertEquals(listOf(Reaction.LOVE), reactions)
+            assertEquals(false, swipeAdvanced)
+        }
+    }
+
+    @Test
+    fun reactionSwipeKeepsChosenFeedbackDuringExitAnimation() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val name = mutableStateOf("Alex")
+        var advanced = false
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            MaterialTheme {
+                FlipReviewScreen(
+                    title = "Review",
+                    name = name.value,
+                    details = "",
+                    meaning = null,
+                    position = 1,
+                    total = 2,
+                    revision = 0,
+                    rating = 0f,
+                    judgmentMode = ReviewJudgmentMode.REACTIONS,
+                    reaction = null,
+                    canGoPrevious = false,
+                    canGoNext = true,
+                    candidates = emptyList(),
+                    filters = ReviewFilters(),
+                    origins = emptyList(),
+                    onSelectCandidate = {},
+                    onAddCandidate = { false },
+                    onFiltersChange = {},
+                    onBack = {},
+                    onPrevious = {},
+                    onNext = {},
+                    onSpeak = {},
+                    onSearchWiktionary = {},
+                    onRatingChange = {},
+                    onReactionChange = {},
+                    onMenuAction = {},
+                    autoAdvanceOnRating = true,
+                    onReactionSwipe = { _, _ ->
+                        advanced = true
+                        name.value = "Bea"
+                    }
+                )
+            }
+        }
+
+        compose.onNodeWithTag("flipReactionSwipe").performTouchInput {
+            down(Offset(width * 0.1f, height * 0.5f))
+            moveTo(Offset(width * 0.55f, height * 0.5f))
+            up()
+        }
+        compose.mainClock.advanceTimeBy(120)
+        compose.onNodeWithContentDescription(context.getString(R.string.reaction_love))
+            .assertIsDisplayed()
+        compose.runOnIdle { assertEquals(false, advanced) }
+
+        compose.mainClock.advanceTimeBy(100)
+        compose.runOnIdle { assertEquals(true, advanced) }
     }
 
     @Test
