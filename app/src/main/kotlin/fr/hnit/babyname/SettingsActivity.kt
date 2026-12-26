@@ -11,14 +11,15 @@ import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.app.AlertDialog
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.window.DialogProperties
 import fr.hnit.babyname.ui.theme.BabyNameTheme
 
 class SettingsActivity : AppCompatActivity() {
     private val nextOnRating = mutableStateOf(false)
     private val judgmentMode = mutableStateOf(ReviewJudgmentMode.REACTIONS)
     private val hideBelowRating = mutableStateOf(DEFAULT_HIDE_BELOW_RATING)
+    private val messageDialog = mutableStateOf<MessageDialogRequest?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -77,6 +78,7 @@ class SettingsActivity : AppCompatActivity() {
                         startActivity(Intent(this, BackupActivity::class.java))
                     }
                 )
+                messageDialog.value?.let { MessageDialog(it) }
             }
         }
     }
@@ -88,9 +90,17 @@ class SettingsActivity : AppCompatActivity() {
                 MainActivity.reloadData(applicationContext)
                 MainActivity.restoreNeedsReload.value = false
             } catch (e: Exception) {
-                AlertDialog.Builder(this).setTitle(R.string.backup_error_title)
-                    .setMessage(e.localizedMessage).setCancelable(false)
-                    .setPositiveButton(android.R.string.ok) { _, _ -> finish() }.show()
+                messageDialog.value = MessageDialogRequest(
+                    title = getString(R.string.backup_error_title),
+                    message = e.localizedMessage,
+                    confirmLabel = getString(android.R.string.ok),
+                    onConfirm = { finish() },
+                    onDismissRequest = { finish() },
+                    properties = DialogProperties(
+                        dismissOnBackPress = false,
+                        dismissOnClickOutside = false
+                    )
+                )
                 return
             }
         }

@@ -1,15 +1,4 @@
 <resources>
-    <style name="AlertDialogTheme" parent="Theme.MaterialComponents.DayNight.Dialog.Alert">
-        <item name="buttonBarPositiveButtonStyle">@style/Alert.Button</item>
-        <item name="buttonBarNegativeButtonStyle">@style/Alert.Button</item>
-        <item name="buttonBarNeutralButtonStyle">@style/Alert.Button</item>
-    </style>
-
-    <style name="Alert.Button" parent="Widget.MaterialComponents.Button.TextButton">
-        <item name="rippleColor">?attr/colorControlHighlight</item>
-        <item name="android:textColor">?attr/colorAccent</item>
-    </style>
-
     <style name="AppTheme" parent="Theme.MaterialComponents.DayNight">
         <item name="colorPrimaryDark">@color/primary_dark_material_light</item>
         <item name="colorPrimary">@color/primary_material_light</item>

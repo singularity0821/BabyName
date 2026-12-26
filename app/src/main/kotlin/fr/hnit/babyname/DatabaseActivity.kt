@@ -13,7 +13,6 @@ import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.mutableStateOf
 import fr.hnit.babyname.BabyNameDatabase.Companion.DATABASE_PATH
@@ -28,21 +27,23 @@ internal fun readStreamFully(inputStream: InputStream): ByteArray =
     inputStream.use { it.readBytes() }
 
 class DatabaseActivity : AppCompatActivity() {
-    private lateinit var builder: AlertDialog.Builder
     private val isBusy = mutableStateOf(false)
+    private val messageDialog = mutableStateOf<MessageDialogRequest?>(null)
 
     private fun showErrorMessage(title: String, message: String) {
-        builder.setTitle(title)
-        builder.setMessage(message)
-        builder.setPositiveButton(android.R.string.ok, null)
-        builder.show()
+        messageDialog.value = MessageDialogRequest(
+            title = title,
+            message = message,
+            confirmLabel = getString(android.R.string.ok),
+            onConfirm = { messageDialog.value = null },
+            onDismissRequest = { messageDialog.value = null }
+        )
     }
 
     public override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         supportActionBar?.hide()
-        builder = AlertDialog.Builder(this, R.style.AlertDialogTheme)
 
         setContent {
             fr.hnit.babyname.ui.theme.BabyNameTheme {
@@ -54,6 +55,7 @@ class DatabaseActivity : AppCompatActivity() {
                     onExport = { launchExportPicker() },
                     onReset = { resetDatabase() }
                 )
+                messageDialog.value?.let { MessageDialog(it) }
             }
         }
     }

@@ -353,24 +353,15 @@ internal fun DatabaseScreen(
     }
 
     if (showResetConfirmation) {
-        AlertDialog(
+        DestructiveConfirmationDialog(
             onDismissRequest = { showResetConfirmation = false },
-            title = { Text(stringResource(R.string.database_reset_confirmation_title)) },
-            text = { Text(stringResource(R.string.database_reset_confirmation_message)) },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        showResetConfirmation = false
-                        onReset()
-                    }
-                ) {
-                    Text(stringResource(R.string.button_reset))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showResetConfirmation = false }) {
-                    Text(stringResource(R.string.button_abort))
-                }
+            title = stringResource(R.string.database_reset_confirmation_title),
+            message = stringResource(R.string.database_reset_confirmation_message),
+            confirmLabel = stringResource(R.string.database_reset_action),
+            cancelLabel = stringResource(R.string.cancel),
+            onConfirm = {
+                showResetConfirmation = false
+                onReset()
             }
         )
     }

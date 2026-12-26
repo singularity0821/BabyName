@@ -6,8 +6,6 @@
 package fr.hnit.babyname
 
 import android.os.Bundle
-import android.text.util.Linkify
-import android.widget.TextView
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -26,13 +24,18 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.runtime.remember
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.viewinterop.AndroidView
 import fr.hnit.babyname.ui.theme.BabyNameTheme
 
 class AboutActivity : AppCompatActivity() {
@@ -114,17 +117,38 @@ internal fun AboutScreen(onBack: () -> Unit) {
 
 @Composable
 private fun LinkedAboutText(text: String) {
-    val textColor = MaterialTheme.colorScheme.onSurfaceVariant.toArgb()
-    val linkColor = MaterialTheme.colorScheme.primary.toArgb()
-    val textSize = MaterialTheme.typography.bodyMedium.fontSize.value
-    AndroidView(
-        modifier = Modifier.fillMaxWidth(),
-        factory = { context -> TextView(context).apply { autoLinkMask = Linkify.WEB_URLS } },
-        update = {
-            it.setTextColor(textColor)
-            it.setLinkTextColor(linkColor)
-            it.textSize = textSize
-            it.text = text
+    val linkColor = MaterialTheme.colorScheme.primary
+    val uriHandler = LocalUriHandler.current
+    val linkedText = remember(text, linkColor, uriHandler) {
+        buildAnnotatedString {
+            var cursor = 0
+            for (match in WebUrlPattern.findAll(text)) {
+                val url = match.value.trimEnd { it in ".,;:!?)]}" }
+                if (url.isEmpty()) continue
+                val urlStart = match.range.first
+                val matchEnd = match.range.last + 1
+                append(text.substring(cursor, urlStart))
+                withLink(
+                    LinkAnnotation.Url(
+                        url = url,
+                        styles = TextLinkStyles(style = SpanStyle(color = linkColor)),
+                        linkInteractionListener = { uriHandler.openUri(url) }
+                    )
+                ) {
+                    append(url)
+                }
+                append(text.substring(urlStart + url.length, matchEnd))
+                cursor = matchEnd
+            }
+            append(text.substring(cursor))
         }
+    }
+    Text(
+        text = linkedText,
+        modifier = Modifier.fillMaxWidth(),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant
     )
 }
+
+private val WebUrlPattern = Regex("""https?://\S+""")
