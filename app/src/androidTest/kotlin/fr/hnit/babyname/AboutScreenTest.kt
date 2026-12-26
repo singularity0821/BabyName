@@ -6,14 +6,22 @@
 package fr.hnit.babyname
 
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assert
-import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.UriHandler
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -26,13 +34,34 @@ class AboutScreenTest {
     fun showsAboutAndNotesWithWorkingBack() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         var wentBack = false
+        val openedUris = mutableListOf<String>()
+        val uriHandler = object : UriHandler {
+            override fun openUri(uri: String) {
+                openedUris += uri
+            }
+        }
         compose.setContent {
-            MaterialTheme { AboutScreen { wentBack = true } }
+            CompositionLocalProvider(LocalUriHandler provides uriHandler) {
+                MaterialTheme { AboutScreen { wentBack = true } }
+            }
         }
         compose.onNodeWithText(context.getString(R.string.menu_about)).assertIsDisplayed()
         val heading = compose.onNodeWithText(context.getString(R.string.about_app_title, BuildConfig.VERSION_NAME))
         heading.assertIsDisplayed()
         heading.assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
+        val link = compose.onNodeWithText("https://github.com/mdecorde/BabyName", substring = true)
+        link.assertIsDisplayed()
+        val annotatedText = link.fetchSemanticsNode().config[SemanticsProperties.Text].single()
+        val urlAnnotation = annotatedText.getLinkAnnotations(0, annotatedText.length).single()
+        val textLayouts = mutableListOf<TextLayoutResult>()
+        link.fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action?.invoke(textLayouts)
+        val linkBounds = textLayouts.single().getBoundingBox(urlAnnotation.start)
+        link.performTouchInput {
+            click(Offset(linkBounds.center.x, linkBounds.center.y))
+        }
+        compose.runOnIdle {
+            assertTrue(openedUris.contains("https://github.com/mdecorde/BabyName"))
+        }
         compose.onNodeWithText(context.getString(R.string.about_notes_title)).assertIsDisplayed()
         compose.onNodeWithContentDescription(context.getString(R.string.navigate_back)).performClick()
         compose.runOnIdle { assertTrue(wentBack) }
