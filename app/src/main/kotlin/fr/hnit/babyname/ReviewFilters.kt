@@ -40,6 +40,8 @@ internal data class ReviewFilters(
     val includeNeutral: Boolean = false,
     val origins: Set<String> = emptySet(),
     val originsLogic: BabyNameProject.OriginsLogic = BabyNameProject.OriginsLogic.OR,
+    val ratingLevels: Set<Float> = emptySet(),
+    val includeUnrated: Boolean = false,
     val sort: ReviewSort = ReviewSort.RELEVANCE
 ) {
     fun matcher(): (BabyName) -> Boolean {
@@ -60,7 +62,25 @@ internal data class ReviewFilters(
 
     fun hasChanges(): Boolean = this != ReviewFilters()
 
-    fun hasFilterChanges(): Boolean = copy(sort = ReviewSort.RELEVANCE) != ReviewFilters()
+    fun ratingLevelsForMode(mode: ReviewJudgmentMode): Set<Float> {
+        return ratingLevels.intersect(ratingChoicesForMode(mode))
+    }
+
+    fun hasFilterChanges(mode: ReviewJudgmentMode = ReviewJudgmentMode.STARS): Boolean =
+        copy(
+            ratingLevels = ratingLevelsForMode(mode),
+            sort = ReviewSort.RELEVANCE
+        ) != ReviewFilters()
+
+    fun matchesRating(score: Float?, mode: ReviewJudgmentMode): Boolean {
+        val selectedLevels = ratingLevelsForMode(mode)
+        if (mode == ReviewJudgmentMode.STARS) {
+            return matchesRatingFilter(score, selectedLevels, includeUnrated)
+        }
+        if (selectedLevels.isEmpty() && !includeUnrated) return true
+        if (score == null) return includeUnrated
+        return ratingReaction(score)?.toRating()?.let { it in selectedLevels } ?: false
+    }
 }
 
 internal fun reviewFiltersFrom(bundle: Bundle?): ReviewFilters {
@@ -75,6 +95,8 @@ internal fun reviewFiltersFrom(bundle: Bundle?): ReviewFilters {
         originsLogic = BabyNameProject.OriginsLogic.valueOf(
             bundle.getString("reviewOriginsLogic", BabyNameProject.OriginsLogic.OR.name)
         ),
+        ratingLevels = bundle.getFloatArray("reviewRatingLevels")?.toSet() ?: emptySet(),
+        includeUnrated = bundle.getBoolean("reviewIncludeUnrated"),
         sort = ReviewSort.valueOf(bundle.getString("reviewSort", ReviewSort.RELEVANCE.name))
     )
 }
@@ -85,7 +107,36 @@ internal fun ReviewFilters.putInto(intent: Intent) {
     intent.putExtra("reviewIncludeNeutral", includeNeutral)
     intent.putStringArrayListExtra("reviewOrigins", ArrayList(origins))
     intent.putExtra("reviewOriginsLogic", originsLogic.name)
+    intent.putExtra("reviewRatingLevels", ratingLevels.toFloatArray())
+    intent.putExtra("reviewIncludeUnrated", includeUnrated)
     intent.putExtra("reviewSort", sort.name)
+}
+
+internal fun ReviewFilters.putInto(bundle: Bundle) {
+    bundle.putString("reviewPattern", pattern)
+    bundle.putString("reviewGender", gender.name)
+    bundle.putBoolean("reviewIncludeNeutral", includeNeutral)
+    bundle.putStringArrayList("reviewOrigins", ArrayList(origins))
+    bundle.putString("reviewOriginsLogic", originsLogic.name)
+    bundle.putFloatArray("reviewRatingLevels", ratingLevels.toFloatArray())
+    bundle.putBoolean("reviewIncludeUnrated", includeUnrated)
+    bundle.putString("reviewSort", sort.name)
+}
+
+internal fun visibleReviewIds(
+    ids: List<Int>,
+    scores: Map<Int, Float>,
+    filters: ReviewFilters,
+    hideBelowRating: Float,
+    judgmentMode: ReviewJudgmentMode = ReviewJudgmentMode.STARS,
+    nameForId: (Int) -> BabyName
+): List<Int> {
+    val nameMatches = filters.matcher()
+    return ids.filter { id ->
+        val score = scores[id]
+        isRatingVisible(score, hideBelowRating) && filters.matchesRating(score, judgmentMode) &&
+            nameMatches(nameForId(id))
+    }
 }
 
 internal fun compareReviewItems(

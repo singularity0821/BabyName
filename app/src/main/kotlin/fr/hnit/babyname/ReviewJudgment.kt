@@ -10,6 +10,8 @@ internal enum class ReviewJudgmentMode {
     REACTIONS
 }
 
+internal const val DEFAULT_HIDE_BELOW_RATING = 4f
+
 internal enum class Reaction {
     PASS,
     MAYBE,
@@ -20,6 +22,20 @@ internal fun Reaction.toRating(): Float = when (this) {
     Reaction.PASS -> 1f
     Reaction.MAYBE -> 4f
     Reaction.LOVE -> 7f
+}
+
+internal fun ratingChoicesForMode(mode: ReviewJudgmentMode): Set<Float> = when (mode) {
+    ReviewJudgmentMode.STARS -> (0..7).map { it.toFloat() }.toSet()
+    ReviewJudgmentMode.REACTIONS -> setOf(
+        Reaction.LOVE.toRating(),
+        Reaction.MAYBE.toRating(),
+        Reaction.PASS.toRating()
+    )
+}
+
+internal fun hideBelowRatingOptions(mode: ReviewJudgmentMode): List<Float> = when (mode) {
+    ReviewJudgmentMode.STARS -> (0..7).map { it.toFloat() }
+    ReviewJudgmentMode.REACTIONS -> (listOf(0f) + ratingChoicesForMode(mode)).sorted()
 }
 
 internal fun ratingReaction(rating: Float): Reaction? = when (rating) {
@@ -42,3 +58,18 @@ internal fun projectFileName(name: String): String? = when {
 }
 
 internal fun activeJudgmentScores(scores: Map<Int, Float>): Map<Int, Float> = scores
+
+internal fun isValidRatingCutoff(value: Float): Boolean =
+    value.isFinite() && value in 0f..7f && (value * 2f) % 1f == 0f
+
+internal fun isRatingVisible(score: Float?, hideBelowRating: Float): Boolean =
+    score == null || score >= hideBelowRating
+
+internal fun matchesRatingFilter(
+    score: Float?,
+    selectedRatings: Set<Float>,
+    includeUnrated: Boolean
+): Boolean {
+    if (selectedRatings.isEmpty() && !includeUnrated) return true
+    return if (score == null) includeUnrated else score in selectedRatings
+}

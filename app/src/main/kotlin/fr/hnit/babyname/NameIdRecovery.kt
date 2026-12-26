@@ -108,18 +108,14 @@ internal fun remapRecoveredProject(
     val nexts = project.nexts.map(::mapId)
     val nextIds = nexts.toHashSet()
     val scoreIds = project.scores.keys.map(::mapId)
-    val removedIds = project.removedNames.keys.map(::mapId)
     require(nextIds.size == nexts.size &&
-        scoreIds.distinct().size == scoreIds.size &&
-        removedIds.distinct().size == removedIds.size &&
-        removedIds.none { it in nextIds }
+        scoreIds.distinct().size == scoreIds.size
     ) { "Multiple saved IDs resolve to the same name" }
     require(project.nextsIndex in -1 until project.nexts.size) { "Invalid current name position" }
 
     project.nexts = nexts
     project.scores = HashMap(project.scores.mapKeys { mapId(it.key) })
     project.reactions.clear()
-    project.removedNames = HashMap(project.removedNames.mapKeys { mapId(it.key) })
     project.nameIdLayoutVersion = BabyNameProject.CURRENT_NAME_ID_LAYOUT_VERSION
     project.needSaving = false
 }
@@ -129,25 +125,18 @@ internal fun previewNameIdRecovery(
     sourceNames: List<String>,
     targetNames: List<String>,
     unknownName: (Int) -> String,
-    candidateRow: (Int, String, String) -> String,
-    removedRow: (Int, String, String) -> String
+    candidateRow: (Int, String, String) -> String
 ): NameIdRecoveryPreview {
-    fun rating(id: Int): Float? = project.scores[id] ?: project.reactions[id]?.toRating()
-    val candidateIds = project.nexts.toHashSet()
-    val rows = project.nexts.map { id ->
+    val migrated = copyProject(project).apply { migrateLegacyRatings() }
+    fun rating(id: Int): Float? = migrated.scores[id]
+    val candidateIds = migrated.nexts.toHashSet()
+    val rows = migrated.nexts.map { id ->
         candidateRow(id, sourceNames.getOrNull(id) ?: unknownName(id), rating(id)?.toString() ?: "—")
-    } + project.removedNames.entries.sortedBy { it.value.position }.map { (id, removed) ->
-        removedRow(
-            id,
-            sourceNames.getOrNull(id) ?: unknownName(id),
-            (removed.score ?: removed.reaction?.toRating())?.toString() ?: "—"
-        )
-    } + (project.scores.keys + project.reactions.keys).filter { it !in candidateIds }.distinct().sorted().map { id ->
+    } + migrated.scores.keys.filter { it !in candidateIds }.sorted().map { id ->
         candidateRow(id, sourceNames.getOrNull(id) ?: unknownName(id), rating(id)?.toString() ?: "—")
     }
     val canRecover = try {
-        val copy = copyProject(project)
-        remapRecoveredProject(copy, sourceNames, targetNames)
+        remapRecoveredProject(copyProject(project), sourceNames, targetNames)
         true
     } catch (_: IllegalArgumentException) {
         false

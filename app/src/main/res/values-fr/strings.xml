@@ -6,11 +6,10 @@
     <string name="recovery_after_reload">Après redémarrage</string>
     <string name="recovery_defer">Décider plus tard</string>
     <string name="recovery_preview_title">Vérifier les prénoms et évaluations</string>
-    <string name="recovery_preview_intro">Vérifiez toute la liste, y compris les prénoms retirés. Confirmez uniquement si elle correspond à votre liste enregistrée. Un tiret indique une absence de note.</string>
+    <string name="recovery_preview_intro">Vérifiez tous les prénoms et toutes les notes enregistrés. Confirmez uniquement si cela correspond à votre liste. Un tiret indique une absence de note.</string>
     <string name="recovery_invalid">Cette interprétation ne peut pas conserver tous les identifiants. Choisissez l’autre option ou décidez plus tard.</string>
     <string name="recovery_unknown_id">Identifiant inconnu %1$d</string>
     <string name="recovery_candidate">Identifiant %1$d · %2$s · note %3$s</string>
-    <string name="recovery_removed">Retiré : identifiant %1$d · %2$s · note %3$s</string>
     <string name="recovery_confirm">Confirmer et sauvegarder</string>
     <string name="recovery_choose_again">Choisir à nouveau</string>
     <string name="recovery_deferred">Liste inchangée et masquée. Redémarrez l’application pour décider plus tard.</string>
@@ -20,6 +19,15 @@
     <string name="settings_judgment_mode_summary">S’applique à toutes les sélections. Les réactions rapides définissent la même note : Passer vaut 1, Peut-être 4 et J’adore 7 étoiles.</string>
     <string name="settings_stars">Notes en étoiles</string>
     <string name="settings_reactions">Réactions rapides</string>
+    <string name="settings_hide_below_rating">Masquer les notes inférieures à</string>
+    <string name="settings_hide_below_rating_summary">S’applique aux vues Carte et Liste. Les prénoms sans note restent visibles.</string>
+    <string name="settings_hide_below_rating_value">Seuil actuel : %1$.1f étoile(s)</string>
+    <string name="settings_hide_below_reactions">Masquer les réactions inférieures à</string>
+    <string name="settings_hide_below_reactions_summary">S’applique aux vues Carte et Liste. Les prénoms sans note restent visibles.</string>
+    <string name="settings_hide_below_reactions_value">Seuil actuel : %1$s</string>
+    <string name="settings_hide_below_reactions_all">Toutes les réactions</string>
+    <string name="settings_hide_below_reactions_custom">Seuil personnalisé (%1$.1f)</string>
+    <string name="rating_filter_value">%1$.0f ★</string>
     <string name="reaction_love">J’adore</string>
     <string name="reaction_maybe">Peut-être</string>
     <string name="reaction_pass">Passer</string>
@@ -43,12 +51,7 @@
     <string name="review_search_filters_cleared">Les filtres de genre et d’origine ont été effacés pour afficher ce prénom.</string>
     <string name="review_add_name">Ajouter le prénom</string>
     <string name="review_add_failed">Impossible d’ajouter le prénom : %1$s</string>
-    <string name="restore_removed_names">Restaurer les prénoms retirés</string>
-    <string name="no_removed_names">Aucun prénom retiré à restaurer.</string>
-    <string name="restore_selected">Restaurer la sélection</string>
-    <string name="select_all">Tout sélectionner</string>
-    <string name="deselect_all">Tout désélectionner</string>
-    <string name="review_empty_restore_hint">Il ne reste aucun prénom. Utilisez le menu pour restaurer des prénoms retirés.</string>
+    <string name="review_no_visible_names">Aucun prénom n’est visible avec ces filtres. Modifiez le filtre de note ou le seuil global.</string>
     <string name="review_save_failed">Impossible d’enregistrer les modifications de la revue.</string>
     <string name="backup_title">Sauvegarde et restauration</string>
     <string name="backup_description">Sauvegardez les recherches, les prénoms ajoutés, la base de prénoms et les réglages. La sauvegarde n’est pas chiffrée ; conservez-la dans un endroit privé.</string>
@@ -112,12 +115,7 @@
     <string name="description_origin_are">les origines sont %s</string>
     <string name="description_origin_is">l\'origine est %s</string>
     <string name="description_stats">"%d prénoms au total. %d%% ont été évalués."</string>
-    <string name="dialog_drop_unrated_message">Supprimer %d des prénoms les moins non-notés sur %d prénoms ?</string>
-    <string name="dialog_drop_unrated_title">Supprimer les prénoms non-notés</string>
-    <string name="dialog_drop_worst_message">Supprimer %d des prénoms les moins bien notés sur %d prénoms ?</string>
-    <string name="dialog_drop_worst_title">Supprimer les moins biens notés</string>
     <string name="done">Terminé</string>
-    <string name="dropped_names">%d des noms ont été supprimés</string>
     <string name="edit_title">Réglages</string>
     <string name="run_name">Nom de la recherche</string>
     <string name="create_run_title">Créer une recherche de prénoms</string>
@@ -171,11 +169,9 @@
     <string name="origin_item_welsh_mythology">Mythologie galloise</string>
     <string name="include_neutral_names">Inclure aussi les prénoms neutres</string>
     <string name="include_neutral_names_description">Inclut les prénoms unisexes et plutôt masculins ou féminins avec ce genre.</string>
-    <string name="keep_existing_names_description">Conserver les notes des prénoms qui correspondent encore aux filtres, ajouter les nouveaux prénoms correspondants et placer les autres dans « Prénoms retirés » pour pouvoir les restaurer. Désactivez cette option pour reconstruire la liste et effacer toutes les notes.</string>
-    <string name="keep_existing_names_status">Les notes des prénoms correspondants seront conservées ; les autres pourront être restaurés.</string>
+    <string name="keep_existing_names_description">Conserver les notes existantes même si les prénoms ne correspondent plus aux filtres et ajouter les nouveaux prénoms correspondants. Désactivez cette option pour reconstruire la liste et effacer toutes les notes.</string>
+    <string name="keep_existing_names_status">Les notes restent enregistrées ; seuls les prénoms correspondants entrent dans la liste.</string>
     <string name="reset_existing_names_status">L\'enregistrement reconstruit la liste et efface toutes les notes.</string>
-    <string name="finish_round_message">Fin du tour, retirer %d%% des prénoms et trier ?</string>
-    <string name="finish_round_title">Fin</string>
     <string name="gender_all">Tous</string>
     <string name="gender_female">Féminin</string>
     <string name="gender_female_description">Prénom féminin.</string>
@@ -202,8 +198,6 @@
     <string name="menu_abort">Annuler</string>
     <string name="menu_about">À propos</string>
     <string name="menu_database">Base de données</string>
-    <string name="menu_drop_unrated">Supprimer les prénoms non-notés</string>
-    <string name="menu_drop_worst_20pc">Supprimer 20% des moins biens notés</string>
     <string name="menu_jump_end">Aller à la fin</string>
     <string name="menu_jump_start">Aller au début</string>
     <string name="menu_new_baby">Nouveau bébé</string>
@@ -247,7 +241,6 @@
     <string name="n_name_left">%d restant.</string>
     <string name="name_pattern_malformed">Le motif du nom est mal formé : \n%s</string>
     <string name="name_rated_score">%s noté: %d</string>
-    <string name="name_was_removed">Le prénom a été retiré de la liste</string>
     <string name="names_counter">(%d prénoms)</string>
     <string name="neutral_name">Un prénom neutre qui</string>
     <string name="new_baby">Nouveau bébé ! \\o/</string>
@@ -353,7 +346,14 @@
     <string name="review_match_count">%1$d prénoms correspondants sur %2$d</string>
     <string name="review_filters">Filtres</string>
     <string name="review_filters_active">Filtres · actifs</string>
-    <string name="review_filter_scope">Les filtres modifient seulement l\'affichage. Les actions de suppression concernent toujours toute la liste.</string>
+    <string name="review_filter_scope">Les filtres modifient seulement l’affichage ; les prénoms et les notes restent enregistrés.</string>
+    <string name="review_filter_rating_title">Note</string>
+    <string name="review_filter_rating_summary">Sélectionnez des notes et « Sans note ». Sans sélection, toutes les notes visibles sont incluses.</string>
+    <string name="review_filter_reaction_title">Réactions rapides</string>
+    <string name="review_filter_reaction_summary">Sélectionnez J’adore, Peut-être, Passer ou Sans note. Sans sélection, toutes les réactions visibles sont incluses.</string>
+    <string name="review_filter_ratings_all">Toutes les notes</string>
+    <string name="review_filter_ratings_selected">%1$d sélectionné(s)</string>
+    <string name="review_filter_unrated">Sans note</string>
     <string name="review_clear_filters">Réinitialiser les filtres</string>
     <string name="review_sort_button">Trier : %1$s</string>
     <string name="review_details_show">Afficher les détails des origines</string>
@@ -375,7 +375,6 @@
     <string name="review_sort_rating_ascending">Note croissante</string>
     <string name="navigate_back">Retour</string>
     <string name="remaining_names">%d restent à noter.</string>
-    <string name="remove">Retirer</string>
     <string name="reset_question_content">Voulez vous vraiment mettre à zéro les scores ?</string>
     <string name="reset_question_title">Réinitialiser les notes</string>
     <string name="separator_and">et</string>
@@ -390,6 +389,5 @@
     <string name="top_title">Top 10 !</string>
     <string name="top_names_heading">Vos prénoms les mieux notés</string>
     <string name="top_names_description">Les prénoms les mieux notés de cette recherche. Les notes vont de 0 à 7.</string>
-    <string name="undo">Annuler</string>
     <string name="yes">Oui</string>
 </resources>

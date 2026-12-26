@@ -527,7 +527,7 @@ private fun BabyNameProject.toSavedRunSummary(context: android.content.Context):
         title = title,
         criteria = criteria,
         totalNames = nexts.size,
-        ratedNames = activeJudgmentScores(scores).size,
+        ratedNames = reviewedNamesCount(nexts, scores),
         bestName = if (MainActivity.database.isLoaded) getBest(MainActivity.settings.judgmentMode)?.name else null
     )
 }

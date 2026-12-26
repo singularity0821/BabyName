@@ -17,6 +17,7 @@ class BabyNameSettings() {
     var version = BuildConfig.VERSION_NAME
     var nextOnRating = false
     internal var judgmentMode = ReviewJudgmentMode.STARS
+    var hideBelowRating = DEFAULT_HIDE_BELOW_RATING
 
     @Synchronized
     fun load(ctx: Context) {
@@ -38,6 +39,8 @@ class BabyNameSettings() {
             judgmentMode = savedJudgmentMode(
                 if (obj.has("judgment_mode")) obj.getString("judgment_mode") else null
             )
+            hideBelowRating = obj.optDouble("hide_below_rating", DEFAULT_HIDE_BELOW_RATING.toDouble())
+                .toFloat().takeIf(::isValidRatingCutoff) ?: DEFAULT_HIDE_BELOW_RATING
             isLoaded = true
         } catch (e: Exception) {
           e.printStackTrace()
@@ -51,6 +54,7 @@ class BabyNameSettings() {
             obj.put("version", version)
             obj.put("next_on_rating", nextOnRating)
             obj.put("judgment_mode", judgmentMode.name)
+            obj.put("hide_below_rating", hideBelowRating)
             val file = AtomicFile(File(ctx.filesDir, SETTINGS_FILE))
             val output = file.startWrite()
             try {
