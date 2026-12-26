@@ -67,8 +67,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -88,6 +90,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -113,6 +116,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.platform.LocalLayoutDirection
 import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlin.math.PI
 import kotlin.math.abs
@@ -249,7 +253,10 @@ internal fun FlipReviewScreen(
     viewMode: NameReviewMode = NameReviewMode.FLIP,
     onViewModeChange: (NameReviewMode) -> Unit = {},
     genderIcon: ReviewGenderIcon? = null,
-    navigationDirection: Int = 1
+    navigationDirection: Int = 1,
+    autoAdvanceOnRating: Boolean = true,
+    onReactionSwipe: ((Reaction, Int) -> Unit)? = null,
+    cardKey: Any? = name
 ) {
     var showDetails by rememberSaveable { mutableStateOf(false) }
     var showFilters by rememberSaveable { mutableStateOf(false) }
@@ -260,10 +267,10 @@ internal fun FlipReviewScreen(
     detailsVisibilityState.targetState = detailsVisible
     val slideOffset = remember { Animatable(0f) }
     val slideDistance = with(LocalDensity.current) { 56.dp.toPx() }
-    var displayedName by remember { mutableStateOf(name) }
-    LaunchedEffect(name) {
-        if (displayedName != name) {
-            displayedName = name
+    var displayedCardKey by remember { mutableStateOf(cardKey) }
+    LaunchedEffect(cardKey) {
+        if (displayedCardKey != cardKey) {
+            displayedCardKey = cardKey
             slideOffset.snapTo(if (navigationDirection >= 0) slideDistance else -slideDistance)
             slideOffset.animateTo(
                 targetValue = 0f,
@@ -346,15 +353,25 @@ internal fun FlipReviewScreen(
                         .weight(1f)
                         .offset { IntOffset(slideOffset.value.roundToInt(), 0) },
                     testTag = if (reactionSwipeEnabled) "flipReactionSwipe" else "flipNavigationCard",
-                    onNavigate = when {
-                        judgmentMode == ReviewJudgmentMode.STARS -> { dragDistance ->
-                            when {
-                                dragDistance <= -navigationThreshold && canGoNext -> onNext()
-                                dragDistance >= navigationThreshold && canGoPrevious -> onPrevious()
-                            }
+                    swipeResetKey = cardKey,
+                    animateCardSwipeOut = true,
+                    autoAdvanceSwipe = autoAdvanceOnRating,
+                    onReactionSwipe = onReactionSwipe,
+                    navigationThreshold = navigationThreshold,
+                    canNavigate = if (judgmentMode == ReviewJudgmentMode.STARS) { dragDistance ->
+                        when {
+                            name == null -> false
+                            dragDistance <= -navigationThreshold -> canGoNext
+                            dragDistance >= navigationThreshold -> canGoPrevious
+                            else -> false
                         }
-                        name == null -> { _ -> Unit }
-                        else -> null
+                    } else {
+                        null
+                    },
+                    onNavigate = if (judgmentMode == ReviewJudgmentMode.STARS) { dragDistance ->
+                        if (dragDistance < 0) onNext() else onPrevious()
+                    } else {
+                        null
                     }
                 ) {
                     AppSurfaceCard(modifier = Modifier.fillMaxSize()) {
@@ -1121,54 +1138,128 @@ private fun ReviewSwipeContainer(
     modifier: Modifier = Modifier,
     testTag: String = "reactionSwipe",
     onNavigate: ((Float) -> Unit)? = null,
+    navigationThreshold: Float = 0f,
+    canNavigate: ((Float) -> Boolean)? = null,
+    swipeResetKey: Any? = null,
+    animateCardSwipeOut: Boolean = false,
+    autoAdvanceSwipe: Boolean = false,
+    onReactionSwipe: ((Reaction, Int) -> Unit)? = null,
     content: @Composable () -> Unit
 ) {
     if (!reactionMode && onNavigate == null) {
         Box(modifier.fillMaxWidth().testTag(testTag)) { content() }
-    } else if (!reactionMode) {
-        var dragDistance = 0f
-        val currentNavigate by rememberUpdatedState(onNavigate)
-        Box(
-            modifier.fillMaxWidth().testTag(testTag).pointerInput(Unit) {
-                detectHorizontalDragGestures(
-                    onHorizontalDrag = { change, amount ->
-                        dragDistance += amount
-                        change.consume()
-                    },
-                    onDragEnd = {
-                        currentNavigate?.invoke(dragDistance)
-                        dragDistance = 0f
-                    },
-                    onDragCancel = { dragDistance = 0f }
-                )
-            }
-        ) { content() }
     } else {
         var width by remember { mutableIntStateOf(0) }
-        var offset by remember { mutableFloatStateOf(0f) }
-        val currentReaction by rememberUpdatedState(onReaction)
-        val action = swipeReactionAction(offset, width.toFloat())
+        var dragOffset by remember(swipeResetKey) { mutableFloatStateOf(0f) }
+        var animationJob by remember(swipeResetKey) { mutableStateOf<Job?>(null) }
+        var exitFeedback by remember(swipeResetKey) {
+            mutableStateOf<ReviewSwipeAction?>(null)
+        }
+        val scope = rememberCoroutineScope()
+        val action by remember(swipeResetKey) {
+            derivedStateOf {
+                exitFeedback ?: swipeReactionAction(dragOffset, width.toFloat())
+            }
+        }
+        val dragDirection by remember(swipeResetKey) {
+            derivedStateOf { dragOffset.compareTo(0f) }
+        }
+        val currentNavigate = rememberUpdatedState(onNavigate)
+        val currentCanNavigate = rememberUpdatedState(canNavigate)
+        val currentNavigationThreshold = rememberUpdatedState(navigationThreshold)
+        val currentReaction = rememberUpdatedState(onReaction)
+        val currentReactionSwipe = rememberUpdatedState(onReactionSwipe)
+        val currentAutoAdvanceSwipe = rememberUpdatedState(autoAdvanceSwipe)
+        fun animateSwipeOffset(target: Float, onFinished: () -> Unit = {}) {
+            animationJob?.cancel()
+            if (abs(dragOffset - target) < 0.5f) {
+                dragOffset = target
+                onFinished()
+                return
+            }
+            animationJob = scope.launch {
+                animate(
+                    initialValue = dragOffset,
+                    targetValue = target,
+                    animationSpec = tween(180, easing = FastOutSlowInEasing)
+                ) { value, _ ->
+                    dragOffset = value
+                }
+                dragOffset = target
+                onFinished()
+            }
+        }
+        fun settleSwipeOffset() {
+            if (animateCardSwipeOut) {
+                animateSwipeOffset(0f)
+            } else {
+                animationJob?.cancel()
+                dragOffset = 0f
+            }
+        }
         Box(
-            modifier.fillMaxWidth().testTag(testTag).onSizeChanged { width = it.width }
-                .pointerInput(Unit) {
+            modifier.fillMaxWidth().testTag(testTag)
+                .onSizeChanged { width = it.width }
+                .pointerInput(reactionMode, swipeResetKey) {
                     detectHorizontalDragGestures(
+                        onDragStart = {
+                            animationJob?.cancel()
+                            exitFeedback = null
+                        },
                         onHorizontalDrag = { change, amount ->
                             change.consume()
-                            offset = (offset + amount).coerceIn(-size.width.toFloat(), size.width.toFloat())
+                            dragOffset = (dragOffset + amount)
+                                .coerceIn(-size.width.toFloat(), size.width.toFloat())
                         },
-                        onDragCancel = { offset = 0f },
                         onDragEnd = {
-                            when (swipeReactionAction(offset, width.toFloat())) {
-                                ReviewSwipeAction.LOVE -> currentReaction(Reaction.LOVE)
-                                ReviewSwipeAction.PASS -> currentReaction(Reaction.PASS)
-                                null -> Unit
+                            if (!reactionMode) {
+                                val distance = dragOffset
+                                val canNavigateNow =
+                                    abs(distance) >= currentNavigationThreshold.value &&
+                                        (currentCanNavigate.value?.invoke(distance) != false)
+                                if (canNavigateNow) {
+                                    val direction = distance.compareTo(0f)
+                                    animateSwipeOffset(direction * width.toFloat()) {
+                                        currentNavigate.value?.invoke(distance)
+                                    }
+                                } else {
+                                    settleSwipeOffset()
+                                }
+                                return@detectHorizontalDragGestures
                             }
-                            offset = 0f
-                        }
+
+                            val distance = dragOffset
+                            val direction = distance.compareTo(0f)
+                            when (swipeReactionAction(distance, width.toFloat())) {
+                                ReviewSwipeAction.LOVE, ReviewSwipeAction.PASS -> {
+                                    val reaction = if (distance > 0) Reaction.LOVE else Reaction.PASS
+                                    val swipeHandler = currentReactionSwipe.value
+                                    if (
+                                        animateCardSwipeOut &&
+                                        currentAutoAdvanceSwipe.value &&
+                                        swipeHandler != null
+                                    ) {
+                                        exitFeedback = if (reaction == Reaction.LOVE) {
+                                            ReviewSwipeAction.LOVE
+                                        } else {
+                                            ReviewSwipeAction.PASS
+                                        }
+                                        animateSwipeOffset(direction * width.toFloat()) {
+                                            swipeHandler(reaction, direction)
+                                        }
+                                    } else {
+                                        currentReaction.value(reaction)
+                                        settleSwipeOffset()
+                                    }
+                                }
+                                null -> settleSwipeOffset()
+                            }
+                        },
+                        onDragCancel = { settleSwipeOffset() }
                     )
                 }
         ) {
-            if (offset != 0f) {
+            if (reactionMode && action != null) {
                 Box(
                     Modifier.matchParentSize()
                         .background(
@@ -1176,21 +1267,35 @@ private fun ReviewSwipeContainer(
                             RoundedCornerShape(20.dp)
                         )
                         .padding(horizontal = 20.dp),
-                    contentAlignment = if (offset > 0) AbsoluteAlignment.CenterLeft else AbsoluteAlignment.CenterRight
+                    contentAlignment = if (dragDirection > 0) {
+                        AbsoluteAlignment.CenterLeft
+                    } else {
+                        AbsoluteAlignment.CenterRight
+                    }
                 ) {
-                    Text(
-                        text = stringResource(
-                            when (action) {
-                                ReviewSwipeAction.LOVE -> R.string.reaction_love
-                                ReviewSwipeAction.PASS -> R.string.reaction_pass
-                                null -> if (offset > 0) R.string.reaction_love else R.string.reaction_pass
+                    val reaction = if (action == ReviewSwipeAction.LOVE) {
+                        Reaction.LOVE
+                    } else {
+                        Reaction.PASS
+                    }
+                    Icon(
+                        painterResource(
+                            if (reaction == Reaction.LOVE) {
+                                R.drawable.ic_review_love
+                            } else {
+                                R.drawable.ic_review_pass
                             }
                         ),
-                        color = MaterialTheme.colorScheme.onSecondaryContainer
+                        contentDescription = stringResource(reactionLabel(reaction)),
+                        tint = MaterialTheme.colorScheme.onSecondaryContainer
                     )
                 }
             }
-            Box(Modifier.offset { IntOffset(offset.roundToInt(), 0) }) { content() }
+            Box(
+                Modifier.fillMaxSize().graphicsLayer { translationX = dragOffset }
+            ) {
+                content()
+            }
         }
     }
 }
