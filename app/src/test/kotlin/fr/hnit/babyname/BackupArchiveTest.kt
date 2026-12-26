@@ -77,7 +77,7 @@ class BackupArchiveTest {
     }
 
     @Test
-    fun roundTripWithBundledDatabasePreservesCustomName() {
+    fun roundTripWithBundledDatabaseMigratesLegacyRemovedName() {
         val databaseFile = File(File(File("src", "main"), "assets"), "babynames_original.csv")
         val bytes = databaseFile.readBytes()
         val names = BabyNameDatabase().buildLegacyNames(
@@ -101,13 +101,15 @@ class BackupArchiveTest {
             BabyNameDatabase.deserializeNames(restored.database.toString(Charsets.UTF_8)), restored.customNames, false
         )
         val run = restored.projects.single()
-        assertEquals(custom, restoredNames[run.nexts[1]].name)
-        assertEquals(4.5f, run.scores.getValue(run.nexts[1]), 0f)
-        assertEquals(names[1].name, restoredNames[run.removedNames.keys.single()].name)
+        val customIdInArchive = run.nexts.single { restoredNames[it].name == custom }
+        assertEquals(4.5f, run.scores.getValue(customIdInArchive), 0f)
+        assertEquals(names[1].name, restoredNames[run.nexts.first()].name)
+        assertEquals(3f, run.scores.getValue(run.nexts.first()), 0f)
+        assertTrue(run.removedNames.isEmpty())
     }
 
     @Test
-    fun preservesCustomNamesAndRemovedRatingsAcrossReloadOrder() {
+    fun preservesLegacyRemovedRatingsAcrossReloadOrder() {
         val database = "Alice;France:F;\nBob;France:M;\n".toByteArray()
         val project = BabyNameProject().apply {
             nexts = listOf(1, 2)
@@ -129,12 +131,11 @@ class BackupArchiveTest {
         BackupArchive.write(normalized, output)
         val restored = BackupArchive.read(ByteArrayInputStream(output.toByteArray()))
         assertEquals(listOf("Zoe", "Zara"), restored.customNames)
-        assertEquals(listOf(1, 2), restored.projects.single().nexts)
-        assertEquals(mapOf(1 to 4.5f, 2 to 3f), restored.projects.single().scores)
+        assertEquals(listOf(1, 0, 3, 2), restored.projects.single().nexts)
+        assertEquals(mapOf(0 to 2.5f, 1 to 4.5f, 2 to 3f, 3 to 5f), restored.projects.single().scores)
         assertTrue(restored.projects.single().reactions.isEmpty())
         assertEquals(ReviewJudgmentMode.REACTIONS, restored.judgmentMode)
-        assertEquals(mapOf(0 to RemovedName(2.5f, 1), 3 to RemovedName(5f, 2)),
-            restored.projects.single().removedNames)
+        assertTrue(restored.projects.single().removedNames.isEmpty())
     }
 
     @Test(expected = IllegalStateException::class)
@@ -187,7 +188,10 @@ class BackupArchiveTest {
                             it.getJSONObject(0).remove("nameIdLayoutVersion")
                             it.getJSONObject(0).remove("needSaving")
                         }.toString()
-                        "settings.json" -> org.json.JSONObject(content).also { it.remove("judgmentMode") }.toString()
+                        "settings.json" -> org.json.JSONObject(content).also {
+                            it.remove("judgmentMode")
+                            it.remove("hideBelowRating")
+                        }.toString()
                         else -> content
                     }
                     zip.putNextEntry(ZipEntry(entry.name))
@@ -229,9 +233,16 @@ class BackupArchiveTest {
                             run.remove("reactions")
                             run.remove("nameIdLayoutVersion")
                             run.remove("needSaving")
-                            run.getJSONArray("removed").getJSONObject(0).remove("reaction")
+                            run.put("nexts", org.json.JSONArray().put(1))
+                            run.put("scores", org.json.JSONArray())
+                            run.put("removed", org.json.JSONArray().put(
+                                org.json.JSONObject().put("id", 0).put("position", 0).put("score", 3)
+                            ))
                         }.toString()
-                        "settings.json" -> org.json.JSONObject(content).also { it.remove("judgmentMode") }.toString()
+                        "settings.json" -> org.json.JSONObject(content).also {
+                            it.remove("judgmentMode")
+                            it.remove("hideBelowRating")
+                        }.toString()
                         else -> content
                     }
                     zip.putNextEntry(ZipEntry(entry.name))
@@ -242,7 +253,9 @@ class BackupArchiveTest {
         }
         val restored = BackupArchive.read(ByteArrayInputStream(legacy.toByteArray()))
         assertEquals(listOf("Zoe"), restored.customNames)
-        assertEquals(mapOf(0 to RemovedName(3f, 0)), restored.projects.single().removedNames)
+        assertEquals(listOf(0, 1), restored.projects.single().nexts)
+        assertEquals(mapOf(0 to 3f), restored.projects.single().scores)
+        assertTrue(restored.projects.single().removedNames.isEmpty())
         assertTrue(restored.projects.single().reactions.isEmpty())
         assertEquals(ReviewJudgmentMode.STARS, restored.judgmentMode)
     }
@@ -271,11 +284,15 @@ class BackupArchiveTest {
                             val run = it.getJSONObject(0)
                             run.remove("nameIdLayoutVersion")
                             run.remove("needSaving")
+                            run.put("removed", org.json.JSONArray())
                             run.put("nexts", org.json.JSONArray(listOf(2, 1)))
                             run.getJSONArray("scores").getJSONObject(0).put("id", 2)
                             run.put("reactions", org.json.JSONArray().put(
                                 org.json.JSONObject().put("id", 1).put("reaction", Reaction.LOVE.name)
                             ))
+                        }.toString()
+                        "settings.json" -> org.json.JSONObject(content).also {
+                            it.remove("hideBelowRating")
                         }.toString()
                         else -> content
                     }
@@ -293,7 +310,7 @@ class BackupArchiveTest {
     }
 
     @Test
-    fun newBackupStoresOnlyRatingsAndReadsLegacyVersionFourReactions() {
+    fun newBackupStoresNoRemovalStateAndMigratesLegacyVersionFourReactions() {
         val project = BabyNameProject().apply {
             nexts = listOf(0)
             removedNames[1] = RemovedName(null, 0)
@@ -304,13 +321,15 @@ class BackupArchiveTest {
                 "Alice;France:F;\nBob;France:M;\n".toByteArray(),
                 false,
                 "test",
-                listOf(project)
+                listOf(project),
+                hideBelowRating = 2.5f
             ),
             output
         )
 
         var archiveVersion = 0
         var projects: org.json.JSONArray? = null
+        var savedSettings: org.json.JSONObject? = null
         ZipInputStream(ByteArrayInputStream(output.toByteArray())).use { zip ->
             while (true) {
                 val entry = zip.nextEntry ?: break
@@ -318,13 +337,15 @@ class BackupArchiveTest {
                 when (entry.name) {
                     "manifest.json" -> archiveVersion = org.json.JSONObject(text).getInt("format")
                     "projects.json" -> projects = org.json.JSONArray(text)
+                    "settings.json" -> savedSettings = org.json.JSONObject(text)
                 }
             }
         }
-        assertEquals(5, archiveVersion)
+        assertEquals(6, archiveVersion)
         val savedProject = projects!!.getJSONObject(0)
         assertFalse(savedProject.has("reactions"))
-        assertFalse(savedProject.getJSONArray("removed").getJSONObject(0).has("reaction"))
+        assertFalse(savedProject.has("removed"))
+        assertEquals(2.5, savedSettings!!.getDouble("hideBelowRating"), 0.0)
 
         val legacy = ByteArrayOutputStream()
         ZipInputStream(ByteArrayInputStream(output.toByteArray())).use { input ->
@@ -336,10 +357,18 @@ class BackupArchiveTest {
                         "manifest.json" -> org.json.JSONObject(content).put("format", 4).toString()
                         "projects.json" -> org.json.JSONArray(content).also {
                             val run = it.getJSONObject(0)
+                            run.put("nexts", org.json.JSONArray().put(0))
+                            run.put("scores", org.json.JSONArray())
+                            run.put("removed", org.json.JSONArray().put(
+                                org.json.JSONObject().put("id", 1).put("position", 0)
+                                    .put("score", org.json.JSONObject.NULL).put("reaction", Reaction.LOVE.name)
+                            ))
                             run.put("reactions", org.json.JSONArray().put(
                                 org.json.JSONObject().put("id", 0).put("reaction", Reaction.MAYBE.name)
                             ))
-                            run.getJSONArray("removed").getJSONObject(0).put("reaction", Reaction.LOVE.name)
+                        }.toString()
+                        "settings.json" -> org.json.JSONObject(content).also {
+                            it.remove("hideBelowRating")
                         }.toString()
                         else -> content
                     }
@@ -350,8 +379,10 @@ class BackupArchiveTest {
             }
         }
         val restored = BackupArchive.read(ByteArrayInputStream(legacy.toByteArray()))
-        assertEquals(mapOf(0 to 4f), restored.projects.single().scores)
-        assertEquals(mapOf(1 to RemovedName(7f, 0)), restored.projects.single().removedNames)
+        assertEquals(listOf(1, 0), restored.projects.single().nexts)
+        assertEquals(mapOf(0 to 4f, 1 to 7f), restored.projects.single().scores)
+        assertEquals(DEFAULT_HIDE_BELOW_RATING, restored.hideBelowRating)
+        assertTrue(restored.projects.single().removedNames.isEmpty())
         assertTrue(restored.projects.single().reactions.isEmpty())
     }
 
@@ -427,8 +458,7 @@ class BackupArchiveTest {
         )
     }
 
-    @Test(expected = IllegalArgumentException::class)
-    fun rejectsRemovedNamesThatAreStillActive() {
+    fun legacyRemovedNameThatIsAlsoActiveDoesNotDuplicateCandidate() {
         val project = BabyNameProject().apply {
             nexts = listOf(0)
             removedNames[0] = RemovedName(null, 0)
@@ -437,10 +467,13 @@ class BackupArchiveTest {
             BackupSnapshot("Alice;France:F;\n".toByteArray(), false, "test", listOf(project)),
             ByteArrayOutputStream()
         )
+        assertEquals(listOf(0), project.nexts)
+        assertEquals(1f, project.scores.getValue(0), 0f)
+        assertTrue(project.removedNames.isEmpty())
     }
 
-    @Test(expected = IllegalArgumentException::class)
-    fun rejectsReactionOutsideActiveNames() {
+    @Test
+    fun legacyReactionOutsideActiveCandidatesBecomesSavedRating() {
         val project = BabyNameProject().apply {
             nexts = listOf(0)
             reactions[1] = Reaction.LOVE
@@ -449,6 +482,8 @@ class BackupArchiveTest {
             BackupSnapshot("Alice;France:F;\nBob;France:M;\n".toByteArray(), false, "test", listOf(project)),
             ByteArrayOutputStream()
         )
+        assertEquals(mapOf(1 to 7f), project.scores)
+        assertTrue(project.reactions.isEmpty())
     }
 
     @Test(expected = IllegalArgumentException::class)
@@ -523,7 +558,7 @@ class BackupArchiveTest {
             output
         )
         val modified = rewrite(output.toByteArray(), "manifest.json") {
-            it.replace("\"format\":5", "\"format\":6")
+            it.replace("\"format\":6", "\"format\":7")
         }
         BackupArchive.read(ByteArrayInputStream(modified))
     }

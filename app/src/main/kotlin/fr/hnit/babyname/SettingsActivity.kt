@@ -18,6 +18,7 @@ import fr.hnit.babyname.ui.theme.BabyNameTheme
 class SettingsActivity : AppCompatActivity() {
     private val nextOnRating = mutableStateOf(false)
     private val judgmentMode = mutableStateOf(ReviewJudgmentMode.REACTIONS)
+    private val hideBelowRating = mutableStateOf(DEFAULT_HIDE_BELOW_RATING)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -30,12 +31,14 @@ class SettingsActivity : AppCompatActivity() {
         }
         nextOnRating.value = MainActivity.settings.nextOnRating
         judgmentMode.value = MainActivity.settings.judgmentMode
+        hideBelowRating.value = MainActivity.settings.hideBelowRating
 
         setContent {
             BabyNameTheme {
                 SettingsScreen(
                     nextOnRating = nextOnRating.value,
                     judgmentMode = judgmentMode.value,
+                    hideBelowRating = hideBelowRating.value,
                     onJudgmentModeChanged = { mode ->
                         val old = MainActivity.settings.judgmentMode
                         MainActivity.settings.judgmentMode = mode
@@ -53,6 +56,16 @@ class SettingsActivity : AppCompatActivity() {
                             nextOnRating.value = isChecked
                         } else {
                             MainActivity.settings.nextOnRating = old
+                            Toast.makeText(this, R.string.settings_save_failed, Toast.LENGTH_LONG).show()
+                        }
+                    },
+                    onHideBelowRatingChanged = { cutoff ->
+                        val old = MainActivity.settings.hideBelowRating
+                        MainActivity.settings.hideBelowRating = cutoff
+                        if (MainActivity.settings.save(applicationContext)) {
+                            hideBelowRating.value = cutoff
+                        } else {
+                            MainActivity.settings.hideBelowRating = old
                             Toast.makeText(this, R.string.settings_save_failed, Toast.LENGTH_LONG).show()
                         }
                     },
@@ -83,5 +96,6 @@ class SettingsActivity : AppCompatActivity() {
         }
         nextOnRating.value = MainActivity.settings.nextOnRating
         judgmentMode.value = MainActivity.settings.judgmentMode
+        hideBelowRating.value = MainActivity.settings.hideBelowRating
     }
 }

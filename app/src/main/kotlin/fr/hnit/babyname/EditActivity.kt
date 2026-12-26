@@ -93,7 +93,6 @@ class EditActivity : AppCompatActivity() {
             project = editedProject,
             matchingNameIds = matchingNames,
             keepExistingNames = form.keepExistingNames,
-            existingNexts = existingNexts,
             existingScores = existingScores
         )
 

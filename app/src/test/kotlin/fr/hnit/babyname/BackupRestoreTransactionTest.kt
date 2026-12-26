@@ -35,7 +35,9 @@ class BackupRestoreTransactionTest {
             nexts = listOf(0)
             scores[0] = 4.5f
         }
-        return BackupSnapshot("$name;France:F;\n".toByteArray(), rating, "test", listOf(project))
+        return BackupSnapshot(
+            "$name;France:F;\n".toByteArray(), rating, "test", listOf(project), hideBelowRating = 2.5f
+        )
     }
 
     private fun readProject(name: String): BabyNameProject =
@@ -52,6 +54,7 @@ class BackupRestoreTransactionTest {
         assertFalse(File(folder.root, "old.baby").exists())
         assertEquals("Bella", readProject("new").title)
         assertTrue(File(folder.root, "settings.json").readText().contains("\"next_on_rating\":true"))
+        assertTrue(File(folder.root, "settings.json").readText().contains("\"hide_below_rating\":2.5"))
         assertTrue(File(folder.root, "babynames.csv").readBytes().contentEquals(incoming.database))
         assertFalse(File(folder.root, ".backup-restore").exists())
         assertFalse(File(folder.root, "inventory.json").exists())
@@ -156,7 +159,7 @@ class BackupRestoreTransactionTest {
     }
 
     @Test
-    fun replacementRestoresCustomNamesAndRemovedHistory() {
+    fun replacementMigratesRemovedNamesAndRestoresCustomNames() {
         val old = snapshot("old", "Alice", false)
         val incoming = snapshot("new", "Bella", true).copy(
             customNames = listOf("Zoe"), judgmentMode = ReviewJudgmentMode.REACTIONS
@@ -170,8 +173,9 @@ class BackupRestoreTransactionTest {
         }
         BackupRestoreTransaction.restore(folder.root, incoming, old, LocalOperations())
         assertEquals("[\"Zoe\"]", File(folder.root, "custom_names.json").readText())
-        assertEquals(mapOf(0 to RemovedName(3f, 0)), readProject("new").removedNames)
-        assertEquals(mapOf(1 to 4f), readProject("new").scores)
+        assertEquals(listOf(0, 1), readProject("new").nexts)
+        assertEquals(mapOf(0 to 3f, 1 to 4f), readProject("new").scores)
+        assertTrue(readProject("new").removedNames.isEmpty())
         assertTrue(readProject("new").reactions.isEmpty())
         assertTrue(File(folder.root, "settings.json").readText().contains("\"judgment_mode\":\"REACTIONS\""))
     }
@@ -201,11 +205,10 @@ class BackupRestoreTransactionTest {
             BabyNameDatabase.deserializeNames(File(folder.root, "babynames.csv").readText()),
             List(custom.length()) { custom.getString(it) }, false
         )
-        assertEquals(listOf("Bob", "Zoe"), restored.nexts.map { names[it].name })
-        assertEquals(4.5f, restored.scores.getValue(restored.nexts[1]), 0f)
-        val removed = restored.removedNames.entries.single()
-        assertEquals("Alice", names[removed.key].name)
-        assertEquals(RemovedName(3f, 0), removed.value)
+        assertEquals(listOf("Alice", "Bob", "Zoe"), restored.nexts.map { names[it].name })
+        assertEquals(4.5f, restored.scores.getValue(restored.nexts[2]), 0f)
+        assertEquals(3f, restored.scores.getValue(restored.nexts[0]), 0f)
+        assertTrue(restored.removedNames.isEmpty())
     }
 
     private fun recoverySnapshot(): BackupSnapshot {

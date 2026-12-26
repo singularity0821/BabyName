@@ -34,10 +34,10 @@ class ReviewJudgmentTest {
 
         assertTrue(project.migrateLegacyRatings())
 
-        assertEquals(mapOf(1 to 3.5f, 2 to 4f, 3 to 1f), project.scores)
+        assertEquals(mapOf(1 to 3.5f, 2 to 4f, 3 to 1f, 4 to 2.5f, 5 to 4f), project.scores)
+        assertEquals(listOf(4, 5), project.nexts)
         assertTrue(project.reactions.isEmpty())
-        assertEquals(RemovedName(2.5f, 0), project.removedNames[4])
-        assertEquals(RemovedName(4f, 1), project.removedNames[5])
+        assertTrue(project.removedNames.isEmpty())
         assertTrue(project.needSaving)
         assertFalse(project.migrateLegacyRatings())
     }

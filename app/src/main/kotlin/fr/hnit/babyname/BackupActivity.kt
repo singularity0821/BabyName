@@ -88,13 +88,17 @@ internal class BackupViewModel(application: Application) : AndroidViewModel(appl
                 .decode(ByteBuffer.wrap(settingsBytes)).toString()
             val settings = JSONObject(text)
             check(settings.keys().asSequence().all {
-                it == "version" || it == "next_on_rating" || it == "judgment_mode"
+                it == "version" || it == "next_on_rating" || it == "judgment_mode" ||
+                    it == "hide_below_rating"
             } &&
                 (!settings.has("version") || settings.get("version") is String) &&
                 (!settings.has("next_on_rating") || settings.get("next_on_rating") is Boolean) &&
                 (!settings.has("judgment_mode") ||
                     (settings.get("judgment_mode") is String &&
-                        ReviewJudgmentMode.entries.any { it.name == settings.getString("judgment_mode") }))) {
+                        ReviewJudgmentMode.entries.any { it.name == settings.getString("judgment_mode") })) &&
+                (!settings.has("hide_below_rating") ||
+                    (settings.get("hide_below_rating") is Number &&
+                        isValidRatingCutoff(settings.getDouble("hide_below_rating").toFloat())))) {
                 "Unsupported or invalid settings"
             }
         }
@@ -106,7 +110,8 @@ internal class BackupViewModel(application: Application) : AndroidViewModel(appl
             MainActivity.database.customNamesSnapshot(),
             MainActivity.settings.judgmentMode,
             pending,
-            history
+            history,
+            MainActivity.settings.hideBelowRating
         )
         BackupArchive.validate(snapshot)
         snapshot

@@ -136,8 +136,9 @@ internal object BackupRecoveryData {
                 metadata.get("selectedLayout") in setOf("beforeReload", "afterReload")) {
                 "Unsupported recovery metadata"
             }
-            val expected = (item.project.nexts.toSet() + item.project.scores.keys + item.project.reactions.keys +
-                item.project.removedNames.keys).map { it.toString() }.toSet()
+            item.project.migrateLegacyRatings()
+            val expected = (item.project.nexts.toSet() + item.project.scores.keys)
+                .map { it.toString() }.toSet()
             for (key in listOf("beforeReload", "afterReload")) {
                 val map = metadata.getJSONObject(key)
                 require(map.keys().asSequence().toSet() == expected && expected.all {

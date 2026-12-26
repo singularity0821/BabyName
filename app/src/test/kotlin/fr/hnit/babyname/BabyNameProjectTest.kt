@@ -131,26 +131,18 @@ class BabyNameProjectTest {
             project,
             matchingNameIds = listOf(1, 2, 4),
             keepExistingNames = true,
-            existingNexts = listOf(2, 3),
             existingScores = previousScores
         )
 
         assertEquals(setOf(1, 2, 4), project.nexts.toSet())
-        assertEquals(mapOf(1 to 4.5f, 4 to 3.5f), project.scores)
-        assertEquals(
-            mapOf(
-                3 to RemovedName(null, 1),
-                5 to RemovedName(2.0f, 3),
-                8 to RemovedName(null, 1)
-            ),
-            project.removedNames
-        )
+        assertEquals(mapOf(1 to 4.5f, 4 to 3.5f, 5 to 2f, 8 to 1f), project.scores)
+        assertTrue(project.removedNames.isEmpty())
         assertEquals(-1, project.nextsIndex)
         assertTrue(project.needSaving)
     }
 
     @Test
-    fun excludedRatedAndUnratedNamesCanBeRestoredWithTheirRatings() {
+    fun editingRunFiltersKeepsRatingsOutsideTheActiveCandidateSet() {
         val project = BabyNameProject()
         project.nexts = listOf(10, 11, 12, 13)
         project.scores[11] = 5f
@@ -159,27 +151,12 @@ class BabyNameProjectTest {
             project,
             matchingNameIds = listOf(10, 13),
             keepExistingNames = true,
-            existingNexts = project.nexts,
             existingScores = project.scores.toMap()
         )
 
         assertEquals(setOf(10, 13), project.nexts.toSet())
-        assertEquals(mapOf(11 to RemovedName(5f, 1), 12 to RemovedName(null, 2)), project.removedNames)
-
-        val restoredNexts = project.nexts.toMutableList()
-        val restoredScores = project.scores.toMutableMap()
-        val restoredNames = project.removedNames.toMutableMap()
-        val restoredCount = ReviewRemovalState(
-            restoredNexts,
-            restoredScores,
-            restoredNames
-        ).restoreAll(listOf(11, 12))
-
-        assertEquals(2, restoredCount)
-        assertEquals(setOf(10, 11, 12, 13), restoredNexts.toSet())
-        assertEquals(5f, restoredScores[11])
-        assertFalse(12 in restoredScores)
-        assertTrue(restoredNames.isEmpty())
+        assertEquals(mapOf(11 to 5f), project.scores)
+        assertTrue(project.removedNames.isEmpty())
     }
 
     @Test
@@ -193,7 +170,6 @@ class BabyNameProjectTest {
             project,
             matchingNameIds = listOf(1, 2, 2),
             keepExistingNames = false,
-            existingNexts = listOf(3, 4),
             existingScores = mapOf(9 to 4.0f)
         )
 
@@ -287,6 +263,7 @@ class BabyNameProjectTest {
     @Test
     fun topNamesAreOrderedByScoreAndLimitedToTen() {
         val project = BabyNameProject()
+        project.nexts = (0..11).toList()
         for (nameId in 0..11) {
             project.scores[nameId] = nameId.toFloat()
         }
@@ -325,15 +302,37 @@ class BabyNameProjectTest {
         assertEquals(project.originsSelection, restored.originsSelection)
         assertEquals(project.originsSelectionLogic, restored.originsSelectionLogic)
         assertEquals(project.pattern.toString(), restored.pattern.toString())
-        assertEquals(project.scores, restored.scores)
+        assertEquals(mapOf(2 to 4.5f, 8 to 3.5f, 9 to 1f), restored.scores)
         assertTrue(restored.reactions.isEmpty())
-        assertEquals(project.nexts, restored.nexts)
-        assertEquals(project.nextsIndex, restored.nextsIndex)
+        assertEquals(listOf(9, 2, 8, 4, 6), restored.nexts)
+        assertEquals(3, restored.nextsIndex)
         assertEquals(BabyNameProject.CURRENT_NAME_ID_LAYOUT_VERSION, restored.nameIdLayoutVersion)
-        assertEquals(mapOf(
-            8 to RemovedName(3.5f, 2),
-            9 to RemovedName(1f, 0)
-        ), restored.removedNames)
+        assertEquals(mapOf(2 to 4.5f, 8 to 3.5f, 9 to 1f), restored.scores)
+        assertTrue(restored.removedNames.isEmpty())
+    }
+
+    @Test
+    fun serializedRemovedNamesBecomeRatedCandidatesWithoutOverwritingExistingScores() {
+        val project = BabyNameProject().apply {
+            nexts = listOf(1, 2)
+            nextsIndex = 1
+            scores[1] = 6f
+            removedNames[3] = RemovedName(null, 0)
+            removedNames[4] = RemovedName(3.5f, 2)
+            removedNames[1] = RemovedName(2f, 1)
+        }
+        val bytes = ByteArrayOutputStream().use { output ->
+            ObjectOutputStream(output).use { it.writeObject(project) }
+            output.toByteArray()
+        }
+        val restored = ObjectInputStream(ByteArrayInputStream(bytes)).use {
+            it.readObject() as BabyNameProject
+        }
+
+        assertEquals(listOf(3, 1, 4, 2), restored.nexts)
+        assertEquals(3, restored.nextsIndex)
+        assertEquals(mapOf(1 to 6f, 3 to 1f, 4 to 3.5f), restored.scores)
+        assertTrue(restored.removedNames.isEmpty())
     }
 
     @Test
@@ -352,130 +351,20 @@ class BabyNameProjectTest {
         assertEquals(0, restored.nameIdLayoutVersion)
         assertTrue(restored.removedNames.isEmpty())
         assertTrue(restored.reactions.isEmpty())
-        restored.removedNames[1] = RemovedName(2f, 0)
-        assertEquals(2f, restored.removedNames[1]?.score)
-    }
-
-    @Test
-    fun removingAndRestoringNamesPreservesRatingsAndAvoidsDuplicates() {
-        val active = mutableListOf(1, 2, 3)
-        val scores = hashMapOf(2 to 4.5f)
-        val removed = hashMapOf<Int, RemovedName>()
-        val state = ReviewRemovalState(active, scores, removed)
-
-        assertTrue(state.remove(2))
-        assertTrue(state.remove(3))
-        assertFalse(state.remove(2))
-        assertEquals(listOf(1), active)
-        assertTrue(scores.isEmpty())
-        assertEquals(RemovedName(4.5f, 1), removed[2])
-        assertTrue(state.restore(2))
-        assertFalse(state.restore(2))
-        assertTrue(state.restore(3))
-        assertEquals(listOf(1, 3, 2), active)
-        assertEquals(mapOf(2 to 4.5f), scores)
-        assertTrue(removed.isEmpty())
-    }
-
-    @Test
-    fun restoringAlreadyActiveNameDoesNotDuplicateOrOverwriteScore() {
-        val active = mutableListOf(2)
-        val scores = hashMapOf(2 to 1f)
-        val removed = hashMapOf(2 to RemovedName(5f, 0))
-        assertFalse(ReviewRemovalState(active, scores, removed).restore(2))
-        assertEquals(listOf(2), active)
-        assertEquals(1f, scores[2])
-    }
-
-    @Test
-    fun bulkRemovalRetainsEachRatingAndOriginalPosition() {
-        val active = mutableListOf(1, 2, 3, 4)
-        val scores = hashMapOf(2 to 4f, 4 to 1f)
-        val removed = hashMapOf<Int, RemovedName>()
-        val state = ReviewRemovalState(active, scores, removed)
-        state.removeAll(setOf(2, 3, 4))
-
-        assertEquals(listOf(1), active)
-        assertEquals(RemovedName(4f, 1), removed[2])
-        assertEquals(RemovedName(null, 2), removed[3])
-        assertEquals(RemovedName(1f, 3), removed[4])
-        assertTrue(state.restore(2))
-        assertTrue(state.restore(3))
-        assertTrue(state.restore(4))
-        assertEquals(listOf(1, 2, 3, 4), active)
-        assertEquals(mapOf(2 to 4f, 4 to 1f), scores)
-    }
-
-    @Test
-    fun lastRemovedNameCanBeRestoredAfterSerialization() {
-        val project = BabyNameProject()
-        val active = mutableListOf(4)
-        val scores = hashMapOf(4 to 3.5f)
-        val state = ReviewRemovalState(active, scores, project.removedNames)
-        assertTrue(state.remove(4))
-        project.nexts = active.toList()
-        project.scores = scores
-
-        val bytes = ByteArrayOutputStream().use { output ->
-            ObjectOutputStream(output).use { it.writeObject(project) }
-            output.toByteArray()
-        }
-        val loaded = ObjectInputStream(ByteArrayInputStream(bytes)).use {
-            it.readObject() as BabyNameProject
-        }
-        val restoredActive = loaded.nexts.toMutableList()
-        assertTrue(ReviewRemovalState(restoredActive, loaded.scores, loaded.removedNames).restore(4))
-        assertEquals(listOf(4), restoredActive)
-        assertEquals(3.5f, loaded.scores[4])
-        assertTrue(loaded.removedNames.isEmpty())
-    }
-
-    @Test
-    fun cloneRemapAndResetPreserveRestoreStateCorrectly() {
-        val project = BabyNameProject()
-        project.nexts = listOf(1)
-        project.scores[1] = 2f
-        project.removedNames[2] = RemovedName(4f, 1)
-        project.removedNames[3] = RemovedName(null, 0)
-        val clone = project.cloneProject()
-        clone.removedNames.remove(2)
-        assertTrue(project.removedNames.containsKey(2))
-
-        project.updateIDs(hashMapOf(1 to 10, 2 to 20, 3 to -1))
-        assertEquals(mapOf(20 to RemovedName(4f, 1)), project.removedNames)
-        project.resetScores()
-        assertTrue(project.scores.isEmpty())
-        assertEquals(RemovedName(null, 1), project.removedNames[20])
     }
 
     @Test
     fun reactionRankingUsesUnifiedRatingsAndResetClearsThem() {
         val project = BabyNameProject()
+        project.nexts = listOf(1, 2, 3)
         project.scores.putAll(mapOf(1 to 5f, 2 to 3f))
         project.reactions.putAll(mapOf(1 to Reaction.PASS, 2 to Reaction.MAYBE, 3 to Reaction.LOVE))
-        project.removedNames[4] = RemovedName(4f, 0, Reaction.LOVE)
 
         project.migrateLegacyRatings()
         assertEquals(listOf(3), project.getTop10(ReviewJudgmentMode.REACTIONS))
         assertEquals(listOf(3, 1, 2), project.getTop10(ReviewJudgmentMode.STARS))
         project.resetReactions()
         assertTrue(project.scores.isEmpty())
-        assertEquals(RemovedName(null, 0), project.removedNames[4])
-    }
-
-    @Test
-    fun removingAndRestoringKeepsBothJudgments() {
-        val names = mutableListOf(1)
-        val scores = hashMapOf(1 to 4f)
-        val reactions = hashMapOf(1 to Reaction.PASS)
-        val removed = hashMapOf<Int, RemovedName>()
-        val state = ReviewRemovalState(names, scores, removed, reactions)
-        assertTrue(state.remove(1))
-        assertTrue(scores.isEmpty())
-        assertTrue(reactions.isEmpty())
-        assertTrue(state.restore(1))
-        assertEquals(4f, scores[1])
-        assertTrue(reactions.isEmpty())
     }
 
     @Test
@@ -511,13 +400,13 @@ class BabyNameProjectTest {
         project.scores[1] = 4f
         project.reactions[1] = Reaction.MAYBE
         val edited = project.cloneProject()
-        updateProjectCandidates(edited, listOf(1, 2, 3), true, project.nexts, project.scores)
+        updateProjectCandidates(edited, listOf(1, 2, 3), true, project.scores)
         applyEditedProject(project, edited)
         assertEquals(4f, project.scores[1])
         assertTrue(project.reactions.isEmpty())
 
-        saveFlipReview(project, listOf(1, 2), project.scores, 0, project.removedNames, project.reactions)
-        saveScrollReview(project, listOf(1, 2), project.scores, project.removedNames, project.reactions)
+        saveFlipReview(project, listOf(1, 2), project.scores, 0)
+        saveScrollReview(project, listOf(1, 2), project.scores)
         assertEquals(4f, project.scores[1])
         assertTrue(project.reactions.isEmpty())
     }

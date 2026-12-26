@@ -16,6 +16,7 @@ import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class NameIdRecoveryPersistenceTest {
@@ -61,7 +62,7 @@ class NameIdRecoveryPersistenceTest {
             val recovered = saveRecoveredProject(
                 context, filename, project, after, before, after, "afterReload", before, pending.originalSha256
             )
-            assertEquals(listOf(2), recovered.nexts)
+            assertEquals(listOf(1, 2), recovered.nexts)
             assertArrayEquals(original, backupFile.readBytes())
             val metadata = JSONObject(backupMetadata.readText())
             assertEquals("Bob", metadata.getJSONObject("beforeReload").getString("1"))
@@ -69,11 +70,10 @@ class NameIdRecoveryPersistenceTest {
             assertEquals("Alice", metadata.getJSONObject("afterReload").getString("0"))
             assertEquals("Bob", metadata.getJSONObject("afterReload").getString("2"))
             val saved = ObjectInputStream(originalFile.inputStream()).use { it.readObject() as BabyNameProject }
-            assertEquals(listOf(2), saved.nexts)
-            assertEquals(mapOf(0 to 1f, 2 to 4f), saved.scores)
+            assertEquals(listOf(1, 2), saved.nexts)
+            assertEquals(mapOf(0 to 1f, 1 to 4f, 2 to 4f), saved.scores)
             assertEquals(emptyMap<Int, Reaction>(), saved.reactions)
-            assertEquals(4f, saved.removedNames[1]?.score ?: -1f, 0f)
-            assertEquals(null, saved.removedNames[1]?.reaction)
+            assertTrue(saved.removedNames.isEmpty())
             assertEquals(1, saved.nameIdLayoutVersion)
             clearPendingNameIdRecovery(context, filename)
             assertFalse(pendingFile.exists())
