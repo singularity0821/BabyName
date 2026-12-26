@@ -991,7 +991,7 @@ internal fun ListReviewScreen(
                                         }
                                         SpeakNameButton(name = item.name, onSpeak = onSpeak)
                                     }
-                                    item.meaning?.let { MeaningText(it) }
+                                    ReviewListMeaningText(item.meaning, item.id)
                                     if (judgmentMode == ReviewJudgmentMode.STARS) {
                                         FlipRatingControl(item.score, item.id, true, item.name) {
                                             onRatingChange(item.id, it)
@@ -1113,7 +1113,7 @@ private fun ReviewDetailOverlay(
                                 .padding(horizontal = 40.dp),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
-                            item.meaning?.let { MeaningText(it) }
+                            item.meaning?.let { MeaningText(it, Modifier.testTag("reviewDetailMeaning")) }
                             if (item.details.isNotBlank()) {
                                 ReviewOriginDetails(
                                     details = item.details,
@@ -1351,19 +1351,39 @@ private fun SpeakNameButton(
 }
 
 @Composable
-private fun MeaningText(match: NameMeaningMatch) {
-    val text = if (match.matchType == NameMeaningMatchType.VARIANT) {
-        stringResource(R.string.review_name_meaning_variant, match.sourceName.replaceFirstChar { it.titlecase() }, match.meaning)
-    } else {
-        stringResource(R.string.review_name_meaning, match.meaning)
-    }
+private fun ReviewListMeaningText(match: NameMeaningMatch?, nameId: Int) {
+    val text = match?.let { meaningText(it) }.orEmpty()
     Text(
         text = text,
-        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 8.dp)
+            .testTag("reviewListMeaning-$nameId"),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = TextAlign.Center,
+        minLines = 1,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis
+    )
+}
+
+@Composable
+private fun MeaningText(match: NameMeaningMatch, modifier: Modifier = Modifier) {
+    Text(
+        text = meaningText(match),
+        modifier = modifier.fillMaxWidth().padding(top = 8.dp),
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center
     )
+}
+
+@Composable
+private fun meaningText(match: NameMeaningMatch): String = if (match.matchType == NameMeaningMatchType.VARIANT) {
+    stringResource(R.string.review_name_meaning_variant, match.sourceName.replaceFirstChar { it.titlecase() }, match.meaning)
+} else {
+    stringResource(R.string.review_name_meaning, match.meaning)
 }
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
