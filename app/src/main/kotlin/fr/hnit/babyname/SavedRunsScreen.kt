@@ -33,6 +33,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -43,6 +44,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -328,7 +330,11 @@ private fun SavedRunCard(
     val project = run.project
     val summary = run.summary
 
-    AppSurfaceCard(modifier = Modifier.fillMaxWidth()) {
+    AppSurfaceCard(
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("savedRunCard-${project.iD}")
+    ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -337,18 +343,16 @@ private fun SavedRunCard(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = summary.title,
+                        modifier = Modifier.testTag("savedRunTitle-${project.iD}"),
                         style = MaterialTheme.typography.titleMedium,
-                        maxLines = 2,
+                        maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
-                    if (summary.criteria.isNotEmpty()) {
-                        Text(
-                            text = summary.criteria,
-                            modifier = Modifier.padding(top = 4.dp),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
+                    SavedRunCriteria(
+                        criteria = summary.criteria,
+                        runId = project.iD,
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
                 }
                 Box {
                     IconButton(
@@ -461,6 +465,57 @@ private fun SavedRunCard(
                 shape = RoundedCornerShape(13.dp)
             ) {
                 Text(stringResource(R.string.saved_runs_review_names))
+            }
+        }
+    }
+}
+
+@Composable
+private fun SavedRunCriteria(
+    criteria: String,
+    runId: String,
+    modifier: Modifier = Modifier
+) {
+    var expanded by rememberSaveable(runId, criteria) { mutableStateOf(false) }
+    var hasOverflow by remember(runId, criteria) { mutableStateOf(false) }
+
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = criteria.ifBlank { " " },
+            modifier = Modifier
+                .weight(1f)
+                .testTag("savedRunCriteria-$runId"),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = if (expanded) Int.MAX_VALUE else 1,
+            overflow = if (expanded) TextOverflow.Clip else TextOverflow.Ellipsis,
+            onTextLayout = { result ->
+                if (!expanded && hasOverflow != result.hasVisualOverflow) {
+                    hasOverflow = result.hasVisualOverflow
+                }
+            }
+        )
+        if (hasOverflow || expanded) {
+            TextButton(
+                onClick = { expanded = !expanded },
+                contentPadding = PaddingValues(horizontal = 4.dp, vertical = 0.dp)
+            ) {
+                Text(
+                    text = stringResource(
+                        if (expanded) {
+                            R.string.saved_runs_collapse_criteria
+                        } else {
+                            R.string.saved_runs_expand_criteria
+                        }
+                    ),
+                    style = MaterialTheme.typography.labelSmall,
+                    maxLines = 1
+                )
             }
         }
     }
