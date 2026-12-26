@@ -137,7 +137,12 @@ open class FlipSearchActivity : AppCompatActivity() {
                     onReactionChange = { reaction -> updateReaction(reaction) },
                     onMenuAction = { action -> onReviewMenuAction(action) },
                     onViewModeChange = { mode -> switchView(mode) },
-                    navigationDirection = navigationDirection
+                    navigationDirection = navigationDirection,
+                    autoAdvanceOnRating = MainActivity.settings.nextOnRating,
+                    onReactionSwipe = { reaction, direction ->
+                        updateReaction(reaction, swipeDirection = direction)
+                    },
+                    cardKey = babyName?.id
                 )
             }
         }
@@ -225,8 +230,8 @@ open class FlipSearchActivity : AppCompatActivity() {
         refreshScreen()
     }
 
-    private fun nextName() {
-        navigationDirection = 1
+    private fun nextName(direction: Int = 1) {
+        navigationDirection = direction
         currentBabyName = getNextName()
         updateName()
     }
@@ -282,7 +287,7 @@ open class FlipSearchActivity : AppCompatActivity() {
         scheduleAdvance(babyName)
     }
 
-    private fun updateReaction(reaction: Reaction) {
+    private fun updateReaction(reaction: Reaction, swipeDirection: Int? = null) {
         val babyName = currentBabyName ?: return
         scores[babyName.id] = reaction.toRating()
         needSaving = true
@@ -292,22 +297,22 @@ open class FlipSearchActivity : AppCompatActivity() {
             currentBabyName = getCurrentName()
         }
         refreshScreen()
-        scheduleAdvance(babyName)
+        scheduleAdvance(babyName, swipeDirection?.let { -it } ?: 1)
     }
 
-    private fun scheduleAdvance(babyName: BabyName) {
+    private fun scheduleAdvance(babyName: BabyName, nextDirection: Int = 1) {
         val request = ++advanceGeneration
         val mode = MainActivity.settings.judgmentMode
         if (MainActivity.settings.nextOnRating) {
             val generation = handoff.generation
-            Handler(Looper.getMainLooper()).postDelayed({
+            Handler(Looper.getMainLooper()).post {
                 if (generation == handoff.generation && !handoff.editorOpen &&
                     request == advanceGeneration && mode == MainActivity.settings.judgmentMode &&
                     !isFinishing && !isDestroyed && babyName == currentBabyName
                 ) {
-                    nextName()
+                    nextName(nextDirection)
                 }
-            }, 500)
+            }
         }
     }
 
