@@ -5,11 +5,10 @@
     <string name="recovery_after_reload">After restart</string>
     <string name="recovery_defer">Decide later</string>
     <string name="recovery_preview_title">Check names and judgments</string>
-    <string name="recovery_preview_intro">Check the entire list, including removed names. Confirm only if it matches your saved run. A dash means no rating.</string>
+    <string name="recovery_preview_intro">Check every saved name and rating. Confirm only if it matches your saved run. A dash means no rating.</string>
     <string name="recovery_invalid">This interpretation cannot preserve all saved IDs. Choose the other option or decide later.</string>
     <string name="recovery_unknown_id">Unknown ID %1$d</string>
     <string name="recovery_candidate">ID %1$d · %2$s · rating %3$s</string>
-    <string name="recovery_removed">Removed: ID %1$d · %2$s · rating %3$s</string>
     <string name="recovery_confirm">Confirm and back up</string>
     <string name="recovery_choose_again">Choose again</string>
     <string name="recovery_deferred">Run left unchanged and hidden. Restart the app to decide later.</string>
@@ -19,6 +18,15 @@
     <string name="settings_judgment_mode_summary">Applies to all runs. Quick reactions set the same star rating: Pass is 1, Maybe is 4, and Love is 7 stars.</string>
     <string name="settings_stars">Star ratings</string>
     <string name="settings_reactions">Quick reactions</string>
+    <string name="settings_hide_below_rating">Hide ratings below</string>
+    <string name="settings_hide_below_rating_summary">Applies in Card and List review. Unrated names stay visible.</string>
+    <string name="settings_hide_below_rating_value">Current cutoff: %1$.1f stars</string>
+    <string name="settings_hide_below_reactions">Hide reactions below</string>
+    <string name="settings_hide_below_reactions_summary">Applies in Card and List review. Unrated names stay visible.</string>
+    <string name="settings_hide_below_reactions_value">Current cutoff: %1$s</string>
+    <string name="settings_hide_below_reactions_all">All reactions</string>
+    <string name="settings_hide_below_reactions_custom">Custom threshold (%1$.1f)</string>
+    <string name="rating_filter_value">%1$.0f★</string>
     <string name="reaction_love">Love</string>
     <string name="reaction_maybe">Maybe</string>
     <string name="reaction_pass">Pass</string>
@@ -106,15 +114,8 @@
     <string name="description_origin_are">origins are %s.</string>
     <string name="description_origin_is">origin is %s.</string>
     <string name="description_stats">"%d names total. %d%% have been rated."</string>
-    <string name="dialog_drop_unrated_message">Drop %d unrated of %d names?</string>
-    <string name="dialog_drop_unrated_title">Drop Unrated</string>
-    <string name="dialog_drop_worst_message">Drop worst 20%% (%d) of %d names?</string>
-    <string name="dialog_drop_worst_title">Drop Worst</string>
     <string name="done">Done</string>
-    <string name="dropped_names">Dropped %d names</string>
     <string name="edit_title">Baby Name Preferences</string>
-    <string name="finish_round_message">End round, remove worst %d%% of names and shuffle?</string>
-    <string name="finish_round_title">Finish</string>
     <string name="gender_all">All</string>
     <string name="gender_female">Female</string>
     <string name="gender_female_description">Female first name.</string>
@@ -144,12 +145,7 @@
     <string name="run_name_required">Enter a name for this run.</string>
     <string name="save_changes">Save changes</string>
     <string name="cancel">Cancel</string>
-    <string name="restore_removed_names">Restore removed names</string>
-    <string name="no_removed_names">There are no removed names to restore.</string>
-    <string name="restore_selected">Restore selected</string>
-    <string name="select_all">Select all</string>
-    <string name="deselect_all">Deselect all</string>
-    <string name="review_empty_restore_hint">No names remain. Use the menu to restore removed names.</string>
+    <string name="review_no_visible_names">No names are visible with these filters. Change the rating filter or global cutoff.</string>
     <string name="review_save_failed">Could not save review changes.</string>
     <string name="origins_logic_description">Choose whether a name must match any or every selected origin.</string>
     <string name="origin_group_africa">African origins</string>
@@ -166,8 +162,8 @@
     <string name="origin_group_collapse">Collapse %s</string>
     <string name="include_neutral_names">Also include neutral names</string>
     <string name="include_neutral_names_description">Include unisex and somewhat male/female names along with this gender.</string>
-    <string name="keep_existing_names_description">Keep ratings for names that still match the filters, add newly matching names, and move non-matching names to Removed Names so they can be restored. Turn this off to rebuild the list and clear all ratings.</string>
-    <string name="keep_existing_names_status">Matching names keep their ratings; non-matching names can be restored.</string>
+    <string name="keep_existing_names_description">Keep ratings for existing names even when they no longer match, and add newly matching names. Turn this off to rebuild the list and clear all ratings.</string>
+    <string name="keep_existing_names_status">Existing ratings stay saved; only matching names enter the review list.</string>
     <string name="reset_existing_names_status">Saving rebuilds the list and clears all ratings.</string>
     <string name="girl">Girl</string>
     <string name="girl_name">A girl whose</string>
@@ -178,8 +174,6 @@
     <string name="menu_abort">Abort</string>
     <string name="menu_about">About</string>
     <string name="menu_database">Database</string>
-    <string name="menu_drop_unrated">Drop Unrated</string>
-    <string name="menu_drop_worst_20pc">Drop Worst 20%</string>
     <string name="menu_jump_end">Jump to End</string>
     <string name="menu_jump_start">Jump to Start</string>
     <string name="menu_new_baby">New Baby</string>
@@ -223,7 +217,6 @@
     <string name="n_name_left">%d left.</string>
     <string name="name_pattern_malformed">Name pattern is malformed: \n%s</string>
     <string name="name_rated_score">%s rated: %.1f</string>
-    <string name="name_was_removed">Name was removed from the list.</string>
     <string name="names_counter">(%d Names)</string>
     <string name="neutral_name">A neutral name which</string>
     <string name="new_baby">New baby! \\o/</string>
@@ -354,7 +347,14 @@
     <string name="review_match_count">%1$d names match · %2$d total</string>
     <string name="review_filters">Filters</string>
     <string name="review_filters_active">Filters · active</string>
-    <string name="review_filter_scope">Filters only change what you see. Drop actions still affect the entire review list.</string>
+    <string name="review_filter_scope">Filters only change what you see; saved ratings and names stay intact.</string>
+    <string name="review_filter_rating_title">Rating</string>
+    <string name="review_filter_rating_summary">Select any ratings and Unrated. With no rating selected, all visible ratings are included.</string>
+    <string name="review_filter_reaction_title">Quick reactions</string>
+    <string name="review_filter_reaction_summary">Select Love, Maybe, Pass, or Unrated. With no selection, all visible reactions are included.</string>
+    <string name="review_filter_ratings_all">All ratings</string>
+    <string name="review_filter_ratings_selected">%1$d selected</string>
+    <string name="review_filter_unrated">Unrated</string>
     <string name="review_clear_filters">Reset filters</string>
     <string name="review_sort_button">Sort: %1$s</string>
     <string name="review_details_show">Show origin details</string>
@@ -376,7 +376,6 @@
     <string name="review_sort_rating_ascending">Rating low to high</string>
     <string name="navigate_back">Back</string>
     <string name="remaining_names">%d remaining names to review.</string>
-    <string name="remove">Remove</string>
     <string name="reset_question_content">Do you want to reset this searches scores?</string>
     <string name="reset_question_title">Reset ratings</string>
     <string name="separator_and">and</string>
@@ -391,6 +390,5 @@
     <string name="top_title">Top 10!</string>
     <string name="top_names_heading">Your highest-rated names</string>
     <string name="top_names_description">The highest-rated names in this saved run. Scores range from 0 to 7.</string>
-    <string name="undo">Undo</string>
     <string name="yes">Yes</string>
 </resources>
