@@ -17,6 +17,7 @@ import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithTag
@@ -216,6 +217,98 @@ class ReviewScreenInteractionTest {
         assertTrue(overlayBounds.bottom - overlayBounds.top < 560.dp)
         assertTrue(
             kotlin.math.abs((overlayBounds.bottom - overlayFooterBounds.bottom).value - 8f) <= 1f
+        )
+    }
+
+    @Test
+    fun listRowsReserveOneMeaningLineAndOpenTheFullMeaningInDetails() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val longMeaning = "A remarkably extensive meaning that must remain available in full detail. ".repeat(12)
+        val fullMeaningText = context.getString(R.string.review_name_meaning, longMeaning)
+        compose.setContent {
+            MaterialTheme {
+                Box(Modifier.width(360.dp)) {
+                    ListReviewScreen(
+                        title = "Review",
+                        filters = ReviewFilters(),
+                        origins = emptyList(),
+                        matchCount = 2,
+                        total = 2,
+                        sortRevision = 0,
+                        items = listOf(1, 2),
+                        itemForId = { id ->
+                            if (id == 1) {
+                                ReviewListItem(
+                                    id = id,
+                                    name = "Alexandria-Cassandra-Penelope-With-A-Very-Long-Name",
+                                    details = "Country: Female (1:100)",
+                                    score = 0f,
+                                    matchRanges = emptyList(),
+                                    meaning = NameMeaningMatch(
+                                        "Alexandra",
+                                        longMeaning,
+                                        NameMeaningMatchType.DIRECT
+                                    ),
+                                    genderIcon = ReviewGenderIcon.FEMALE
+                                )
+                            } else {
+                                ReviewListItem(
+                                    id = id,
+                                    name = "Bo",
+                                    details = "",
+                                    score = 0f,
+                                    matchRanges = emptyList(),
+                                    meaning = null,
+                                    genderIcon = null
+                                )
+                            }
+                        },
+                        judgmentMode = ReviewJudgmentMode.STARS,
+                        candidates = emptyList(),
+                        scrollTarget = null,
+                        onSelectCandidate = {},
+                        onAddCandidate = { false },
+                        onBack = {},
+                        onFiltersChange = {},
+                        onRatingChange = { _, _ -> },
+                        onReactionChange = { _, _ -> },
+                        onSpeak = {},
+                        onRemove = { null },
+                        onMenuAction = {}
+                    )
+                }
+            }
+        }
+
+        val longMeaningBounds = compose.onNodeWithTag(
+            "reviewListMeaning-1",
+            useUnmergedTree = true
+        ).getUnclippedBoundsInRoot()
+        val missingMeaningBounds = compose.onNodeWithTag(
+            "reviewListMeaning-2",
+            useUnmergedTree = true
+        ).getUnclippedBoundsInRoot()
+        assertEquals(
+            (longMeaningBounds.bottom - longMeaningBounds.top).value,
+            (missingMeaningBounds.bottom - missingMeaningBounds.top).value,
+            1f
+        )
+
+        val firstCardBounds = compose.onNodeWithTag("reviewListItemCard-1").getUnclippedBoundsInRoot()
+        val secondCardBounds = compose.onNodeWithTag("reviewListItemCard-2").getUnclippedBoundsInRoot()
+        assertEquals(
+            (firstCardBounds.bottom - firstCardBounds.top).value,
+            (secondCardBounds.bottom - secondCardBounds.top).value,
+            1f
+        )
+
+        compose.onNodeWithTag("reviewListItemCard-1").performClick()
+        compose.onNodeWithTag("reviewDetailMeaning")
+            .assert(hasText(fullMeaningText))
+        val fullDetailBounds = compose.onNodeWithTag("reviewDetailMeaning").getUnclippedBoundsInRoot()
+        assertTrue(
+            fullDetailBounds.bottom - fullDetailBounds.top >
+                longMeaningBounds.bottom - longMeaningBounds.top
         )
     }
 
