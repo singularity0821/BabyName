@@ -54,8 +54,7 @@ private fun showRecoveryPreview(
     val preview = previewNameIdRecovery(
         project, source, target,
         unknownName = { activity.getString(R.string.recovery_unknown_id, it) },
-        candidateRow = { id, name, score -> activity.getString(R.string.recovery_candidate, id, name, score) },
-        removedRow = { id, name, score -> activity.getString(R.string.recovery_removed, id, name, score) }
+        candidateRow = { id, name, score -> activity.getString(R.string.recovery_candidate, id, name, score) }
     )
     val list = ListView(activity).apply {
         addHeaderView(android.widget.TextView(activity).apply {

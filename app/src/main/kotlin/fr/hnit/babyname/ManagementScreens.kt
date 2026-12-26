@@ -6,6 +6,7 @@
 package fr.hnit.babyname
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -21,6 +22,8 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
@@ -50,12 +53,15 @@ import androidx.compose.ui.unit.dp
 internal fun SettingsScreen(
     nextOnRating: Boolean,
     judgmentMode: ReviewJudgmentMode,
+    hideBelowRating: Float,
     onJudgmentModeChanged: (ReviewJudgmentMode) -> Unit,
     onNextOnRatingChanged: (Boolean) -> Unit,
+    onHideBelowRatingChanged: (Float) -> Unit,
     onBack: () -> Unit,
     onDatabase: () -> Unit,
     onBackup: () -> Unit
 ) {
+    var ratingCutoffMenuExpanded by remember { mutableStateOf(false) }
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surface,
         topBar = {
@@ -98,6 +104,83 @@ internal fun SettingsScreen(
                                 if (mode == ReviewJudgmentMode.STARS) R.string.settings_stars
                                 else R.string.settings_reactions
                             ))
+                        }
+                    }
+                    HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp))
+                    Text(
+                        text = stringResource(
+                            if (judgmentMode == ReviewJudgmentMode.STARS) {
+                                R.string.settings_hide_below_rating
+                            } else {
+                                R.string.settings_hide_below_reactions
+                            }
+                        ),
+                        style = MaterialTheme.typography.titleLarge
+                    )
+                    Text(
+                        text = stringResource(
+                            if (judgmentMode == ReviewJudgmentMode.STARS) {
+                                R.string.settings_hide_below_rating_summary
+                            } else {
+                                R.string.settings_hide_below_reactions_summary
+                            }
+                        ),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    val cutoffLabel = if (judgmentMode == ReviewJudgmentMode.STARS) {
+                        stringResource(R.string.settings_hide_below_rating_value, hideBelowRating)
+                    } else {
+                        val reactionLabel = when (hideBelowRating) {
+                            0f -> stringResource(R.string.settings_hide_below_reactions_all)
+                            1f -> stringResource(R.string.reaction_pass)
+                            4f -> stringResource(R.string.reaction_maybe)
+                            7f -> stringResource(R.string.reaction_love)
+                            else -> stringResource(
+                                R.string.settings_hide_below_reactions_custom,
+                                hideBelowRating
+                            )
+                        }
+                        stringResource(R.string.settings_hide_below_reactions_value, reactionLabel)
+                    }
+                    Box(modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
+                        OutlinedButton(
+                            onClick = { ratingCutoffMenuExpanded = true },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text(cutoffLabel)
+                        }
+                        DropdownMenu(
+                            expanded = ratingCutoffMenuExpanded,
+                            onDismissRequest = { ratingCutoffMenuExpanded = false }
+                        ) {
+                            hideBelowRatingOptions(judgmentMode).forEach { cutoff ->
+                                val optionLabel = if (judgmentMode == ReviewJudgmentMode.STARS) {
+                                    stringResource(R.string.rating_filter_value, cutoff)
+                                } else {
+                                    when (cutoff) {
+                                        0f -> stringResource(R.string.settings_hide_below_reactions_all)
+                                        1f -> stringResource(R.string.reaction_pass)
+                                        4f -> stringResource(R.string.reaction_maybe)
+                                        else -> stringResource(R.string.reaction_love)
+                                    }
+                                }
+                                DropdownMenuItem(
+                                    text = {
+                                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                            RadioButton(
+                                                selected = hideBelowRating == cutoff,
+                                                onClick = null
+                                            )
+                                            Text(optionLabel)
+                                        }
+                                    },
+                                    onClick = {
+                                        onHideBelowRatingChanged(cutoff)
+                                        ratingCutoffMenuExpanded = false
+                                    }
+                                )
+                            }
                         }
                     }
                     HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp))

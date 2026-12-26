@@ -59,7 +59,6 @@ class ReviewScreenInteractionTest {
                     onRatingChange = { _, _ -> },
                     onReactionChange = { _, _ -> },
                     onSpeak = {},
-                    onRemove = { null },
                     onMenuAction = {},
                     viewMode = NameReviewMode.SCROLL,
                     onViewModeChange = { selectedMode = it },
@@ -100,7 +99,6 @@ class ReviewScreenInteractionTest {
                     onRatingChange = { _, _ -> },
                     onReactionChange = { _, _ -> },
                     onSpeak = {},
-                    onRemove = { null },
                     onMenuAction = {}
                 )
             }
@@ -123,7 +121,6 @@ class ReviewScreenInteractionTest {
     fun listRowsKeepMeaningAndGenderIconButHideOriginDetails() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val saved = mutableListOf<Float>()
-        var removed = false
         compose.setContent {
             MaterialTheme {
                 Box(Modifier.width(280.dp)) {
@@ -154,7 +151,6 @@ class ReviewScreenInteractionTest {
                         onRatingChange = { _, value -> saved.add(value) },
                         onReactionChange = { _, _ -> },
                         onSpeak = {},
-                        onRemove = { removed = true; null },
                         onMenuAction = {}
                     )
                 }
@@ -190,7 +186,6 @@ class ReviewScreenInteractionTest {
             }
         compose.runOnIdle {
             assertEquals(listOf(2f), saved)
-            assertEquals(false, removed)
         }
 
         compose.onNodeWithTag("reviewListItemCard-1").performTouchInput {
@@ -233,7 +228,8 @@ class ReviewScreenInteractionTest {
                     judgmentMode = ReviewJudgmentMode.REACTIONS, reaction = null,
                     canGoPrevious = false, canGoNext = true,
                     candidates = emptyList(), onSelectCandidate = {}, onAddCandidate = { false },
-                    onBack = {}, onPrevious = {}, onNext = {}, onRemove = { {} },
+                    filters = ReviewFilters(), origins = emptyList(), onFiltersChange = {},
+                    onBack = {}, onPrevious = {}, onNext = {},
                     onSpeak = {}, onSearchWiktionary = {}, onRatingChange = {},
                     onReactionChange = {}, onMenuAction = {},
                     genderIcon = ReviewGenderIcon.UNISEX
@@ -303,12 +299,14 @@ class ReviewScreenInteractionTest {
                     canGoPrevious = false,
                     canGoNext = true,
                     candidates = emptyList(),
+                    filters = ReviewFilters(),
+                    origins = emptyList(),
                     onSelectCandidate = {},
                     onAddCandidate = { false },
                     onBack = {},
                     onPrevious = {},
                     onNext = {},
-                    onRemove = { {} },
+                    onFiltersChange = {},
                     onSpeak = {},
                     onSearchWiktionary = {},
                     onRatingChange = {},
@@ -444,12 +442,14 @@ class ReviewScreenInteractionTest {
                         canGoPrevious = true,
                         canGoNext = true,
                         candidates = emptyList(),
+                        filters = ReviewFilters(),
+                        origins = emptyList(),
                         onSelectCandidate = {},
                         onAddCandidate = { false },
                         onBack = {},
                         onPrevious = {},
                         onNext = {},
-                        onRemove = { {} },
+                        onFiltersChange = {},
                         onSpeak = {},
                         onSearchWiktionary = {},
                         onRatingChange = {},
@@ -486,47 +486,6 @@ class ReviewScreenInteractionTest {
     }
 
     @Test
-    fun flipUndoSnackbarIsBriefAndDoesNotOverlapTheRatingControl() {
-        val context = InstrumentationRegistry.getInstrumentation().targetContext
-        var undoCount = 0
-        compose.mainClock.autoAdvance = false
-        compose.setContent {
-            MaterialTheme {
-                FlipReviewScreen(
-                    title = "Review",
-                    name = "Alex",
-                    details = "",
-                    meaning = null,
-                    position = 1, total = 1, revision = 0, rating = 0f,
-                    judgmentMode = ReviewJudgmentMode.STARS, reaction = null,
-                    canGoPrevious = false, canGoNext = true,
-                    candidates = emptyList(), onSelectCandidate = {}, onAddCandidate = { false },
-                    onBack = {}, onPrevious = {}, onNext = {},
-                    onRemove = { { undoCount++ } },
-                    onSpeak = {}, onSearchWiktionary = {}, onRatingChange = {},
-                    onReactionChange = {}, onMenuAction = {}
-                )
-            }
-        }
-
-        compose.onNodeWithText(context.getString(R.string.remove)).performClick()
-        compose.mainClock.advanceTimeBy(500)
-        val snackbar = compose.onNodeWithText(context.getString(R.string.name_was_removed))
-        snackbar.assertIsDisplayed()
-        val snackbarBounds = snackbar.getUnclippedBoundsInRoot()
-        val ratingBounds = compose.onNodeWithContentDescription(
-            context.getString(R.string.review_rating_accessibility, "Alex")
-        ).getUnclippedBoundsInRoot()
-        assertTrue(snackbarBounds.top >= ratingBounds.bottom)
-        compose.onNodeWithText(context.getString(R.string.undo)).performClick()
-        compose.runOnIdle { assertEquals(1, undoCount) }
-        compose.onNodeWithText(context.getString(R.string.remove)).performClick()
-        compose.mainClock.advanceTimeBy(500)
-        compose.mainClock.advanceTimeBy(5000)
-        snackbar.assertDoesNotExist()
-    }
-
-    @Test
     fun cardUsesChevronButtonsAndSwipeToNavigate() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val name = mutableStateOf("Alex")
@@ -547,12 +506,14 @@ class ReviewScreenInteractionTest {
                     canGoPrevious = name.value == "Bea",
                     canGoNext = name.value == "Alex",
                     candidates = emptyList(),
+                    filters = ReviewFilters(),
+                    origins = emptyList(),
                     onSelectCandidate = {},
                     onAddCandidate = { false },
                     onBack = {},
                     onPrevious = { direction.value = -1; name.value = "Alex" },
                     onNext = { direction.value = 1; name.value = "Bea" },
-                    onRemove = { {} },
+                    onFiltersChange = {},
                     onSpeak = {},
                     onSearchWiktionary = {},
                     onRatingChange = {},
@@ -577,10 +538,8 @@ class ReviewScreenInteractionTest {
     }
 
     @Test
-    fun reactionSwipesSelectOrRemoveWithUndo() {
-        val context = InstrumentationRegistry.getInstrumentation().targetContext
+    fun reactionSwipesSelectLoveAndPass() {
         val reactions = mutableListOf<Reaction>()
-        var removed = false
         compose.setContent {
             MaterialTheme {
                 ListReviewScreen(
@@ -593,8 +552,7 @@ class ReviewScreenInteractionTest {
                     onSelectCandidate = {}, onAddCandidate = { false }, onBack = {},
                     onFiltersChange = {}, onRatingChange = { _, _ -> },
                     onReactionChange = { _, reaction -> reactions.add(reaction) },
-                    onSpeak = {},
-                    onRemove = { removed = true; { removed = false } }, onMenuAction = {}
+                    onSpeak = {}, onMenuAction = {}
                 )
             }
         }
@@ -611,29 +569,13 @@ class ReviewScreenInteractionTest {
         }
         compose.runOnIdle {
             assertEquals(listOf(Reaction.LOVE, Reaction.PASS), reactions)
-            assertEquals(false, removed)
         }
-        card.performTouchInput {
-            down(Offset(width * 0.05f, height * 0.5f))
-            moveTo(Offset(width * 0.97f, height * 0.5f))
-            up()
-        }
-        compose.runOnIdle { assertEquals(true, removed) }
-        compose.onNodeWithText(context.getString(R.string.undo)).assertIsDisplayed().performClick()
-        compose.runOnIdle { assertEquals(false, removed) }
-        card.performTouchInput {
-            down(Offset(width * 0.95f, height * 0.5f))
-            moveTo(Offset(width * 0.03f, height * 0.5f))
-            up()
-        }
-        compose.runOnIdle { assertEquals(true, removed) }
     }
 
     @Test
-    fun flipReactionModeUsesLikeDislikeAndRemoveGestures() {
+    fun flipReactionModeUsesLikeAndDislikeGestures() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val reactions = mutableListOf<Reaction>()
-        var removed = false
         var navigationCount = 0
         compose.setContent {
             MaterialTheme {
@@ -651,12 +593,14 @@ class ReviewScreenInteractionTest {
                     canGoPrevious = true,
                     canGoNext = true,
                     candidates = emptyList(),
+                    filters = ReviewFilters(),
+                    origins = emptyList(),
                     onSelectCandidate = {},
                     onAddCandidate = { false },
                     onBack = {},
                     onPrevious = { navigationCount++ },
                     onNext = { navigationCount++ },
-                    onRemove = { removed = true; { removed = false } },
+                    onFiltersChange = {},
                     onSpeak = {},
                     onSearchWiktionary = {},
                     onRatingChange = {},
@@ -696,17 +640,7 @@ class ReviewScreenInteractionTest {
         compose.runOnIdle {
             assertEquals(listOf(Reaction.LOVE, Reaction.PASS), reactions)
             assertEquals(0, navigationCount)
-            assertEquals(false, removed)
         }
-
-        card.performTouchInput {
-            down(Offset(width * 0.05f, height * 0.5f))
-            moveTo(Offset(width * 0.97f, height * 0.5f))
-            up()
-        }
-        compose.runOnIdle { assertEquals(true, removed) }
-        compose.onNodeWithText(context.getString(R.string.undo)).assertIsDisplayed().performClick()
-        compose.runOnIdle { assertEquals(false, removed) }
     }
 
     @Test
@@ -728,7 +662,7 @@ class ReviewScreenInteractionTest {
                     onSelectCandidate = {}, onAddCandidate = { false }, onBack = {},
                     onFiltersChange = {}, onRatingChange = { _, _ -> },
                     onReactionChange = { _, _ -> },
-                    onSpeak = {}, onRemove = { null }, onMenuAction = {}
+                    onSpeak = {}, onMenuAction = {}
                 )
             }
         }
@@ -769,7 +703,6 @@ class ReviewScreenInteractionTest {
                     onRatingChange = { _, _ -> },
                     onReactionChange = { _, _ -> },
                     onSpeak = {},
-                    onRemove = { null },
                     onMenuAction = {}
                 )
             }

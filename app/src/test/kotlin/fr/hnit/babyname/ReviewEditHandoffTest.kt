@@ -16,7 +16,6 @@ class ReviewEditHandoffTest {
     fun bothReviewMenusOfferEditing() {
         for (mode in NameReviewMode.entries) {
             assertTrue(reviewMenuActions(mode).contains(ReviewMenuAction.EDIT_FILTERS))
-            assertTrue(reviewMenuActions(mode).contains(ReviewMenuAction.RESTORE_REMOVED))
         }
     }
 
@@ -90,18 +89,14 @@ class ReviewEditHandoffTest {
             saveFlipReview(project, listOf(1, 2), mapOf(1 to 4f), 1)
             val edited = project.cloneProject()
             edited.title = "Updated"
-            updateProjectCandidates(edited, listOf(3), keep, project.nexts, project.scores)
+            updateProjectCandidates(edited, listOf(3), keep, project.scores)
             applyEditedProject(project, edited)
 
             assertEquals(id, project.iD)
             assertEquals("Updated", project.title)
             assertEquals(setOf(3), project.nexts.toSet())
-            assertEquals(emptyMap<Int, Float>(), project.scores)
-            assertEquals(
-                if (keep) mapOf(1 to RemovedName(4f, 0), 2 to RemovedName(null, 1))
-                else emptyMap(),
-                project.removedNames
-            )
+            assertEquals(if (keep) mapOf(1 to 4f) else emptyMap<Int, Float>(), project.scores)
+            assertTrue(project.removedNames.isEmpty())
             assertEquals(-1, project.nextsIndex)
         }
     }
@@ -113,7 +108,7 @@ class ReviewEditHandoffTest {
         saveFlipReview(project, listOf(1), mapOf(1 to 3f), 0)
         val edited = project.cloneProject()
         edited.title = "Invalid"
-        updateProjectCandidates(edited, emptyList(), false, project.nexts, project.scores)
+        updateProjectCandidates(edited, emptyList(), false, project.scores)
 
         assertTrue(edited.nexts.isEmpty())
         assertEquals("Original", project.title)
@@ -123,31 +118,25 @@ class ReviewEditHandoffTest {
     }
 
     @Test
-    fun restoredNamesAndHistorySurviveReviewAndEditorHandoffs() {
+    fun savedRatingsSurviveReviewAndEditorHandoffs() {
         val project = BabyNameProject()
         project.nexts = listOf(1, 2)
         project.nextsIndex = 0
-        val removed = hashMapOf(3 to RemovedName(4f, 1))
-        saveScrollReview(project, listOf(2, 1, 4), mapOf(4 to 3f), removed)
-        removed.clear()
+        project.scores[2] = 4f
+        saveScrollReview(project, listOf(2, 1, 4), mapOf(2 to 4f, 4 to 3f), currentNameId = 2)
         assertEquals(listOf(1, 2, 4), project.nexts)
-        assertEquals(mapOf(3 to RemovedName(4f, 1)), project.removedNames)
+        assertEquals(mapOf(2 to 4f, 4 to 3f), project.scores)
 
         val edited = project.cloneProject()
-        updateProjectCandidates(edited, listOf(3), true, project.nexts, project.scores)
+        updateProjectCandidates(edited, listOf(3), true, project.scores)
         applyEditedProject(project, edited)
-        assertEquals(
-            mapOf(1 to RemovedName(null, 0), 2 to RemovedName(null, 1), 4 to RemovedName(3f, 2)),
-            project.removedNames
-        )
-        assertEquals(4f, project.scores[3])
+        assertEquals(mapOf(2 to 4f, 4 to 3f), project.scores)
         assertTrue(3 in project.nexts)
 
         val rebuilt = project.cloneProject()
-        rebuilt.removedNames[8] = RemovedName(null, 0)
-        updateProjectCandidates(rebuilt, listOf(5), false, project.nexts, project.scores)
+        updateProjectCandidates(rebuilt, listOf(5), false, project.scores)
         applyEditedProject(project, rebuilt)
-        assertTrue(project.removedNames.isEmpty())
+        assertTrue(project.scores.isEmpty())
         assertEquals(listOf(5), project.nexts)
     }
 }

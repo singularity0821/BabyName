@@ -174,6 +174,7 @@ internal object BackupRestoreTransaction {
             .put("version", snapshot.settingsVersion)
             .put("next_on_rating", snapshot.nextOnRating)
             .put("judgment_mode", snapshot.judgmentMode.name)
+            .put("hide_below_rating", snapshot.hideBelowRating)
             .toString().toByteArray(Charsets.UTF_8)
         writeFile(File(directory, SETTINGS)) { it.write(settings) }
         snapshot.projects.forEach { project ->
@@ -228,7 +229,8 @@ internal object BackupRestoreTransaction {
         return BackupSnapshot(
             File(directory, DATABASE).readBytes(), settings.getBoolean("next_on_rating"),
             settings.getString("version"), projects, customNames,
-            ReviewJudgmentMode.valueOf(settings.getString("judgment_mode")), pending, history
+            ReviewJudgmentMode.valueOf(settings.getString("judgment_mode")), pending, history,
+            settings.optDouble("hide_below_rating", DEFAULT_HIDE_BELOW_RATING.toDouble()).toFloat()
         ).also(BackupArchive::validate)
     }
 
@@ -237,7 +239,7 @@ internal object BackupRestoreTransaction {
         check(actual.database.contentEquals(expected.database) &&
             actual.nextOnRating == expected.nextOnRating && actual.settingsVersion == expected.settingsVersion &&
             actual.customNames == expected.customNames && actual.judgmentMode == expected.judgmentMode &&
-            actual.pending == expected.pending) {
+            actual.hideBelowRating == expected.hideBelowRating && actual.pending == expected.pending) {
             "Staged data verification failed"
         }
         val byId = expected.projects.associateBy { it.iD }
@@ -251,7 +253,7 @@ internal object BackupRestoreTransaction {
                 project.pattern.pattern() == other.pattern.pattern() &&
                 project.pattern.flags() == other.pattern.flags() &&
                 project.scores == other.scores && project.reactions == other.reactions && project.nexts == other.nexts &&
-                project.removedNames == other.removedNames && project.nextsIndex == other.nextsIndex
+                project.nextsIndex == other.nextsIndex
         check(actual.projects.size == byId.size && actual.projects.all { project ->
             val other = byId[project.iD]
             sameProject(project, other)

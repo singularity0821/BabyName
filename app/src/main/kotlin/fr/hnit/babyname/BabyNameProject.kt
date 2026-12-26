@@ -27,7 +27,7 @@ class BabyNameProject() : Serializable {
     var originsSelectionLogic = OriginsLogic.OR
     // A regular expression.
     var pattern = Pattern.compile(".*")
-    // Scores. Each key must always be present in nexts.
+    // Scores are retained even when a name is not in the current candidate set.
     var scores = HashMap<Int, Float>()
     // List of indexes into the database
     var nexts = listOf<Int>()
@@ -60,11 +60,24 @@ class BabyNameProject() : Serializable {
             changed = true
         }
         reactions.clear()
-        for ((id, removed) in removedNames.toMap()) {
-            val reaction = removed.reaction ?: continue
-            removedNames[id] = removed.copy(score = removed.score ?: reaction.toRating(), reaction = null)
+        val selectedId = nexts.getOrNull(nextsIndex)
+        val migratedNexts = nexts.toMutableList()
+        for ((id, removed) in removedNames.entries.sortedWith(
+            compareBy({ it.value.position }, { it.key })
+        )) {
+            if (id !in scores) {
+                scores[id] = removed.score ?: removed.reaction?.toRating() ?: 1f
+            }
+            if (id !in migratedNexts) {
+                migratedNexts.add(removed.position.coerceIn(0, migratedNexts.size), id)
+            }
             changed = true
         }
+        nexts = migratedNexts
+        if (selectedId != null && selectedId in migratedNexts) {
+            nextsIndex = migratedNexts.indexOf(selectedId)
+        }
+        removedNames.clear()
         if (changed) needSaving = true
         return changed
     }
@@ -109,16 +122,13 @@ class BabyNameProject() : Serializable {
         project.nexts = nexts.toMutableList()
         project.nextsIndex = nextsIndex
         project.nameIdLayoutVersion = nameIdLayoutVersion
-        project.removedNames = HashMap(removedNames)
         return project
     }
 
     fun resetScores() {
+        migrateLegacyRatings()
         scores.clear()
         reactions.clear()
-        for ((id, entry) in removedNames.toMap()) {
-            removedNames[id] = entry.copy(score = null, reaction = null)
-        }
     }
 
     internal fun resetReactions() {
@@ -132,9 +142,10 @@ class BabyNameProject() : Serializable {
         }
         var bestScoreIndex = -1
         var bestScoreValue = 0f
+        val activeIds = nexts.toHashSet()
 
         for (entry in scores.iterator()) {
-            if (entry.value > bestScoreValue) {
+            if (entry.key in activeIds && entry.value > bestScoreValue) {
                 bestScoreIndex = entry.key
                 bestScoreValue = entry.value
             }
@@ -187,24 +198,7 @@ class BabyNameProject() : Serializable {
             }
         }
         scores = newScores
-
-        val newReactions = HashMap<Int, Reaction>()
-        for ((id, reaction) in reactions) {
-            val newId = changeMap[id] ?: id
-            if (newId >= 0) newReactions[newId] = reaction
-            if (newId != id) needSaving = true
-        }
-        reactions = newReactions
-
-        val newRemovedNames = HashMap<Int, RemovedName>()
-        for ((id, removedName) in removedNames) {
-            val newId = changeMap[id] ?: id
-            if (newId >= 0 && newId !in nexts) {
-                newRemovedNames[newId] = removedName
-            }
-            if (newId != id || newId in nexts) needSaving = true
-        }
-        removedNames = newRemovedNames
+        reactions.clear()
     }
 
     fun getLongOriginsString(context: Context, name: BabyName): String {
@@ -329,9 +323,10 @@ class BabyNameProject() : Serializable {
     internal fun getTop10(mode: ReviewJudgmentMode = ReviewJudgmentMode.STARS): List<Int> {
         migrateLegacyRatings()
         val activeScores = scores
+        val activeIds = nexts.toHashSet()
         val names = activeScores.keys.filter {
-            mode != ReviewJudgmentMode.REACTIONS ||
-                ratingReaction(activeScores[it] ?: 0f) in setOf(Reaction.MAYBE, Reaction.LOVE)
+            it in activeIds && (mode != ReviewJudgmentMode.REACTIONS ||
+                ratingReaction(activeScores[it] ?: 0f) in setOf(Reaction.MAYBE, Reaction.LOVE))
         }.toMutableList()
 
         //Log.d("names before sort: "+names+" scores: "+scores);
@@ -345,8 +340,6 @@ class BabyNameProject() : Serializable {
     companion object {
         internal const val CURRENT_NAME_ID_LAYOUT_VERSION = 1
         private const val serialVersionUID = -8303271013051883667L
-
-        const val DROP_RATE_PERCENT = 20
 
         private fun matchGender(
             genderSelection: GenderSelection,

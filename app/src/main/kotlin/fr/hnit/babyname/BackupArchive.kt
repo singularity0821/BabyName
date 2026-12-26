@@ -30,7 +30,8 @@ internal data class BackupSnapshot(
     val customNames: List<String> = emptyList(),
     val judgmentMode: ReviewJudgmentMode = ReviewJudgmentMode.STARS,
     val pending: List<BackupPendingRecovery> = emptyList(),
-    val history: List<BackupRecoveryHistory> = emptyList()
+    val history: List<BackupRecoveryHistory> = emptyList(),
+    val hideBelowRating: Float = DEFAULT_HIDE_BELOW_RATING
 )
 
 internal data class BackupPendingRecovery(val projectId: String, val before: List<String>, val after: List<String>)
@@ -73,7 +74,7 @@ internal object BackupArchive {
         val settingsFields = BabyNameSettings::class.java.declaredFields
             .filterNot { Modifier.isStatic(it.modifiers) || it.isSynthetic }
             .map { it.name }.toSet()
-        require(settingsFields == setOf("isLoaded", "version", "nextOnRating", "judgmentMode")) {
+        require(settingsFields == setOf("isLoaded", "version", "nextOnRating", "judgmentMode", "hideBelowRating")) {
             "Backup does not support this settings version"
         }
     }
@@ -104,7 +105,7 @@ internal object BackupArchive {
                 .put("project", encodeProject(it.project)).put("metadata", JSONObject(it.metadata)))
         }
         val contents = linkedMapOf(
-            "manifest.json" to JSONObject().put("format", 5)
+            "manifest.json" to JSONObject().put("format", 6)
                 .put("producer", BuildConfig.VERSION_NAME).toString().toByteArray(Charsets.UTF_8),
             "babynames.csv" to snapshot.database,
             "custom_names.json" to JSONArray(snapshot.customNames).toString().toByteArray(Charsets.UTF_8),
@@ -114,6 +115,7 @@ internal object BackupArchive {
             "settings.json" to JSONObject().put("nextOnRating", snapshot.nextOnRating)
                 .put("version", snapshot.settingsVersion)
                 .put("judgmentMode", snapshot.judgmentMode.name)
+                .put("hideBelowRating", snapshot.hideBelowRating)
                 .toString().toByteArray(Charsets.UTF_8)
         )
         writeContents(contents, output)
@@ -125,11 +127,6 @@ internal object BackupArchive {
             project.scores.toSortedMap().forEach { (id, score) ->
                 scores.put(JSONObject().put("id", id).put("score", score.toDouble()))
             }
-            val removed = JSONArray()
-            project.removedNames.toSortedMap().forEach { (id, entry) ->
-                removed.put(JSONObject().put("id", id).put("position", entry.position)
-                    .put("score", entry.score?.toDouble() ?: JSONObject.NULL))
-            }
             return JSONObject()
                 .put("id", project.iD)
                 .put("title", project.title ?: JSONObject.NULL)
@@ -140,7 +137,6 @@ internal object BackupArchive {
                 .put("pattern", project.pattern.pattern())
                 .put("patternFlags", project.pattern.flags())
                 .put("scores", scores)
-                .put("removed", removed)
                 .put("nexts", JSONArray(project.nexts))
                 .put("nextsIndex", project.nextsIndex)
                 .put("nameIdLayoutVersion", project.nameIdLayoutVersion)
@@ -220,18 +216,22 @@ internal object BackupArchive {
         manifest.requireFields("format", "producer")
         val format = integer(manifest.get("format"))
         require((format == 1 && contents.keys == legacyEntries) ||
-            (format in 2..3 && contents.keys == oldEntries) || (format in 4..5 && contents.keys == entries)) {
+            (format in 2..3 && contents.keys == oldEntries) || (format in 4..6 && contents.keys == entries)) {
             "Unsupported backup format"
         }
         manifest.string("producer")
         val settings = JSONObject(text("settings.json"))
-        settings.requireFields(*(if (format >= 3) arrayOf("nextOnRating", "version", "judgmentMode")
-            else arrayOf("nextOnRating", "version")))
+        settings.requireFields(*(when {
+            format >= 6 -> arrayOf("nextOnRating", "version", "judgmentMode", "hideBelowRating")
+            format >= 3 -> arrayOf("nextOnRating", "version", "judgmentMode")
+            else -> arrayOf("nextOnRating", "version")
+        }))
         text("babynames.csv")
         fun decodeProject(json: JSONObject, format: Int): BabyNameProject {
             val projectFields = arrayOf("id", "title", "gender", "includeNeutral", "origins", "originsLogic",
                 "pattern", "patternFlags", "scores", "nexts", "nextsIndex")
             json.requireFields(*(when (format) {
+                6 -> projectFields + arrayOf("nameIdLayoutVersion", "needSaving")
                 5 -> projectFields + arrayOf("removed", "nameIdLayoutVersion", "needSaving")
                 4 -> projectFields + arrayOf("removed", "reactions", "nameIdLayoutVersion", "needSaving")
                 3 -> projectFields + arrayOf("removed", "reactions")
@@ -271,7 +271,7 @@ internal object BackupArchive {
                 }
                 project.scores[id] = floatValue
             }
-            if (format >= 2) {
+            if (format in 2..5) {
                 val removed = json.getJSONArray("removed")
                 for (j in 0 until removed.length()) {
                     val entry = removed.getJSONObject(j)
@@ -341,10 +341,19 @@ internal object BackupArchive {
                     decodeProject(item.getJSONObject("project"), format), item.getJSONObject("metadata").toString()))
             }
         }
+        val hideBelowRating = if (format >= 6) {
+            val raw = settings.get("hideBelowRating")
+            require(raw is Number) { "Invalid rating cutoff" }
+            val value = raw.toDouble()
+            val floatValue = value.toFloat()
+            require(value.isFinite() && floatValue.isFinite() && floatValue.toDouble() == value &&
+                isValidRatingCutoff(floatValue)) { "Invalid rating cutoff" }
+            floatValue
+        } else DEFAULT_HIDE_BELOW_RATING
         val snapshot = BackupSnapshot(contents.getValue("babynames.csv"), settings.boolean("nextOnRating"),
             settings.string("version"), projects, customNames,
             if (format >= 3) ReviewJudgmentMode.valueOf(settings.string("judgmentMode"))
-            else ReviewJudgmentMode.STARS, pending, history)
+            else ReviewJudgmentMode.STARS, pending, history, hideBelowRating)
         val restored = if (format < 4) {
             val legacy = BabyNameDatabase().buildLegacyNames(
                 BabyNameDatabase.deserializeNames(text("babynames.csv")), customNames
@@ -408,6 +417,8 @@ internal object BackupArchive {
     }
 
     internal fun validate(snapshot: BackupSnapshot) {
+        require(isValidRatingCutoff(snapshot.hideBelowRating)) { "Invalid rating cutoff" }
+        (snapshot.projects + snapshot.history.map { it.project }).forEach { it.migrateLegacyRatings() }
         require(snapshot.database.size <= MAX_ENTRY_BYTES) { "Database is too large" }
         val csv = Charsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT)
             .onUnmappableCharacter(CodingErrorAction.REPORT)
@@ -437,26 +448,23 @@ internal object BackupArchive {
     }
 
     internal fun validateProject(project: BabyNameProject, indices: IntRange?) {
+        project.migrateLegacyRatings()
         fun valid(id: Int) = id >= 0 && (indices == null || id in indices)
         require(project.nexts.all(::valid)) { "Invalid candidate ID" }
-        val candidates = project.nexts.toHashSet()
         require(project.nextsIndex >= -1 && project.nextsIndex < project.nexts.size) {
             "Invalid candidate position"
         }
         require(project.scores.all { (id, value) ->
-            valid(id) && (indices == null || id in candidates) && value.isFinite() && value in 0f..7f
+            valid(id) && value.isFinite() && value in 0f..7f
         }) { "Invalid score" }
-        require(project.reactions.keys.all { valid(it) && (indices == null || it in candidates) }) { "Invalid reaction" }
-        require(project.removedNames.all { (id, entry) ->
-            valid(id) && (indices == null || id !in candidates) && entry.position >= 0 &&
-                (entry.score == null || (entry.score.isFinite() && entry.score in 0f..7f))
-        }) { "Invalid removed name" }
+        require(project.reactions.keys.all(::valid)) { "Invalid reaction" }
     }
 
     internal fun remapForReload(
         snapshot: BackupSnapshot,
         liveNames: List<BabyName>
     ): BackupSnapshot {
+        (snapshot.projects + snapshot.history.map { it.project }).forEach { it.migrateLegacyRatings() }
         val restoredNames = BabyNameDatabase().buildNameList(
             BabyNameDatabase.deserializeNames(snapshot.database.toString(Charsets.UTF_8)), snapshot.customNames,
             legacyReload = false
@@ -465,9 +473,7 @@ internal object BackupArchive {
         val targetByName = restoredNames.indices.groupBy { key(restoredNames[it]) }
         val used = HashSet<Int>()
         val mapping = HashMap<Int, Int>()
-        val referenced = snapshot.projects.flatMap {
-            it.nexts + it.scores.keys + it.reactions.keys + it.removedNames.keys
-        }.toSet()
+        val referenced = snapshot.projects.flatMap { it.nexts + it.scores.keys }.toSet()
         for (id in referenced.sorted()) {
             require(id in liveNames.indices) { "Invalid live candidate ID" }
             val options = targetByName[key(liveNames[id])].orEmpty()
@@ -484,7 +490,6 @@ internal object BackupArchive {
                 nexts = source.nexts.map { mapping.getValue(it) }
                 scores = HashMap(source.scores.mapKeys { mapping.getValue(it.key) })
                 reactions = HashMap(source.reactions.mapKeys { mapping.getValue(it.key) })
-                removedNames = HashMap(source.removedNames.mapKeys { mapping.getValue(it.key) })
             }
         }
         return snapshot.copy(projects = projects)
