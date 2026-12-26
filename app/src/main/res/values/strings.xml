@@ -190,6 +190,8 @@
     <string name="saved_runs_run_menu">More actions for %1$s</string>
     <string name="saved_runs_any_origin">Any origin</string>
     <string name="saved_runs_pattern">Name match: %1$s</string>
+    <string name="saved_runs_expand_criteria">Show full criteria</string>
+    <string name="saved_runs_collapse_criteria">Show fewer criteria</string>
     <string name="saved_runs_review_names">Explore names</string>
     <string name="saved_runs_edit_filters">Edit filters</string>
     <string name="review_project_unavailable">This run is no longer available.</string>
