@@ -21,7 +21,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
@@ -51,6 +50,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import fr.hnit.babyname.ui.theme.BabyNameTheme
 
 internal enum class NameReviewMode {
     SCROLL,
@@ -80,7 +80,6 @@ internal fun SavedRunsScreen(
     onAbout: () -> Unit
 ) {
     val context = LocalContext.current
-    val isDarkTheme = isSystemInDarkTheme()
     var searchQuery by rememberSaveable { mutableStateOf("") }
     var selectedFilterName by rememberSaveable { mutableStateOf(SavedRunFilter.ALL.name) }
     var appMenuExpanded by remember { mutableStateOf(false) }
@@ -95,9 +94,7 @@ internal fun SavedRunsScreen(
         runs.filter { it.summary.matches(searchQuery, selectedFilter) }
     }
 
-    MaterialTheme(
-        colorScheme = fr.hnit.babyname.ui.theme.babyNameColorScheme(isDarkTheme)
-    ) {
+    BabyNameTheme {
         Scaffold(
             modifier = Modifier.imePadding(),
             containerColor = MaterialTheme.colorScheme.surface,

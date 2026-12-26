@@ -6,13 +6,14 @@
     </style>
 
     <style name="Alert.Button" parent="Widget.MaterialComponents.Button.TextButton">
-        <item name="rippleColor">@color/colorAccent</item>
-        <item name="android:textColor">@color/accent_material_light</item>
+        <item name="rippleColor">?attr/colorControlHighlight</item>
+        <item name="android:textColor">?attr/colorAccent</item>
     </style>
 
     <style name="AppTheme" parent="Theme.MaterialComponents.DayNight">
         <item name="colorPrimaryDark">@color/primary_dark_material_light</item>
         <item name="colorPrimary">@color/primary_material_light</item>
         <item name="colorAccent">@color/accent_material_light</item>
+        <item name="colorControlHighlight">@color/colorAccent</item>
     </style>
 </resources>
