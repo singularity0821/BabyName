@@ -372,6 +372,9 @@
     <string name="review_origin_any">Au moins une</string>
     <string name="review_origin_all">Toutes</string>
     <string name="review_origin_count">%1$d sélectionnées</string>
+    <string name="review_sort_random">Aléatoire</string>
+    <string name="settings_default_sort">Ordre de tri par défaut</string>
+    <string name="settings_default_sort_summary">Ordre d\'affichage des prénoms au début de la révision.</string>
     <string name="review_sort_relevance">Pertinence</string>
     <string name="review_sort_name_ascending">Prénom A–Z</string>
     <string name="review_sort_name_descending">Prénom Z–A</string>

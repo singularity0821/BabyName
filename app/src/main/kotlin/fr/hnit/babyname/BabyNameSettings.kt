@@ -18,6 +18,7 @@ class BabyNameSettings() {
     var nextOnRating = false
     internal var judgmentMode = ReviewJudgmentMode.STARS
     var hideBelowRating = DEFAULT_HIDE_BELOW_RATING
+    internal var defaultSort = ReviewSort.RANDOM
 
     @Synchronized
     fun load(ctx: Context) {
@@ -41,6 +42,8 @@ class BabyNameSettings() {
             )
             hideBelowRating = obj.optDouble("hide_below_rating", DEFAULT_HIDE_BELOW_RATING.toDouble())
                 .toFloat().takeIf(::isValidRatingCutoff) ?: DEFAULT_HIDE_BELOW_RATING
+            defaultSort = ReviewSort.entries.firstOrNull { it.name == obj.optString("default_sort") }
+                ?: ReviewSort.RANDOM
             isLoaded = true
         } catch (e: Exception) {
           e.printStackTrace()
@@ -55,6 +58,7 @@ class BabyNameSettings() {
             obj.put("next_on_rating", nextOnRating)
             obj.put("judgment_mode", judgmentMode.name)
             obj.put("hide_below_rating", hideBelowRating)
+            obj.put("default_sort", defaultSort.name)
             val file = AtomicFile(File(ctx.filesDir, SETTINGS_FILE))
             val output = file.startWrite()
             try {

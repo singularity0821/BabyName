@@ -36,9 +36,8 @@ class WindowInsetsLayoutTest {
         val edgeToEdgeActivities = listOf(
             "AboutActivity.kt",
             "DatabaseActivity.kt",
-            "FlipSearchActivity.kt",
             "MainActivity.kt",
-            "ScrollSearchActivity.kt",
+            "ReviewActivity.kt",
             "SettingsActivity.kt",
             "TopNamesActivity.kt"
         )

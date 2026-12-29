@@ -373,6 +373,9 @@
     <string name="review_origin_any">Any selected</string>
     <string name="review_origin_all">All selected</string>
     <string name="review_origin_count">%1$d selected</string>
+    <string name="review_sort_random">Random</string>
+    <string name="settings_default_sort">Default sort order</string>
+    <string name="settings_default_sort_summary">Order in which names are shown when you start reviewing.</string>
     <string name="review_sort_relevance">Relevance</string>
     <string name="review_sort_name_ascending">Name A–Z</string>
     <string name="review_sort_name_descending">Name Z–A</string>
