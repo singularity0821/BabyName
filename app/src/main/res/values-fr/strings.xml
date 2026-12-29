@@ -19,7 +19,10 @@
     <string name="settings_judgment_mode_summary">S’applique à toutes les sélections. Les réactions rapides définissent la même note : Passer vaut 1, Peut-être 4 et J’adore 7 étoiles.</string>
     <string name="settings_stars">Notes en étoiles</string>
     <string name="settings_reactions">Réactions rapides</string>
-    <string name="review_filter_hide_below">Notes inférieures à %1$.1f masquées</string>
+    <string name="review_filter_hide_below_title">Masquer en dessous de</string>
+    <string name="review_filter_hide_below_summary">Les prénoms évalués en dessous de ce seuil sont masqués. Les prénoms sans note restent visibles.</string>
+    <string name="review_filter_hide_below_off">Aucun seuil</string>
+    <string name="review_filter_hide_below_current">Seuil actuel : %1$s</string>
     <string name="settings_hide_below_rating">Masquer les notes inférieures à</string>
     <string name="settings_hide_below_rating_summary">Filtre initial des vues Carte et Liste, qu’on peut y retirer. Les prénoms sans note restent visibles.</string>
     <string name="settings_hide_below_rating_value">Seuil actuel : %1$.1f étoile(s)</string>
@@ -199,6 +202,7 @@
     <string name="loading">Chargement…</string>
     <string name="menu_abort">Annuler</string>
     <string name="menu_about">À propos</string>
+    <string name="menu_backup_restore">Sauvegarder et restaurer</string>
     <string name="menu_database">Base de données</string>
     <string name="menu_jump_end">Aller à la fin</string>
     <string name="menu_jump_start">Aller au début</string>
@@ -219,13 +223,13 @@
     <string name="saved_runs_expand_criteria">Afficher tous les critères</string>
     <string name="saved_runs_collapse_criteria">Afficher moins de critères</string>
     <string name="saved_runs_review_names">Découvrir les prénoms</string>
-    <string name="saved_runs_edit_filters">Modifier les filtres</string>
+    <string name="saved_runs_edit_filters">Modifier</string>
     <string name="review_project_unavailable">Cette recherche n’est plus disponible.</string>
     <string name="saved_runs_new_run">Trouver un prénom</string>
-    <string name="saved_runs_clone">Copier la sélection</string>
+    <string name="saved_runs_clone">Dupliquer</string>
     <string name="saved_runs_reset_scores">Réinitialiser les notes</string>
     <string name="saved_runs_top_names">Meilleurs prénoms</string>
-    <string name="saved_runs_delete">Supprimer la sélection</string>
+    <string name="saved_runs_delete">Supprimer</string>
     <string name="saved_runs_rated_percent">%1$d%% notés</string>
     <string name="saved_runs_all_rated">Tous les prénoms sont notés</string>
     <string name="saved_runs_best_match">Meilleur choix : %1$s</string>
@@ -372,6 +376,9 @@
     <string name="review_origin_any">Au moins une</string>
     <string name="review_origin_all">Toutes</string>
     <string name="review_origin_count">%1$d sélectionnées</string>
+    <string name="review_sort_random">Aléatoire</string>
+    <string name="settings_default_sort">Ordre de tri par défaut</string>
+    <string name="settings_default_sort_summary">Ordre d\'affichage des prénoms au début de la révision.</string>
     <string name="review_sort_relevance">Pertinence</string>
     <string name="review_sort_name_ascending">Prénom A–Z</string>
     <string name="review_sort_name_descending">Prénom Z–A</string>
@@ -390,8 +397,9 @@
     <string name="text_copied">Texte copié.</string>
     <string name="too_much_constraint">Trop de contraintes, aucun nom n\a été sélectionné.</string>
     <string name="top">Top 10 !</string>
-    <string name="top_title">Top 10 !</string>
+    <string name="top_title">Meilleurs prénoms</string>
     <string name="top_names_heading">Vos prénoms les mieux notés</string>
     <string name="top_names_description">Les prénoms les mieux notés de cette recherche. Les notes vont de 0 à 7.</string>
+    <string name="top_name_rating_accessibility">Note de %1$s : %2$s</string>
     <string name="yes">Oui</string>
 </resources>

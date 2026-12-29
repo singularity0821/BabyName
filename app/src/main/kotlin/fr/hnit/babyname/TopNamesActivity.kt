@@ -9,6 +9,8 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.content.ActivityNotFoundException
+import android.net.Uri
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -18,6 +20,8 @@ import fr.hnit.babyname.ui.theme.BabyNameTheme
 
 class TopNamesActivity : AppCompatActivity() {
     private lateinit var project: BabyNameProject
+    private lateinit var meaningDatabase: NameMeaningDatabase
+    private var speechPreview: NameSpeechPreview? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -30,18 +34,26 @@ class TopNamesActivity : AppCompatActivity() {
             return
         }
         project = MainActivity.projects[index]
+        meaningDatabase = NameMeaningDatabase.load(this)
 
         setContent {
             BabyNameTheme {
                 val mode = MainActivity.settings.judgmentMode
-                val names = project.getTop10(mode).map { id ->
+                val names = project.getTop10(mode).mapIndexed { index, id ->
                     val babyName = MainActivity.database.getName(id)
+                    val score = project.scores[id] ?: 0f
                     TopNameRow(
-                        name = babyName.name,
-                        origins = project.getShortOriginsString(applicationContext, babyName),
-                        score = project.scores[id] ?: 0f,
-                        reaction = if (mode == ReviewJudgmentMode.REACTIONS)
-                            ratingReaction(project.scores[id] ?: 0f) else null
+                        rank = index + 1,
+                        item = ReviewListItem(
+                            id = id,
+                            name = babyName.name,
+                            details = project.getLongOriginsString(applicationContext, babyName),
+                            score = score,
+                            matchRanges = emptyList(),
+                            reaction = ratingReaction(score),
+                            meaning = meaningDatabase.find(babyName.name),
+                            genderIcon = reviewGenderIcon(babyName)
+                        )
                     )
                 }
                 TopNamesScreen(
@@ -49,9 +61,33 @@ class TopNamesActivity : AppCompatActivity() {
                     names = names,
                     judgmentMode = mode,
                     onBack = { finish() },
-                    onCopy = { copyTopNames(names) }
+                    onCopy = { copyTopNames(names) },
+                    onSpeak = { speak(it) },
+                    onSearchWiktionary = { searchWiktionary(it) }
                 )
             }
+        }
+    }
+
+    override fun onStop() {
+        speechPreview?.close()
+        speechPreview = null
+        super.onStop()
+    }
+
+    private fun speak(name: String) {
+        val preview = speechPreview ?: createNameSpeechPreview(this).also {
+            speechPreview = it
+        }
+        preview.preview(name)
+    }
+
+    private fun searchWiktionary(name: String) {
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(wiktionarySearchUrl(name)))
+        try {
+            startActivity(intent)
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(this, R.string.review_no_browser, Toast.LENGTH_LONG).show()
         }
     }
 

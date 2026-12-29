@@ -22,19 +22,6 @@ internal class ReviewEditHandoff(editorOpen: Boolean = false) {
     }
 }
 
-internal fun saveFlipReview(
-    project: BabyNameProject,
-    nexts: List<Int>,
-    scores: Map<Int, Float>,
-    nextsIndex: Int
-) {
-    project.nexts = nexts.toList()
-    project.scores = HashMap(scores)
-    project.reactions.clear()
-    project.nextsIndex = nextsIndex
-    project.needSaving = true
-}
-
 internal fun saveScrollReview(
     project: BabyNameProject,
     nexts: List<Int>,

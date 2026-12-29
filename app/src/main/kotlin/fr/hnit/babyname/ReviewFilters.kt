@@ -6,11 +6,10 @@
 package fr.hnit.babyname
 
 import android.content.Context
-import android.content.Intent
 import android.os.Bundle
 
 internal enum class ReviewSort {
-    RELEVANCE, NAME_ASCENDING, NAME_DESCENDING, RATING_DESCENDING, RATING_ASCENDING
+    RANDOM, RELEVANCE, NAME_ASCENDING, NAME_DESCENDING, RATING_DESCENDING, RATING_ASCENDING
 }
 
 internal const val REVIEW_ACTIVE_NAME_ID_EXTRA = "reviewActiveNameId"
@@ -43,7 +42,7 @@ internal data class ReviewFilters(
     val ratingLevels: Set<Float> = emptySet(),
     val includeUnrated: Boolean = false,
     val hideBelowRating: Float = 0f,
-    val sort: ReviewSort = ReviewSort.RELEVANCE
+    val sort: ReviewSort = ReviewSort.RANDOM
 ) {
     fun matcher(): (BabyName) -> Boolean {
         val criteria = BabyNameProject().apply {
@@ -70,7 +69,7 @@ internal data class ReviewFilters(
     fun hasFilterChanges(mode: ReviewJudgmentMode = ReviewJudgmentMode.STARS): Boolean =
         copy(
             ratingLevels = ratingLevelsForMode(mode),
-            sort = ReviewSort.RELEVANCE
+            sort = ReviewSort.RANDOM
         ) != ReviewFilters()
 
     fun matchesRating(score: Float?, mode: ReviewJudgmentMode): Boolean {
@@ -87,9 +86,12 @@ internal data class ReviewFilters(
 
 internal fun reviewFiltersFrom(
     bundle: Bundle?,
-    defaultHideBelowRating: Float = 0f
+    defaultHideBelowRating: Float = 0f,
+    defaultSort: ReviewSort = ReviewSort.RANDOM
 ): ReviewFilters {
-    if (bundle == null) return ReviewFilters(hideBelowRating = defaultHideBelowRating)
+    if (bundle == null) {
+        return ReviewFilters(hideBelowRating = defaultHideBelowRating, sort = defaultSort)
+    }
     return ReviewFilters(
         pattern = bundle.getString("reviewPattern", ""),
         gender = BabyNameProject.GenderSelection.valueOf(
@@ -105,20 +107,9 @@ internal fun reviewFiltersFrom(
         hideBelowRating = if (bundle.containsKey("reviewHideBelowRating")) {
             bundle.getFloat("reviewHideBelowRating")
         } else defaultHideBelowRating,
-        sort = ReviewSort.valueOf(bundle.getString("reviewSort", ReviewSort.RELEVANCE.name))
+        sort = ReviewSort.entries.firstOrNull { it.name == bundle.getString("reviewSort") }
+            ?: defaultSort
     )
-}
-
-internal fun ReviewFilters.putInto(intent: Intent) {
-    intent.putExtra("reviewPattern", pattern)
-    intent.putExtra("reviewGender", gender.name)
-    intent.putExtra("reviewIncludeNeutral", includeNeutral)
-    intent.putStringArrayListExtra("reviewOrigins", ArrayList(origins))
-    intent.putExtra("reviewOriginsLogic", originsLogic.name)
-    intent.putExtra("reviewRatingLevels", ratingLevels.toFloatArray())
-    intent.putExtra("reviewIncludeUnrated", includeUnrated)
-    intent.putExtra("reviewHideBelowRating", hideBelowRating)
-    intent.putExtra("reviewSort", sort.name)
 }
 
 internal fun ReviewFilters.putInto(bundle: Bundle) {
@@ -154,9 +145,12 @@ internal fun compareReviewItems(
     second: BabyName,
     firstScore: Float,
     secondScore: Float,
+    randomSeed: Long = 0L,
     relevance: () -> Int
 ): Int {
     val result = when (sort) {
+        ReviewSort.RANDOM -> reviewRandomKey(first.id, randomSeed)
+            .compareTo(reviewRandomKey(second.id, randomSeed))
         ReviewSort.RELEVANCE -> relevance()
         ReviewSort.NAME_ASCENDING -> first.name.compareTo(second.name, ignoreCase = true)
         ReviewSort.NAME_DESCENDING -> second.name.compareTo(first.name, ignoreCase = true)
@@ -166,4 +160,11 @@ internal fun compareReviewItems(
     if (result != 0 || sort == ReviewSort.RELEVANCE) return result
     val nameOrder = first.name.compareTo(second.name, ignoreCase = true)
     return if (nameOrder != 0) nameOrder else first.id.compareTo(second.id)
+}
+
+internal fun reviewRandomKey(id: Int, seed: Long): Long {
+    var z = id.toLong() + seed * -0x61c8864680b583ebL
+    z = (z xor (z ushr 30)) * -0x40a7b892e31b1a47L
+    z = (z xor (z ushr 27)) * -0x6b2fb644ecceee15L
+    return z xor (z ushr 31)
 }

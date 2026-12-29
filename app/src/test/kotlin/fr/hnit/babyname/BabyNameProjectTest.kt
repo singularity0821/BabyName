@@ -405,7 +405,6 @@ class BabyNameProjectTest {
         assertEquals(4f, project.scores[1])
         assertTrue(project.reactions.isEmpty())
 
-        saveFlipReview(project, listOf(1, 2), project.scores, 0)
         saveScrollReview(project, listOf(1, 2), project.scores)
         assertEquals(4f, project.scores[1])
         assertTrue(project.reactions.isEmpty())

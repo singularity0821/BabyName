@@ -5,6 +5,7 @@
 
 package fr.hnit.babyname
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -97,8 +98,13 @@ class EditActivity : AppCompatActivity() {
         )
 
         applyEditedProject(project, editedProject)
-        if (MainActivity.projects.indexOf(project) == -1) {
+        val isNewProject = MainActivity.projects.indexOf(project) == -1
+        if (isNewProject) {
             MainActivity.projects.add(project)
+            startActivity(
+                Intent(this, ReviewActivity::class.java)
+                    .putExtra(MainActivity.PROJECT_EXTRA, MainActivity.projects.lastIndex)
+            )
         }
         finish()
     }

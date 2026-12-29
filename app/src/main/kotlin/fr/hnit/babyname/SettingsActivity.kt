@@ -19,6 +19,7 @@ class SettingsActivity : AppCompatActivity() {
     private val nextOnRating = mutableStateOf(false)
     private val judgmentMode = mutableStateOf(ReviewJudgmentMode.REACTIONS)
     private val hideBelowRating = mutableStateOf(DEFAULT_HIDE_BELOW_RATING)
+    private val defaultSort = mutableStateOf(ReviewSort.RANDOM)
     private val messageDialog = mutableStateOf<MessageDialogRequest?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -33,6 +34,7 @@ class SettingsActivity : AppCompatActivity() {
         nextOnRating.value = MainActivity.settings.nextOnRating
         judgmentMode.value = MainActivity.settings.judgmentMode
         hideBelowRating.value = MainActivity.settings.hideBelowRating
+        defaultSort.value = MainActivity.settings.defaultSort
 
         setContent {
             BabyNameTheme {
@@ -40,6 +42,7 @@ class SettingsActivity : AppCompatActivity() {
                     nextOnRating = nextOnRating.value,
                     judgmentMode = judgmentMode.value,
                     hideBelowRating = hideBelowRating.value,
+                    defaultSort = defaultSort.value,
                     onJudgmentModeChanged = { mode ->
                         val old = MainActivity.settings.judgmentMode
                         MainActivity.settings.judgmentMode = mode
@@ -70,12 +73,19 @@ class SettingsActivity : AppCompatActivity() {
                             Toast.makeText(this, R.string.settings_save_failed, Toast.LENGTH_LONG).show()
                         }
                     },
+                    onDefaultSortChanged = { sort ->
+                        val old = MainActivity.settings.defaultSort
+                        MainActivity.settings.defaultSort = sort
+                        if (MainActivity.settings.save(applicationContext)) {
+                            defaultSort.value = sort
+                        } else {
+                            MainActivity.settings.defaultSort = old
+                            Toast.makeText(this, R.string.settings_save_failed, Toast.LENGTH_LONG).show()
+                        }
+                    },
                     onBack = { finish() },
                     onDatabase = {
                         startActivity(Intent(this, DatabaseActivity::class.java))
-                    },
-                    onBackup = {
-                        startActivity(Intent(this, BackupActivity::class.java))
                     }
                 )
                 messageDialog.value?.let { MessageDialog(it) }
@@ -107,5 +117,6 @@ class SettingsActivity : AppCompatActivity() {
         nextOnRating.value = MainActivity.settings.nextOnRating
         judgmentMode.value = MainActivity.settings.judgmentMode
         hideBelowRating.value = MainActivity.settings.hideBelowRating
+        defaultSort.value = MainActivity.settings.defaultSort
     }
 }

@@ -20,6 +20,18 @@ class ReviewEditHandoffTest {
     }
 
     @Test
+    fun reviewMenuPutsEditImmediatelyBeforeSeparatedSettings() {
+        for (mode in NameReviewMode.entries) {
+            val actions = reviewMenuActions(mode)
+            assertEquals(ReviewMenuAction.TOP_NAMES, actions.first())
+            assertEquals(ReviewMenuAction.SHUFFLE, actions[1])
+            val editIndex = actions.indexOf(ReviewMenuAction.EDIT_FILTERS)
+            val settingsIndex = actions.indexOf(ReviewMenuAction.SETTINGS)
+            assertEquals(editIndex + 1, settingsIndex)
+        }
+    }
+
+    @Test
     fun handoffBlocksStopWritesAndInvalidatesPendingCallbacks() {
         val handoff = ReviewEditHandoff()
         val beforeEdit = handoff.generation
@@ -36,11 +48,12 @@ class ReviewEditHandoffTest {
     }
 
     @Test
-    fun flipSnapshotSurvivesCancelAndDoesNotAliasReviewState() {
+    fun snapshotSurvivesCancelAndDoesNotAliasReviewState() {
         val project = BabyNameProject()
+        project.nexts = listOf(3, 1)
         val names = arrayListOf(3, 1)
         val scores = hashMapOf(3 to 4f)
-        saveFlipReview(project, names, scores, 1)
+        saveScrollReview(project, names, scores, currentNameId = 1)
 
         names.clear()
         scores.clear()
@@ -86,7 +99,8 @@ class ReviewEditHandoffTest {
         for (keep in listOf(true, false)) {
             val project = BabyNameProject()
             val id = project.iD
-            saveFlipReview(project, listOf(1, 2), mapOf(1 to 4f), 1)
+            project.nexts = listOf(1, 2)
+            saveScrollReview(project, listOf(1, 2), mapOf(1 to 4f), currentNameId = 2)
             val edited = project.cloneProject()
             edited.title = "Updated"
             updateProjectCandidates(edited, listOf(3), keep, project.scores)
@@ -105,7 +119,8 @@ class ReviewEditHandoffTest {
     fun discardedEmptyEditDoesNotChangeOriginalProject() {
         val project = BabyNameProject()
         project.title = "Original"
-        saveFlipReview(project, listOf(1), mapOf(1 to 3f), 0)
+        project.nexts = listOf(1)
+        saveScrollReview(project, listOf(1), mapOf(1 to 3f), currentNameId = 1)
         val edited = project.cloneProject()
         edited.title = "Invalid"
         updateProjectCandidates(edited, emptyList(), false, project.scores)

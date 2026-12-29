@@ -12,6 +12,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.hasScrollAction
@@ -23,6 +24,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
 import androidx.test.platform.app.InstrumentationRegistry
@@ -76,9 +78,45 @@ class ReviewScreenInteractionTest {
     }
 
     @Test
+    fun listShowsNamePositionAndShownVersusTotalSubtitle() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        compose.setContent {
+            MaterialTheme {
+                ListReviewScreen(
+                    title = "Review",
+                    filters = ReviewFilters(),
+                    origins = emptyList(),
+                    matchCount = 20,
+                    total = 25,
+                    ratedCount = 1,
+                    sortRevision = 0,
+                    items = (1..20).toList(),
+                    itemForId = { ReviewListItem(it, "Name$it", "", 0f, emptyList()) },
+                    judgmentMode = ReviewJudgmentMode.STARS,
+                    candidates = emptyList(),
+                    scrollTarget = 9 to 1,
+                    onSelectCandidate = {},
+                    onAddCandidate = { false },
+                    onBack = {},
+                    onFiltersChange = {},
+                    onRatingChange = { _, _ -> },
+                    onReactionChange = { _, _ -> },
+                    onSpeak = {},
+                    onMenuAction = {}
+                )
+            }
+        }
+
+        compose.onNodeWithText(context.getString(R.string.review_name_progress, 9, 20))
+            .assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.review_visible_count, 20, 25))
+            .assertIsDisplayed()
+    }
+
+    @Test
     fun filterAndSortUseSeparateControls() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        val filters = mutableStateOf(ReviewFilters())
+        val filters = mutableStateOf(ReviewFilters(hideBelowRating = 4f))
         compose.setContent {
             MaterialTheme {
                 ListReviewScreen(
@@ -90,7 +128,7 @@ class ReviewScreenInteractionTest {
                     sortRevision = 0,
                     items = listOf(1),
                     itemForId = { ReviewListItem(it, "Alex", "", 0f, emptyList()) },
-                    judgmentMode = ReviewJudgmentMode.STARS,
+                    judgmentMode = ReviewJudgmentMode.REACTIONS,
                     candidates = emptyList(),
                     scrollTarget = null,
                     onSelectCandidate = {},
@@ -105,11 +143,27 @@ class ReviewScreenInteractionTest {
             }
         }
 
-        compose.onNodeWithText(context.getString(R.string.review_filters)).performClick()
+        compose.onNodeWithText(context.getString(R.string.review_filters_active)).performClick()
+        compose.onNodeWithText(context.getString(R.string.review_filter_hide_below_title))
+            .assertExists()
+        compose.onNodeWithText(context.getString(
+            R.string.review_filter_hide_below_current,
+            context.getString(R.string.reaction_maybe)
+        )).assertExists()
+        compose.onNodeWithTag("reviewHideBelowCutoffButton").performScrollTo().performClick()
+        compose.onNodeWithTag("reviewHideBelowCutoffOption-0.0").performClick()
+        compose.runOnIdle { assertEquals(0f, filters.value.hideBelowRating) }
+        compose.onNodeWithText(context.getString(
+            R.string.review_filter_hide_below_current,
+            context.getString(R.string.review_filter_hide_below_off)
+        )).assertIsDisplayed()
+        compose.onNodeWithTag("reviewHideBelowCutoffButton").performClick()
+        compose.onNodeWithTag("reviewHideBelowCutoffOption-4.0").performClick()
+        compose.runOnIdle { assertEquals(4f, filters.value.hideBelowRating) }
         compose.onNodeWithText(context.getString(R.string.ok)).performClick()
         compose.onNodeWithText(context.getString(
                 R.string.review_sort_button,
-                context.getString(R.string.review_sort_relevance)
+                context.getString(R.string.review_sort_random)
         )).performClick()
         compose.onNodeWithText(context.getString(R.string.review_sort_name_ascending)).performClick()
         compose.onNodeWithText(context.getString(
@@ -177,7 +231,9 @@ class ReviewScreenInteractionTest {
             ) <= 1f
         )
         compose.onNodeWithText(context.getString(R.string.review_percent_complete, 0)).assertIsDisplayed()
-        compose.onNodeWithText(context.getString(R.string.review_visible_count, 1, 1)).assertIsDisplayed()
+        compose.onNodeWithText(context.resources.getQuantityString(
+            R.plurals.review_total_count, 1, 1
+        )).assertIsDisplayed()
         compose.onNodeWithText(context.getString(R.string.review_title)).assertDoesNotExist()
         compose.onNodeWithContentDescription(context.getString(R.string.review_rating_accessibility, "Alex"))
             .performTouchInput {
@@ -307,7 +363,52 @@ class ReviewScreenInteractionTest {
     }
 
     @Test
-    fun flipHidesShownCountAndCollapsesOriginDetails() {
+    fun listDetailsOfferWiktionaryWhenMeaningIsUnavailable() {
+        var searchedName: String? = null
+        compose.setContent {
+            MaterialTheme {
+                ListReviewScreen(
+                    title = "Review",
+                    filters = ReviewFilters(),
+                    origins = emptyList(),
+                    matchCount = 1,
+                    total = 1,
+                    sortRevision = 0,
+                    items = listOf(42),
+                    itemForId = {
+                        ReviewListItem(
+                            id = 42,
+                            name = "Bo",
+                            details = "Origin details",
+                            score = 0f,
+                            matchRanges = emptyList()
+                        )
+                    },
+                    judgmentMode = ReviewJudgmentMode.STARS,
+                    candidates = emptyList(),
+                    scrollTarget = null,
+                    onSelectCandidate = {},
+                    onAddCandidate = { false },
+                    onBack = {},
+                    onFiltersChange = {},
+                    onRatingChange = { _, _ -> },
+                    onReactionChange = { _, _ -> },
+                    onSpeak = {},
+                    onMenuAction = {},
+                    onSearchWiktionary = { searchedName = it }
+                )
+            }
+        }
+
+        compose.onNodeWithTag("reviewListItemCard-42").performClick()
+        compose.onNodeWithTag("reviewDetailWiktionaryButton")
+            .assertIsDisplayed()
+            .performClick()
+        compose.runOnIdle { assertEquals("Bo", searchedName) }
+    }
+
+    @Test
+    fun flipShowsShownVersusTotalCountAndCollapsesOriginDetails() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         compose.setContent {
             MaterialTheme {
@@ -316,7 +417,8 @@ class ReviewScreenInteractionTest {
                     name = "Alex",
                     details = "Country: Male (1:100)",
                     meaning = NameMeaningMatch("Alex", "Defender", NameMeaningMatchType.DIRECT),
-                    position = 1, total = 4, ratedCount = 2, revision = 0, rating = 0f,
+                    position = 1, total = 4, candidateCount = 10,
+                    ratedCount = 2, revision = 0, rating = 0f,
                     judgmentMode = ReviewJudgmentMode.REACTIONS, reaction = null,
                     canGoPrevious = false, canGoNext = true,
                     candidates = emptyList(), onSelectCandidate = {}, onAddCandidate = { false },
@@ -328,11 +430,9 @@ class ReviewScreenInteractionTest {
                 )
             }
         }
-        compose.onNodeWithText(
-            context.resources.getQuantityString(R.plurals.review_total_count, 4, 4)
-        ).assertIsDisplayed()
-        compose.onNodeWithText(context.getString(R.string.review_percent_complete, 50)).assertIsDisplayed()
-        compose.onNodeWithText(context.getString(R.string.review_visible_count, 1, 4)).assertDoesNotExist()
+        compose.onNodeWithText(context.getString(R.string.review_visible_count, 4, 10))
+            .assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.review_percent_complete, 20)).assertIsDisplayed()
         compose.onNodeWithText(context.getString(R.string.settings_reactions)).assertDoesNotExist()
         val details = compose.onNodeWithText("Country: Male (1:100)")
         val origins = compose.onNodeWithText("Origin")
@@ -510,12 +610,12 @@ class ReviewScreenInteractionTest {
     }
 
     @Test
-    fun shortFlipCardKeepsRatingVisibleAndScrollsContentAboveIt() {
+    fun flipCardKeepsRatingVisibleWhileDetailsScroll() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        val name = "Alexandria-Marguerite-Beatrice-Catherine-Dominique"
+        val name = "Alex"
         compose.setContent {
             MaterialTheme {
-                Box(Modifier.width(360.dp).height(480.dp)) {
+                Box(Modifier.width(360.dp).height(800.dp)) {
                     FlipReviewScreen(
                         title = "Review",
                         name = name,
@@ -554,10 +654,30 @@ class ReviewScreenInteractionTest {
 
         val headerBoundsBefore = compose.onNodeWithTag("flipCardHeader").getUnclippedBoundsInRoot()
         val footerBoundsBefore = compose.onNodeWithTag("flipJudgmentFooter").getUnclippedBoundsInRoot()
-        compose.onNodeWithTag("flipMeaningOriginScroll").assert(hasScrollAction())
-        compose.onNodeWithTag("flipOriginDetailsToggle").performScrollTo().assertIsDisplayed()
+        val meaningOriginScroll = compose.onNodeWithTag("flipMeaningOriginScroll")
+        meaningOriginScroll.assert(hasScrollAction())
+        val meaningOriginScrollBounds = meaningOriginScroll.getUnclippedBoundsInRoot()
+        assertTrue(
+            "The meaning/details scroll area has no height: $meaningOriginScrollBounds",
+            meaningOriginScrollBounds.bottom > meaningOriginScrollBounds.top
+        )
+        val detailsToggle = compose.onNodeWithTag("flipOriginDetailsToggle")
+        val toggleTopBeforeScroll = detailsToggle.getUnclippedBoundsInRoot().top.value
+        meaningOriginScroll.performSemanticsAction(SemanticsActions.ScrollBy) { scrollBy ->
+            scrollBy(0f, 1000f)
+        }
+        val toggleBoundsAfterScroll = detailsToggle.getUnclippedBoundsInRoot()
+        assertTrue(
+            "The details toggle did not scroll into view: area=$meaningOriginScrollBounds, " +
+                "before=$toggleTopBeforeScroll, after=$toggleBoundsAfterScroll",
+            toggleBoundsAfterScroll.top.value < toggleTopBeforeScroll
+        )
+        detailsToggle.assertIsDisplayed()
         compose.onNodeWithText(context.getString(R.string.review_details_show)).performClick()
-        compose.onNodeWithTag("flipOriginDetailsText").performScrollTo().assertIsDisplayed()
+        meaningOriginScroll.performSemanticsAction(SemanticsActions.ScrollBy) { scrollBy ->
+            scrollBy(0f, 1000f)
+        }
+        compose.onNodeWithTag("flipOriginDetailsText").assertIsDisplayed()
         val headerBoundsAfter = compose.onNodeWithTag("flipCardHeader").getUnclippedBoundsInRoot()
         val footerBoundsAfter = compose.onNodeWithTag("flipJudgmentFooter").getUnclippedBoundsInRoot()
         assertEquals(headerBoundsBefore.top.value, headerBoundsAfter.top.value, 1f)
