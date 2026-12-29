@@ -36,7 +36,8 @@ class BackupRestoreTransactionTest {
             scores[0] = 4.5f
         }
         return BackupSnapshot(
-            "$name;France:F;\n".toByteArray(), rating, "test", listOf(project), hideBelowRating = 2.5f
+            "$name;France:F;\n".toByteArray(), rating, "test", listOf(project), hideBelowRating = 2.5f,
+            defaultSort = if (rating) ReviewSort.RELEVANCE else ReviewSort.NAME_ASCENDING
         )
     }
 
@@ -55,6 +56,7 @@ class BackupRestoreTransactionTest {
         assertEquals("Bella", readProject("new").title)
         assertTrue(File(folder.root, "settings.json").readText().contains("\"next_on_rating\":true"))
         assertTrue(File(folder.root, "settings.json").readText().contains("\"hide_below_rating\":2.5"))
+        assertTrue(File(folder.root, "settings.json").readText().contains("\"default_sort\":\"RELEVANCE\""))
         assertTrue(File(folder.root, "babynames.csv").readBytes().contentEquals(incoming.database))
         assertFalse(File(folder.root, ".backup-restore").exists())
         assertFalse(File(folder.root, "inventory.json").exists())

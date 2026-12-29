@@ -487,20 +487,46 @@ class BabyNameProject() : Serializable {
             return parts
         }
 
-        private fun buildNamePatternSummary(
+        internal fun buildNamePatternSummary(
             context: Context,
             filters: NamePatternFilters
         ): String? {
             if (!filters.hasRules()) return null
             val parts = mutableListOf<String>()
-            if (filters.startsWith.isNotEmpty()) {
-                parts.add(context.getString(R.string.name_filter_summary_starts, filters.startsWith))
-            }
-            if (filters.contains.isNotEmpty()) {
-                parts.add(context.getString(R.string.name_filter_summary_contains, filters.contains))
-            }
-            if (filters.endsWith.isNotEmpty()) {
-                parts.add(context.getString(R.string.name_filter_summary_ends, filters.endsWith))
+            val conditions = filters.conditionsForEditing()
+                .filter { it.value.isNotEmpty() }
+                .map { condition ->
+                    val summary = when (condition.type) {
+                        NamePatternConditionType.IS -> if (condition.negated) {
+                            R.string.name_filter_summary_is_not
+                        } else {
+                            R.string.name_filter_summary_is
+                        }
+                        NamePatternConditionType.STARTS_WITH -> if (condition.negated) {
+                            R.string.name_filter_summary_not_starts
+                        } else {
+                            R.string.name_filter_summary_starts
+                        }
+                        NamePatternConditionType.CONTAINS -> if (condition.negated) {
+                            R.string.name_filter_summary_not_contains
+                        } else {
+                            R.string.name_filter_summary_contains
+                        }
+                        NamePatternConditionType.ENDS_WITH -> if (condition.negated) {
+                            R.string.name_filter_summary_not_ends
+                        } else {
+                            R.string.name_filter_summary_ends
+                        }
+                    }
+                    context.getString(summary, condition.value)
+                }
+            if (conditions.isNotEmpty()) {
+                val joiner = if (filters.conditionLogic() == NamePatternConditionLogic.ALL) {
+                    R.string.name_filter_summary_and
+                } else {
+                    R.string.name_filter_summary_or
+                }
+                parts.add(conditions.joinToString(" ${context.getString(joiner)} "))
             }
             when {
                 filters.minimumLetters != null &&

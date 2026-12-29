@@ -31,6 +31,93 @@ class NamePatternFiltersTest {
     }
 
     @Test
+    fun allLogicSupportsNegatedConditions() {
+        val filters = NamePatternFilters(
+            conditions = listOf(
+                NamePatternCondition(
+                    NamePatternConditionType.STARTS_WITH,
+                    "A",
+                    negated = true
+                ),
+                NamePatternCondition(NamePatternConditionType.CONTAINS, "e")
+            ),
+            logic = NamePatternConditionLogic.ALL
+        )
+        val pattern = Pattern.compile(checkNotNull(filters.toRegexString()))
+
+        assertTrue(pattern.matcher("Megan").matches())
+        assertFalse(pattern.matcher("Alex").matches())
+        assertFalse(pattern.matcher("Maya").matches())
+    }
+
+    @Test
+    fun anyLogicMatchesWhenOneConditionMatches() {
+        val filters = NamePatternFilters(
+            conditions = listOf(
+                NamePatternCondition(
+                    NamePatternConditionType.STARTS_WITH,
+                    "A",
+                    negated = true
+                ),
+                NamePatternCondition(NamePatternConditionType.ENDS_WITH, "n")
+            ),
+            logic = NamePatternConditionLogic.ANY
+        )
+        val pattern = Pattern.compile(checkNotNull(filters.toRegexString()))
+
+        assertTrue(pattern.matcher("Aiden").matches())
+        assertTrue(pattern.matcher("Maya").matches())
+        assertFalse(pattern.matcher("Alex").matches())
+    }
+
+    @Test
+    fun negatedConditionsQuoteUserText() {
+        val filters = NamePatternFilters(
+            conditions = listOf(
+                NamePatternCondition(
+                    NamePatternConditionType.STARTS_WITH,
+                    ".",
+                    negated = true
+                )
+            )
+        )
+        val pattern = Pattern.compile(checkNotNull(filters.toRegexString()))
+
+        assertTrue(pattern.matcher("Alex").matches())
+        assertFalse(pattern.matcher(".Alex").matches())
+    }
+
+    @Test
+    fun exactAndNotExactConditionsRequireTheWholeName() {
+        val exact = Pattern.compile(
+            checkNotNull(
+                NamePatternFilters(
+                    conditions = listOf(
+                        NamePatternCondition(NamePatternConditionType.IS, "A.*")
+                    ),
+                    ignoreCase = false
+                ).toRegexString()
+            )
+        )
+        assertTrue(exact.matcher("A.*").matches())
+        assertFalse(exact.matcher("A123").matches())
+        assertFalse(exact.matcher("A.*x").matches())
+
+        val notExact = Pattern.compile(
+            checkNotNull(
+                NamePatternFilters(
+                    conditions = listOf(
+                        NamePatternCondition(NamePatternConditionType.IS, "Alex", negated = true)
+                    )
+                ).toRegexString()
+            )
+        )
+        assertFalse(notExact.matcher("Alex").matches())
+        assertFalse(notExact.matcher("aLeX").matches())
+        assertTrue(notExact.matcher("Alexandra").matches())
+    }
+
+    @Test
     fun letterRangeCountsUnicodeLettersButNotSeparators() {
         val pattern = Pattern.compile(
             checkNotNull(NamePatternFilters(minimumLetters = 3, maximumLetters = 3).toRegexString())
