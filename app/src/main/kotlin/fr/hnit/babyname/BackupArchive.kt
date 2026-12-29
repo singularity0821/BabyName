@@ -67,7 +67,7 @@ internal object BackupArchive {
         require(projectFields == setOf(
             "needSaving", "iD", "title", "genderSelection", "includeNeutralNames",
             "originsSelection", "originsSelectionLogic", "pattern", "scores", "nexts", "nextsIndex",
-            "removedNamesData", "reactionsData", "nameIdLayoutVersion"
+            "removedNamesData", "reactionsData", "nameIdLayoutVersion", "namePatternFilters"
         )) { "Backup does not support this project version" }
         require(ObjectStreamClass.lookup(RemovedName::class.java).fields.map { it.name }.toSet() ==
             setOf("score", "position", "reaction")) { "Backup does not support this removed-name version" }
@@ -105,7 +105,7 @@ internal object BackupArchive {
                 .put("project", encodeProject(it.project)).put("metadata", JSONObject(it.metadata)))
         }
         val contents = linkedMapOf(
-            "manifest.json" to JSONObject().put("format", 6)
+            "manifest.json" to JSONObject().put("format", 7)
                 .put("producer", BuildConfig.VERSION_NAME).toString().toByteArray(Charsets.UTF_8),
             "babynames.csv" to snapshot.database,
             "custom_names.json" to JSONArray(snapshot.customNames).toString().toByteArray(Charsets.UTF_8),
@@ -141,6 +141,15 @@ internal object BackupArchive {
                 .put("nextsIndex", project.nextsIndex)
                 .put("nameIdLayoutVersion", project.nameIdLayoutVersion)
                 .put("needSaving", project.needSaving)
+                .put("namePatternFilters", project.namePatternFilters?.let { filters ->
+                    JSONObject()
+                        .put("startsWith", filters.startsWith)
+                        .put("contains", filters.contains)
+                        .put("endsWith", filters.endsWith)
+                        .put("minimumLetters", filters.minimumLetters ?: JSONObject.NULL)
+                        .put("maximumLetters", filters.maximumLetters ?: JSONObject.NULL)
+                        .put("ignoreCase", filters.ignoreCase)
+                } ?: JSONObject.NULL)
     }
 
     private fun writeContents(contents: Map<String, ByteArray>, output: OutputStream) {
@@ -216,7 +225,7 @@ internal object BackupArchive {
         manifest.requireFields("format", "producer")
         val format = integer(manifest.get("format"))
         require((format == 1 && contents.keys == legacyEntries) ||
-            (format in 2..3 && contents.keys == oldEntries) || (format in 4..6 && contents.keys == entries)) {
+            (format in 2..3 && contents.keys == oldEntries) || (format in 4..7 && contents.keys == entries)) {
             "Unsupported backup format"
         }
         manifest.string("producer")
@@ -231,6 +240,7 @@ internal object BackupArchive {
             val projectFields = arrayOf("id", "title", "gender", "includeNeutral", "origins", "originsLogic",
                 "pattern", "patternFlags", "scores", "nexts", "nextsIndex")
             json.requireFields(*(when (format) {
+                7 -> projectFields + arrayOf("nameIdLayoutVersion", "needSaving", "namePatternFilters")
                 6 -> projectFields + arrayOf("nameIdLayoutVersion", "needSaving")
                 5 -> projectFields + arrayOf("removed", "nameIdLayoutVersion", "needSaving")
                 4 -> projectFields + arrayOf("removed", "reactions", "nameIdLayoutVersion", "needSaving")
@@ -253,6 +263,34 @@ internal object BackupArchive {
             })
             project.originsSelectionLogic = BabyNameProject.OriginsLogic.valueOf(json.string("originsLogic"))
             project.pattern = Pattern.compile(json.string("pattern"), integer(json.get("patternFlags")))
+            if (format >= 7) {
+                val rawFilters = json.get("namePatternFilters")
+                project.namePatternFilters = if (rawFilters == JSONObject.NULL) {
+                    null
+                } else {
+                    require(rawFilters is JSONObject) { "Invalid name pattern filters" }
+                    rawFilters.requireFields(
+                        "startsWith",
+                        "contains",
+                        "endsWith",
+                        "minimumLetters",
+                        "maximumLetters",
+                        "ignoreCase"
+                    )
+                    NamePatternFilters(
+                        startsWith = rawFilters.string("startsWith"),
+                        contains = rawFilters.string("contains"),
+                        endsWith = rawFilters.string("endsWith"),
+                        minimumLetters = if (rawFilters.isNull("minimumLetters")) null
+                            else integer(rawFilters.get("minimumLetters")),
+                        maximumLetters = if (rawFilters.isNull("maximumLetters")) null
+                            else integer(rawFilters.get("maximumLetters")),
+                        ignoreCase = rawFilters.boolean("ignoreCase")
+                    ).also {
+                        require(it.validationError() == null) { "Invalid name pattern filters" }
+                    }
+                }
+            }
             val nexts = json.getJSONArray("nexts")
             project.nexts = (0 until nexts.length()).map { integer(nexts.get(it)) }
             project.nextsIndex = integer(json.get("nextsIndex"))
@@ -449,6 +487,9 @@ internal object BackupArchive {
 
     internal fun validateProject(project: BabyNameProject, indices: IntRange?) {
         project.migrateLegacyRatings()
+        require(project.namePatternFilters?.validationError() == null) {
+            "Invalid name pattern filters"
+        }
         fun valid(id: Int) = id >= 0 && (indices == null || id in indices)
         require(project.nexts.all(::valid)) { "Invalid candidate ID" }
         require(project.nextsIndex >= -1 && project.nextsIndex < project.nexts.size) {

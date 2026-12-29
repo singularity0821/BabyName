@@ -35,6 +35,7 @@ internal fun applyEditedProject(project: BabyNameProject, editedProject: BabyNam
     project.originsSelection = ArrayList(editedProject.originsSelection)
     project.originsSelectionLogic = editedProject.originsSelectionLogic
     project.pattern = editedProject.pattern
+    project.namePatternFilters = editedProject.namePatternFilters
     project.nexts = editedProject.nexts.toList()
     project.scores = HashMap(editedProject.scores)
     project.reactions.clear()

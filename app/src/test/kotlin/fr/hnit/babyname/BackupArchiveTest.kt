@@ -14,6 +14,7 @@ import java.util.zip.ZipInputStream
 import java.util.zip.ZipOutputStream
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -47,6 +48,7 @@ class BackupArchiveTest {
             includeNeutralNames = true
             originsSelection.add("France")
             pattern = Pattern.compile("a.*", Pattern.CASE_INSENSITIVE)
+            namePatternFilters = NamePatternFilters(startsWith = "A", minimumLetters = 3)
             nexts = listOf(1, 0)
             nextsIndex = 1
             scores[1] = 4.5f
@@ -71,9 +73,35 @@ class BackupArchiveTest {
         assertEquals(project.originsSelection, run.originsSelection)
         assertEquals(project.pattern.pattern(), run.pattern.pattern())
         assertEquals(project.pattern.flags(), run.pattern.flags())
+        assertEquals(project.namePatternFilters, run.namePatternFilters)
         assertEquals(project.nexts, run.nexts)
         assertEquals(project.nextsIndex, run.nextsIndex)
         assertEquals(project.scores, run.scores)
+    }
+
+    @Test
+    fun readsVersionSixProjectsWithoutVisualFilterMetadata() {
+        val project = BabyNameProject().apply {
+            pattern = Pattern.compile("A.*")
+        }
+        val output = ByteArrayOutputStream()
+        BackupArchive.write(
+            BackupSnapshot("Alice;France:F;\n".toByteArray(), false, "test", listOf(project)),
+            output
+        )
+        val withoutFilterMetadata = rewrite(output.toByteArray(), "projects.json") {
+            org.json.JSONArray(it).also { projects ->
+                projects.getJSONObject(0).remove("namePatternFilters")
+            }.toString()
+        }
+        val versionSix = rewrite(withoutFilterMetadata, "manifest.json") {
+            org.json.JSONObject(it).put("format", 6).toString()
+        }
+
+        val restored = BackupArchive.read(ByteArrayInputStream(versionSix))
+
+        assertNull(restored.projects.single().namePatternFilters)
+        assertEquals("A.*", restored.projects.single().pattern.toString())
     }
 
     @Test
@@ -187,6 +215,7 @@ class BackupArchiveTest {
                             it.getJSONObject(0).remove("reactions")
                             it.getJSONObject(0).remove("nameIdLayoutVersion")
                             it.getJSONObject(0).remove("needSaving")
+                            it.getJSONObject(0).remove("namePatternFilters")
                         }.toString()
                         "settings.json" -> org.json.JSONObject(content).also {
                             it.remove("judgmentMode")
@@ -233,6 +262,7 @@ class BackupArchiveTest {
                             run.remove("reactions")
                             run.remove("nameIdLayoutVersion")
                             run.remove("needSaving")
+                            run.remove("namePatternFilters")
                             run.put("nexts", org.json.JSONArray().put(1))
                             run.put("scores", org.json.JSONArray())
                             run.put("removed", org.json.JSONArray().put(
@@ -284,6 +314,7 @@ class BackupArchiveTest {
                             val run = it.getJSONObject(0)
                             run.remove("nameIdLayoutVersion")
                             run.remove("needSaving")
+                            run.remove("namePatternFilters")
                             run.put("removed", org.json.JSONArray())
                             run.put("nexts", org.json.JSONArray(listOf(2, 1)))
                             run.getJSONArray("scores").getJSONObject(0).put("id", 2)
@@ -341,7 +372,7 @@ class BackupArchiveTest {
                 }
             }
         }
-        assertEquals(6, archiveVersion)
+        assertEquals(7, archiveVersion)
         val savedProject = projects!!.getJSONObject(0)
         assertFalse(savedProject.has("reactions"))
         assertFalse(savedProject.has("removed"))
@@ -357,6 +388,7 @@ class BackupArchiveTest {
                         "manifest.json" -> org.json.JSONObject(content).put("format", 4).toString()
                         "projects.json" -> org.json.JSONArray(content).also {
                             val run = it.getJSONObject(0)
+                            run.remove("namePatternFilters")
                             run.put("nexts", org.json.JSONArray().put(0))
                             run.put("scores", org.json.JSONArray())
                             run.put("removed", org.json.JSONArray().put(
@@ -558,7 +590,7 @@ class BackupArchiveTest {
             output
         )
         val modified = rewrite(output.toByteArray(), "manifest.json") {
-            it.replace("\"format\":6", "\"format\":7")
+            it.replace("\"format\":7", "\"format\":8")
         }
         BackupArchive.read(ByteArrayInputStream(modified))
     }
