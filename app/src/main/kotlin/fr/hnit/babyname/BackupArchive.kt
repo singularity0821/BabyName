@@ -31,13 +31,15 @@ internal data class BackupSnapshot(
     val judgmentMode: ReviewJudgmentMode = ReviewJudgmentMode.STARS,
     val pending: List<BackupPendingRecovery> = emptyList(),
     val history: List<BackupRecoveryHistory> = emptyList(),
-    val hideBelowRating: Float = DEFAULT_HIDE_BELOW_RATING
+    val hideBelowRating: Float = DEFAULT_HIDE_BELOW_RATING,
+    val defaultSort: ReviewSort = ReviewSort.RANDOM
 )
 
 internal data class BackupPendingRecovery(val projectId: String, val before: List<String>, val after: List<String>)
 internal data class BackupRecoveryHistory(val filename: String, val project: BabyNameProject, val metadata: String)
 
 internal object BackupArchive {
+    private const val CURRENT_FORMAT = 9
     private const val MAX_ARCHIVE_BYTES = 64 * 1024 * 1024
     private const val MAX_ENTRY_BYTES = 32 * 1024 * 1024
     private val legacyEntries = setOf("manifest.json", "babynames.csv", "projects.json", "settings.json")
@@ -74,7 +76,9 @@ internal object BackupArchive {
         val settingsFields = BabyNameSettings::class.java.declaredFields
             .filterNot { Modifier.isStatic(it.modifiers) || it.isSynthetic }
             .map { it.name }.toSet()
-        require(settingsFields == setOf("isLoaded", "version", "nextOnRating", "judgmentMode", "hideBelowRating")) {
+        require(settingsFields == setOf(
+            "isLoaded", "version", "nextOnRating", "judgmentMode", "hideBelowRating", "defaultSort"
+        )) {
             "Backup does not support this settings version"
         }
     }
@@ -105,7 +109,7 @@ internal object BackupArchive {
                 .put("project", encodeProject(it.project)).put("metadata", JSONObject(it.metadata)))
         }
         val contents = linkedMapOf(
-            "manifest.json" to JSONObject().put("format", 7)
+            "manifest.json" to JSONObject().put("format", CURRENT_FORMAT)
                 .put("producer", BuildConfig.VERSION_NAME).toString().toByteArray(Charsets.UTF_8),
             "babynames.csv" to snapshot.database,
             "custom_names.json" to JSONArray(snapshot.customNames).toString().toByteArray(Charsets.UTF_8),
@@ -116,6 +120,7 @@ internal object BackupArchive {
                 .put("version", snapshot.settingsVersion)
                 .put("judgmentMode", snapshot.judgmentMode.name)
                 .put("hideBelowRating", snapshot.hideBelowRating)
+                .put("defaultSort", snapshot.defaultSort.name)
                 .toString().toByteArray(Charsets.UTF_8)
         )
         writeContents(contents, output)
@@ -149,6 +154,19 @@ internal object BackupArchive {
                         .put("minimumLetters", filters.minimumLetters ?: JSONObject.NULL)
                         .put("maximumLetters", filters.maximumLetters ?: JSONObject.NULL)
                         .put("ignoreCase", filters.ignoreCase)
+                        .put("conditions", filters.conditions?.let { conditions ->
+                            JSONArray().also { array ->
+                                conditions.forEach { condition ->
+                                    array.put(
+                                        JSONObject()
+                                            .put("type", condition.type.name)
+                                            .put("value", condition.value)
+                                            .put("negated", condition.negated)
+                                    )
+                                }
+                            }
+                        } ?: JSONObject.NULL)
+                        .put("logic", filters.logic?.name ?: JSONObject.NULL)
                 } ?: JSONObject.NULL)
     }
 
@@ -225,12 +243,16 @@ internal object BackupArchive {
         manifest.requireFields("format", "producer")
         val format = integer(manifest.get("format"))
         require((format == 1 && contents.keys == legacyEntries) ||
-            (format in 2..3 && contents.keys == oldEntries) || (format in 4..7 && contents.keys == entries)) {
+            (format in 2..3 && contents.keys == oldEntries) ||
+            (format in 4..CURRENT_FORMAT && contents.keys == entries)) {
             "Unsupported backup format"
         }
         manifest.string("producer")
         val settings = JSONObject(text("settings.json"))
         settings.requireFields(*(when {
+            format >= 8 -> arrayOf(
+                "nextOnRating", "version", "judgmentMode", "hideBelowRating", "defaultSort"
+            )
             format >= 6 -> arrayOf("nextOnRating", "version", "judgmentMode", "hideBelowRating")
             format >= 3 -> arrayOf("nextOnRating", "version", "judgmentMode")
             else -> arrayOf("nextOnRating", "version")
@@ -239,13 +261,13 @@ internal object BackupArchive {
         fun decodeProject(json: JSONObject, format: Int): BabyNameProject {
             val projectFields = arrayOf("id", "title", "gender", "includeNeutral", "origins", "originsLogic",
                 "pattern", "patternFlags", "scores", "nexts", "nextsIndex")
-            json.requireFields(*(when (format) {
-                7 -> projectFields + arrayOf("nameIdLayoutVersion", "needSaving", "namePatternFilters")
-                6 -> projectFields + arrayOf("nameIdLayoutVersion", "needSaving")
-                5 -> projectFields + arrayOf("removed", "nameIdLayoutVersion", "needSaving")
-                4 -> projectFields + arrayOf("removed", "reactions", "nameIdLayoutVersion", "needSaving")
-                3 -> projectFields + arrayOf("removed", "reactions")
-                2 -> projectFields + "removed"
+            json.requireFields(*(when {
+                format >= 7 -> projectFields + arrayOf("nameIdLayoutVersion", "needSaving", "namePatternFilters")
+                format == 6 -> projectFields + arrayOf("nameIdLayoutVersion", "needSaving")
+                format == 5 -> projectFields + arrayOf("removed", "nameIdLayoutVersion", "needSaving")
+                format == 4 -> projectFields + arrayOf("removed", "reactions", "nameIdLayoutVersion", "needSaving")
+                format == 3 -> projectFields + arrayOf("removed", "reactions")
+                format == 2 -> projectFields + "removed"
                 else -> projectFields
             }))
             val project = BabyNameProject()
@@ -269,7 +291,7 @@ internal object BackupArchive {
                     null
                 } else {
                     require(rawFilters is JSONObject) { "Invalid name pattern filters" }
-                    rawFilters.requireFields(
+                    val filterFields = arrayOf(
                         "startsWith",
                         "contains",
                         "endsWith",
@@ -277,6 +299,32 @@ internal object BackupArchive {
                         "maximumLetters",
                         "ignoreCase"
                     )
+                    rawFilters.requireFields(*if (format >= 8) {
+                        filterFields + arrayOf("conditions", "logic")
+                    } else {
+                        filterFields
+                    })
+                    val conditions = if (format < 8 || rawFilters.isNull("conditions")) {
+                        null
+                    } else {
+                        val array = rawFilters.get("conditions")
+                        require(array is JSONArray) { "Invalid name pattern conditions" }
+                        List(array.length()) { index ->
+                            val condition = array.get(index)
+                            require(condition is JSONObject) { "Invalid name pattern condition" }
+                            condition.requireFields("type", "value", "negated")
+                            NamePatternCondition(
+                                type = NamePatternConditionType.valueOf(condition.string("type")),
+                                value = condition.string("value"),
+                                negated = condition.boolean("negated")
+                            )
+                        }
+                    }
+                    val logic = if (format < 8 || rawFilters.isNull("logic")) {
+                        null
+                    } else {
+                        NamePatternConditionLogic.valueOf(rawFilters.string("logic"))
+                    }
                     NamePatternFilters(
                         startsWith = rawFilters.string("startsWith"),
                         contains = rawFilters.string("contains"),
@@ -285,7 +333,9 @@ internal object BackupArchive {
                             else integer(rawFilters.get("minimumLetters")),
                         maximumLetters = if (rawFilters.isNull("maximumLetters")) null
                             else integer(rawFilters.get("maximumLetters")),
-                        ignoreCase = rawFilters.boolean("ignoreCase")
+                        ignoreCase = rawFilters.boolean("ignoreCase"),
+                        conditions = conditions,
+                        logic = logic
                     ).also {
                         require(it.validationError() == null) { "Invalid name pattern filters" }
                     }
@@ -391,7 +441,8 @@ internal object BackupArchive {
         val snapshot = BackupSnapshot(contents.getValue("babynames.csv"), settings.boolean("nextOnRating"),
             settings.string("version"), projects, customNames,
             if (format >= 3) ReviewJudgmentMode.valueOf(settings.string("judgmentMode"))
-            else ReviewJudgmentMode.STARS, pending, history, hideBelowRating)
+            else ReviewJudgmentMode.STARS, pending, history, hideBelowRating,
+            if (format >= 8) ReviewSort.valueOf(settings.string("defaultSort")) else ReviewSort.RANDOM)
         val restored = if (format < 4) {
             val legacy = BabyNameDatabase().buildLegacyNames(
                 BabyNameDatabase.deserializeNames(text("babynames.csv")), customNames

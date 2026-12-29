@@ -8,13 +8,37 @@ package fr.hnit.babyname
 import java.io.Serializable
 import java.util.regex.Pattern
 
+internal enum class NamePatternConditionType {
+    IS,
+    STARTS_WITH,
+    CONTAINS,
+    ENDS_WITH
+}
+
+internal enum class NamePatternConditionLogic {
+    ALL,
+    ANY
+}
+
+internal data class NamePatternCondition(
+    val type: NamePatternConditionType,
+    val value: String,
+    val negated: Boolean = false
+) : Serializable {
+    companion object {
+        private const val serialVersionUID = 1L
+    }
+}
+
 internal data class NamePatternFilters(
     val startsWith: String = "",
     val contains: String = "",
     val endsWith: String = "",
     val minimumLetters: Int? = null,
     val maximumLetters: Int? = null,
-    val ignoreCase: Boolean = true
+    val ignoreCase: Boolean = true,
+    val conditions: List<NamePatternCondition>? = null,
+    val logic: NamePatternConditionLogic? = null
 ) : Serializable {
     fun validationError(): NamePatternFilterError? = when {
         minimumLetters != null && minimumLetters !in 0..MAX_LETTERS ->
@@ -26,13 +50,22 @@ internal data class NamePatternFilters(
         else -> null
     }
 
+    fun conditionsForEditing(): List<NamePatternCondition> = conditions ?: buildList {
+        if (startsWith.isNotEmpty()) {
+            add(NamePatternCondition(NamePatternConditionType.STARTS_WITH, startsWith))
+        }
+        if (contains.isNotEmpty()) {
+            add(NamePatternCondition(NamePatternConditionType.CONTAINS, contains))
+        }
+        if (endsWith.isNotEmpty()) {
+            add(NamePatternCondition(NamePatternConditionType.ENDS_WITH, endsWith))
+        }
+    }
+
+    fun conditionLogic(): NamePatternConditionLogic = logic ?: NamePatternConditionLogic.ALL
+
     fun toRegexString(): String? {
         if (validationError() != null) return null
-        if (startsWith.isEmpty() && contains.isEmpty() && endsWith.isEmpty() &&
-            minimumLetters == null && maximumLetters == null
-        ) {
-            return ".*"
-        }
 
         val constraints = buildList {
             if (minimumLetters != null || maximumLetters != null) {
@@ -43,16 +76,35 @@ internal data class NamePatternFilters(
                 }
                 add("(?=(?:\\P{L}*\\p{L})$quantifier\\P{L}*)")
             }
-            if (startsWith.isNotEmpty()) add("(?=${Pattern.quote(startsWith)})")
-            if (contains.isNotEmpty()) add("(?=.*${Pattern.quote(contains)})")
-            if (endsWith.isNotEmpty()) add("(?=.*${Pattern.quote(endsWith)}$)")
+            val assertions = conditionsForEditing()
+                .filter { it.value.isNotEmpty() }
+                .map { condition ->
+                    val quotedValue = Pattern.quote(condition.value)
+                    val expression = when (condition.type) {
+                        NamePatternConditionType.IS -> "$quotedValue\$"
+                        NamePatternConditionType.STARTS_WITH -> quotedValue
+                        NamePatternConditionType.CONTAINS -> ".*$quotedValue"
+                        NamePatternConditionType.ENDS_WITH -> ".*$quotedValue\$"
+                    }
+                    if (condition.negated) "(?!$expression)" else "(?=$expression)"
+                }
+            if (assertions.isNotEmpty()) {
+                add(
+                    if (conditionLogic() == NamePatternConditionLogic.ANY && assertions.size > 1) {
+                        "(?:${assertions.joinToString("|")})"
+                    } else {
+                        assertions.joinToString("")
+                    }
+                )
+            }
         }
+        if (constraints.isEmpty()) return ".*"
         val flags = if (ignoreCase) "(?iu)" else ""
         return flags + "^" + constraints.joinToString("") + ".*\$"
     }
 
-    fun hasRules(): Boolean = startsWith.isNotEmpty() || contains.isNotEmpty() ||
-        endsWith.isNotEmpty() || minimumLetters != null || maximumLetters != null
+    fun hasRules(): Boolean = conditionsForEditing().any { it.value.isNotEmpty() } ||
+        minimumLetters != null || maximumLetters != null
 
     companion object {
         private const val serialVersionUID = 1L

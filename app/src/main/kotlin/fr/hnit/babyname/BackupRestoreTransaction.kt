@@ -175,6 +175,7 @@ internal object BackupRestoreTransaction {
             .put("next_on_rating", snapshot.nextOnRating)
             .put("judgment_mode", snapshot.judgmentMode.name)
             .put("hide_below_rating", snapshot.hideBelowRating)
+            .put("default_sort", snapshot.defaultSort.name)
             .toString().toByteArray(Charsets.UTF_8)
         writeFile(File(directory, SETTINGS)) { it.write(settings) }
         snapshot.projects.forEach { project ->
@@ -230,7 +231,9 @@ internal object BackupRestoreTransaction {
             File(directory, DATABASE).readBytes(), settings.getBoolean("next_on_rating"),
             settings.getString("version"), projects, customNames,
             ReviewJudgmentMode.valueOf(settings.getString("judgment_mode")), pending, history,
-            settings.optDouble("hide_below_rating", DEFAULT_HIDE_BELOW_RATING.toDouble()).toFloat()
+            settings.optDouble("hide_below_rating", DEFAULT_HIDE_BELOW_RATING.toDouble()).toFloat(),
+            if (settings.has("default_sort")) ReviewSort.valueOf(settings.getString("default_sort"))
+            else ReviewSort.RANDOM
         ).also(BackupArchive::validate)
     }
 
@@ -239,7 +242,8 @@ internal object BackupRestoreTransaction {
         check(actual.database.contentEquals(expected.database) &&
             actual.nextOnRating == expected.nextOnRating && actual.settingsVersion == expected.settingsVersion &&
             actual.customNames == expected.customNames && actual.judgmentMode == expected.judgmentMode &&
-            actual.hideBelowRating == expected.hideBelowRating && actual.pending == expected.pending) {
+            actual.hideBelowRating == expected.hideBelowRating && actual.defaultSort == expected.defaultSort &&
+            actual.pending == expected.pending) {
             "Staged data verification failed"
         }
         val byId = expected.projects.associateBy { it.iD }
