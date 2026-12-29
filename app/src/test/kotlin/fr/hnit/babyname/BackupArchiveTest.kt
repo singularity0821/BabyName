@@ -80,6 +80,108 @@ class BackupArchiveTest {
     }
 
     @Test
+    fun roundTripPreservesGroupedNameConditions() {
+        val filters = NamePatternFilters(
+            conditions = listOf(
+                NamePatternCondition(
+                    NamePatternConditionType.STARTS_WITH,
+                    "A",
+                    negated = true
+                ),
+                NamePatternCondition(NamePatternConditionType.CONTAINS, "e")
+            ),
+            logic = NamePatternConditionLogic.ANY
+        )
+        val project = BabyNameProject().apply { namePatternFilters = filters }
+        val output = ByteArrayOutputStream()
+
+        BackupArchive.write(
+            BackupSnapshot("Alice;France:F;\n".toByteArray(), false, "test", listOf(project)),
+            output
+        )
+
+        assertEquals(
+            filters,
+            BackupArchive.read(ByteArrayInputStream(output.toByteArray()))
+                .projects.single().namePatternFilters
+        )
+    }
+
+    @Test
+    fun roundTripPreservesDefaultSort() {
+        val output = ByteArrayOutputStream()
+        BackupArchive.write(
+            BackupSnapshot(
+                "Alice;France:F;\n".toByteArray(), false, "test", emptyList(),
+                defaultSort = ReviewSort.RELEVANCE
+            ),
+            output
+        )
+
+        assertEquals(
+            ReviewSort.RELEVANCE,
+            BackupArchive.read(ByteArrayInputStream(output.toByteArray())).defaultSort
+        )
+    }
+
+    @Test
+    fun readsVersionSevenFiltersWithoutGroupedConditions() {
+        val filters = NamePatternFilters(startsWith = "A", contains = "e")
+        val project = BabyNameProject().apply { namePatternFilters = filters }
+        val output = ByteArrayOutputStream()
+        BackupArchive.write(
+            BackupSnapshot("Alice;France:F;\n".toByteArray(), false, "test", listOf(project)),
+            output
+        )
+        val versionSeven = rewrite(output.toByteArray(), "projects.json") {
+            org.json.JSONArray(it).also { projects ->
+                projects.getJSONObject(0).getJSONObject("namePatternFilters").apply {
+                    remove("conditions")
+                    remove("logic")
+                }
+            }.toString()
+        }.let { archive ->
+            rewrite(archive, "manifest.json") {
+                org.json.JSONObject(it).put("format", 7).toString()
+            }
+        }.let { archive ->
+            rewrite(archive, "settings.json") {
+                org.json.JSONObject(it).also { settings -> settings.remove("defaultSort") }.toString()
+            }
+        }
+
+        assertEquals(
+            filters,
+            BackupArchive.read(ByteArrayInputStream(versionSeven))
+                .projects.single().namePatternFilters
+        )
+    }
+
+    @Test
+    fun readsVersionEightGroupedConditionsAndDefaultSort() {
+        val filters = NamePatternFilters(
+            conditions = listOf(NamePatternCondition(NamePatternConditionType.STARTS_WITH, "Al")),
+            logic = NamePatternConditionLogic.ANY
+        )
+        val output = ByteArrayOutputStream()
+        BackupArchive.write(
+            BackupSnapshot(
+                "Alice;France:F;\n".toByteArray(), false, "test",
+                listOf(BabyNameProject().apply { namePatternFilters = filters }),
+                defaultSort = ReviewSort.RELEVANCE
+            ),
+            output
+        )
+        val versionEight = rewrite(output.toByteArray(), "manifest.json") {
+            org.json.JSONObject(it).put("format", 8).toString()
+        }
+
+        val restored = BackupArchive.read(ByteArrayInputStream(versionEight))
+        assertEquals(filters, restored.projects.single().namePatternFilters)
+        assertEquals(ReviewSort.RELEVANCE, restored.defaultSort)
+    }
+
+    @Test
     fun readsVersionSixProjectsWithoutVisualFilterMetadata() {
         val project = BabyNameProject().apply {
             pattern = Pattern.compile("A.*")
@@ -96,6 +198,10 @@ class BackupArchiveTest {
         }
         val versionSix = rewrite(withoutFilterMetadata, "manifest.json") {
             org.json.JSONObject(it).put("format", 6).toString()
+        }.let { archive ->
+            rewrite(archive, "settings.json") {
+                org.json.JSONObject(it).also { settings -> settings.remove("defaultSort") }.toString()
+            }
         }
 
         val restored = BackupArchive.read(ByteArrayInputStream(versionSix))
@@ -220,6 +326,7 @@ class BackupArchiveTest {
                         "settings.json" -> org.json.JSONObject(content).also {
                             it.remove("judgmentMode")
                             it.remove("hideBelowRating")
+                            it.remove("defaultSort")
                         }.toString()
                         else -> content
                     }
@@ -272,6 +379,7 @@ class BackupArchiveTest {
                         "settings.json" -> org.json.JSONObject(content).also {
                             it.remove("judgmentMode")
                             it.remove("hideBelowRating")
+                            it.remove("defaultSort")
                         }.toString()
                         else -> content
                     }
@@ -324,6 +432,7 @@ class BackupArchiveTest {
                         }.toString()
                         "settings.json" -> org.json.JSONObject(content).also {
                             it.remove("hideBelowRating")
+                            it.remove("defaultSort")
                         }.toString()
                         else -> content
                     }
@@ -353,7 +462,8 @@ class BackupArchiveTest {
                 false,
                 "test",
                 listOf(project),
-                hideBelowRating = 2.5f
+                hideBelowRating = 2.5f,
+                defaultSort = ReviewSort.RELEVANCE
             ),
             output
         )
@@ -372,11 +482,12 @@ class BackupArchiveTest {
                 }
             }
         }
-        assertEquals(7, archiveVersion)
+        assertEquals(9, archiveVersion)
         val savedProject = projects!!.getJSONObject(0)
         assertFalse(savedProject.has("reactions"))
         assertFalse(savedProject.has("removed"))
         assertEquals(2.5, savedSettings!!.getDouble("hideBelowRating"), 0.0)
+        assertEquals(ReviewSort.RELEVANCE.name, savedSettings!!.getString("defaultSort"))
 
         val legacy = ByteArrayOutputStream()
         ZipInputStream(ByteArrayInputStream(output.toByteArray())).use { input ->
@@ -401,6 +512,7 @@ class BackupArchiveTest {
                         }.toString()
                         "settings.json" -> org.json.JSONObject(content).also {
                             it.remove("hideBelowRating")
+                            it.remove("defaultSort")
                         }.toString()
                         else -> content
                     }
@@ -590,7 +702,7 @@ class BackupArchiveTest {
             output
         )
         val modified = rewrite(output.toByteArray(), "manifest.json") {
-            it.replace("\"format\":7", "\"format\":8")
+            it.replace("\"format\":9", "\"format\":10")
         }
         BackupArchive.read(ByteArrayInputStream(modified))
     }

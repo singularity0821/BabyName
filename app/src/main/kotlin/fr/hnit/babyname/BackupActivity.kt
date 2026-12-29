@@ -98,7 +98,10 @@ internal class BackupViewModel(application: Application) : AndroidViewModel(appl
                         ReviewJudgmentMode.entries.any { it.name == settings.getString("judgment_mode") })) &&
                 (!settings.has("hide_below_rating") ||
                     (settings.get("hide_below_rating") is Number &&
-                        isValidRatingCutoff(settings.getDouble("hide_below_rating").toFloat())))) {
+                        isValidRatingCutoff(settings.getDouble("hide_below_rating").toFloat()))) &&
+                (!settings.has("default_sort") ||
+                    (settings.get("default_sort") is String &&
+                        ReviewSort.entries.any { it.name == settings.getString("default_sort") }))) {
                 "Unsupported or invalid settings"
             }
         }
@@ -111,7 +114,8 @@ internal class BackupViewModel(application: Application) : AndroidViewModel(appl
             MainActivity.settings.judgmentMode,
             pending,
             history,
-            MainActivity.settings.hideBelowRating
+            MainActivity.settings.hideBelowRating,
+            MainActivity.settings.defaultSort
         )
         BackupArchive.validate(snapshot)
         snapshot
