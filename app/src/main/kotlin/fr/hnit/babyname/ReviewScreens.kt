@@ -1608,6 +1608,17 @@ private fun ReviewFilterSheet(
                     )
                 }
             }
+            if (filters.hideBelowRating > 0f) {
+                FilterChip(
+                    selected = true,
+                    onClick = { onChange(filters.copy(hideBelowRating = 0f)) },
+                    label = {
+                        Text(stringResource(
+                            R.string.review_filter_hide_below, filters.hideBelowRating
+                        ))
+                    }
+                )
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 TextButton(onClick = {
                     onChange(filters.copy(
@@ -1617,7 +1628,8 @@ private fun ReviewFilterSheet(
                         origins = emptySet(),
                         originsLogic = BabyNameProject.OriginsLogic.OR,
                         ratingLevels = emptySet(),
-                        includeUnrated = false
+                        includeUnrated = false,
+                        hideBelowRating = 0f
                     ))
                 }) {
                     Text(stringResource(R.string.review_clear_filters))

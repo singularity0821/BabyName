@@ -19,11 +19,12 @@
     <string name="settings_judgment_mode_summary">S’applique à toutes les sélections. Les réactions rapides définissent la même note : Passer vaut 1, Peut-être 4 et J’adore 7 étoiles.</string>
     <string name="settings_stars">Notes en étoiles</string>
     <string name="settings_reactions">Réactions rapides</string>
+    <string name="review_filter_hide_below">Notes inférieures à %1$.1f masquées</string>
     <string name="settings_hide_below_rating">Masquer les notes inférieures à</string>
-    <string name="settings_hide_below_rating_summary">S’applique aux vues Carte et Liste. Les prénoms sans note restent visibles.</string>
+    <string name="settings_hide_below_rating_summary">Filtre initial des vues Carte et Liste, qu’on peut y retirer. Les prénoms sans note restent visibles.</string>
     <string name="settings_hide_below_rating_value">Seuil actuel : %1$.1f étoile(s)</string>
     <string name="settings_hide_below_reactions">Masquer les réactions inférieures à</string>
-    <string name="settings_hide_below_reactions_summary">S’applique aux vues Carte et Liste. Les prénoms sans note restent visibles.</string>
+    <string name="settings_hide_below_reactions_summary">Filtre initial des vues Carte et Liste, qu’on peut y retirer. Les prénoms sans note restent visibles.</string>
     <string name="settings_hide_below_reactions_value">Seuil actuel : %1$s</string>
     <string name="settings_hide_below_reactions_all">Toutes les réactions</string>
     <string name="settings_hide_below_reactions_custom">Seuil personnalisé (%1$.1f)</string>

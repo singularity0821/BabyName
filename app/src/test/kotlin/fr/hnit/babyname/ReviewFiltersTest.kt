@@ -27,7 +27,7 @@ class ReviewFiltersTest {
 
         assertEquals(
             listOf(1, 3, 4),
-            visibleReviewIds(ids, scores, filters, hideBelowRating = 0f) {
+            visibleReviewIds(ids, scores, filters) {
                 BabyName(it, "Name $it", emptyArray())
             }
         )
@@ -40,7 +40,7 @@ class ReviewFiltersTest {
 
         assertEquals(
             ids,
-            visibleReviewIds(ids, scores, ReviewFilters(), hideBelowRating = 0f) {
+            visibleReviewIds(ids, scores, ReviewFilters()) {
                 BabyName(it, "Name $it", emptyArray())
             }
         )
@@ -65,7 +65,6 @@ class ReviewFiltersTest {
                 ids,
                 scores,
                 filters,
-                hideBelowRating = 0f,
                 judgmentMode = ReviewJudgmentMode.REACTIONS
             ) {
                 BabyName(it, "Name $it", emptyArray())

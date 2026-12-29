@@ -18,11 +18,12 @@
     <string name="settings_judgment_mode_summary">Applies to all runs. Quick reactions set the same star rating: Pass is 1, Maybe is 4, and Love is 7 stars.</string>
     <string name="settings_stars">Star ratings</string>
     <string name="settings_reactions">Quick reactions</string>
+    <string name="review_filter_hide_below">Hiding ratings below %1$.1f</string>
     <string name="settings_hide_below_rating">Hide ratings below</string>
-    <string name="settings_hide_below_rating_summary">Applies in Card and List review. Unrated names stay visible.</string>
+    <string name="settings_hide_below_rating_summary">Initial filter in Card and List review; it can be cleared there. Unrated names stay visible.</string>
     <string name="settings_hide_below_rating_value">Current cutoff: %1$.1f stars</string>
     <string name="settings_hide_below_reactions">Hide reactions below</string>
-    <string name="settings_hide_below_reactions_summary">Applies in Card and List review. Unrated names stay visible.</string>
+    <string name="settings_hide_below_reactions_summary">Initial filter in Card and List review; it can be cleared there. Unrated names stay visible.</string>
     <string name="settings_hide_below_reactions_value">Current cutoff: %1$s</string>
     <string name="settings_hide_below_reactions_all">All reactions</string>
     <string name="settings_hide_below_reactions_custom">Custom threshold (%1$.1f)</string>

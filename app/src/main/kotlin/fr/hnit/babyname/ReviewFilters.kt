@@ -42,6 +42,7 @@ internal data class ReviewFilters(
     val originsLogic: BabyNameProject.OriginsLogic = BabyNameProject.OriginsLogic.OR,
     val ratingLevels: Set<Float> = emptySet(),
     val includeUnrated: Boolean = false,
+    val hideBelowRating: Float = 0f,
     val sort: ReviewSort = ReviewSort.RELEVANCE
 ) {
     fun matcher(): (BabyName) -> Boolean {
@@ -73,6 +74,7 @@ internal data class ReviewFilters(
         ) != ReviewFilters()
 
     fun matchesRating(score: Float?, mode: ReviewJudgmentMode): Boolean {
+        if (!isRatingVisible(score, hideBelowRating)) return false
         val selectedLevels = ratingLevelsForMode(mode)
         if (mode == ReviewJudgmentMode.STARS) {
             return matchesRatingFilter(score, selectedLevels, includeUnrated)
@@ -83,8 +85,11 @@ internal data class ReviewFilters(
     }
 }
 
-internal fun reviewFiltersFrom(bundle: Bundle?): ReviewFilters {
-    if (bundle == null) return ReviewFilters()
+internal fun reviewFiltersFrom(
+    bundle: Bundle?,
+    defaultHideBelowRating: Float = 0f
+): ReviewFilters {
+    if (bundle == null) return ReviewFilters(hideBelowRating = defaultHideBelowRating)
     return ReviewFilters(
         pattern = bundle.getString("reviewPattern", ""),
         gender = BabyNameProject.GenderSelection.valueOf(
@@ -97,6 +102,9 @@ internal fun reviewFiltersFrom(bundle: Bundle?): ReviewFilters {
         ),
         ratingLevels = bundle.getFloatArray("reviewRatingLevels")?.toSet() ?: emptySet(),
         includeUnrated = bundle.getBoolean("reviewIncludeUnrated"),
+        hideBelowRating = if (bundle.containsKey("reviewHideBelowRating")) {
+            bundle.getFloat("reviewHideBelowRating")
+        } else defaultHideBelowRating,
         sort = ReviewSort.valueOf(bundle.getString("reviewSort", ReviewSort.RELEVANCE.name))
     )
 }
@@ -109,6 +117,7 @@ internal fun ReviewFilters.putInto(intent: Intent) {
     intent.putExtra("reviewOriginsLogic", originsLogic.name)
     intent.putExtra("reviewRatingLevels", ratingLevels.toFloatArray())
     intent.putExtra("reviewIncludeUnrated", includeUnrated)
+    intent.putExtra("reviewHideBelowRating", hideBelowRating)
     intent.putExtra("reviewSort", sort.name)
 }
 
@@ -120,6 +129,7 @@ internal fun ReviewFilters.putInto(bundle: Bundle) {
     bundle.putString("reviewOriginsLogic", originsLogic.name)
     bundle.putFloatArray("reviewRatingLevels", ratingLevels.toFloatArray())
     bundle.putBoolean("reviewIncludeUnrated", includeUnrated)
+    bundle.putFloat("reviewHideBelowRating", hideBelowRating)
     bundle.putString("reviewSort", sort.name)
 }
 
@@ -127,14 +137,13 @@ internal fun visibleReviewIds(
     ids: List<Int>,
     scores: Map<Int, Float>,
     filters: ReviewFilters,
-    hideBelowRating: Float,
     judgmentMode: ReviewJudgmentMode = ReviewJudgmentMode.STARS,
     nameForId: (Int) -> BabyName
 ): List<Int> {
     val nameMatches = filters.matcher()
     return ids.filter { id ->
         val score = scores[id]
-        isRatingVisible(score, hideBelowRating) && filters.matchesRating(score, judgmentMode) &&
+        filters.matchesRating(score, judgmentMode) &&
             nameMatches(nameForId(id))
     }
 }
