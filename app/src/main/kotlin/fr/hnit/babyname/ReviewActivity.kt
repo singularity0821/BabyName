@@ -180,7 +180,8 @@ class ReviewActivity : AppCompatActivity() {
                         genderIcon = babyName?.let(::reviewGenderIcon),
                         position = visibleIndex.takeIf { it >= 0 }?.plus(1) ?: 0,
                         total = visibleIds.size,
-                        ratedCount = reviewedNamesCount(visibleIds, scores),
+                        candidateCount = nexts.size,
+                        ratedCount = reviewedNamesCount(nexts, scores),
                         revision = revision,
                         rating = currentId?.let { scores[it] } ?: 0f,
                         judgmentMode = MainActivity.settings.judgmentMode,
@@ -251,6 +252,7 @@ class ReviewActivity : AppCompatActivity() {
                             rate(nameId, reaction.toRating(), visibleIds)
                         },
                         onSpeak = { name -> speak(name) },
+                        onSearchWiktionary = { name -> searchWiktionary(name) },
                         onMenuAction = { action -> onReviewMenuAction(action) },
                         viewMode = viewMode,
                         onViewModeChange = { mode -> switchView(mode) },
@@ -550,10 +552,6 @@ class ReviewActivity : AppCompatActivity() {
             ReviewMenuAction.SHUFFLE -> changeFilters(filters.copy(sort = ReviewSort.RANDOM))
             ReviewMenuAction.JUMP_START -> jumpTo(first = true)
             ReviewMenuAction.JUMP_END -> jumpTo(first = false)
-            ReviewMenuAction.ABORT -> {
-                needSaving = false
-                finish()
-            }
             ReviewMenuAction.EDIT_FILTERS -> openEditor()
             ReviewMenuAction.SETTINGS -> startActivity(Intent(this, SettingsActivity::class.java))
             ReviewMenuAction.TOP_NAMES -> {

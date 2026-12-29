@@ -6,6 +6,7 @@
 package fr.hnit.babyname
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -13,6 +14,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -53,6 +55,84 @@ class SavedRunsScreenTest {
             compose.onAllNodesWithText(context.getString(R.string.saved_runs_new_run))
                 .fetchSemanticsNodes().size
         )
+    }
+
+    @Test
+    fun appMenuOffersBackupRestoreInsteadOfDatabase() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        var openedBackup = false
+        showScreen(emptyList(), onNewRun = {}, onBackup = { openedBackup = true })
+
+        compose.onNodeWithContentDescription(context.getString(R.string.saved_runs_app_menu))
+            .performClick()
+        compose.onNodeWithText(context.getString(R.string.menu_database)).assertDoesNotExist()
+        compose.onNodeWithText(context.getString(R.string.menu_backup_restore))
+            .assertIsDisplayed()
+            .performClick()
+        compose.runOnIdle { assertTrue(openedBackup) }
+    }
+
+    @Test
+    fun segmentedFiltersSeparateUnfinishedAndFullyRatedShortlists() {
+        val unfinished = BabyNameProject().apply {
+            title = "Still exploring"
+            nexts = listOf(1, 2)
+            scores[1] = 7f
+        }
+        val rated = BabyNameProject().apply {
+            title = "Fully rated"
+            nexts = listOf(3)
+            scores[3] = 4f
+        }
+        showScreen(listOf(unfinished, rated), onNewRun = {})
+
+        compose.onNodeWithTag("savedRunFilter-RATED").performClick()
+        compose.onNodeWithTag("savedRunCard-${rated.iD}").assertIsDisplayed()
+        compose.onNodeWithTag("savedRunCard-${unfinished.iD}").assertDoesNotExist()
+
+        compose.onNodeWithTag("savedRunFilter-IN_PROGRESS").performClick()
+        compose.onNodeWithTag("savedRunCard-${unfinished.iD}").assertIsDisplayed()
+        compose.onNodeWithTag("savedRunCard-${rated.iD}").assertDoesNotExist()
+
+        compose.onNodeWithTag("savedRunFilter-ALL").performClick()
+        compose.onNodeWithTag("savedRunCard-${unfinished.iD}").assertIsDisplayed()
+        compose.onNodeWithTag("savedRunCard-${rated.iD}").assertIsDisplayed()
+    }
+
+    @Test
+    fun materialSearchFiltersShortlistsAndShowsMatchingResults() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val matching = BabyNameProject().apply { title = "Alpha shortlist" }
+        val other = BabyNameProject().apply { title = "Beta shortlist" }
+        showScreen(listOf(matching, other), onNewRun = {})
+
+        compose.onNode(hasSetTextAction()).performClick()
+        compose.onNode(hasSetTextAction()).performTextInput("alpha")
+
+        compose.onNodeWithTag("savedRunCard-${matching.iD}").assertIsDisplayed()
+        compose.onNodeWithTag("savedRunSearchResult-${matching.iD}").assertIsDisplayed()
+        compose.onNodeWithTag("savedRunCard-${other.iD}").assertDoesNotExist()
+        compose.onNodeWithContentDescription(context.getString(R.string.saved_runs_search))
+            .assertIsDisplayed()
+    }
+
+    @Test
+    fun shortlistMenuNamesActionsAndSeparatesDestructiveChoices() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val project = BabyNameProject().apply { title = "Menu shortlist" }
+        showScreen(listOf(project), onNewRun = {})
+
+        compose.onNodeWithContentDescription(
+            context.getString(R.string.saved_runs_run_menu, "Menu shortlist")
+        ).performClick()
+
+        compose.onNodeWithText(context.getString(R.string.saved_runs_edit_filters)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.saved_runs_clone)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.saved_runs_reset_scores)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.saved_runs_delete)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.saved_runs_top_names)).assertIsDisplayed()
+        compose.onNodeWithTag("savedRunTopNamesDivider").assertIsDisplayed()
+        compose.onNodeWithTag("savedRunDangerousActionsDivider").assertIsDisplayed()
     }
 
     @Test
@@ -153,7 +233,8 @@ class SavedRunsScreenTest {
     private fun showScreen(
         projects: List<BabyNameProject>,
         onNewRun: () -> Unit,
-        projectsLoaded: Boolean = true
+        projectsLoaded: Boolean = true,
+        onBackup: () -> Unit = {}
     ) {
         compose.setContent {
             SavedRunsScreen(
@@ -168,7 +249,7 @@ class SavedRunsScreenTest {
                 onShowTopNames = {},
                 onNewRun = onNewRun,
                 onSettings = {},
-                onDatabase = {},
+                onBackup = onBackup,
                 onAbout = {}
             )
         }

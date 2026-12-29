@@ -105,8 +105,8 @@ class MainActivity : UpdateViewListener, AppCompatActivity() {
                         onSettings = {
                             startActivity(Intent(applicationContext, SettingsActivity::class.java))
                         },
-                        onDatabase = {
-                            startActivity(Intent(applicationContext, DatabaseActivity::class.java))
+                        onBackup = {
+                            startActivity(Intent(applicationContext, BackupActivity::class.java))
                         },
                         onAbout = {
                             startActivity(Intent(applicationContext, AboutActivity::class.java))

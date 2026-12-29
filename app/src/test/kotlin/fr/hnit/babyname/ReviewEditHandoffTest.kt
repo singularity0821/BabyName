@@ -20,6 +20,18 @@ class ReviewEditHandoffTest {
     }
 
     @Test
+    fun reviewMenuPutsEditImmediatelyBeforeSeparatedSettings() {
+        for (mode in NameReviewMode.entries) {
+            val actions = reviewMenuActions(mode)
+            assertEquals(ReviewMenuAction.TOP_NAMES, actions.first())
+            assertEquals(ReviewMenuAction.SHUFFLE, actions[1])
+            val editIndex = actions.indexOf(ReviewMenuAction.EDIT_FILTERS)
+            val settingsIndex = actions.indexOf(ReviewMenuAction.SETTINGS)
+            assertEquals(editIndex + 1, settingsIndex)
+        }
+    }
+
+    @Test
     fun handoffBlocksStopWritesAndInvalidatesPendingCallbacks() {
         val handoff = ReviewEditHandoff()
         val beforeEdit = handoff.generation
