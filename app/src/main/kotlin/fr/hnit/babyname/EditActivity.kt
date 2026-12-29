@@ -75,6 +75,7 @@ class EditActivity : AppCompatActivity() {
         editedProject.originsSelection.addAll(form.selectedOrigins)
         editedProject.originsSelectionLogic = form.originsLogic
         editedProject.pattern = compiledPattern
+        editedProject.namePatternFilters = form.namePatternFilters
 
         val matchingNames = buildList {
             for (i in 0 until MainActivity.database.size()) {

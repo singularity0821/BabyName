@@ -698,7 +698,8 @@ private fun BabyNameProject.toSavedRunSummary(context: android.content.Context):
             originsSelection,
             originsSelectionLogic,
             pattern.toString(),
-            includeNeutralNames
+            includeNeutralNames,
+            namePatternFilters ?: NamePatternFilters.fromLegacyPattern(pattern.toString())
         )
     }
 

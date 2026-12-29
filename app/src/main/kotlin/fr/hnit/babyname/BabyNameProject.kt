@@ -27,6 +27,8 @@ class BabyNameProject() : Serializable {
     var originsSelectionLogic = OriginsLogic.OR
     // A regular expression.
     var pattern = Pattern.compile(".*")
+    // Missing in older serialized projects.
+    internal var namePatternFilters: NamePatternFilters? = null
     // Scores are retained even when a name is not in the current candidate set.
     var scores = HashMap<Int, Float>()
     // List of indexes into the database
@@ -90,7 +92,8 @@ class BabyNameProject() : Serializable {
                 originsSelection,
                 originsSelectionLogic,
                 pattern.toString(),
-                includeNeutralNames
+                includeNeutralNames,
+                namePatternFilters ?: NamePatternFilters.fromLegacyPattern(pattern.toString())
             )
         }
     }
@@ -117,6 +120,7 @@ class BabyNameProject() : Serializable {
         project.originsSelection = ArrayList(originsSelection)
         project.originsSelectionLogic = originsSelectionLogic
         project.pattern = pattern
+        project.namePatternFilters = namePatternFilters
         project.scores = HashMap(scores)
         project.reactions = HashMap(reactions)
         project.nexts = nexts.toMutableList()
@@ -376,7 +380,8 @@ class BabyNameProject() : Serializable {
             origins: List<String>,
             originsLogic: BabyNameProject.OriginsLogic,
             pattern: String,
-            includeNeutralNames: Boolean = false
+            includeNeutralNames: Boolean = false,
+            namePatternFilters: NamePatternFilters? = null
         ): String {
             val gender = when (genderSelection) {
                 BabyNameProject.GenderSelection.ALL -> context.getString(R.string.run_title_all_genders)
@@ -399,7 +404,10 @@ class BabyNameProject() : Serializable {
                 includeNeutralNames = includeNeutralNames &&
                     (genderSelection == BabyNameProject.GenderSelection.MALE ||
                         genderSelection == BabyNameProject.GenderSelection.FEMALE),
-                neutralNamesLabel = context.getString(R.string.run_title_neutral_names)
+                neutralNamesLabel = context.getString(R.string.run_title_neutral_names),
+                patternSummary = namePatternFilters?.let {
+                    if (it.hasRules()) buildNamePatternSummary(context, it) else ""
+                }
             )
         }
 
@@ -413,7 +421,8 @@ class BabyNameProject() : Serializable {
             pattern: String,
             patternLabelFormat: String,
             includeNeutralNames: Boolean = false,
-            neutralNamesLabel: String = "neutral names"
+            neutralNamesLabel: String = "neutral names",
+            patternSummary: String? = null
         ): String {
             val originSummary = if (originLabels.isEmpty()) {
                 anyOriginLabel
@@ -427,10 +436,53 @@ class BabyNameProject() : Serializable {
                 genderLabel
             }
             val parts = mutableListOf(genderSummary, originSummary)
-            if (pattern != ".*") {
-                parts.add(String.format(patternLabelFormat, pattern))
+            val patternDescription = patternSummary ?: pattern.takeUnless { it == ".*" }
+            if (!patternDescription.isNullOrEmpty()) {
+                parts.add(String.format(patternLabelFormat, patternDescription))
             }
             return parts.joinToString(" · ")
+        }
+
+        private fun buildNamePatternSummary(
+            context: Context,
+            filters: NamePatternFilters
+        ): String? {
+            if (!filters.hasRules()) return null
+            val parts = mutableListOf<String>()
+            if (filters.startsWith.isNotEmpty()) {
+                parts.add(context.getString(R.string.name_filter_summary_starts, filters.startsWith))
+            }
+            if (filters.contains.isNotEmpty()) {
+                parts.add(context.getString(R.string.name_filter_summary_contains, filters.contains))
+            }
+            if (filters.endsWith.isNotEmpty()) {
+                parts.add(context.getString(R.string.name_filter_summary_ends, filters.endsWith))
+            }
+            when {
+                filters.minimumLetters != null &&
+                    filters.minimumLetters == filters.maximumLetters ->
+                    parts.add(context.getString(R.string.name_filter_summary_exact, filters.minimumLetters))
+                filters.minimumLetters != null && filters.maximumLetters != null ->
+                    parts.add(
+                        context.getString(
+                            R.string.name_filter_summary_range,
+                            filters.minimumLetters,
+                            filters.maximumLetters
+                        )
+                    )
+                filters.minimumLetters != null ->
+                    parts.add(
+                        context.getString(R.string.name_filter_summary_minimum, filters.minimumLetters)
+                    )
+                filters.maximumLetters != null ->
+                    parts.add(
+                        context.getString(R.string.name_filter_summary_maximum, filters.maximumLetters)
+                    )
+            }
+            if (!filters.ignoreCase) {
+                parts.add(context.getString(R.string.name_filter_summary_case_sensitive))
+            }
+            return parts.joinToString(", ")
         }
 
         internal fun resolveRunTitle(title: String?, fallback: () -> String): String {

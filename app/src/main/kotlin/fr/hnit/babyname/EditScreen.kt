@@ -7,6 +7,7 @@ package fr.hnit.babyname
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -21,6 +23,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
@@ -45,14 +48,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.LinkAnnotation
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextLinkStyles
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.text.withLink
-import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import java.util.regex.Pattern
 import java.util.regex.PatternSyntaxException
@@ -64,12 +61,12 @@ internal data class EditFormState(
     val selectedOrigins: List<String>,
     val originsLogic: BabyNameProject.OriginsLogic,
     val pattern: String,
+    val namePatternFilters: NamePatternFilters?,
     val keepExistingNames: Boolean
 )
 
 private data class PatternInput(
-    val pattern: Pattern?,
-    val error: String?
+    val pattern: Pattern?
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -90,26 +87,40 @@ internal fun EditScreen(
     var selectedOrigins by remember(project.iD) { mutableStateOf(project.originsSelection.toSet()) }
     var originsLogic by remember(project.iD) { mutableStateOf(project.originsSelectionLogic) }
     var patternText by remember(project.iD) { mutableStateOf(project.pattern.toString()) }
+    var namePatternFilters by remember(project.iD) {
+        mutableStateOf(
+            project.namePatternFilters ?: NamePatternFilters.fromLegacyPattern(project.pattern.toString())
+        )
+    }
+    var patternValid by remember(project.iD) { mutableStateOf(true) }
     var keepExistingNames by remember(project.iD) { mutableStateOf(true) }
 
-    fun refreshGeneratedTitle() {
+    fun refreshGeneratedTitle(
+        pattern: String = patternText,
+        filters: NamePatternFilters? = namePatternFilters
+    ) {
         if (!hasCustomTitle) {
             title = BabyNameProject.buildRunTitle(
                 context,
                 genderSelection,
                 selectedOrigins.toList(),
                 originsLogic,
-                patternText.trim(),
-                includeNeutralNames
+                pattern.trim(),
+                includeNeutralNames,
+                filters
             )
         }
     }
 
-    val patternInput = remember(patternText) {
-        try {
-            PatternInput(Pattern.compile(patternText.trim()), null)
-        } catch (e: PatternSyntaxException) {
-            PatternInput(null, e.description)
+    val patternInput = remember(patternText, patternValid) {
+        if (!patternValid) {
+            PatternInput(null)
+        } else {
+            try {
+                PatternInput(Pattern.compile(patternText.trim()))
+            } catch (_: PatternSyntaxException) {
+                PatternInput(null)
+            }
         }
     }
     val matchingNameIds = remember(
@@ -170,11 +181,12 @@ internal fun EditScreen(
                                     selectedOrigins = origins.filter { it in selectedOrigins },
                                     originsLogic = originsLogic,
                                     pattern = patternText,
+                                    namePatternFilters = namePatternFilters,
                                     keepExistingNames = keepExistingNames
                                 )
                             )
                         },
-                        enabled = title.isNotBlank(),
+                        enabled = title.isNotBlank() && patternValid,
                         modifier = Modifier.weight(1.4f)
                     ) {
                         Text(stringResource(R.string.save_changes))
@@ -220,9 +232,11 @@ internal fun EditScreen(
                     )
                 }
                 Text(
-                    matchingCount?.let { context.getString(R.string.names_counter, it) } ?: "???",
+                    matchingCount?.let { context.getString(R.string.names_counter, it) }
+                        ?: stringResource(R.string.name_filter_results_unavailable),
                     style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.primary
+                color = if (matchingCount != null) MaterialTheme.colorScheme.primary
+                    else MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
 
@@ -326,28 +340,17 @@ internal fun EditScreen(
                 )
             }
 
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(
-                    value = patternText,
-                    onValueChange = {
-                        patternText = it
-                        refreshGeneratedTitle()
-                    },
-                    label = { Text(stringResource(R.string.pattern)) },
-                    singleLine = true,
-                    isError = patternInput.error != null,
-                    supportingText = patternInput.error?.let { description ->
-                        {
-                            Text(
-                                stringResource(R.string.name_pattern_malformed, description),
-                                color = MaterialTheme.colorScheme.error
-                            )
-                        }
-                    },
-                    modifier = Modifier.fillMaxWidth()
-                )
-                PatternHelp()
-            }
+            NamePatternEditor(
+                stateKey = project.iD,
+                initialPattern = patternText,
+                initialFilters = namePatternFilters,
+                onPatternChanged = { pattern, filters, valid ->
+                    patternText = pattern
+                    namePatternFilters = filters
+                    patternValid = valid
+                    if (valid) refreshGeneratedTitle(pattern, filters)
+                }
+            )
 
             if (existingNexts.isNotEmpty()) {
                 KeepNamesChoice(
@@ -368,6 +371,348 @@ private enum class GenderChoice(
     MALE(BabyNameProject.GenderSelection.MALE, R.string.gender_male),
     FEMALE(BabyNameProject.GenderSelection.FEMALE, R.string.gender_female),
     NEUTRAL(BabyNameProject.GenderSelection.NEUTRAL, R.string.gender_neutral)
+}
+
+@Composable
+private fun NamePatternEditor(
+    stateKey: String,
+    initialPattern: String,
+    initialFilters: NamePatternFilters?,
+    onPatternChanged: (String, NamePatternFilters?, Boolean) -> Unit
+) {
+    var startsWith by remember(stateKey) { mutableStateOf(initialFilters?.startsWith.orEmpty()) }
+    var contains by remember(stateKey) { mutableStateOf(initialFilters?.contains.orEmpty()) }
+    var endsWith by remember(stateKey) { mutableStateOf(initialFilters?.endsWith.orEmpty()) }
+    var minimumLettersText by remember(stateKey) {
+        mutableStateOf(initialFilters?.minimumLetters?.toString().orEmpty())
+    }
+    var maximumLettersText by remember(stateKey) {
+        mutableStateOf(initialFilters?.maximumLetters?.toString().orEmpty())
+    }
+    var ignoreCase by remember(stateKey) { mutableStateOf(initialFilters?.ignoreCase ?: true) }
+    var filters by remember(stateKey) { mutableStateOf(initialFilters ?: NamePatternFilters()) }
+    var appliedFilters by remember(stateKey) { mutableStateOf(initialFilters) }
+    var customRegexActive by remember(stateKey) { mutableStateOf(initialFilters == null) }
+    var advanced by remember(stateKey) { mutableStateOf(initialFilters == null) }
+    var appliedRegex by remember(stateKey) { mutableStateOf(initialPattern) }
+    var regexDraft by remember(stateKey) { mutableStateOf(initialPattern) }
+    var sampleName by remember(stateKey) { mutableStateOf("Alexandra") }
+
+    fun publishVisualFilters(
+        nextStartsWith: String,
+        nextContains: String,
+        nextEndsWith: String,
+        nextMinimumLettersText: String,
+        nextMaximumLettersText: String,
+        nextIgnoreCase: Boolean
+    ) {
+        startsWith = nextStartsWith
+        contains = nextContains
+        endsWith = nextEndsWith
+        minimumLettersText = nextMinimumLettersText
+        maximumLettersText = nextMaximumLettersText
+        ignoreCase = nextIgnoreCase
+        val minimum = nextMinimumLettersText.toIntOrNull()
+        val maximum = nextMaximumLettersText.toIntOrNull()
+        val updatedFilters = NamePatternFilters(
+            startsWith = nextStartsWith,
+            contains = nextContains,
+            endsWith = nextEndsWith,
+            minimumLetters = minimum,
+            maximumLetters = maximum,
+            ignoreCase = nextIgnoreCase
+        )
+        filters = updatedFilters
+        if (customRegexActive) return
+        val invalidNumber = (nextMinimumLettersText.isNotBlank() && minimum == null) ||
+            (nextMaximumLettersText.isNotBlank() && maximum == null)
+        val generatedRegex = if (invalidNumber) null else updatedFilters.toRegexString()
+        if (generatedRegex == null) {
+            onPatternChanged(appliedRegex, updatedFilters, false)
+        } else {
+            val regexDraftWasApplied = regexDraft.trim() == appliedRegex.trim()
+            appliedRegex = generatedRegex
+            if (regexDraftWasApplied) regexDraft = generatedRegex
+            appliedFilters = updatedFilters
+            onPatternChanged(generatedRegex, updatedFilters, true)
+        }
+    }
+
+    val minimumInvalid = minimumLettersText.isNotBlank() && minimumLettersText.toIntOrNull() == null
+    val maximumInvalid = maximumLettersText.isNotBlank() && maximumLettersText.toIntOrNull() == null
+    val filterError = filters.validationError()
+    val regexError = remember(regexDraft) {
+        try {
+            Pattern.compile(regexDraft.trim())
+            null
+        } catch (e: PatternSyntaxException) {
+            e.description
+        }
+    }
+    val sampleMatches = remember(appliedRegex, sampleName) {
+        try {
+            Pattern.compile(appliedRegex.trim()).matcher(sampleName).matches()
+        } catch (_: PatternSyntaxException) {
+            null
+        }
+    }
+
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        SectionTitle(stringResource(R.string.name_filter_title))
+        Text(
+            stringResource(R.string.name_filter_intro),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        OutlinedTextField(
+            value = startsWith,
+            onValueChange = {
+                publishVisualFilters(
+                    it, contains, endsWith, minimumLettersText, maximumLettersText, ignoreCase
+                )
+            },
+            label = { Text(stringResource(R.string.name_filter_starts_with)) },
+            placeholder = { Text(stringResource(R.string.name_filter_starts_placeholder)) },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
+        OutlinedTextField(
+            value = contains,
+            onValueChange = {
+                publishVisualFilters(
+                    startsWith, it, endsWith, minimumLettersText, maximumLettersText, ignoreCase
+                )
+            },
+            label = { Text(stringResource(R.string.name_filter_contains)) },
+            placeholder = { Text(stringResource(R.string.name_filter_optional)) },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
+        OutlinedTextField(
+            value = endsWith,
+            onValueChange = {
+                publishVisualFilters(
+                    startsWith, contains, it, minimumLettersText, maximumLettersText, ignoreCase
+                )
+            },
+            label = { Text(stringResource(R.string.name_filter_ends_with)) },
+            placeholder = { Text(stringResource(R.string.name_filter_optional)) },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedTextField(
+                value = minimumLettersText,
+                onValueChange = {
+                    publishVisualFilters(
+                        startsWith, contains, endsWith, it, maximumLettersText, ignoreCase
+                    )
+                },
+                label = { Text(stringResource(R.string.name_filter_minimum)) },
+                placeholder = { Text(stringResource(R.string.name_filter_any_placeholder)) },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                isError = minimumInvalid || filterError == NamePatternFilterError.MINIMUM ||
+                    filterError == NamePatternFilterError.RANGE,
+                modifier = Modifier.weight(1f)
+            )
+            OutlinedTextField(
+                value = maximumLettersText,
+                onValueChange = {
+                    publishVisualFilters(
+                        startsWith, contains, endsWith, minimumLettersText, it, ignoreCase
+                    )
+                },
+                label = { Text(stringResource(R.string.name_filter_maximum)) },
+                placeholder = { Text(stringResource(R.string.name_filter_any_placeholder)) },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                isError = maximumInvalid || filterError == NamePatternFilterError.MAXIMUM ||
+                    filterError == NamePatternFilterError.RANGE,
+                modifier = Modifier.weight(1f)
+            )
+        }
+        val filterErrorResource = when {
+            minimumInvalid || filterError == NamePatternFilterError.MINIMUM ->
+                R.string.name_filter_invalid_minimum
+            maximumInvalid || filterError == NamePatternFilterError.MAXIMUM ->
+                R.string.name_filter_invalid_maximum
+            filterError == NamePatternFilterError.RANGE -> R.string.name_filter_invalid_range
+            else -> null
+        }
+        if (filterErrorResource != null) {
+            Text(
+                stringResource(filterErrorResource),
+                color = MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.bodySmall
+            )
+        } else {
+            Text(
+                stringResource(R.string.name_filter_length_help),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .toggleable(
+                    value = ignoreCase,
+                    role = Role.Checkbox,
+                    onValueChange = {
+                        publishVisualFilters(
+                            startsWith,
+                            contains,
+                            endsWith,
+                            minimumLettersText,
+                            maximumLettersText,
+                            it
+                        )
+                    }
+                )
+                .padding(vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Checkbox(checked = ignoreCase, onCheckedChange = null)
+            Text(
+                stringResource(R.string.name_filter_ignore_case),
+                modifier = Modifier.padding(start = 8.dp)
+            )
+        }
+        val generatedVisualRegex = filters.toRegexString()
+        val sampleStatus = when {
+            sampleName.isBlank() -> R.string.name_filter_sample_empty
+            !customRegexActive && (filterError != null || minimumInvalid || maximumInvalid) -> null
+            sampleMatches == true -> R.string.name_filter_sample_matches
+            else -> R.string.name_filter_sample_not_matches
+        }
+        val sampleStatusColor = when (sampleStatus) {
+            R.string.name_filter_sample_matches -> MaterialTheme.colorScheme.primary
+            R.string.name_filter_sample_not_matches -> MaterialTheme.colorScheme.error
+            else -> MaterialTheme.colorScheme.onSurfaceVariant
+        }
+        Surface(
+            color = MaterialTheme.colorScheme.surfaceVariant,
+            shape = MaterialTheme.shapes.large,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column(
+                modifier = Modifier.padding(12.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        stringResource(R.string.name_filter_sample_title),
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    sampleStatus?.let {
+                        Text(
+                            stringResource(it),
+                            color = sampleStatusColor,
+                            style = MaterialTheme.typography.labelMedium
+                        )
+                    }
+                }
+                OutlinedTextField(
+                    value = sampleName,
+                    onValueChange = { sampleName = it },
+                    label = { Text(stringResource(R.string.name_filter_sample_label)) },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+        }
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 48.dp)
+                .clickable(role = Role.Button) { advanced = !advanced }
+                .padding(vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                stringResource(
+                    if (advanced) R.string.name_filter_advanced_hide
+                    else R.string.name_filter_advanced_edit
+                ),
+                color = MaterialTheme.colorScheme.primary,
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Medium
+            )
+        }
+
+        if (advanced) {
+            if (customRegexActive) {
+                Text(
+                    stringResource(R.string.name_filter_custom_active),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            OutlinedTextField(
+                value = regexDraft,
+                onValueChange = {
+                    regexDraft = it
+                    val validAndApplied = it.trim() == appliedRegex.trim()
+                    onPatternChanged(appliedRegex, appliedFilters, validAndApplied)
+                },
+                label = { Text(stringResource(R.string.name_filter_regex_label)) },
+                minLines = 3,
+                maxLines = 5,
+                isError = regexError != null,
+                supportingText = regexError?.let { description ->
+                    {
+                        Text(
+                            stringResource(R.string.name_pattern_malformed, description),
+                            color = MaterialTheme.colorScheme.error
+                        )
+                    }
+                },
+                modifier = Modifier.fillMaxWidth()
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(
+                    onClick = {
+                        val nextRegex = regexDraft.trim()
+                        val retainedFilters = when {
+                            nextRegex == appliedRegex -> appliedFilters
+                            nextRegex == generatedVisualRegex -> filters
+                            else -> null
+                        }
+                        appliedRegex = nextRegex
+                        regexDraft = nextRegex
+                        appliedFilters = retainedFilters
+                        customRegexActive = retainedFilters == null
+                        onPatternChanged(nextRegex, retainedFilters, true)
+                    },
+                    enabled = regexError == null,
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text(stringResource(R.string.name_filter_apply_regex))
+                }
+                OutlinedButton(
+                    onClick = {
+                        val visualRegex = checkNotNull(generatedVisualRegex)
+                        customRegexActive = false
+                        appliedFilters = filters
+                        appliedRegex = visualRegex
+                        regexDraft = visualRegex
+                        onPatternChanged(visualRegex, filters, true)
+                    },
+                    enabled = generatedVisualRegex != null,
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text(stringResource(R.string.name_filter_use_visual))
+                }
+            }
+        }
+    }
 }
 
 @Composable
@@ -441,37 +786,6 @@ private fun KeepNamesChoice(
             Checkbox(checked = keepExistingNames, onCheckedChange = null)
         }
     }
-}
-
-@Composable
-private fun PatternHelp() {
-    val text = stringResource(R.string.pattern_help)
-    val linkColor = MaterialTheme.colorScheme.primary
-    val annotatedText = remember(text, linkColor) {
-        val urlMatch = Regex("https?://\\S+").find(text)
-        buildAnnotatedString {
-            if (urlMatch == null) {
-                append(text)
-            } else {
-                append(text.substring(0, urlMatch.range.first))
-                withLink(
-                    LinkAnnotation.Url(
-                        url = urlMatch.value,
-                        styles = TextLinkStyles(
-                            style = SpanStyle(color = linkColor, textDecoration = TextDecoration.Underline)
-                        )
-                    )
-                ) {
-                    append(urlMatch.value)
-                }
-                append(text.substring(urlMatch.range.last + 1))
-            }
-        }
-    }
-    Text(
-        text = annotatedText,
-        style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
-    )
 }
 
 private fun findMatchingNameIds(
