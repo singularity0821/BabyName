@@ -24,6 +24,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
@@ -146,17 +147,16 @@ class ReviewScreenInteractionTest {
         compose.onNodeWithText(context.getString(R.string.review_filters_active)).performClick()
         compose.onNodeWithText(context.getString(R.string.review_filter_hide_below_title))
             .assertExists()
-        compose.onNodeWithText(context.getString(
-            R.string.review_filter_hide_below_current,
-            context.getString(R.string.reaction_maybe)
-        )).assertExists()
-        compose.onNodeWithTag("reviewHideBelowCutoffButton").performScrollTo().performClick()
+        compose.onNodeWithTag("reviewHideBelowCutoffButton")
+            .performScrollTo()
+            .performClick()
         compose.onNodeWithTag("reviewHideBelowCutoffOption-0.0").performClick()
         compose.runOnIdle { assertEquals(0f, filters.value.hideBelowRating) }
-        compose.onNodeWithText(context.getString(
-            R.string.review_filter_hide_below_current,
-            context.getString(R.string.review_filter_hide_below_off)
-        )).assertIsDisplayed()
+        compose.onNodeWithTag("reviewHideBelowCutoffButton")
+            .assert(hasText(context.getString(
+                R.string.review_filter_hide_below_current,
+                context.getString(R.string.review_filter_hide_below_off)
+            )))
         compose.onNodeWithTag("reviewHideBelowCutoffButton").performClick()
         compose.onNodeWithTag("reviewHideBelowCutoffOption-4.0").performClick()
         compose.runOnIdle { assertEquals(4f, filters.value.hideBelowRating) }
@@ -170,6 +170,86 @@ class ReviewScreenInteractionTest {
                 R.string.review_sort_button,
                 context.getString(R.string.review_sort_name_ascending)
         )).assertIsDisplayed()
+    }
+
+    @Test
+    fun unifiedSearchResetsWithFiltersButResetFiltersKeepsThePattern() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val filters = mutableStateOf(ReviewFilters(pattern = "Alex", hideBelowRating = 4f))
+        compose.setContent {
+            MaterialTheme {
+                ListReviewScreen(
+                    title = "Review",
+                    filters = filters.value,
+                    origins = emptyList(),
+                    matchCount = 1,
+                    total = 1,
+                    sortRevision = 0,
+                    items = listOf(1),
+                    itemForId = { ReviewListItem(it, "Alex", "", 0f, emptyList()) },
+                    judgmentMode = ReviewJudgmentMode.STARS,
+                    candidates = emptyList(),
+                    scrollTarget = null,
+                    onSelectCandidate = {},
+                    onAddCandidate = { false },
+                    onBack = {},
+                    onFiltersChange = { filters.value = it },
+                    onRatingChange = { _, _ -> },
+                    onReactionChange = { _, _ -> },
+                    onSpeak = {},
+                    onMenuAction = {}
+                )
+            }
+        }
+
+        compose.onNodeWithText(context.getString(R.string.review_filters_active)).performClick()
+        compose.onNodeWithText(context.getString(R.string.review_clear_filters)).performClick()
+        compose.runOnIdle {
+            assertEquals("Alex", filters.value.pattern)
+            assertEquals(0f, filters.value.hideBelowRating)
+        }
+        compose.onNodeWithText(context.getString(R.string.ok)).performClick()
+        compose.waitForIdle()
+
+        compose.onNodeWithContentDescription(context.getString(R.string.review_search_clear)).performClick()
+        compose.runOnIdle { assertEquals("", filters.value.pattern) }
+    }
+
+    @Test
+    fun unifiedSearchQueryDrivesMatchingAndShowsNameSuggestions() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val filters = mutableStateOf(ReviewFilters())
+        compose.setContent {
+            MaterialTheme {
+                ListReviewScreen(
+                    title = "Review",
+                    filters = filters.value,
+                    origins = emptyList(),
+                    matchCount = 1,
+                    total = 1,
+                    sortRevision = 0,
+                    items = listOf(1),
+                    itemForId = { ReviewListItem(it, "Alex", "", 0f, emptyList()) },
+                    judgmentMode = ReviewJudgmentMode.STARS,
+                    candidates = listOf(1 to "Alex"),
+                    scrollTarget = null,
+                    onSelectCandidate = {},
+                    onAddCandidate = { false },
+                    onBack = {},
+                    onFiltersChange = { filters.value = it },
+                    onRatingChange = { _, _ -> },
+                    onReactionChange = { _, _ -> },
+                    onSpeak = {},
+                    onMenuAction = {}
+                )
+            }
+        }
+
+        compose.onNodeWithTag("reviewSearchAction").performClick()
+        compose.onNodeWithTag("reviewSearchInput").performClick().performTextInput("Al")
+        compose.runOnIdle { assertEquals("Al", filters.value.pattern) }
+        compose.onNodeWithTag("reviewSearchCandidate-1").assertIsDisplayed()
+        compose.onNodeWithTag("reviewSearchAction").assertDoesNotExist()
     }
 
     @Test
@@ -462,8 +542,8 @@ class ReviewScreenInteractionTest {
         assertTrue(hideToggleBounds.top >= meaningBounds.bottom)
         assertTrue(hideToggleBounds.bottom <= expandedDetailsBounds.top)
         origins.assertDoesNotExist()
-        compose.onNodeWithContentDescription(context.getString(R.string.review_search_action)).performClick()
-        compose.onNodeWithText(context.getString(R.string.review_search_title)).assertIsDisplayed()
+        compose.onNodeWithTag("reviewSearchAction").performClick()
+        compose.onNodeWithTag("reviewSearchInput").assertIsDisplayed()
     }
 
     @Test

@@ -382,7 +382,25 @@ class BabyNameProject() : Serializable {
             pattern: String,
             includeNeutralNames: Boolean = false,
             namePatternFilters: NamePatternFilters? = null
-        ): String {
+        ): String = buildRunTitleParts(
+            context,
+            genderSelection,
+            origins,
+            originsLogic,
+            pattern,
+            includeNeutralNames,
+            namePatternFilters
+        ).joinToString(" · ")
+
+        internal fun buildRunTitleParts(
+            context: Context,
+            genderSelection: BabyNameProject.GenderSelection,
+            origins: List<String>,
+            originsLogic: BabyNameProject.OriginsLogic,
+            pattern: String,
+            includeNeutralNames: Boolean = false,
+            namePatternFilters: NamePatternFilters? = null
+        ): List<String> {
             val gender = when (genderSelection) {
                 BabyNameProject.GenderSelection.ALL -> context.getString(R.string.run_title_all_genders)
                 BabyNameProject.GenderSelection.MALE -> context.getString(R.string.gender_male)
@@ -392,7 +410,7 @@ class BabyNameProject() : Serializable {
             val originLabels = origins
                 .map { Origins.getLocaleOriginName(context, it) }
                 .sorted()
-            return formatRunTitle(
+            return formatRunTitleParts(
                 genderLabel = gender,
                 originLabels = originLabels,
                 originsLogic = originsLogic,
@@ -423,7 +441,33 @@ class BabyNameProject() : Serializable {
             includeNeutralNames: Boolean = false,
             neutralNamesLabel: String = "neutral names",
             patternSummary: String? = null
-        ): String {
+        ): String = formatRunTitleParts(
+            genderLabel,
+            originLabels,
+            originsLogic,
+            anyOriginLabel,
+            andLabel,
+            orLabel,
+            pattern,
+            patternLabelFormat,
+            includeNeutralNames,
+            neutralNamesLabel,
+            patternSummary
+        ).joinToString(" · ")
+
+        internal fun formatRunTitleParts(
+            genderLabel: String,
+            originLabels: List<String>,
+            originsLogic: BabyNameProject.OriginsLogic,
+            anyOriginLabel: String,
+            andLabel: String,
+            orLabel: String,
+            pattern: String,
+            patternLabelFormat: String,
+            includeNeutralNames: Boolean = false,
+            neutralNamesLabel: String = "neutral names",
+            patternSummary: String? = null
+        ): List<String> {
             val originSummary = if (originLabels.isEmpty()) {
                 anyOriginLabel
             } else {
@@ -440,7 +484,7 @@ class BabyNameProject() : Serializable {
             if (!patternDescription.isNullOrEmpty()) {
                 parts.add(String.format(patternLabelFormat, patternDescription))
             }
-            return parts.joinToString(" · ")
+            return parts
         }
 
         private fun buildNamePatternSummary(

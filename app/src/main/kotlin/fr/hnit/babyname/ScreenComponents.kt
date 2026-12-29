@@ -7,18 +7,29 @@ package fr.hnit.babyname
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 
@@ -129,4 +140,55 @@ internal fun DestructiveConfirmationDialog(
             }
         }
     )
+}
+
+@Composable
+internal fun AppBarTitle(title: String) {
+    Text(title, style = MaterialTheme.typography.titleLarge)
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+internal fun AppLoadingIndicator(modifier: Modifier = Modifier) {
+    val loadingDescription = stringResource(R.string.loading)
+    LoadingIndicator(
+        modifier = modifier.semantics {
+            contentDescription = loadingDescription
+        }
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun GenderSegmentedButtonRow(
+    selection: BabyNameProject.GenderSelection,
+    onSelectionChange: (BabyNameProject.GenderSelection) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val options = listOf(
+        BabyNameProject.GenderSelection.ALL to R.string.gender_all,
+        BabyNameProject.GenderSelection.MALE to R.string.gender_male,
+        BabyNameProject.GenderSelection.FEMALE to R.string.gender_female,
+        BabyNameProject.GenderSelection.NEUTRAL to R.string.gender_neutral
+    )
+    SingleChoiceSegmentedButtonRow(modifier = modifier.fillMaxWidth()) {
+        options.forEachIndexed { index, (gender, label) ->
+            SegmentedButton(
+                selected = selection == gender,
+                onClick = { onSelectionChange(gender) },
+                shape = SegmentedButtonDefaults.itemShape(
+                    index = index,
+                    count = options.size
+                ),
+                modifier = Modifier.weight(1f),
+                label = {
+                    Text(
+                        text = stringResource(label),
+                        maxLines = 1,
+                        style = MaterialTheme.typography.labelLarge
+                    )
+                }
+            )
+        }
+    }
 }

@@ -28,14 +28,17 @@
             android:name=".ReviewActivity"
             android:parentActivityName=".MainActivity" />
         <activity
-            android:name=".SettingsActivity"
+            android:name=".SettingsHubActivity"
             android:parentActivityName=".MainActivity" />
+        <activity
+            android:name=".SettingsActivity"
+            android:parentActivityName=".SettingsHubActivity" />
         <activity
             android:name=".BackupActivity"
-            android:parentActivityName=".SettingsActivity" />
+            android:parentActivityName=".SettingsHubActivity" />
         <activity
             android:name=".DatabaseActivity"
-            android:parentActivityName=".MainActivity" />
+            android:parentActivityName=".SettingsHubActivity" />
         <activity
             android:name=".TopNamesActivity"
             android:parentActivityName=".MainActivity" />
