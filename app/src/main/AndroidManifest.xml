@@ -25,10 +25,7 @@
             android:name=".EditActivity"
             android:parentActivityName=".MainActivity" />
         <activity
-            android:name=".FlipSearchActivity"
-            android:parentActivityName=".MainActivity" />
-        <activity
-            android:name=".ScrollSearchActivity"
+            android:name=".ReviewActivity"
             android:parentActivityName=".MainActivity" />
         <activity
             android:name=".SettingsActivity"

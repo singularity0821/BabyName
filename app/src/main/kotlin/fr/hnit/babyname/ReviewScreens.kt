@@ -145,11 +145,55 @@ internal fun reviewMenuActions(mode: NameReviewMode): List<ReviewMenuAction> = w
         ReviewMenuAction.TOP_NAMES
     )
     NameReviewMode.SCROLL -> listOf(
+        ReviewMenuAction.SHUFFLE,
         ReviewMenuAction.ABORT,
         ReviewMenuAction.EDIT_FILTERS,
         ReviewMenuAction.SETTINGS,
         ReviewMenuAction.TOP_NAMES
     )
+}
+
+@Composable
+private fun ReviewSortButton(
+    sort: ReviewSort,
+    judgmentMode: ReviewJudgmentMode,
+    onSortChange: (ReviewSort) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    var showSort by rememberSaveable { mutableStateOf(false) }
+    Box(modifier = modifier) {
+        OutlinedButton(
+            onClick = { showSort = true },
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+        ) {
+            Text(stringResource(
+                R.string.review_sort_button,
+                reviewSortLabel(sort, judgmentMode)
+            ), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        DropdownMenu(
+            expanded = showSort,
+            onDismissRequest = { showSort = false }
+        ) {
+            ReviewSort.entries.forEach { option ->
+                DropdownMenuItem(
+                    text = {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            RadioButton(selected = sort == option, onClick = null)
+                            Text(
+                                reviewSortLabel(option, judgmentMode),
+                                modifier = Modifier.padding(start = 8.dp)
+                            )
+                        }
+                    },
+                    onClick = {
+                        onSortChange(option)
+                        showSort = false
+                    }
+                )
+            }
+        }
+    }
 }
 
 internal data class ReviewListItem(
@@ -180,8 +224,9 @@ internal fun reviewGenderIcon(name: BabyName): ReviewGenderIcon? {
 }
 
 @Composable
-private fun reviewSortLabel(sort: ReviewSort, judgmentMode: ReviewJudgmentMode): String {
+internal fun reviewSortLabel(sort: ReviewSort, judgmentMode: ReviewJudgmentMode): String {
     val resource = when (sort) {
+        ReviewSort.RANDOM -> R.string.review_sort_random
         ReviewSort.RELEVANCE -> R.string.review_sort_relevance
         ReviewSort.NAME_ASCENDING -> R.string.review_sort_name_ascending
         ReviewSort.NAME_DESCENDING -> R.string.review_sort_name_descending
@@ -305,14 +350,25 @@ internal fun FlipReviewScreen(
                 .padding(horizontal = 18.dp, vertical = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            OutlinedButton(
-                onClick = { showFilters = true },
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Text(stringResource(
-                    if (filters.hasFilterChanges(judgmentMode)) R.string.review_filters_active
-                    else R.string.review_filters
-                ))
+                OutlinedButton(
+                    onClick = { showFilters = true },
+                    modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                ) {
+                    Text(stringResource(
+                        if (filters.hasFilterChanges(judgmentMode)) R.string.review_filters_active
+                        else R.string.review_filters
+                    ))
+                }
+                ReviewSortButton(
+                    sort = filters.sort,
+                    judgmentMode = judgmentMode,
+                    onSortChange = { onFiltersChange(filters.copy(sort = it)) },
+                    modifier = Modifier.weight(1f)
+                )
             }
             Spacer(Modifier.height(8.dp))
             Row(
@@ -762,7 +818,8 @@ internal fun ListReviewScreen(
     onMenuAction: (ReviewMenuAction) -> Unit,
     viewMode: NameReviewMode = NameReviewMode.SCROLL,
     onViewModeChange: (NameReviewMode) -> Unit = {},
-    onActiveNameChange: (Int?) -> Unit = {}
+    onActiveNameChange: (Int?) -> Unit = {},
+    initialActiveId: Int? = null
 ) {
     ReviewSurface(
         title = title,
@@ -776,7 +833,9 @@ internal fun ListReviewScreen(
         onSelectCandidate = onSelectCandidate,
         onAddCandidate = onAddCandidate
     ) {
-        val listState = rememberLazyListState()
+        val listState = rememberLazyListState(
+            initialFirstVisibleItemIndex = items.indexOf(initialActiveId).coerceAtLeast(0)
+        )
         val scope = rememberCoroutineScope()
         var detailId by remember { mutableStateOf<Int?>(null) }
         items.firstOrNull { it == detailId }?.let { nameId ->
@@ -790,8 +849,12 @@ internal fun ListReviewScreen(
                 onReactionChange = { onReactionChange(item.id, it) }
             )
         }
+        var handledSortRevision by remember { mutableIntStateOf(sortRevision) }
         LaunchedEffect(sortRevision) {
-            listState.scrollToItem(0)
+            if (handledSortRevision != sortRevision) {
+                handledSortRevision = sortRevision
+                listState.scrollToItem(0)
+            }
         }
         LaunchedEffect(scrollTarget) {
             val targetId = scrollTarget?.first
@@ -804,7 +867,6 @@ internal fun ListReviewScreen(
         }
         val goToTopDescription = stringResource(R.string.review_go_to_top)
         var showFilters by rememberSaveable { mutableStateOf(false) }
-        var showSort by rememberSaveable { mutableStateOf(false) }
         if (showFilters) {
             ReviewFilterSheet(
                 filters = filters,
@@ -832,42 +894,12 @@ internal fun ListReviewScreen(
                         else R.string.review_filters
                     ))
                 }
-                Box(modifier = Modifier.weight(1f)) {
-                    OutlinedButton(
-                        onClick = { showSort = true },
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                    ) {
-                        Text(stringResource(
-                            R.string.review_sort_button,
-                            reviewSortLabel(filters.sort, judgmentMode)
-                        ), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    }
-                    DropdownMenu(
-                        expanded = showSort,
-                        onDismissRequest = { showSort = false }
-                    ) {
-                        ReviewSort.entries.forEach { sort ->
-                            DropdownMenuItem(
-                                text = {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                        RadioButton(
-                                            selected = filters.sort == sort,
-                                            onClick = null
-                                        )
-                                        Text(
-                                            reviewSortLabel(sort, judgmentMode),
-                                            modifier = Modifier.padding(start = 8.dp)
-                                        )
-                                    }
-                                },
-                                onClick = {
-                                    onFiltersChange(filters.copy(sort = sort))
-                                    showSort = false
-                                }
-                            )
-                        }
-                    }
-                }
+                ReviewSortButton(
+                    sort = filters.sort,
+                    judgmentMode = judgmentMode,
+                    onSortChange = { onFiltersChange(filters.copy(sort = it)) },
+                    modifier = Modifier.weight(1f)
+                )
             }
             Spacer(Modifier.height(8.dp))
             ReviewProgressIndicator(ratedCount, total)

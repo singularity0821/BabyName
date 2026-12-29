@@ -6,6 +6,7 @@
 package fr.hnit.babyname
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -55,9 +56,9 @@ class ScrollReviewSortingTest {
     fun reviewPatternRanksRatherThanFilteringAndKeepsMatchingRules() {
         val name = name(1, "Alice", "French" to BabyName.Gender.FEMALE)
         assertTrue(ReviewFilters(pattern = "zzz").matcher()(name))
-        assertEquals(listOf(ReviewMatch(0, 2)), ScrollSearchActivity.getMatches("Alice", listOf("al")))
-        assertTrue(ScrollSearchActivity.getMatches("Alice", listOf("AL")).isEmpty())
-        assertTrue(ScrollSearchActivity.getMatches("Alice", listOf("ali", "zz")).isEmpty())
+        assertEquals(listOf(ReviewMatch(0, 2)), ReviewActivity.getMatches("Alice", listOf("al")))
+        assertTrue(ReviewActivity.getMatches("Alice", listOf("AL")).isEmpty())
+        assertTrue(ReviewActivity.getMatches("Alice", listOf("ali", "zz")).isEmpty())
     }
 
     @Test
@@ -76,6 +77,19 @@ class ScrollReviewSortingTest {
         assertEquals(listOf(1, 2, 3), sorted(ReviewSort.RATING_DESCENDING))
         assertEquals(listOf(2, 3, 1), sorted(ReviewSort.RATING_ASCENDING))
         assertEquals(listOf(1, 2, 3), sorted(ReviewSort.RELEVANCE))
+    }
+
+    @Test
+    fun randomOrderIsStablePerSeedAndChangesWithNewSeed() {
+        val names = (1..30).map { name(it, "Name$it", "French" to BabyName.Gender.FEMALE) }
+        fun shuffled(seed: Long) = names.sortedWith { a, b ->
+            compareReviewItems(ReviewSort.RANDOM, a, b, 0f, 0f, seed) { 0 }
+        }.map { it.id }
+
+        assertEquals(shuffled(1L), shuffled(1L))
+        assertEquals(names.map { it.id }.toSet(), shuffled(1L).toSet())
+        assertNotEquals(shuffled(1L), shuffled(2L))
+        assertNotEquals(names.map { it.id }, shuffled(1L))
     }
 
     @Test

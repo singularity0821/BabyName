@@ -54,14 +54,17 @@ internal fun SettingsScreen(
     nextOnRating: Boolean,
     judgmentMode: ReviewJudgmentMode,
     hideBelowRating: Float,
+    defaultSort: ReviewSort,
     onJudgmentModeChanged: (ReviewJudgmentMode) -> Unit,
     onNextOnRatingChanged: (Boolean) -> Unit,
     onHideBelowRatingChanged: (Float) -> Unit,
+    onDefaultSortChanged: (ReviewSort) -> Unit,
     onBack: () -> Unit,
     onDatabase: () -> Unit,
     onBackup: () -> Unit
 ) {
     var ratingCutoffMenuExpanded by remember { mutableStateOf(false) }
+    var defaultSortMenuExpanded by remember { mutableStateOf(false) }
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surface,
         topBar = {
@@ -178,6 +181,43 @@ internal fun SettingsScreen(
                                     onClick = {
                                         onHideBelowRatingChanged(cutoff)
                                         ratingCutoffMenuExpanded = false
+                                    }
+                                )
+                            }
+                        }
+                    }
+                    HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp))
+                    Text(
+                        text = stringResource(R.string.settings_default_sort),
+                        style = MaterialTheme.typography.titleLarge
+                    )
+                    Text(
+                        text = stringResource(R.string.settings_default_sort_summary),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Box(modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
+                        OutlinedButton(
+                            onClick = { defaultSortMenuExpanded = true },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text(reviewSortLabel(defaultSort, judgmentMode))
+                        }
+                        DropdownMenu(
+                            expanded = defaultSortMenuExpanded,
+                            onDismissRequest = { defaultSortMenuExpanded = false }
+                        ) {
+                            ReviewSort.entries.forEach { sort ->
+                                DropdownMenuItem(
+                                    text = {
+                                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                            RadioButton(selected = defaultSort == sort, onClick = null)
+                                            Text(reviewSortLabel(sort, judgmentMode))
+                                        }
+                                    },
+                                    onClick = {
+                                        onDefaultSortChanged(sort)
+                                        defaultSortMenuExpanded = false
                                     }
                                 )
                             }
