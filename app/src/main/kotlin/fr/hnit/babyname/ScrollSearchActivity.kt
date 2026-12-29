@@ -133,7 +133,7 @@ class ScrollSearchActivity : AppCompatActivity() {
         } else {
             intent.extras
         }
-        filters = reviewFiltersFrom(filterState)
+        filters = reviewFiltersFrom(filterState, MainActivity.settings.hideBelowRating)
         activeReviewNameId = savedInstanceState?.getInt(REVIEW_ACTIVE_NAME_ID_EXTRA, -1)
             ?.takeIf { it in nexts }
             ?: intent.getIntExtra(REVIEW_ACTIVE_NAME_ID_EXTRA, -1).takeIf { it in nexts }
@@ -144,12 +144,10 @@ class ScrollSearchActivity : AppCompatActivity() {
                 val revision = screenRevision.intValue
                 val currentListRevision = listRevision.intValue
                 val activeFilters = filters
-                val hideBelowRating = MainActivity.settings.hideBelowRating
                 val visibleIds = remember(
                     currentListRevision,
                     revision,
                     activeFilters,
-                    hideBelowRating,
                     nexts,
                     scores
                 ) {
@@ -157,7 +155,6 @@ class ScrollSearchActivity : AppCompatActivity() {
                         nexts,
                         scores,
                         activeFilters,
-                        hideBelowRating,
                         MainActivity.settings.judgmentMode
                     ) {
                         MainActivity.database.getName(it)
