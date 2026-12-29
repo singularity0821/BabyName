@@ -47,8 +47,9 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.Button
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -61,8 +62,9 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.SearchBar
+import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.Scaffold
@@ -1519,41 +1521,18 @@ private fun ReviewFilterSheet(
         ) {
             Text(stringResource(R.string.review_filters), style = MaterialTheme.typography.headlineSmall)
             Text(stringResource(R.string.review_filter_scope), style = MaterialTheme.typography.bodySmall)
-            OutlinedTextField(
-                value = filters.pattern,
-                onValueChange = { onChange(filters.copy(pattern = it)) },
-                modifier = Modifier.fillMaxWidth(),
-                label = { Text(stringResource(R.string.pattern)) },
-                supportingText = { Text(stringResource(R.string.review_pattern_help)) },
-                singleLine = true
-            )
-            Text(stringResource(R.string.genre), style = MaterialTheme.typography.titleMedium)
-            val genders = listOf(
-                BabyNameProject.GenderSelection.ALL to R.string.gender_all,
-                BabyNameProject.GenderSelection.MALE to R.string.gender_male,
-                BabyNameProject.GenderSelection.FEMALE to R.string.gender_female,
-                BabyNameProject.GenderSelection.NEUTRAL to R.string.gender_neutral
-            )
-            genders.forEach { (gender, label) ->
-                Row(
-                    Modifier.fillMaxWidth().selectable(
-                        selected = filters.gender == gender,
-                        role = Role.RadioButton,
-                        onClick = {
-                            onChange(filters.copy(
-                                gender = gender,
-                                includeNeutral = filters.includeNeutral &&
-                                    gender != BabyNameProject.GenderSelection.ALL &&
-                                    gender != BabyNameProject.GenderSelection.NEUTRAL
-                            ))
-                        }
-                    ).heightIn(min = 48.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    RadioButton(selected = filters.gender == gender, onClick = null)
-                    Text(stringResource(label), modifier = Modifier.padding(start = 16.dp))
+            Text(stringResource(R.string.review_filter_gender), style = MaterialTheme.typography.titleMedium)
+            GenderSegmentedButtonRow(
+                selection = filters.gender,
+                onSelectionChange = { gender ->
+                    onChange(filters.copy(
+                        gender = gender,
+                        includeNeutral = filters.includeNeutral &&
+                            gender != BabyNameProject.GenderSelection.ALL &&
+                            gender != BabyNameProject.GenderSelection.NEUTRAL
+                    ))
                 }
-            }
+            )
             if (filters.gender == BabyNameProject.GenderSelection.MALE ||
                 filters.gender == BabyNameProject.GenderSelection.FEMALE
             ) {
@@ -1569,7 +1548,7 @@ private fun ReviewFilterSheet(
                     Text(stringResource(R.string.include_neutral_names), modifier = Modifier.padding(start = 8.dp))
                 }
             }
-            Text(stringResource(R.string.origins), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.review_filter_origin), style = MaterialTheme.typography.titleMedium)
             Text(stringResource(R.string.origins_logic_description), style = MaterialTheme.typography.bodySmall)
             Text(
                 stringResource(R.string.review_origin_count, filters.origins.size),
@@ -1774,7 +1753,6 @@ private fun ReviewFilterSheet(
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 TextButton(onClick = {
                     onChange(filters.copy(
-                        pattern = "",
                         gender = BabyNameProject.GenderSelection.ALL,
                         includeNeutral = false,
                         origins = emptySet(),
@@ -1790,6 +1768,204 @@ private fun ReviewFilterSheet(
                     Text(stringResource(R.string.ok))
                 }
             }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ReviewSearchBar(
+    pattern: String,
+    expanded: Boolean,
+    candidates: List<Pair<Int, String>>,
+    onPatternChange: (String) -> Unit,
+    onExpandedChange: (Boolean) -> Unit,
+    onSelectCandidate: (Int) -> Unit,
+    onAddCandidate: (String) -> Boolean
+) {
+    val trimmed = pattern.trim()
+    val matches = remember(candidates, trimmed) {
+        findReviewCandidates(candidates, trimmed)
+    }
+    val exactMatch = matches.any { it.second.equals(trimmed, ignoreCase = true) }
+    val clearSearchDescription = stringResource(R.string.review_search_clear)
+
+    SearchBar(
+        inputField = {
+            SearchBarDefaults.InputField(
+                query = pattern,
+                onQueryChange = onPatternChange,
+                onSearch = { onExpandedChange(false) },
+                expanded = expanded,
+                onExpandedChange = onExpandedChange,
+                placeholder = { Text(stringResource(R.string.review_search_placeholder)) },
+                modifier = Modifier.testTag("reviewSearchInput"),
+                leadingIcon = {
+                    Icon(
+                        painterResource(R.drawable.ic_review_search),
+                        contentDescription = null
+                    )
+                },
+                trailingIcon = {
+                    if (pattern.isNotEmpty()) {
+                        IconButton(
+                            onClick = { onPatternChange("") },
+                            modifier = Modifier.semantics {
+                                contentDescription = clearSearchDescription
+                            }
+                        ) {
+                            Text("×", fontSize = 22.sp)
+                        }
+                    }
+                }
+            )
+        },
+        expanded = expanded,
+        onExpandedChange = onExpandedChange,
+        modifier = Modifier.fillMaxWidth(),
+        tonalElevation = 0.dp,
+        shadowElevation = 0.dp
+    ) {
+        Text(
+            text = stringResource(R.string.review_pattern_help),
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        if (trimmed.isNotEmpty()) {
+            if (matches.isEmpty()) {
+                Text(
+                    stringResource(R.string.review_search_no_matches),
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
+                )
+            } else {
+                LazyColumn(modifier = Modifier.heightIn(max = 300.dp)) {
+                    items(matches, key = { it.first }) { candidate ->
+                        androidx.compose.material3.ListItem(
+                            headlineContent = { Text(candidate.second) },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("reviewSearchCandidate-${candidate.first}")
+                                .clickable {
+                                    onSelectCandidate(candidate.first)
+                                    onExpandedChange(false)
+                                }
+                        )
+                    }
+                }
+            }
+            if (BabyNameDatabase.isValidCustomName(trimmed) && !exactMatch) {
+                TextButton(
+                    onClick = {
+                        if (onAddCandidate(trimmed)) onExpandedChange(false)
+                    },
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                ) {
+                    Text(stringResource(R.string.review_add_name))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AppliedReviewFilterChips(
+    filters: ReviewFilters,
+    judgmentMode: ReviewJudgmentMode,
+    onFiltersChange: (ReviewFilters) -> Unit,
+    onOpenSearch: () -> Unit
+) {
+    val selectedRatings = filters.ratingLevelsForMode(judgmentMode)
+    val selectedRatingCount = selectedRatings.size + if (filters.includeUnrated) 1 else 0
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        if (filters.gender != BabyNameProject.GenderSelection.ALL) {
+            val genderLabel = stringResource(when (filters.gender) {
+                BabyNameProject.GenderSelection.MALE -> R.string.gender_male
+                BabyNameProject.GenderSelection.FEMALE -> R.string.gender_female
+                BabyNameProject.GenderSelection.NEUTRAL -> R.string.gender_neutral
+                BabyNameProject.GenderSelection.ALL -> R.string.gender_all
+            })
+            FilterChip(
+                selected = true,
+                onClick = {
+                    onFiltersChange(filters.copy(
+                        gender = BabyNameProject.GenderSelection.ALL,
+                        includeNeutral = false
+                    ))
+                },
+                label = { Text(genderLabel) }
+            )
+        }
+        if (filters.includeNeutral) {
+            FilterChip(
+                selected = true,
+                onClick = { onFiltersChange(filters.copy(includeNeutral = false)) },
+                label = { Text(stringResource(R.string.include_neutral_names)) }
+            )
+        }
+        if (filters.origins.isNotEmpty()) {
+            FilterChip(
+                selected = true,
+                onClick = {
+                    onFiltersChange(filters.copy(
+                        origins = emptySet(),
+                        originsLogic = BabyNameProject.OriginsLogic.OR
+                    ))
+                },
+                label = {
+                    Text(stringResource(
+                        R.string.review_filter_origins_active,
+                        filters.origins.size,
+                        stringResource(
+                            if (filters.originsLogic == BabyNameProject.OriginsLogic.OR) {
+                                R.string.review_origin_any
+                            } else {
+                                R.string.review_origin_all
+                            }
+                        )
+                    ))
+                }
+            )
+        }
+        if (selectedRatingCount > 0) {
+            FilterChip(
+                selected = true,
+                onClick = {
+                    onFiltersChange(filters.copy(ratingLevels = emptySet(), includeUnrated = false))
+                },
+                label = {
+                    Text(stringResource(R.string.review_filter_ratings_active, selectedRatingCount))
+                }
+            )
+        }
+        if (filters.hideBelowRating > 0f) {
+            val cutoffLabel = if (judgmentMode == ReviewJudgmentMode.STARS) {
+                stringResource(R.string.rating_filter_value, filters.hideBelowRating)
+            } else {
+                reactionCutoffLabel(filters.hideBelowRating)
+            }
+            FilterChip(
+                selected = true,
+                onClick = { onFiltersChange(filters.copy(hideBelowRating = 0f)) },
+                label = {
+                    Text(stringResource(R.string.review_filter_hide_below_current, cutoffLabel))
+                }
+            )
+        }
+        if (filters.pattern.isNotBlank()) {
+            FilterChip(
+                selected = true,
+                onClick = onOpenSearch,
+                label = {
+                    Text(stringResource(R.string.review_search_pattern_active, filters.pattern))
+                }
+            )
         }
     }
 }
@@ -1818,10 +1994,9 @@ private fun ReviewSurface(
     content: @Composable () -> Unit
 ) {
     var menuExpanded by remember { mutableStateOf(false) }
-    var searchOpen by remember { mutableStateOf(false) }
+    var searchExpanded by rememberSaveable { mutableStateOf(false) }
     var showFilters by rememberSaveable { mutableStateOf(false) }
     val menuDescription = stringResource(R.string.review_more_actions)
-    val backDescription = stringResource(R.string.navigate_back)
     if (showFilters) {
         ReviewFilterSheet(
             filters = filters,
@@ -1846,7 +2021,7 @@ private fun ReviewSurface(
             TopAppBar(
                 title = {
                     Column {
-                        Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        AppBarTitle(title)
                         subtitle?.let {
                             Text(
                                 it,
@@ -1858,25 +2033,18 @@ private fun ReviewSurface(
                         }
                     }
                 },
-                navigationIcon = {
-                    IconButton(
-                        onClick = onBack,
-                        modifier = Modifier.semantics {
-                            contentDescription = backDescription
-                        }
-                    ) {
-                        Text(
-                            text = "‹",
-                            modifier = Modifier.size(32.dp),
-                            textAlign = TextAlign.Center,
-                            fontSize = 28.sp,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                    }
-                },
+                navigationIcon = { BackButton(onClick = onBack) },
                 actions = {
-                    IconButton(onClick = { searchOpen = true }) {
-                        Icon(painterResource(R.drawable.ic_review_search), contentDescription = stringResource(R.string.review_search_action))
+                    if (!searchExpanded && filters.pattern.isBlank()) {
+                        IconButton(
+                            onClick = { searchExpanded = true },
+                            modifier = Modifier.testTag("reviewSearchAction")
+                        ) {
+                            Icon(
+                                painterResource(R.drawable.ic_review_search),
+                                contentDescription = stringResource(R.string.review_search_action)
+                            )
+                        }
                     }
                     Box {
                         IconButton(
@@ -1885,7 +2053,7 @@ private fun ReviewSurface(
                                 contentDescription = menuDescription
                             }
                         ) {
-                            Text("⋮", fontSize = 24.sp)
+                            Icon(Icons.Filled.MoreVert, contentDescription = null)
                         }
                         DropdownMenu(
                             expanded = menuExpanded,
@@ -1947,6 +2115,21 @@ private fun ReviewSurface(
                     .fillMaxWidth()
                     .padding(horizontal = 18.dp, vertical = 12.dp)
             ) {
+                if (searchExpanded || filters.pattern.isNotBlank()) {
+                    ReviewSearchBar(
+                        pattern = filters.pattern,
+                        expanded = searchExpanded,
+                        candidates = candidates,
+                        onPatternChange = { onFiltersChange(filters.copy(pattern = it)) },
+                        onExpandedChange = { searchExpanded = it },
+                        onSelectCandidate = { id ->
+                            onSelectCandidate(id)
+                            searchExpanded = false
+                        },
+                        onAddCandidate = onAddCandidate
+                    )
+                    Spacer(Modifier.height(8.dp))
+                }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -1961,13 +2144,22 @@ private fun ReviewSurface(
                             } else {
                                 R.string.review_filters
                             }
-                        ))
+                        ), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                     ReviewSortButton(
                         sort = filters.sort,
                         judgmentMode = judgmentMode,
                         onSortChange = { onFiltersChange(filters.copy(sort = it)) },
                         modifier = Modifier.weight(1f)
+                    )
+                }
+                if (filters.hasFilterChanges(judgmentMode)) {
+                    Spacer(Modifier.height(8.dp))
+                    AppliedReviewFilterChips(
+                        filters = filters,
+                        judgmentMode = judgmentMode,
+                        onFiltersChange = onFiltersChange,
+                        onOpenSearch = { searchExpanded = true }
                     )
                 }
                 Spacer(Modifier.height(16.dp))
@@ -1987,71 +2179,6 @@ private fun ReviewSurface(
             }
         }
     }
-    if (searchOpen) {
-        ReviewSearchDialog(
-            candidates = candidates,
-            onDismiss = { searchOpen = false },
-            onSelect = { id -> onSelectCandidate(id); searchOpen = false },
-            onAdd = { name -> if (onAddCandidate(name)) searchOpen = false }
-        )
-    }
-}
-
-@Composable
-private fun ReviewSearchDialog(
-    candidates: List<Pair<Int, String>>,
-    onDismiss: () -> Unit,
-    onSelect: (Int) -> Unit,
-    onAdd: (String) -> Unit
-) {
-    var query by remember { mutableStateOf("") }
-    val trimmed = query.trim()
-    val matches = remember(candidates, trimmed) {
-        findReviewCandidates(candidates, trimmed)
-    }
-    val exactMatch = matches.any { it.second.equals(trimmed, ignoreCase = true) }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.review_search_title)) },
-        text = {
-            Column {
-                OutlinedTextField(
-                    value = query,
-                    onValueChange = { query = it },
-                    label = { Text(stringResource(R.string.review_search_label)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth()
-                )
-                if (trimmed.isNotEmpty()) {
-                    if (matches.isEmpty()) {
-                        Text(
-                            stringResource(R.string.review_search_no_matches),
-                            modifier = Modifier.padding(vertical = 12.dp)
-                        )
-                    } else {
-                        LazyColumn(modifier = Modifier.heightIn(max = 240.dp)) {
-                            items(matches, key = { it.first }) { candidate ->
-                                Text(
-                                    text = candidate.second,
-                                    modifier = Modifier.fillMaxWidth()
-                                        .clickable { onSelect(candidate.first) }
-                                        .padding(vertical = 12.dp),
-                                    style = MaterialTheme.typography.bodyLarge
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        confirmButton = {
-            Button(
-                onClick = { onAdd(trimmed) },
-                enabled = BabyNameDatabase.isValidCustomName(trimmed) && !exactMatch
-            ) { Text(stringResource(R.string.review_add_name)) }
-        },
-        dismissButton = { OutlinedButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } }
-    )
 }
 
 @Composable

@@ -14,10 +14,13 @@ import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.window.DialogProperties
 import fr.hnit.babyname.ui.theme.BabyNameTheme
@@ -85,7 +88,12 @@ class MainActivity : UpdateViewListener, AppCompatActivity() {
                     }
                 }
                 if (restoreInProgress.value || restoreNeedsReload.value) {
-                    LinearProgressIndicator()
+                    Box(
+                        modifier = Modifier.fillMaxSize(),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        AppLoadingIndicator()
+                    }
                 } else {
                     SavedRunsScreen(
                         projects = projects,
@@ -103,7 +111,7 @@ class MainActivity : UpdateViewListener, AppCompatActivity() {
                         onShowTopNames = { project -> if (settingsReady()) doShowTop10(project) },
                         onNewRun = { if (settingsReady()) doNewBaby() },
                         onSettings = {
-                            startActivity(Intent(applicationContext, SettingsActivity::class.java))
+                            startActivity(Intent(applicationContext, SettingsHubActivity::class.java))
                         },
                         onBackup = {
                             startActivity(Intent(applicationContext, BackupActivity::class.java))
@@ -370,7 +378,6 @@ class MainActivity : UpdateViewListener, AppCompatActivity() {
     }
 
     private fun doNewBaby() {
-        Toast.makeText(this, R.string.new_baby, Toast.LENGTH_LONG).show()
         doEditProject(null)
     }
 

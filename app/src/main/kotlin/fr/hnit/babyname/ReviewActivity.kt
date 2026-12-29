@@ -159,8 +159,8 @@ class ReviewActivity : AppCompatActivity() {
                     nexts,
                     scores
                 ) { visibleNameIds() }
-                val origins = remember {
-                    MainActivity.database.getAllOriginNames()
+                val origins = remember(currentListRevision) {
+                    shortlistOriginNames(nexts, MainActivity.database::getName)
                         .sortedBy { Origins.getLocaleOriginName(this, it) }
                 }
                 val candidates = remember(visibleIds) {
@@ -553,7 +553,7 @@ class ReviewActivity : AppCompatActivity() {
             ReviewMenuAction.JUMP_START -> jumpTo(first = true)
             ReviewMenuAction.JUMP_END -> jumpTo(first = false)
             ReviewMenuAction.EDIT_FILTERS -> openEditor()
-            ReviewMenuAction.SETTINGS -> startActivity(Intent(this, SettingsActivity::class.java))
+            ReviewMenuAction.SETTINGS -> startActivity(Intent(this, SettingsHubActivity::class.java))
             ReviewMenuAction.TOP_NAMES -> {
                 if (needSaving) {
                     if (!saveProject()) {

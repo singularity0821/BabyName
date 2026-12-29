@@ -12,6 +12,35 @@ import org.junit.Test
 
 class ReviewFiltersTest {
     @Test
+    fun originOptionsCanBeDerivedOnlyFromShortlistNames() {
+        val names = mapOf(
+            1 to BabyName(
+                1,
+                "Alex",
+                arrayOf(
+                    BabyName.Origin("France", BabyName.Gender.UNISEX, null),
+                    BabyName.Origin("Ireland", BabyName.Gender.UNISEX, null)
+                )
+            ),
+            2 to BabyName(
+                2,
+                "Adele",
+                arrayOf(BabyName.Origin("France", BabyName.Gender.FEMALE, null))
+            )
+        )
+
+        assertEquals(
+            setOf("France", "Ireland"),
+            shortlistOriginNames(listOf(1, 2)) { names.getValue(it) }.toSet()
+        )
+    }
+
+    @Test
+    fun nextOnRatingDefaultsOnForNewSettings() {
+        assertTrue(BabyNameSettings().nextOnRating)
+    }
+
+    @Test
     fun defaultCutoffHidesRatingsBelowFourAndLeavesUnratedNamesVisible() {
         assertFalse(isRatingVisible(1f, DEFAULT_HIDE_BELOW_RATING))
         assertFalse(isRatingVisible(3.5f, DEFAULT_HIDE_BELOW_RATING))
