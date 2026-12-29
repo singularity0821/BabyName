@@ -146,13 +146,14 @@ internal fun EditScreen(
         topBar = {
             TopAppBar(
                 title = {
-                    Text(
+                    AppBarTitle(
                         stringResource(
                             if (isNewProject) R.string.create_run_title
                             else R.string.edit_run_title
                         )
                     )
-                }
+                },
+                navigationIcon = { BackButton(onClick = onCancel) }
             )
         },
         bottomBar = {
@@ -242,26 +243,18 @@ internal fun EditScreen(
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 SectionTitle(stringResource(R.string.genre))
-                Row(
-                    modifier = Modifier.horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    GenderChoice.entries.forEach { choice ->
-                        FilterChip(
-                            selected = genderSelection == choice.selection,
-                            onClick = {
-                                genderSelection = choice.selection
-                                if (choice.selection == BabyNameProject.GenderSelection.ALL ||
-                                    choice.selection == BabyNameProject.GenderSelection.NEUTRAL
-                                ) {
-                                    includeNeutralNames = false
-                                }
-                                refreshGeneratedTitle()
-                            },
-                            label = { Text(stringResource(choice.label)) }
-                        )
+                GenderSegmentedButtonRow(
+                    selection = genderSelection,
+                    onSelectionChange = { selection ->
+                        genderSelection = selection
+                        if (selection == BabyNameProject.GenderSelection.ALL ||
+                            selection == BabyNameProject.GenderSelection.NEUTRAL
+                        ) {
+                            includeNeutralNames = false
+                        }
+                        refreshGeneratedTitle()
                     }
-                }
+                )
                 if (genderSelection == BabyNameProject.GenderSelection.MALE ||
                     genderSelection == BabyNameProject.GenderSelection.FEMALE
                 ) {
@@ -361,16 +354,6 @@ internal fun EditScreen(
             }
         }
     }
-}
-
-private enum class GenderChoice(
-    val selection: BabyNameProject.GenderSelection,
-    val label: Int
-) {
-    ALL(BabyNameProject.GenderSelection.ALL, R.string.gender_all),
-    MALE(BabyNameProject.GenderSelection.MALE, R.string.gender_male),
-    FEMALE(BabyNameProject.GenderSelection.FEMALE, R.string.gender_female),
-    NEUTRAL(BabyNameProject.GenderSelection.NEUTRAL, R.string.gender_neutral)
 }
 
 @Composable

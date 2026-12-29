@@ -121,11 +121,15 @@ class DatabaseActivity : AppCompatActivity() {
                     fos.close()
 
                     runOnUiThread {
-                        Toast.makeText(this, "Exported ${csv.size} bytes.", Toast.LENGTH_LONG).show()
+                        Toast.makeText(
+                            this,
+                            getString(R.string.database_export_success, csv.size),
+                            Toast.LENGTH_LONG
+                        ).show()
                     }
                 } catch (e: Exception) {
                     runOnUiThread {
-                        showErrorMessage("Error", e.toString())
+                        showErrorMessage(getString(R.string.database_error_title), e.toString())
                     }
                 }
 
@@ -144,11 +148,15 @@ class DatabaseActivity : AppCompatActivity() {
                 MainActivity.database.resetDatabase(applicationContext)
                 MainActivity.storeProjects(this)
                 runOnUiThread {
-                    Toast.makeText(this, "Database reset done.", Toast.LENGTH_LONG).show()
+                    Toast.makeText(
+                        this,
+                        getString(R.string.database_reset_success),
+                        Toast.LENGTH_LONG
+                    ).show()
                 }
             } catch (e: Exception) {
                 runOnUiThread {
-                    showErrorMessage("Error", e.toString())
+                    showErrorMessage(getString(R.string.database_error_title), e.toString())
                 }
             }
 
@@ -171,19 +179,27 @@ class DatabaseActivity : AppCompatActivity() {
                 val newCount = MainActivity.database.size()
                 MainActivity.storeProjects(this)
                 runOnUiThread {
-                    Toast.makeText(this, "Added ${newCount - oldCount} names. $newCount total.", Toast.LENGTH_LONG).show()
+                    Toast.makeText(
+                        this,
+                        getString(R.string.database_add_success, newCount - oldCount, newCount),
+                        Toast.LENGTH_LONG
+                    ).show()
                 }
             } else {
                 MainActivity.database.setDatabase(applicationContext, byteData)
                 MainActivity.storeProjects(this)
                 val newCount = MainActivity.database.size()
                 runOnUiThread {
-                    Toast.makeText(this, "Replaced database with $newCount names.", Toast.LENGTH_LONG).show()
+                    Toast.makeText(
+                        this,
+                        getString(R.string.database_replace_success, newCount),
+                        Toast.LENGTH_LONG
+                    ).show()
                 }
             }
         } catch (e: Exception) {
             runOnUiThread {
-                showErrorMessage("Error", e.toString())
+                showErrorMessage(getString(R.string.database_error_title), e.toString())
             }
         }
     }

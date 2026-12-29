@@ -8,6 +8,7 @@ package fr.hnit.babyname
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -21,7 +22,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DockedSearchBar
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -35,6 +35,7 @@ import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -108,10 +109,7 @@ internal fun SavedRunsScreen(
                 TopAppBar(
                     title = {
                         Column {
-                            Text(
-                                text = stringResource(R.string.saved_runs_title),
-                                style = MaterialTheme.typography.titleLarge
-                            )
+                            AppBarTitle(stringResource(R.string.saved_runs_title))
                             Text(
                                 text = stringResource(R.string.saved_runs_subtitle),
                                 style = MaterialTheme.typography.bodySmall,
@@ -238,7 +236,7 @@ internal fun SavedRunsScreen(
                             modifier = Modifier.heightIn(min = 180.dp).fillMaxWidth(),
                             contentAlignment = Alignment.Center
                         ) {
-                            CircularProgressIndicator()
+                            AppLoadingIndicator()
                         }
                     } else if (runs.isEmpty()) {
                         EmptyRunsMessage(
@@ -353,18 +351,13 @@ internal fun SavedRunsScreen(
 
                 when {
                     !projectsLoaded -> {
-                        val loadingDescription = stringResource(R.string.loading)
                         Box(
                             modifier = Modifier
                                 .weight(1f)
                                 .fillMaxWidth(),
                             contentAlignment = Alignment.Center
                         ) {
-                            CircularProgressIndicator(
-                                modifier = Modifier.semantics {
-                                    contentDescription = loadingDescription
-                                }
-                            )
+                            AppLoadingIndicator()
                         }
                     }
 
@@ -467,7 +460,7 @@ private fun SavedRunCard(
                         overflow = TextOverflow.Ellipsis
                     )
                     SavedRunCriteria(
-                        criteria = summary.criteria,
+                        criteria = summary.criteriaItems,
                         runId = project.iD,
                         modifier = Modifier.padding(top = 4.dp)
                     )
@@ -596,50 +589,53 @@ private fun SavedRunCard(
 
 @Composable
 private fun SavedRunCriteria(
-    criteria: String,
+    criteria: List<String>,
     runId: String,
     modifier: Modifier = Modifier
 ) {
     var expanded by rememberSaveable(runId, criteria) { mutableStateOf(false) }
-    var hasOverflow by remember(runId, criteria) { mutableStateOf(false) }
+    if (criteria.isEmpty()) return
 
-    Row(
+    Column(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = 48.dp),
-        verticalAlignment = Alignment.CenterVertically
+            .testTag("savedRunCriteria-$runId")
     ) {
-        Text(
-            text = criteria.ifBlank { " " },
-            modifier = Modifier
-                .weight(1f)
-                .testTag("savedRunCriteria-$runId"),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = if (expanded) Int.MAX_VALUE else 1,
-            overflow = if (expanded) TextOverflow.Clip else TextOverflow.Ellipsis,
-            onTextLayout = { result ->
-                if (!expanded && hasOverflow != result.hasVisualOverflow) {
-                    hasOverflow = result.hasVisualOverflow
-                }
-            }
-        )
-        if (hasOverflow || expanded) {
-            TextButton(
-                onClick = { expanded = !expanded },
-                contentPadding = PaddingValues(horizontal = 4.dp, vertical = 0.dp)
+        TextButton(
+            onClick = { expanded = !expanded },
+            contentPadding = PaddingValues(horizontal = 4.dp, vertical = 0.dp)
+        ) {
+            Text(
+                text = stringResource(
+                    if (expanded) {
+                        R.string.saved_runs_collapse_criteria
+                    } else {
+                        R.string.saved_runs_expand_criteria
+                    }
+                ),
+                style = MaterialTheme.typography.labelMedium,
+                maxLines = 1
+            )
+        }
+        if (expanded) {
+            FlowRow(
+                modifier = Modifier
+                    .fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Text(
-                    text = stringResource(
-                        if (expanded) {
-                            R.string.saved_runs_collapse_criteria
-                        } else {
-                            R.string.saved_runs_expand_criteria
-                        }
-                    ),
-                    style = MaterialTheme.typography.labelSmall,
-                    maxLines = 1
-                )
+                criteria.forEach { item ->
+                    Surface(
+                        shape = RoundedCornerShape(percent = 50),
+                        color = MaterialTheme.colorScheme.surfaceVariant
+                    ) {
+                        Text(
+                            text = item,
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
             }
         }
     }
@@ -689,10 +685,10 @@ private val SavedRunFilter.labelResource: Int
 
 private fun BabyNameProject.toSavedRunSummary(context: android.content.Context): SavedRunSummary {
     val title = getDisplayTitle(context)
-    val criteria = if (this.title.isNullOrBlank()) {
-        ""
+    val criteriaItems = if (this.title.isNullOrBlank()) {
+        emptyList()
     } else {
-        BabyNameProject.buildRunTitle(
+        BabyNameProject.buildRunTitleParts(
             context,
             genderSelection,
             originsSelection,
@@ -702,12 +698,14 @@ private fun BabyNameProject.toSavedRunSummary(context: android.content.Context):
             namePatternFilters ?: NamePatternFilters.fromLegacyPattern(pattern.toString())
         )
     }
+    val criteria = criteriaItems.joinToString(" · ")
 
     return SavedRunSummary(
         title = title,
         criteria = criteria,
         totalNames = nexts.size,
         ratedNames = reviewedNamesCount(nexts, scores),
-        bestName = if (MainActivity.database.isLoaded) getBest(MainActivity.settings.judgmentMode)?.name else null
+        bestName = if (MainActivity.database.isLoaded) getBest(MainActivity.settings.judgmentMode)?.name else null,
+        criteriaItems = criteriaItems
     )
 }

@@ -84,6 +84,14 @@ internal data class ReviewFilters(
     }
 }
 
+internal fun shortlistOriginNames(
+    nameIds: Iterable<Int>,
+    nameForId: (Int) -> BabyName
+): List<String> = nameIds.asSequence()
+    .flatMap { id -> nameForId(id).origins.asSequence().map { it.name } }
+    .distinct()
+    .toList()
+
 internal fun reviewFiltersFrom(
     bundle: Bundle?,
     defaultHideBelowRating: Float = 0f,
