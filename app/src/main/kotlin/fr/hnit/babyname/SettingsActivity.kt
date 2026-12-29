@@ -86,9 +86,6 @@ class SettingsActivity : AppCompatActivity() {
                     onBack = { finish() },
                     onDatabase = {
                         startActivity(Intent(this, DatabaseActivity::class.java))
-                    },
-                    onBackup = {
-                        startActivity(Intent(this, BackupActivity::class.java))
                     }
                 )
                 messageDialog.value?.let { MessageDialog(it) }

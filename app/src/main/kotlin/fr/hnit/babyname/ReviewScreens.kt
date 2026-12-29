@@ -21,15 +21,21 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
@@ -57,8 +63,12 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -128,7 +138,6 @@ internal enum class ReviewMenuAction {
     SHUFFLE,
     JUMP_START,
     JUMP_END,
-    ABORT,
     EDIT_FILTERS,
     SETTINGS,
     TOP_NAMES
@@ -136,20 +145,18 @@ internal enum class ReviewMenuAction {
 
 internal fun reviewMenuActions(mode: NameReviewMode): List<ReviewMenuAction> = when (mode) {
     NameReviewMode.FLIP -> listOf(
+        ReviewMenuAction.TOP_NAMES,
         ReviewMenuAction.SHUFFLE,
-        ReviewMenuAction.JUMP_START,
-        ReviewMenuAction.JUMP_END,
-        ReviewMenuAction.ABORT,
         ReviewMenuAction.EDIT_FILTERS,
         ReviewMenuAction.SETTINGS,
-        ReviewMenuAction.TOP_NAMES
+        ReviewMenuAction.JUMP_START,
+        ReviewMenuAction.JUMP_END
     )
     NameReviewMode.SCROLL -> listOf(
+        ReviewMenuAction.TOP_NAMES,
         ReviewMenuAction.SHUFFLE,
-        ReviewMenuAction.ABORT,
         ReviewMenuAction.EDIT_FILTERS,
-        ReviewMenuAction.SETTINGS,
-        ReviewMenuAction.TOP_NAMES
+        ReviewMenuAction.SETTINGS
     )
 }
 
@@ -182,7 +189,7 @@ private fun ReviewSortButton(
                             RadioButton(selected = sort == option, onClick = null)
                             Text(
                                 reviewSortLabel(option, judgmentMode),
-                                modifier = Modifier.padding(start = 8.dp)
+                                modifier = Modifier.padding(start = 16.dp)
                             )
                         }
                     },
@@ -245,19 +252,47 @@ internal fun reviewSortLabel(sort: ReviewSort, judgmentMode: ReviewJudgmentMode)
 }
 
 @Composable
-private fun ReviewProgressIndicator(ratedCount: Int, total: Int) {
-    Text(
-        text = stringResource(R.string.review_percent_complete, reviewedPercent(ratedCount, total)),
+private fun ReviewProgressIndicator(
+    ratedCount: Int,
+    total: Int,
+    namePosition: Int?,
+    nameTotal: Int
+) {
+    Row(
         modifier = Modifier.fillMaxWidth(),
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        textAlign = TextAlign.End
-    )
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        namePosition?.let {
+            Text(
+                text = stringResource(R.string.review_name_progress, it, nameTotal),
+                modifier = Modifier.weight(1f),
+                style = MaterialTheme.typography.titleSmall,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        Text(
+            text = stringResource(
+                R.string.review_percent_complete,
+                reviewedPercent(ratedCount, total)
+            ),
+            modifier = Modifier.weight(1f),
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.End,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+    }
     LinearProgressIndicator(
         progress = { reviewedFraction(ratedCount, total) },
         modifier = Modifier.fillMaxWidth()
     )
 }
+
+@Composable
+private fun reviewCountSubtitle(shownCount: Int, totalCount: Int): String =
+    stringResource(R.string.review_visible_count, shownCount, totalCount)
 
 internal fun findReviewCandidates(candidates: List<Pair<Int, String>>, query: String): List<Pair<Int, String>> {
     val trimmed = query.trim()
@@ -274,6 +309,7 @@ internal fun FlipReviewScreen(
     meaning: NameMeaningMatch?,
     position: Int,
     total: Int,
+    candidateCount: Int = total,
     ratedCount: Int = 0,
     revision: Int,
     rating: Float,
@@ -304,7 +340,6 @@ internal fun FlipReviewScreen(
     cardKey: Any? = name
 ) {
     var showDetails by rememberSaveable { mutableStateOf(false) }
-    var showFilters by rememberSaveable { mutableStateOf(false) }
     val detailsVisible = showDetails && details.isNotBlank()
     val detailsVisibilityState = remember {
         MutableTransitionState(detailsVisible)
@@ -323,26 +358,25 @@ internal fun FlipReviewScreen(
             )
         }
     }
-    if (showFilters) {
-        ReviewFilterSheet(
-            filters = filters,
-            origins = origins,
-            judgmentMode = judgmentMode,
-            onChange = onFiltersChange,
-            onDismiss = { showFilters = false }
-        )
-    }
     ReviewSurface(
         title = title,
-        subtitle = pluralStringResource(R.plurals.review_total_count, total, total),
+        subtitle = reviewCountSubtitle(total, candidateCount),
         onBack = onBack,
         menuActions = reviewMenuActions(NameReviewMode.FLIP),
         onMenuAction = onMenuAction,
         viewMode = viewMode,
         onViewModeChange = onViewModeChange,
+        filters = filters,
+        judgmentMode = judgmentMode,
+        ratedCount = ratedCount,
+        progressTotal = candidateCount,
+        namePosition = position,
+        nameTotal = total,
+        origins = origins,
+        onFiltersChange = onFiltersChange,
         candidates = candidates,
         onSelectCandidate = onSelectCandidate,
-        onAddCandidate = onAddCandidate,
+        onAddCandidate = onAddCandidate
     ) {
         Column(
             modifier = Modifier
@@ -350,52 +384,6 @@ internal fun FlipReviewScreen(
                 .padding(horizontal = 18.dp, vertical = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                OutlinedButton(
-                    onClick = { showFilters = true },
-                    modifier = Modifier.weight(1f).heightIn(min = 48.dp)
-                ) {
-                    Text(stringResource(
-                        if (filters.hasFilterChanges(judgmentMode)) R.string.review_filters_active
-                        else R.string.review_filters
-                    ))
-                }
-                ReviewSortButton(
-                    sort = filters.sort,
-                    judgmentMode = judgmentMode,
-                    onSortChange = { onFiltersChange(filters.copy(sort = it)) },
-                    modifier = Modifier.weight(1f)
-                )
-            }
-            Spacer(Modifier.height(8.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = stringResource(R.string.review_name_progress, position, total),
-                    style = MaterialTheme.typography.titleMedium
-                )
-                Text(
-                    text = stringResource(
-                        R.string.review_percent_complete,
-                        reviewedPercent(ratedCount, total)
-                    ),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            LinearProgressIndicator(
-                progress = { reviewedFraction(ratedCount, total) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 8.dp)
-            )
-            Spacer(Modifier.height(20.dp))
                 val previousDescription = stringResource(R.string.review_previous_name)
                 val nextDescription = stringResource(R.string.review_next_name)
                 val reactionSwipeEnabled =
@@ -762,6 +750,69 @@ internal fun ratingForPosition(x: Float, width: Float, rtl: Boolean): Float {
 }
 
 @Composable
+internal fun ReadOnlyRatingStars(
+    rating: Float,
+    name: String,
+    modifier: Modifier = Modifier
+) {
+    val value = stringResource(R.string.review_rating_value, rating)
+    val description = stringResource(R.string.top_name_rating_accessibility, name, value)
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .semantics(mergeDescendants = true) {
+                contentDescription = description
+                progressBarRangeInfo = ProgressBarRangeInfo(rating, 0f..7f, 13)
+            },
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        for (star in 1..7) {
+            Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                RatingStar((rating - (star - 1)).coerceIn(0f, 1f), enabled = true)
+            }
+        }
+    }
+}
+
+@Composable
+internal fun ReadOnlyReactionIcons(
+    reaction: Reaction,
+    name: String,
+    modifier: Modifier = Modifier
+) {
+    val label = stringResource(reactionLabel(reaction))
+    val description = stringResource(R.string.reaction_accessibility, label, name)
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .semantics(mergeDescendants = true) {
+                contentDescription = description
+            },
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(
+            modifier = Modifier
+                .size(40.dp)
+                .background(
+                    color = MaterialTheme.colorScheme.primaryContainer,
+                    shape = RoundedCornerShape(12.dp)
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                painter = painterResource(reactionIcon(reaction)),
+                contentDescription = null,
+                modifier = Modifier.testTag("topNameReactionIcon-${reaction.name}"),
+                tint = MaterialTheme.colorScheme.onPrimaryContainer
+            )
+        }
+    }
+}
+
+@Composable
 private fun RatingStar(fill: Float, enabled: Boolean) {
     val activeColor = MaterialTheme.colorScheme.primary
     val outlineColor = MaterialTheme.colorScheme.onSurfaceVariant
@@ -819,23 +870,37 @@ internal fun ListReviewScreen(
     viewMode: NameReviewMode = NameReviewMode.SCROLL,
     onViewModeChange: (NameReviewMode) -> Unit = {},
     onActiveNameChange: (Int?) -> Unit = {},
-    initialActiveId: Int? = null
+    initialActiveId: Int? = null,
+    onSearchWiktionary: (String) -> Unit = {}
 ) {
+    val listState = rememberLazyListState(
+        initialFirstVisibleItemIndex = items.indexOf(initialActiveId).coerceAtLeast(0)
+    )
+    val namePosition = if (items.isEmpty()) {
+        null
+    } else {
+        listState.firstVisibleItemIndex.coerceIn(0, items.lastIndex) + 1
+    }
     ReviewSurface(
         title = title,
-        subtitle = stringResource(R.string.review_visible_count, items.size, total),
+        subtitle = reviewCountSubtitle(items.size, total),
         onBack = onBack,
         menuActions = reviewMenuActions(NameReviewMode.SCROLL),
         onMenuAction = onMenuAction,
         viewMode = viewMode,
         onViewModeChange = onViewModeChange,
+        filters = filters,
+        judgmentMode = judgmentMode,
+        ratedCount = ratedCount,
+        progressTotal = total,
+        namePosition = namePosition,
+        nameTotal = items.size,
+        origins = origins,
+        onFiltersChange = onFiltersChange,
         candidates = candidates,
         onSelectCandidate = onSelectCandidate,
         onAddCandidate = onAddCandidate
     ) {
-        val listState = rememberLazyListState(
-            initialFirstVisibleItemIndex = items.indexOf(initialActiveId).coerceAtLeast(0)
-        )
         val scope = rememberCoroutineScope()
         var detailId by remember { mutableStateOf<Int?>(null) }
         items.firstOrNull { it == detailId }?.let { nameId ->
@@ -846,7 +911,8 @@ internal fun ListReviewScreen(
                 onDismiss = { detailId = null },
                 onSpeak = onSpeak,
                 onRatingChange = { onRatingChange(item.id, it) },
-                onReactionChange = { onReactionChange(item.id, it) }
+                onReactionChange = { onReactionChange(item.id, it) },
+                onSearchWiktionary = onSearchWiktionary
             )
         }
         var handledSortRevision by remember { mutableIntStateOf(sortRevision) }
@@ -866,44 +932,15 @@ internal fun ListReviewScreen(
                 .collect(onActiveNameChange)
         }
         val goToTopDescription = stringResource(R.string.review_go_to_top)
-        var showFilters by rememberSaveable { mutableStateOf(false) }
-        if (showFilters) {
-            ReviewFilterSheet(
-                filters = filters,
-                origins = origins,
-                judgmentMode = judgmentMode,
-                onChange = onFiltersChange,
-                onDismiss = { showFilters = false }
-            )
-        }
+        val navigationBarBottom = WindowInsets.navigationBars
+            .asPaddingValues()
+            .calculateBottomPadding()
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 18.dp, vertical = 12.dp)
+                .padding(horizontal = 18.dp)
+                .padding(top = 16.dp)
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                OutlinedButton(
-                    onClick = { showFilters = true },
-                    modifier = Modifier.weight(1f).heightIn(min = 48.dp)
-                ) {
-                    Text(stringResource(
-                        if (filters.hasFilterChanges(judgmentMode)) R.string.review_filters_active
-                        else R.string.review_filters
-                    ))
-                }
-                ReviewSortButton(
-                    sort = filters.sort,
-                    judgmentMode = judgmentMode,
-                    onSortChange = { onFiltersChange(filters.copy(sort = it)) },
-                    modifier = Modifier.weight(1f)
-                )
-            }
-            Spacer(Modifier.height(8.dp))
-            ReviewProgressIndicator(ratedCount, total)
-            Spacer(Modifier.height(8.dp))
             if (total == 0) {
                 Text(
                     text = stringResource(R.string.review_no_visible_names),
@@ -930,6 +967,9 @@ internal fun ListReviewScreen(
                 LazyColumn(
                     state = listState,
                     modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(
+                        bottom = navigationBarBottom + 16.dp
+                    ),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     itemsIndexed(items = items, key = { _, id -> id }) { index, id ->
@@ -1005,7 +1045,10 @@ internal fun ListReviewScreen(
                         onClick = { scope.launch { listState.animateScrollToItem(0) } },
                         modifier = Modifier
                             .align(Alignment.BottomEnd)
-                            .padding(16.dp)
+                            .padding(
+                                end = 16.dp,
+                                bottom = navigationBarBottom + 16.dp
+                            )
                             .semantics { contentDescription = goToTopDescription }
                     ) {
                         Icon(
@@ -1020,13 +1063,15 @@ internal fun ListReviewScreen(
 }
 
 @Composable
-private fun ReviewDetailOverlay(
+internal fun ReviewDetailOverlay(
     item: ReviewListItem,
     judgmentMode: ReviewJudgmentMode,
     onDismiss: () -> Unit,
     onSpeak: (String) -> Unit,
     onRatingChange: (Float) -> Unit,
-    onReactionChange: (Reaction) -> Unit
+    onReactionChange: (Reaction) -> Unit,
+    onSearchWiktionary: (String) -> Unit = {},
+    showJudgmentFooter: Boolean = true
 ) {
     var showDetails by rememberSaveable { mutableStateOf(false) }
     val detailsVisibilityState = remember { MutableTransitionState(false) }
@@ -1106,7 +1151,16 @@ private fun ReviewDetailOverlay(
                                 .padding(horizontal = 40.dp),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
-                            item.meaning?.let { MeaningText(it, Modifier.testTag("reviewDetailMeaning")) }
+                            if (item.meaning != null) {
+                                MeaningText(item.meaning, Modifier.testTag("reviewDetailMeaning"))
+                            } else {
+                                TextButton(
+                                    onClick = { onSearchWiktionary(item.name) },
+                                    modifier = Modifier.testTag("reviewDetailWiktionaryButton")
+                                ) {
+                                    Text(stringResource(R.string.review_search_wiktionary))
+                                }
+                            }
                             if (item.details.isNotBlank()) {
                                 ReviewOriginDetails(
                                     details = item.details,
@@ -1117,21 +1171,23 @@ private fun ReviewDetailOverlay(
                             }
                         }
                     }
-                    Spacer(Modifier.height(8.dp))
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("reviewDetailJudgmentFooter")
-                    ) {
-                        if (judgmentMode == ReviewJudgmentMode.STARS) {
-                            FlipRatingControl(item.score, item.id, true, item.name) {
-                                onRatingChange(it)
-                                onDismiss()
-                            }
-                        } else {
-                            ReactionControl(item.name, item.reaction, true) {
-                                onReactionChange(it)
-                                onDismiss()
+                    if (showJudgmentFooter) {
+                        Spacer(Modifier.height(8.dp))
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("reviewDetailJudgmentFooter")
+                        ) {
+                            if (judgmentMode == ReviewJudgmentMode.STARS) {
+                                FlipRatingControl(item.score, item.id, true, item.name) {
+                                    onRatingChange(it)
+                                    onDismiss()
+                                }
+                            } else {
+                                ReactionControl(item.name, item.reaction, true) {
+                                    onReactionChange(it)
+                                    onDismiss()
+                                }
                             }
                         }
                     }
@@ -1142,7 +1198,7 @@ private fun ReviewDetailOverlay(
 }
 
 @Composable
-private fun GenderIndicator(
+internal fun GenderIndicator(
     gender: ReviewGenderIcon?,
     modifier: Modifier = Modifier,
     large: Boolean = false
@@ -1363,11 +1419,7 @@ internal fun ReactionControl(
                 },
                 label = {
                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                        Icon(painterResource(when (value) {
-                            Reaction.PASS -> R.drawable.ic_review_pass
-                            Reaction.MAYBE -> R.drawable.ic_review_maybe
-                            Reaction.LOVE -> R.drawable.ic_review_love
-                        }), contentDescription = null)
+                        Icon(painterResource(reactionIcon(value)), contentDescription = null)
                     }
                 }
             )
@@ -1381,8 +1433,24 @@ internal fun reactionLabel(reaction: Reaction): Int = when (reaction) {
     Reaction.PASS -> R.string.reaction_pass
 }
 
+internal fun reactionIcon(reaction: Reaction): Int = when (reaction) {
+    Reaction.LOVE -> R.drawable.ic_review_love
+    Reaction.MAYBE -> R.drawable.ic_review_maybe
+    Reaction.PASS -> R.drawable.ic_review_pass
+}
+
 @Composable
-private fun SpeakNameButton(
+internal fun reactionCutoffLabel(cutoff: Float): String {
+    val reaction = ratingReaction(cutoff)
+    return when {
+        cutoff == 0f -> stringResource(R.string.settings_hide_below_reactions_all)
+        reaction != null -> stringResource(reactionLabel(reaction))
+        else -> stringResource(R.string.settings_hide_below_reactions_custom, cutoff)
+    }
+}
+
+@Composable
+internal fun SpeakNameButton(
     name: String,
     onSpeak: (String) -> Unit,
     modifier: Modifier = Modifier
@@ -1397,7 +1465,7 @@ private fun SpeakNameButton(
 }
 
 @Composable
-private fun ReviewListMeaningText(match: NameMeaningMatch?, nameId: Int) {
+internal fun ReviewListMeaningText(match: NameMeaningMatch?, nameId: Int) {
     val text = match?.let { meaningText(it) }.orEmpty()
     Text(
         text = text,
@@ -1483,7 +1551,7 @@ private fun ReviewFilterSheet(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     RadioButton(selected = filters.gender == gender, onClick = null)
-                    Text(stringResource(label), modifier = Modifier.padding(start = 8.dp))
+                    Text(stringResource(label), modifier = Modifier.padding(start = 16.dp))
                 }
             }
             if (filters.gender == BabyNameProject.GenderSelection.MALE ||
@@ -1640,16 +1708,68 @@ private fun ReviewFilterSheet(
                     )
                 }
             }
-            if (filters.hideBelowRating > 0f) {
-                FilterChip(
-                    selected = true,
-                    onClick = { onChange(filters.copy(hideBelowRating = 0f)) },
-                    label = {
-                        Text(stringResource(
-                            R.string.review_filter_hide_below, filters.hideBelowRating
-                        ))
+            Text(
+                stringResource(R.string.review_filter_hide_below_title),
+                style = MaterialTheme.typography.titleMedium
+            )
+            Text(
+                stringResource(R.string.review_filter_hide_below_summary),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            val cutoffLabel = if (filters.hideBelowRating == 0f) {
+                stringResource(R.string.review_filter_hide_below_off)
+            } else if (judgmentMode == ReviewJudgmentMode.STARS) {
+                stringResource(R.string.rating_filter_value, filters.hideBelowRating)
+            } else {
+                reactionCutoffLabel(filters.hideBelowRating)
+            }
+            val cutoffButtonLabel = stringResource(
+                R.string.review_filter_hide_below_current,
+                cutoffLabel
+            )
+            var cutoffMenuExpanded by rememberSaveable { mutableStateOf(false) }
+            Box {
+                OutlinedButton(
+                    onClick = { cutoffMenuExpanded = true },
+                    modifier = Modifier.fillMaxWidth().testTag("reviewHideBelowCutoffButton")
+                ) {
+                    Text(
+                        cutoffButtonLabel,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+                DropdownMenu(
+                    expanded = cutoffMenuExpanded,
+                    onDismissRequest = { cutoffMenuExpanded = false }
+                ) {
+                    hideBelowRatingOptions(judgmentMode).forEach { cutoff ->
+                        val optionLabel = if (cutoff == 0f) {
+                            stringResource(R.string.review_filter_hide_below_off)
+                        } else if (judgmentMode == ReviewJudgmentMode.STARS) {
+                            stringResource(R.string.rating_filter_value, cutoff)
+                        } else {
+                            reactionCutoffLabel(cutoff)
+                        }
+                        DropdownMenuItem(
+                            text = {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    RadioButton(
+                                        selected = filters.hideBelowRating == cutoff,
+                                        onClick = null
+                                    )
+                                    Text(optionLabel, modifier = Modifier.padding(start = 16.dp))
+                                }
+                            },
+                            modifier = Modifier.testTag("reviewHideBelowCutoffOption-$cutoff"),
+                            onClick = {
+                                onChange(filters.copy(hideBelowRating = cutoff))
+                                cutoffMenuExpanded = false
+                            }
+                        )
                     }
-                )
+                }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 TextButton(onClick = {
@@ -1684,6 +1804,14 @@ private fun ReviewSurface(
     onMenuAction: (ReviewMenuAction) -> Unit,
     viewMode: NameReviewMode,
     onViewModeChange: (NameReviewMode) -> Unit,
+    filters: ReviewFilters,
+    judgmentMode: ReviewJudgmentMode,
+    ratedCount: Int,
+    progressTotal: Int,
+    namePosition: Int?,
+    nameTotal: Int,
+    origins: List<String>,
+    onFiltersChange: (ReviewFilters) -> Unit,
     candidates: List<Pair<Int, String>>,
     onSelectCandidate: (Int) -> Unit,
     onAddCandidate: (String) -> Boolean,
@@ -1691,11 +1819,29 @@ private fun ReviewSurface(
 ) {
     var menuExpanded by remember { mutableStateOf(false) }
     var searchOpen by remember { mutableStateOf(false) }
+    var showFilters by rememberSaveable { mutableStateOf(false) }
     val menuDescription = stringResource(R.string.review_more_actions)
     val backDescription = stringResource(R.string.navigate_back)
+    if (showFilters) {
+        ReviewFilterSheet(
+            filters = filters,
+            origins = origins,
+            judgmentMode = judgmentMode,
+            onChange = onFiltersChange,
+            onDismiss = { showFilters = false }
+        )
+    }
+    val contentWindowInsets = if (viewMode == NameReviewMode.SCROLL) {
+        ScaffoldDefaults.contentWindowInsets.only(
+            WindowInsetsSides.Top + WindowInsetsSides.Horizontal
+        )
+    } else {
+        ScaffoldDefaults.contentWindowInsets
+    }
     Scaffold(
         modifier = Modifier.imePadding(),
         containerColor = MaterialTheme.colorScheme.surface,
+        contentWindowInsets = contentWindowInsets,
         topBar = {
             TopAppBar(
                 title = {
@@ -1745,8 +1891,10 @@ private fun ReviewSurface(
                             expanded = menuExpanded,
                             onDismissRequest = { menuExpanded = false }
                         ) {
-                            menuActions.forEachIndexed { index, action ->
-                                if (index == menuActions.indexOf(ReviewMenuAction.SETTINGS)) {
+                            menuActions.forEach { action ->
+                                if (action == ReviewMenuAction.SHUFFLE ||
+                                    action == ReviewMenuAction.SETTINGS
+                                ) {
                                     HorizontalDivider()
                                 }
                                 DropdownMenuItem(
@@ -1768,23 +1916,66 @@ private fun ReviewSurface(
                 .fillMaxSize()
                 .padding(padding)
         ) {
-            Row(
+            val reviewModes = listOf(NameReviewMode.SCROLL, NameReviewMode.FLIP)
+            SingleChoiceSegmentedButtonRow(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 18.dp, vertical = 6.dp),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically
             ) {
-                FilterChip(
-                    selected = viewMode == NameReviewMode.SCROLL,
-                    onClick = { onViewModeChange(NameReviewMode.SCROLL) },
-                    label = { Text(stringResource(R.string.review_view_list)) }
-                )
-                Spacer(Modifier.size(8.dp))
-                FilterChip(
-                    selected = viewMode == NameReviewMode.FLIP,
-                    onClick = { onViewModeChange(NameReviewMode.FLIP) },
-                    label = { Text(stringResource(R.string.review_view_flip)) }
+                reviewModes.forEachIndexed { index, mode ->
+                    SegmentedButton(
+                        selected = viewMode == mode,
+                        onClick = { onViewModeChange(mode) },
+                        shape = SegmentedButtonDefaults.itemShape(
+                            index = index,
+                            count = reviewModes.size
+                        ),
+                        label = {
+                            Text(stringResource(
+                                if (mode == NameReviewMode.SCROLL) {
+                                    R.string.review_view_list
+                                } else {
+                                    R.string.review_view_flip
+                                }
+                            ))
+                        }
+                    )
+                }
+            }
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 18.dp, vertical = 12.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    OutlinedButton(
+                        onClick = { showFilters = true },
+                        modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                    ) {
+                        Text(stringResource(
+                            if (filters.hasFilterChanges(judgmentMode)) {
+                                R.string.review_filters_active
+                            } else {
+                                R.string.review_filters
+                            }
+                        ))
+                    }
+                    ReviewSortButton(
+                        sort = filters.sort,
+                        judgmentMode = judgmentMode,
+                        onSortChange = { onFiltersChange(filters.copy(sort = it)) },
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+                Spacer(Modifier.height(16.dp))
+                ReviewProgressIndicator(
+                    ratedCount = ratedCount,
+                    total = progressTotal,
+                    namePosition = namePosition,
+                    nameTotal = nameTotal
                 )
             }
             Box(
@@ -1868,7 +2059,6 @@ private fun reviewActionLabel(action: ReviewMenuAction): String = when (action) 
     ReviewMenuAction.SHUFFLE -> stringResource(R.string.menu_shuffle)
     ReviewMenuAction.JUMP_START -> stringResource(R.string.menu_jump_start)
     ReviewMenuAction.JUMP_END -> stringResource(R.string.menu_jump_end)
-    ReviewMenuAction.ABORT -> stringResource(R.string.menu_abort)
     ReviewMenuAction.EDIT_FILTERS -> stringResource(R.string.saved_runs_edit_filters)
     ReviewMenuAction.SETTINGS -> stringResource(R.string.menu_settings)
     ReviewMenuAction.TOP_NAMES -> stringResource(R.string.saved_runs_top_names)

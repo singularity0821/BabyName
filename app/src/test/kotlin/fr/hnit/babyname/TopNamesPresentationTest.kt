@@ -13,8 +13,8 @@ class TopNamesPresentationTest {
     fun copyTextKeepsTheExistingNameAndScoreFormat() {
         val result = formatTopNames(
             listOf(
-                TopNameRow(name = "Amina", origins = "Arabia/Persia", score = 4f),
-                TopNameRow(name = "Noor", origins = "Arabia/Persia", score = 7f)
+                topName(rank = 1, name = "Amina", score = 4f),
+                topName(rank = 2, name = "Noor", score = 7f)
             ),
             emptyMessage = "No names rated"
         )
@@ -32,7 +32,24 @@ class TopNamesPresentationTest {
 
     @Test
     fun reactionCopyUsesLocalizedLabelsRatherThanScores() {
-        val names = listOf(TopNameRow("Amina", "", 0f, Reaction.LOVE))
+        val names = listOf(topName(rank = 1, name = "Amina", score = 0f, reaction = Reaction.LOVE))
         assertEquals("Amina: J’adore\n", formatTopNames(names, "Empty") { "J’adore" })
     }
+
+    private fun topName(
+        rank: Int,
+        name: String,
+        score: Float,
+        reaction: Reaction? = null
+    ) = TopNameRow(
+        rank = rank,
+        item = ReviewListItem(
+            id = rank,
+            name = name,
+            details = "",
+            score = score,
+            matchRanges = emptyList(),
+            reaction = reaction
+        )
+    )
 }
