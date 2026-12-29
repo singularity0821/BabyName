@@ -54,14 +54,16 @@ internal fun SettingsScreen(
     nextOnRating: Boolean,
     judgmentMode: ReviewJudgmentMode,
     hideBelowRating: Float,
+    defaultSort: ReviewSort,
     onJudgmentModeChanged: (ReviewJudgmentMode) -> Unit,
     onNextOnRatingChanged: (Boolean) -> Unit,
     onHideBelowRatingChanged: (Float) -> Unit,
+    onDefaultSortChanged: (ReviewSort) -> Unit,
     onBack: () -> Unit,
-    onDatabase: () -> Unit,
-    onBackup: () -> Unit
+    onDatabase: () -> Unit
 ) {
     var ratingCutoffMenuExpanded by remember { mutableStateOf(false) }
+    var defaultSortMenuExpanded by remember { mutableStateOf(false) }
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surface,
         topBar = {
@@ -100,10 +102,13 @@ internal fun SettingsScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             RadioButton(selected = judgmentMode == mode, onClick = null)
-                            Text(stringResource(
-                                if (mode == ReviewJudgmentMode.STARS) R.string.settings_stars
-                                else R.string.settings_reactions
-                            ))
+                            Text(
+                                stringResource(
+                                    if (mode == ReviewJudgmentMode.STARS) R.string.settings_stars
+                                    else R.string.settings_reactions
+                                ),
+                                modifier = Modifier.padding(start = 16.dp)
+                            )
                         }
                     }
                     HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp))
@@ -131,17 +136,10 @@ internal fun SettingsScreen(
                     val cutoffLabel = if (judgmentMode == ReviewJudgmentMode.STARS) {
                         stringResource(R.string.settings_hide_below_rating_value, hideBelowRating)
                     } else {
-                        val reactionLabel = when (hideBelowRating) {
-                            0f -> stringResource(R.string.settings_hide_below_reactions_all)
-                            1f -> stringResource(R.string.reaction_pass)
-                            4f -> stringResource(R.string.reaction_maybe)
-                            7f -> stringResource(R.string.reaction_love)
-                            else -> stringResource(
-                                R.string.settings_hide_below_reactions_custom,
-                                hideBelowRating
-                            )
-                        }
-                        stringResource(R.string.settings_hide_below_reactions_value, reactionLabel)
+                        stringResource(
+                            R.string.settings_hide_below_reactions_value,
+                            reactionCutoffLabel(hideBelowRating)
+                        )
                     }
                     Box(modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                         OutlinedButton(
@@ -158,12 +156,7 @@ internal fun SettingsScreen(
                                 val optionLabel = if (judgmentMode == ReviewJudgmentMode.STARS) {
                                     stringResource(R.string.rating_filter_value, cutoff)
                                 } else {
-                                    when (cutoff) {
-                                        0f -> stringResource(R.string.settings_hide_below_reactions_all)
-                                        1f -> stringResource(R.string.reaction_pass)
-                                        4f -> stringResource(R.string.reaction_maybe)
-                                        else -> stringResource(R.string.reaction_love)
-                                    }
+                                    reactionCutoffLabel(cutoff)
                                 }
                                 DropdownMenuItem(
                                     text = {
@@ -172,12 +165,52 @@ internal fun SettingsScreen(
                                                 selected = hideBelowRating == cutoff,
                                                 onClick = null
                                             )
-                                            Text(optionLabel)
+                                            Text(optionLabel, modifier = Modifier.padding(start = 16.dp))
                                         }
                                     },
                                     onClick = {
                                         onHideBelowRatingChanged(cutoff)
                                         ratingCutoffMenuExpanded = false
+                                    }
+                                )
+                            }
+                        }
+                    }
+                    HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp))
+                    Text(
+                        text = stringResource(R.string.settings_default_sort),
+                        style = MaterialTheme.typography.titleLarge
+                    )
+                    Text(
+                        text = stringResource(R.string.settings_default_sort_summary),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Box(modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
+                        OutlinedButton(
+                            onClick = { defaultSortMenuExpanded = true },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text(reviewSortLabel(defaultSort, judgmentMode))
+                        }
+                        DropdownMenu(
+                            expanded = defaultSortMenuExpanded,
+                            onDismissRequest = { defaultSortMenuExpanded = false }
+                        ) {
+                            ReviewSort.entries.forEach { sort ->
+                                DropdownMenuItem(
+                                    text = {
+                                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                            RadioButton(selected = defaultSort == sort, onClick = null)
+                                            Text(
+                                                reviewSortLabel(sort, judgmentMode),
+                                                modifier = Modifier.padding(start = 16.dp)
+                                            )
+                                        }
+                                    },
+                                    onClick = {
+                                        onDefaultSortChanged(sort)
+                                        defaultSortMenuExpanded = false
                                     }
                                 )
                             }
@@ -237,13 +270,6 @@ internal fun SettingsScreen(
                 shape = RoundedCornerShape(13.dp)
             ) {
                 Text(stringResource(R.string.menu_database))
-            }
-            Spacer(Modifier.height(12.dp))
-            OutlinedButton(
-                onClick = onBackup,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-            ) {
-                Text(stringResource(R.string.backup_title))
             }
         }
     }

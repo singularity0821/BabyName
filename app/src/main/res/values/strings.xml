@@ -18,7 +18,10 @@
     <string name="settings_judgment_mode_summary">Applies to all runs. Quick reactions set the same star rating: Pass is 1, Maybe is 4, and Love is 7 stars.</string>
     <string name="settings_stars">Star ratings</string>
     <string name="settings_reactions">Quick reactions</string>
-    <string name="review_filter_hide_below">Hiding ratings below %1$.1f</string>
+    <string name="review_filter_hide_below_title">Hide below</string>
+    <string name="review_filter_hide_below_summary">Names rated below this cutoff are hidden. Unrated names stay visible.</string>
+    <string name="review_filter_hide_below_off">No minimum</string>
+    <string name="review_filter_hide_below_current">Current cutoff: %1$s</string>
     <string name="settings_hide_below_rating">Hide ratings below</string>
     <string name="settings_hide_below_rating_summary">Initial filter in Card and List review; it can be cleared there. Unrated names stay visible.</string>
     <string name="settings_hide_below_rating_value">Current cutoff: %1$.1f stars</string>
@@ -175,6 +178,7 @@
     <string name="loading">Loading…</string>
     <string name="menu_abort">Abort</string>
     <string name="menu_about">About</string>
+    <string name="menu_backup_restore">Backup and restore</string>
     <string name="menu_database">Database</string>
     <string name="menu_jump_end">Jump to End</string>
     <string name="menu_jump_start">Jump to Start</string>
@@ -195,13 +199,13 @@
     <string name="saved_runs_expand_criteria">Show full criteria</string>
     <string name="saved_runs_collapse_criteria">Show fewer criteria</string>
     <string name="saved_runs_review_names">Explore names</string>
-    <string name="saved_runs_edit_filters">Edit filters</string>
+    <string name="saved_runs_edit_filters">Edit</string>
     <string name="review_project_unavailable">This run is no longer available.</string>
     <string name="saved_runs_new_run">Find a new name</string>
-    <string name="saved_runs_clone">Copy shortlist</string>
+    <string name="saved_runs_clone">Duplicate</string>
     <string name="saved_runs_reset_scores">Reset ratings</string>
     <string name="saved_runs_top_names">Top names</string>
-    <string name="saved_runs_delete">Delete shortlist</string>
+    <string name="saved_runs_delete">Delete</string>
     <string name="saved_runs_rated_percent">%1$d%% rated</string>
     <string name="saved_runs_all_rated">All names rated</string>
     <string name="saved_runs_best_match">Best match: %1$s</string>
@@ -373,6 +377,9 @@
     <string name="review_origin_any">Any selected</string>
     <string name="review_origin_all">All selected</string>
     <string name="review_origin_count">%1$d selected</string>
+    <string name="review_sort_random">Random</string>
+    <string name="settings_default_sort">Default sort order</string>
+    <string name="settings_default_sort_summary">Order in which names are shown when you start reviewing.</string>
     <string name="review_sort_relevance">Relevance</string>
     <string name="review_sort_name_ascending">Name A–Z</string>
     <string name="review_sort_name_descending">Name Z–A</string>
@@ -391,8 +398,9 @@
     <string name="text_copied">Text copied.</string>
     <string name="too_much_constraint">Too much name constraint, no name found</string>
     <string name="top">Top 10!</string>
-    <string name="top_title">Top 10!</string>
+    <string name="top_title">Top names</string>
     <string name="top_names_heading">Your highest-rated names</string>
     <string name="top_names_description">The highest-rated names in this saved run. Scores range from 0 to 7.</string>
+    <string name="top_name_rating_accessibility">Rating for %1$s: %2$s</string>
     <string name="yes">Yes</string>
 </resources>

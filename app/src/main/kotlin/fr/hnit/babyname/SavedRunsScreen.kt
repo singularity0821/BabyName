@@ -18,20 +18,23 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DockedSearchBar
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SearchBarDefaults
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -78,11 +81,12 @@ internal fun SavedRunsScreen(
     onShowTopNames: (BabyNameProject) -> Unit,
     onNewRun: () -> Unit,
     onSettings: () -> Unit,
-    onDatabase: () -> Unit,
+    onBackup: () -> Unit,
     onAbout: () -> Unit
 ) {
     val context = LocalContext.current
     var searchQuery by rememberSaveable { mutableStateOf("") }
+    var searchActive by rememberSaveable { mutableStateOf(false) }
     var selectedFilterName by rememberSaveable { mutableStateOf(SavedRunFilter.ALL.name) }
     var appMenuExpanded by remember { mutableStateOf(false) }
     val selectedFilter = SavedRunFilter.valueOf(selectedFilterName)
@@ -145,10 +149,10 @@ internal fun SavedRunsScreen(
                                     }
                                 )
                                 DropdownMenuItem(
-                                    text = { Text(stringResource(R.string.menu_database)) },
+                                    text = { Text(stringResource(R.string.menu_backup_restore)) },
                                     onClick = {
                                         appMenuExpanded = false
-                                        onDatabase()
+                                        onBackup()
                                     }
                                 )
                                 DropdownMenuItem(
@@ -185,9 +189,40 @@ internal fun SavedRunsScreen(
                     .padding(contentPadding)
                     .padding(horizontal = 18.dp)
             ) {
-                OutlinedTextField(
-                    value = searchQuery,
-                    onValueChange = { searchQuery = it },
+                DockedSearchBar(
+                    inputField = {
+                        SearchBarDefaults.InputField(
+                            query = searchQuery,
+                            onQueryChange = { searchQuery = it },
+                            onSearch = { searchActive = false },
+                            expanded = searchActive,
+                            onExpandedChange = { searchActive = it },
+                            placeholder = {
+                                Text(stringResource(R.string.saved_runs_search))
+                            },
+                            leadingIcon = {
+                                Text(
+                                    text = "⌕",
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    fontSize = 22.sp
+                                )
+                            },
+                            trailingIcon = {
+                                if (searchQuery.isNotEmpty()) {
+                                    IconButton(
+                                        onClick = {
+                                            searchQuery = ""
+                                            searchActive = false
+                                        }
+                                    ) {
+                                        Text("×", fontSize = 22.sp)
+                                    }
+                                }
+                            }
+                        )
+                    },
+                    expanded = searchActive,
+                    onExpandedChange = { searchActive = it },
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = 8.dp)
@@ -195,38 +230,100 @@ internal fun SavedRunsScreen(
                             contentDescription =
                                 context.getString(R.string.saved_runs_search)
                         },
-                    placeholder = {
-                        Text(stringResource(R.string.saved_runs_search))
-                    },
-                    leadingIcon = {
-                        Text(
-                            text = "⌕",
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            fontSize = 22.sp
+                    tonalElevation = 0.dp,
+                    shadowElevation = 0.dp
+                ) {
+                    if (!projectsLoaded) {
+                        Box(
+                            modifier = Modifier.heightIn(min = 180.dp).fillMaxWidth(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            CircularProgressIndicator()
+                        }
+                    } else if (runs.isEmpty()) {
+                        EmptyRunsMessage(
+                            message = stringResource(R.string.saved_runs_empty),
+                            description = stringResource(R.string.saved_runs_empty_description),
+                            actionLabel = stringResource(R.string.saved_runs_new_run),
+                            onAction = onNewRun,
+                            modifier = Modifier.heightIn(min = 180.dp)
                         )
-                    },
-                    singleLine = true,
-                    shape = RoundedCornerShape(16.dp)
-                )
+                    } else if (visibleRuns.isEmpty()) {
+                        EmptyRunsMessage(
+                            message = stringResource(R.string.saved_runs_no_match),
+                            modifier = Modifier.heightIn(min = 180.dp)
+                        )
+                    } else {
+                        LazyColumn(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(max = 320.dp),
+                            contentPadding = PaddingValues(vertical = 8.dp)
+                        ) {
+                            items(visibleRuns, key = { it.project.iD }) { run ->
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clickable {
+                                            searchActive = false
+                                            onReviewNames(run.project)
+                                        }
+                                        .testTag("savedRunSearchResult-${run.project.iD}")
+                                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(
+                                            run.summary.title,
+                                            style = MaterialTheme.typography.bodyLarge
+                                        )
+                                        Text(
+                                            pluralStringResource(
+                                                R.plurals.saved_runs_name_count,
+                                                run.summary.totalNames,
+                                                run.summary.totalNames
+                                            ),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                    Text(
+                                        text = "›",
+                                        style = MaterialTheme.typography.titleLarge,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                                if (run != visibleRuns.last()) HorizontalDivider()
+                            }
+                        }
+                    }
+                }
 
-                Row(
+                SingleChoiceSegmentedButtonRow(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState())
-                        .padding(top = 8.dp, bottom = 6.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        .padding(top = 8.dp, bottom = 6.dp)
                 ) {
-                    SavedRunFilter.entries.forEach { filter ->
+                    SavedRunFilter.entries.forEachIndexed { index, filter ->
                         val count = when (filter) {
                             SavedRunFilter.ALL -> runs.size
                             SavedRunFilter.IN_PROGRESS -> runs.count { !it.summary.isRated }
                             SavedRunFilter.RATED -> runs.count { it.summary.isRated }
                         }
-                        FilterChip(
+                        SegmentedButton(
                             selected = filter == selectedFilter,
                             onClick = { selectedFilterName = filter.name },
+                            shape = SegmentedButtonDefaults.itemShape(
+                                index = index,
+                                count = SavedRunFilter.entries.size
+                            ),
+                            modifier = Modifier.testTag("savedRunFilter-${filter.name}"),
                             label = {
-                                Text("${stringResource(filter.labelResource)} $count")
+                                Text(
+                                    "${stringResource(filter.labelResource)} $count",
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
                             }
                         )
                     }
@@ -289,28 +386,49 @@ internal fun SavedRunsScreen(
                     }
 
                     else -> {
-                        LazyColumn(
-                            modifier = Modifier
-                                .weight(1f)
-                                .fillMaxWidth(),
-                            contentPadding = PaddingValues(bottom = 16.dp),
-                            verticalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            items(visibleRuns, key = { it.project.iD }) { run ->
-                                SavedRunCard(
-                                    run = run,
-                                    onReviewNames = onReviewNames,
-                                    onEditFilters = onEditFilters,
-                                    onClone = onClone,
-                                    onResetScores = onResetScores,
-                                    onDelete = onDelete,
-                                    onShowTopNames = onShowTopNames
-                                )
-                            }
-                        }
+                        SavedRunList(
+                            runs = visibleRuns,
+                            onReviewNames = onReviewNames,
+                            onEditFilters = onEditFilters,
+                            onClone = onClone,
+                            onResetScores = onResetScores,
+                            onDelete = onDelete,
+                            onShowTopNames = onShowTopNames,
+                            modifier = Modifier.weight(1f).fillMaxWidth()
+                        )
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun SavedRunList(
+    runs: List<SavedRunItem>,
+    onReviewNames: (BabyNameProject) -> Unit,
+    onEditFilters: (BabyNameProject) -> Unit,
+    onClone: (BabyNameProject) -> Unit,
+    onResetScores: (BabyNameProject) -> Unit,
+    onDelete: (BabyNameProject) -> Unit,
+    onShowTopNames: (BabyNameProject) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    LazyColumn(
+        modifier = modifier,
+        contentPadding = PaddingValues(bottom = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        items(runs, key = { it.project.iD }) { run ->
+            SavedRunCard(
+                run = run,
+                onReviewNames = onReviewNames,
+                onEditFilters = onEditFilters,
+                onClone = onClone,
+                onResetScores = onResetScores,
+                onDelete = onDelete,
+                onShowTopNames = onShowTopNames
+            )
         }
     }
 }
@@ -375,6 +493,16 @@ private fun SavedRunCard(
                         onDismissRequest = { runMenuExpanded = false }
                     ) {
                         DropdownMenuItem(
+                            text = { Text(stringResource(R.string.saved_runs_top_names)) },
+                            onClick = {
+                                runMenuExpanded = false
+                                onShowTopNames(project)
+                            }
+                        )
+                        HorizontalDivider(
+                            modifier = Modifier.testTag("savedRunTopNamesDivider")
+                        )
+                        DropdownMenuItem(
                             text = { Text(stringResource(R.string.saved_runs_edit_filters)) },
                             onClick = {
                                 runMenuExpanded = false
@@ -388,18 +516,14 @@ private fun SavedRunCard(
                                 onClone(project)
                             }
                         )
+                        HorizontalDivider(
+                            modifier = Modifier.testTag("savedRunDangerousActionsDivider")
+                        )
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.saved_runs_reset_scores)) },
                             onClick = {
                                 runMenuExpanded = false
                                 onResetScores(project)
-                            }
-                        )
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.saved_runs_top_names)) },
-                            onClick = {
-                                runMenuExpanded = false
-                                onShowTopNames(project)
                             }
                         )
                         DropdownMenuItem(

@@ -389,7 +389,7 @@ private fun OriginLogicChoice(
         verticalAlignment = Alignment.CenterVertically
     ) {
         RadioButton(selected = selected, onClick = null)
-        Text(label, modifier = Modifier.padding(start = 4.dp))
+        Text(label, modifier = Modifier.padding(start = 16.dp))
     }
 }
 

@@ -105,8 +105,8 @@ class MainActivity : UpdateViewListener, AppCompatActivity() {
                         onSettings = {
                             startActivity(Intent(applicationContext, SettingsActivity::class.java))
                         },
-                        onDatabase = {
-                            startActivity(Intent(applicationContext, DatabaseActivity::class.java))
+                        onBackup = {
+                            startActivity(Intent(applicationContext, BackupActivity::class.java))
                         },
                         onAbout = {
                             startActivity(Intent(applicationContext, AboutActivity::class.java))
@@ -356,10 +356,7 @@ class MainActivity : UpdateViewListener, AppCompatActivity() {
     }
 
     private fun doReviewNames(project: BabyNameProject) {
-        val intent = when (ReviewModePreference.get(this)) {
-            NameReviewMode.SCROLL -> Intent(this, ScrollSearchActivity::class.java)
-            NameReviewMode.FLIP -> Intent(this, FlipSearchActivity::class.java)
-        }
+        val intent = Intent(this, ReviewActivity::class.java)
         intent.putExtra(PROJECT_EXTRA, projects.indexOf(project))
         startActivity(intent)
     }
