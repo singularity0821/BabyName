@@ -16,6 +16,7 @@ import java.util.Base64
 import java.util.regex.Pattern
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -247,6 +248,20 @@ class BabyNameProjectTest {
                 includeNeutralNames = true
             )
         )
+        assertEquals(
+            "Female · France · Pattern starts with A",
+            BabyNameProject.formatRunTitle(
+                genderLabel = "Female",
+                originLabels = listOf("France"),
+                originsLogic = BabyNameProject.OriginsLogic.OR,
+                anyOriginLabel = "Any origin",
+                andLabel = "and",
+                orLabel = "or",
+                pattern = "(?iu)^A.*$",
+                patternLabelFormat = "Pattern %s",
+                patternSummary = "starts with A"
+            )
+        )
     }
 
     @Test
@@ -254,10 +269,24 @@ class BabyNameProjectTest {
         val project = BabyNameProject()
         project.title = "French favorites"
         project.includeNeutralNames = true
+        project.namePatternFilters = NamePatternFilters(startsWith = "A")
 
         val cloned = project.cloneProject()
         assertEquals(project.title, cloned.title)
         assertTrue(cloned.includeNeutralNames)
+        assertEquals(project.namePatternFilters, cloned.namePatternFilters)
+    }
+
+    @Test
+    fun applyingEditedProjectCopiesNamePatternFilters() {
+        val project = BabyNameProject()
+        val editedProject = project.cloneProject().apply {
+            namePatternFilters = NamePatternFilters(contains = "elle")
+        }
+
+        applyEditedProject(project, editedProject)
+
+        assertEquals(editedProject.namePatternFilters, project.namePatternFilters)
     }
 
     @Test
@@ -280,6 +309,7 @@ class BabyNameProjectTest {
         project.originsSelection.addAll(listOf("France", "Ireland"))
         project.originsSelectionLogic = BabyNameProject.OriginsLogic.AND
         project.pattern = Pattern.compile("A.*")
+        project.namePatternFilters = NamePatternFilters(startsWith = "A")
         project.scores[2] = 4.5f
         project.reactions[2] = Reaction.MAYBE
         project.nexts = listOf(2, 4, 6)
@@ -302,6 +332,7 @@ class BabyNameProjectTest {
         assertEquals(project.originsSelection, restored.originsSelection)
         assertEquals(project.originsSelectionLogic, restored.originsSelectionLogic)
         assertEquals(project.pattern.toString(), restored.pattern.toString())
+        assertEquals(project.namePatternFilters, restored.namePatternFilters)
         assertEquals(mapOf(2 to 4.5f, 8 to 3.5f, 9 to 1f), restored.scores)
         assertTrue(restored.reactions.isEmpty())
         assertEquals(listOf(9, 2, 8, 4, 6), restored.nexts)
@@ -349,6 +380,7 @@ class BabyNameProjectTest {
         assertEquals(BabyNameProject.GenderSelection.MALE, restored.genderSelection)
         assertFalse(restored.includeNeutralNames)
         assertEquals(0, restored.nameIdLayoutVersion)
+        assertNull(restored.namePatternFilters)
         assertTrue(restored.removedNames.isEmpty())
         assertTrue(restored.reactions.isEmpty())
     }
