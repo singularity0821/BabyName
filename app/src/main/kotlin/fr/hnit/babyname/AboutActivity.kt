@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -26,7 +25,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.runtime.remember
@@ -52,19 +50,12 @@ class AboutActivity : AppCompatActivity() {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun AboutScreen(onBack: () -> Unit) {
-    val backDescription = stringResource(R.string.navigate_back)
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surface,
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.menu_about)) },
-                navigationIcon = {
-                    IconButton(onClick = onBack, modifier = Modifier.semantics {
-                        contentDescription = backDescription
-                    }) {
-                        Text("‹", style = MaterialTheme.typography.headlineMedium)
-                    }
-                }
+                title = { AppBarTitle(stringResource(R.string.menu_about)) },
+                navigationIcon = { BackButton(onClick = onBack) }
             )
         }
     ) { padding ->

@@ -18,7 +18,8 @@ internal data class SavedRunSummary(
     val criteria: String,
     val totalNames: Int,
     val ratedNames: Int,
-    val bestName: String?
+    val bestName: String?,
+    val criteriaItems: List<String> = criteria.takeIf { it.isNotBlank() }?.let(::listOf).orEmpty()
 ) {
     val reviewedNames: Int
         get() = ratedNames.coerceIn(0, totalNames)

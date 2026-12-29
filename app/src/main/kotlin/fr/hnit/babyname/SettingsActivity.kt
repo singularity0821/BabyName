@@ -16,7 +16,7 @@ import androidx.compose.ui.window.DialogProperties
 import fr.hnit.babyname.ui.theme.BabyNameTheme
 
 class SettingsActivity : AppCompatActivity() {
-    private val nextOnRating = mutableStateOf(false)
+    private val nextOnRating = mutableStateOf(true)
     private val judgmentMode = mutableStateOf(ReviewJudgmentMode.REACTIONS)
     private val hideBelowRating = mutableStateOf(DEFAULT_HIDE_BELOW_RATING)
     private val defaultSort = mutableStateOf(ReviewSort.RANDOM)
@@ -83,10 +83,7 @@ class SettingsActivity : AppCompatActivity() {
                             Toast.makeText(this, R.string.settings_save_failed, Toast.LENGTH_LONG).show()
                         }
                     },
-                    onBack = { finish() },
-                    onDatabase = {
-                        startActivity(Intent(this, DatabaseActivity::class.java))
-                    }
+                    onBack = { finish() }
                 )
                 messageDialog.value?.let { MessageDialog(it) }
             }

@@ -16,6 +16,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -25,7 +26,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -217,23 +217,25 @@ class BackupActivity : AppCompatActivity() {
         setContent {
             BabyNameTheme {
                 BackHandler(enabled = model.busy) { }
-                Scaffold(
-                    topBar = {
-                        androidx.compose.material3.TopAppBar(
-                            title = { Text(stringResource(R.string.backup_title)) },
-                            navigationIcon = {
-                                BackButton(onClick = { finish() }, enabled = !model.busy)
-                            }
-                        )
-                    }
+                ManagementPageScaffold(
+                    title = stringResource(R.string.backup_title),
+                    subtitle = stringResource(R.string.backup_description),
+                    onBack = { finish() },
+                    backEnabled = !model.busy
                 ) { padding ->
                     Column(
                         modifier = Modifier.fillMaxSize().padding(padding)
                             .verticalScroll(rememberScrollState()).padding(18.dp),
                         verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
-                        Text(stringResource(R.string.backup_description))
-                        if (model.busy) LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                        if (model.busy) {
+                            Box(
+                                modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
+                                contentAlignment = androidx.compose.ui.Alignment.Center
+                            ) {
+                                AppLoadingIndicator()
+                            }
+                        }
                         Button(
                             enabled = !model.busy,
                             onClick = { createBackup.launch("baby-name-backup.zip") }

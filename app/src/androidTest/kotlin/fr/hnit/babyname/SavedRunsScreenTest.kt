@@ -169,7 +169,7 @@ class SavedRunsScreenTest {
     }
 
     @Test
-    fun criteriaStartsOnOneLineAndExpandsToTheFullText() {
+    fun criteriaDisclosureExpandsToFormattedDetails() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val project = BabyNameProject().apply {
             title = "Custom shortlist"
@@ -201,33 +201,18 @@ class SavedRunsScreenTest {
     }
 
     @Test
-    fun collapsedCriteriaAreaKeepsCardsTheSameHeightWhenCriteriaIsBlank() {
+    fun criteriaDisclosureAppearsForShortCriteriaButNotWhenCriteriaIsEmpty() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        val generatedTitle = BabyNameProject.buildRunTitle(
-            context,
-            BabyNameProject.GenderSelection.ALL,
-            emptyList(),
-            BabyNameProject.OriginsLogic.OR,
-            ".*"
-        )
         val blankCriteria = BabyNameProject()
-        val longCriteria = BabyNameProject().apply {
-            title = generatedTitle
-            pattern = Pattern.compile("B".repeat(160))
+        val shortCriteria = BabyNameProject().apply {
+            title = "Custom shortlist"
+            pattern = Pattern.compile("A")
         }
-        showScreen(listOf(longCriteria, blankCriteria), onNewRun = {})
+        showScreen(listOf(shortCriteria, blankCriteria), onNewRun = {})
 
         compose.onNodeWithText(context.getString(R.string.saved_runs_expand_criteria)).assertIsDisplayed()
-        val longCardHeight = compose
-            .onNodeWithTag("savedRunCard-${longCriteria.iD}")
-            .getUnclippedBoundsInRoot()
-            .let { it.bottom.value - it.top.value }
-        val blankCardHeight = compose
-            .onNodeWithTag("savedRunCard-${blankCriteria.iD}")
-            .getUnclippedBoundsInRoot()
-            .let { it.bottom.value - it.top.value }
-
-        assertEquals(longCardHeight, blankCardHeight, 0.1f)
+        compose.onNodeWithTag("savedRunCriteria-${shortCriteria.iD}").assertIsDisplayed()
+        compose.onNodeWithTag("savedRunCriteria-${blankCriteria.iD}").assertDoesNotExist()
     }
 
     private fun showScreen(

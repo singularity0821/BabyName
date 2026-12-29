@@ -25,13 +25,13 @@ If you're thinking about changing your name — for a transition or any other re
 
 * Add to or replace the name database from a text file, export it as CSV, or reset it to the bundled collection.
 * Back up and restore saved runs, custom names, the current database, settings, and recovery data through the Android document picker. See [Backup and restore](#backup-and-restore) for limitations.
-* The app follows the device's light or dark theme and includes English and French translations.
+* The app follows the device's light or dark theme and includes English, French, and German translations.
 
 ## Getting started
 
-Install the app on Android 5.0 or later, then create a run from **New name run**. Choose criteria, save, and open **Flip review** or **Scroll review**. Use **Settings** to choose stars or quick reactions and optional automatic advancement.
+Install the app on Android 7.0 or later, then create a run from **New name run**. Choose criteria, save, and open **Flip review** or **Scroll review**. Use **Settings** to choose stars or quick reactions and optional automatic advancement.
 
-To build locally, install JDK 17, Android SDK 35, and a compatible Gradle installation, then run `gradle :app:assembleDebug` from the repository root. The debug APK is written to `app/build/outputs/apk/debug/`.
+To build locally, install JDK 17, Android SDK 37.2, and Gradle 9.9.4 or newer, then run `gradle :app:assembleDebug` from the repository root. The debug APK is written to `app/build/outputs/apk/debug/`.
 
 ## Backup and restore
 

@@ -23,7 +23,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -32,8 +31,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -69,7 +66,6 @@ internal fun TopNamesScreen(
     onSpeak: (String) -> Unit,
     onSearchWiktionary: (String) -> Unit
 ) {
-    val backDescription = stringResource(R.string.navigate_back)
     var selectedItem by remember { mutableStateOf<ReviewListItem?>(null) }
     selectedItem?.let { item ->
         ReviewDetailOverlay(
@@ -89,7 +85,7 @@ internal fun TopNamesScreen(
             TopAppBar(
                 title = {
                     Column {
-                        Text(stringResource(R.string.top_title))
+                        AppBarTitle(stringResource(R.string.top_title))
                         Text(
                             title,
                             style = MaterialTheme.typography.bodySmall,
@@ -97,16 +93,7 @@ internal fun TopNamesScreen(
                         )
                     }
                 },
-                navigationIcon = {
-                    IconButton(
-                        onClick = onBack,
-                        modifier = Modifier.semantics {
-                            contentDescription = backDescription
-                        }
-                    ) {
-                        Text("‹", style = MaterialTheme.typography.headlineMedium)
-                    }
-                }
+                navigationIcon = { BackButton(onClick = onBack) }
             )
         }
     ) { padding ->

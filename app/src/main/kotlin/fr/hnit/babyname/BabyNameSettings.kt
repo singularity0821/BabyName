@@ -15,7 +15,7 @@ import java.io.IOException
 class BabyNameSettings() {
     @Volatile var isLoaded = false
     var version = BuildConfig.VERSION_NAME
-    var nextOnRating = false
+    var nextOnRating = true
     internal var judgmentMode = ReviewJudgmentMode.STARS
     var hideBelowRating = DEFAULT_HIDE_BELOW_RATING
     internal var defaultSort = ReviewSort.RANDOM
