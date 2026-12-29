@@ -69,7 +69,7 @@ open class FlipSearchActivity : AppCompatActivity() {
         } else {
             intent.extras
         }
-        carriedReviewFilters = reviewFiltersFrom(filterState)
+        carriedReviewFilters = reviewFiltersFrom(filterState, MainActivity.settings.hideBelowRating)
 
         if ((nextsIndex < 0 || nextsIndex >= nexts.size) && nexts.isNotEmpty()) {
             nextsIndex = 0
@@ -156,7 +156,6 @@ open class FlipSearchActivity : AppCompatActivity() {
         nexts,
         scores,
         carriedReviewFilters,
-        MainActivity.settings.hideBelowRating,
         MainActivity.settings.judgmentMode
     ) { MainActivity.database.getName(it) }
 
@@ -278,8 +277,7 @@ open class FlipSearchActivity : AppCompatActivity() {
             Toast.LENGTH_SHORT
         ).show()
         needSaving = true
-        if (!isRatingVisible(rating, MainActivity.settings.hideBelowRating) ||
-            !carriedReviewFilters.matchesRating(rating, MainActivity.settings.judgmentMode)
+        if (!carriedReviewFilters.matchesRating(rating, MainActivity.settings.judgmentMode)
         ) {
             currentBabyName = getCurrentName()
         }
@@ -291,8 +289,7 @@ open class FlipSearchActivity : AppCompatActivity() {
         val babyName = currentBabyName ?: return
         scores[babyName.id] = reaction.toRating()
         needSaving = true
-        if (!isRatingVisible(scores[babyName.id], MainActivity.settings.hideBelowRating) ||
-            !carriedReviewFilters.matchesRating(scores[babyName.id], MainActivity.settings.judgmentMode)
+        if (!carriedReviewFilters.matchesRating(scores[babyName.id], MainActivity.settings.judgmentMode)
         ) {
             currentBabyName = getCurrentName()
         }
