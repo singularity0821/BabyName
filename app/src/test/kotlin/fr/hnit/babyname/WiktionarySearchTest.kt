@@ -22,4 +22,14 @@ class WiktionarySearchTest {
         assertEquals(1, uri.rawQuery.split("&").size)
         assertEquals(name, URLDecoder.decode(uri.rawQuery.removePrefix("search="), "UTF-8"))
     }
+
+    @Test
+    fun wikipediaSearchUsesTheRequestedLanguageAndEncodesTheQuery() {
+        val query = "Zoë & Jean Vorname"
+        val uri = URI(wikipediaSearchUrl("de", query))
+
+        assertEquals("de.wikipedia.org", uri.host)
+        assertEquals(1, uri.rawQuery.split("&").size)
+        assertEquals(query, URLDecoder.decode(uri.rawQuery.removePrefix("search="), "UTF-8"))
+    }
 }

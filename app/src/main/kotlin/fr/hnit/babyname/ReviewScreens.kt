@@ -75,6 +75,7 @@ import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.animation.core.Animatable
@@ -346,7 +347,8 @@ internal fun FlipReviewScreen(
     autoAdvanceOnRating: Boolean = true,
     onReactionSwipe: ((Reaction, Int) -> Unit)? = null,
     footerContent: (@Composable () -> Unit)? = null,
-    cardKey: Any? = name
+    cardKey: Any? = name,
+    onSearchWikipedia: (String) -> Unit = {}
 ) {
     var showDetails by rememberSaveable { mutableStateOf(false) }
     val detailsVisible = showDetails && details.isNotBlank()
@@ -525,8 +527,17 @@ internal fun FlipReviewScreen(
                                         }
                                         if (meaning == null) {
                                             TextButton(
-                                                onClick = { onSearchWiktionary(name) },
+                                                onClick = { onSearchWikipedia(name) },
                                                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                                            ) {
+                                                Text(
+                                                    stringResource(R.string.review_search_wikipedia),
+                                                    textAlign = TextAlign.Center
+                                                )
+                                            }
+                                            TextButton(
+                                                onClick = { onSearchWiktionary(name) },
+                                                modifier = Modifier.fillMaxWidth()
                                             ) {
                                                 Text(
                                                     stringResource(R.string.review_search_wiktionary),
@@ -892,7 +903,8 @@ internal fun ListReviewScreen(
     onFinish: (() -> Unit)? = null,
     finishEnabled: Boolean = true,
     modifier: Modifier = Modifier,
-    headerContent: (@Composable () -> Unit)? = null
+    headerContent: (@Composable () -> Unit)? = null,
+    onSearchWikipedia: (String) -> Unit = {}
 ) {
     val listState = rememberLazyListState(
         initialFirstVisibleItemIndex = items.indexOf(initialActiveId).coerceAtLeast(0)
@@ -901,6 +913,24 @@ internal fun ListReviewScreen(
         null
     } else {
         listState.firstVisibleItemIndex.coerceIn(0, items.lastIndex) + 1
+    }
+    var detailId by remember { mutableStateOf<Int?>(null) }
+    var searchDetailId by remember { mutableStateOf<Int?>(null) }
+    detailId?.takeIf { it in items || it == searchDetailId }?.let { nameId ->
+        val item = itemForId(nameId)
+        ReviewDetailOverlay(
+            item = item,
+            judgmentMode = judgmentMode,
+            onDismiss = {
+                detailId = null
+                searchDetailId = null
+            },
+            onSpeak = onSpeak,
+            onRatingChange = { onRatingChange(item.id, it) },
+            onReactionChange = { onReactionChange(item.id, it) },
+            onSearchWiktionary = onSearchWiktionary,
+            onSearchWikipedia = onSearchWikipedia
+        )
     }
     ReviewSurface(
         title = title,
@@ -919,7 +949,15 @@ internal fun ListReviewScreen(
         origins = origins,
         onFiltersChange = onFiltersChange,
         candidates = candidates,
-        onSelectCandidate = onSelectCandidate,
+        onSelectCandidate = { id ->
+            if (id in items) {
+                searchDetailId = null
+                onSelectCandidate(id)
+            } else {
+                detailId = id
+                searchDetailId = id
+            }
+        },
         onAddCandidate = onAddCandidate,
         allowAddingCandidates = allowAddingCandidates,
         showViewModeSwitcher = showViewModeSwitcher,
@@ -929,19 +967,6 @@ internal fun ListReviewScreen(
         }
     ) {
         val scope = rememberCoroutineScope()
-        var detailId by remember { mutableStateOf<Int?>(null) }
-        items.firstOrNull { it == detailId }?.let { nameId ->
-            val item = itemForId(nameId)
-            ReviewDetailOverlay(
-                item = item,
-                judgmentMode = judgmentMode,
-                onDismiss = { detailId = null },
-                onSpeak = onSpeak,
-                onRatingChange = { onRatingChange(item.id, it) },
-                onReactionChange = { onReactionChange(item.id, it) },
-                onSearchWiktionary = onSearchWiktionary
-            )
-        }
         var handledSortRevision by remember { mutableIntStateOf(sortRevision) }
         LaunchedEffect(sortRevision) {
             if (handledSortRevision != sortRevision) {
@@ -1058,7 +1083,8 @@ internal fun ListReviewScreen(
                                             onRatingChange(item.id, it)
                                         }
                                     } else {
-                                        Spacer(Modifier.height(8.dp))
+                                        // 4dp more than the gap above to offset the name's descender space.
+                                        Spacer(Modifier.height(14.dp))
                                         ReactionControl(item.name, item.reaction, true) {
                                             onReactionChange(item.id, it)
                                         }
@@ -1116,7 +1142,8 @@ internal fun ReviewDetailOverlay(
     onRatingChange: (Float) -> Unit,
     onReactionChange: (Reaction) -> Unit,
     onSearchWiktionary: (String) -> Unit = {},
-    showJudgmentFooter: Boolean = true
+    showJudgmentFooter: Boolean = true,
+    onSearchWikipedia: (String) -> Unit = {}
 ) {
     var showDetails by rememberSaveable { mutableStateOf(false) }
     val detailsVisibilityState = remember { MutableTransitionState(false) }
@@ -1199,6 +1226,12 @@ internal fun ReviewDetailOverlay(
                             if (item.meaning != null) {
                                 MeaningText(item.meaning, Modifier.testTag("reviewDetailMeaning"))
                             } else {
+                                TextButton(
+                                    onClick = { onSearchWikipedia(item.name) },
+                                    modifier = Modifier.testTag("reviewDetailWikipediaButton")
+                                ) {
+                                    Text(stringResource(R.string.review_search_wikipedia))
+                                }
                                 TextButton(
                                     onClick = { onSearchWiktionary(item.name) },
                                     modifier = Modifier.testTag("reviewDetailWiktionaryButton")
@@ -1514,9 +1547,9 @@ internal fun ReviewListMeaningText(match: NameMeaningMatch?, nameId: Int) {
     val text = match?.let { meaningText(it) }.orEmpty()
     Text(
         text = text,
+        // No top padding: the 48dp speak button already leaves about 10dp below the name.
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = 8.dp)
             .testTag("reviewListMeaning-$nameId"),
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1542,7 +1575,7 @@ private fun MeaningText(match: NameMeaningMatch, modifier: Modifier = Modifier) 
 private fun meaningText(match: NameMeaningMatch): String = if (match.matchType == NameMeaningMatchType.VARIANT) {
     stringResource(R.string.review_name_meaning_variant, match.sourceName.replaceFirstChar { it.titlecase() }, match.meaning)
 } else {
-    stringResource(R.string.review_name_meaning, match.meaning)
+    match.meaning
 }
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -2065,10 +2098,17 @@ private fun ReviewSurface(
         containerColor = MaterialTheme.colorScheme.surface,
         contentWindowInsets = contentWindowInsets,
         topBar = {
+            // The default bar height cannot fit a two-line title above the subtitle.
+            val titleBlockHeight = with(LocalDensity.current) {
+                val typography = MaterialTheme.typography
+                (typography.titleLarge.lineHeight.toDp() * 2) +
+                    typography.bodySmall.lineHeight.toDp()
+            }
             TopAppBar(
+                expandedHeight = maxOf(TopAppBarDefaults.TopAppBarExpandedHeight, titleBlockHeight + 8.dp),
                 title = {
                     Column {
-                        AppBarTitle(title)
+                        AppBarTitle(title, maxLines = 2)
                         subtitle?.let {
                             Text(
                                 it,

@@ -13,6 +13,7 @@ import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -87,6 +88,22 @@ class BackupRestoreTransactionTest {
         assertFalse(File(folder.root, ".backup-restore").exists())
         assertFalse(File(folder.root, "inventory.json").exists())
         BackupRestoreTransaction.requireSupportedFiles(folder.root)
+    }
+
+    @Test
+    fun untouchedDirectoriesSurviveOnlyWhenAllowed() {
+        val old = snapshot("old", "Alice", false)
+        val incoming = snapshot("new", "Bella", true)
+        val other = File(folder.root, "shared-runs").apply { mkdir() }
+        File(other, "run.json").writeText("shared")
+        assertThrows(IllegalArgumentException::class.java) {
+            BackupRestoreTransaction.restore(folder.root, incoming, old, LocalOperations())
+        }
+        BackupRestoreTransaction.restore(
+            folder.root, incoming, old, LocalOperations(), untouched = setOf("shared-runs")
+        )
+        assertEquals("shared", File(other, "run.json").readText())
+        assertEquals("Bella", readProject("new").title)
     }
 
     @Test

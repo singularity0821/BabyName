@@ -7,5 +7,6 @@ class BabyNameApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         DynamicColors.applyToActivitiesIfAvailable(this)
+        NameMeaningDatabase.preload(this)
     }
 }

@@ -82,7 +82,6 @@ internal fun nextVisibleReviewId(visibleIds: List<Int>, currentId: Int, enabled:
 
 class ReviewActivity : AppCompatActivity() {
     private lateinit var project: BabyNameProject
-    private lateinit var nameMeaningDatabase: NameMeaningDatabase
     private var nexts = ArrayList<Int>()
     private var scores = HashMap<Int, Float>()
     private var needSaving = false
@@ -131,7 +130,6 @@ class ReviewActivity : AppCompatActivity() {
         nexts = ArrayList(project.nexts)
         scores = HashMap(project.scores)
         needSaving = project.needSaving
-        nameMeaningDatabase = NameMeaningDatabase.load(this)
         filters = reviewFiltersFrom(
             savedInstanceState,
             MainActivity.settings.hideBelowRating,
@@ -166,6 +164,9 @@ class ReviewActivity : AppCompatActivity() {
                 val candidates = remember(visibleIds) {
                     visibleIds.map { it to MainActivity.database.getName(it).name }
                 }
+                val shortlistCandidates = remember(currentListRevision, revision) {
+                    nexts.map { it to MainActivity.database.getName(it).name }
+                }
                 if (viewMode == NameReviewMode.FLIP) {
                     val currentId = resolveActiveId(visibleIds)
                     val babyName = currentId?.let(MainActivity.database::getName)
@@ -176,7 +177,7 @@ class ReviewActivity : AppCompatActivity() {
                         details = babyName?.let {
                             project.getLongOriginsString(applicationContext, it)
                         }.orEmpty(),
-                        meaning = babyName?.let { nameMeaningDatabase.find(it.name) },
+                        meaning = babyName?.let { NameMeaningDatabase.shared?.find(it.name) },
                         genderIcon = babyName?.let(::reviewGenderIcon),
                         position = visibleIndex.takeIf { it >= 0 }?.plus(1) ?: 0,
                         total = visibleIds.size,
@@ -199,6 +200,7 @@ class ReviewActivity : AppCompatActivity() {
                         onFiltersChange = { updated -> changeFilters(updated) },
                         onSpeak = { name -> speak(name) },
                         onSearchWiktionary = { name -> searchWiktionary(name) },
+                        onSearchWikipedia = { name -> searchWikipedia(name) },
                         onRatingChange = { rating ->
                             if (currentId != null) {
                                 rate(currentId, rating, visibleIds, showToast = true)
@@ -239,7 +241,7 @@ class ReviewActivity : AppCompatActivity() {
                         items = visibleIds,
                         itemForId = itemForId,
                         judgmentMode = MainActivity.settings.judgmentMode,
-                        candidates = candidates,
+                        candidates = shortlistCandidates,
                         scrollTarget = scrollTarget,
                         onSelectCandidate = { id -> selectCandidate(id) },
                         onAddCandidate = { name -> addCandidate(name) },
@@ -253,6 +255,7 @@ class ReviewActivity : AppCompatActivity() {
                         },
                         onSpeak = { name -> speak(name) },
                         onSearchWiktionary = { name -> searchWiktionary(name) },
+                        onSearchWikipedia = { name -> searchWikipedia(name) },
                         onMenuAction = { action -> onReviewMenuAction(action) },
                         viewMode = viewMode,
                         onViewModeChange = { mode -> switchView(mode) },
@@ -319,8 +322,17 @@ class ReviewActivity : AppCompatActivity() {
         preview.preview(name)
     }
 
-    private fun searchWiktionary(name: String) {
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(wiktionarySearchUrl(name)))
+    private fun searchWiktionary(name: String) = openSearch(wiktionarySearchUrl(name))
+
+    private fun searchWikipedia(name: String) = openSearch(
+        wikipediaSearchUrl(
+            getString(R.string.wikipedia_language),
+            getString(R.string.wikipedia_search_query, name)
+        )
+    )
+
+    private fun openSearch(url: String) {
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
         try {
             startActivity(intent)
         } catch (_: ActivityNotFoundException) {
@@ -422,7 +434,7 @@ class ReviewActivity : AppCompatActivity() {
             score = scores[nameId] ?: 0f,
             matchRanges = getMatches(babyName.name, sortPattern),
             reaction = ratingReaction(scores[nameId] ?: 0f),
-            meaning = nameMeaningDatabase.find(babyName.name),
+            meaning = NameMeaningDatabase.shared?.find(babyName.name),
             genderIcon = reviewGenderIcon(babyName)
         )
     }

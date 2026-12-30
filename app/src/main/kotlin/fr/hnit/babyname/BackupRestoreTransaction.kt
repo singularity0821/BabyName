@@ -37,9 +37,10 @@ internal object BackupRestoreTransaction {
     private fun isSharedRunManifest(name: String): Boolean =
         name.endsWith(".manifest.json") && isUuid(name.removeSuffix(".manifest.json"))
 
-    fun requireSupportedFiles(files: File) {
+    fun requireSupportedFiles(files: File, untouched: Set<String> = emptySet()) {
         val unknown = files.listFiles()?.filter {
             when (it.name) {
+                in untouched -> false
                 WORK, FINISHED -> !it.isDirectory
                 "profileInstalled" -> !it.isFile
                 BackupRecoveryData.PENDING, BackupRecoveryData.HISTORY -> !it.isDirectory
@@ -86,10 +87,11 @@ internal object BackupRestoreTransaction {
         operations.syncDirectory(destination.parentFile!!)
     }
 
-    private fun managedFiles(root: File): Map<String, File> {
+    private fun managedFiles(root: File, untouched: Set<String> = emptySet()): Map<String, File> {
         val result = linkedMapOf<String, File>()
         val entries = root.listFiles() ?: error("Cannot list app data")
         for (entry in entries) {
+            if (entry.name in untouched) continue
             if (managed(entry.name)) {
                 check(entry.isFile) { "Invalid app data" }
                 result[entry.name] = entry
@@ -322,21 +324,22 @@ internal object BackupRestoreTransaction {
         files: File,
         snapshot: BackupSnapshot,
         current: BackupSnapshot,
-        operations: RestoreFileOperations = AndroidFileOperations
+        operations: RestoreFileOperations = AndroidFileOperations,
+        untouched: Set<String> = emptySet()
     ) {
         (snapshot.projects + current.projects + snapshot.history.map { it.project } +
             current.history.map { it.project }).forEach { it.migrateLegacyRatings() }
         BackupArchive.validate(snapshot)
         BackupArchive.validate(current)
         recover(files, operations)
-        requireSupportedFiles(files)
+        requireSupportedFiles(files, untouched)
         val work = File(files, WORK)
         val original = File(work, "original")
         val replacement = File(work, "replacement")
         check(original.mkdirs() && replacement.mkdir()) { "Cannot prepare restore" }
         var committing = false
         try {
-            val existing = managedFiles(files)
+            val existing = managedFiles(files, untouched)
             val currentProjectFiles = current.projects.map { "${it.iD}.baby" }.toSet()
             require(existing.keys.filter { '/' !in it && it.endsWith(".baby") }.all { it in currentProjectFiles }) {
                 "Some saved runs were not loaded"
@@ -361,7 +364,7 @@ internal object BackupRestoreTransaction {
             operations.syncDirectory(files)
             writeFile(File(work, "prepared")) { }
             operations.syncDirectory(work)
-            val incoming = managedFiles(replacement)
+            val incoming = managedFiles(replacement, untouched)
             existing.filterKeys { it !in incoming }.values.forEach {
                 check(it.delete()) { "Cannot remove ${it.name}" }
                 operations.syncDirectory(it.parentFile!!)

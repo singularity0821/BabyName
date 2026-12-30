@@ -1126,7 +1126,6 @@ internal fun SharedRunReviewContent(
     val candidates = remember(session.manifest) {
         sharedRunReviewCandidates(session.manifest)
     }
-    val meaningDatabase = remember(session.id) { NameMeaningDatabase.load(context) }
     val candidatesByReviewId = remember(candidates) { candidates.associateBy { it.reviewId } }
     val reviewIdByCandidateId = remember(candidates) { candidates.associate { it.candidateId to it.reviewId } }
     val scores = remember(session.localState.ratings, reviewIdByCandidateId) {
@@ -1306,7 +1305,9 @@ internal fun SharedRunReviewContent(
             title = session.manifest.title,
             name = selectedCandidate?.name?.name,
             details = selectedCandidate?.name?.origins?.joinToString(", ") { it.name }.orEmpty(),
-            meaning = selectedCandidate?.name?.let { meaningDatabase.find(it.name) },
+            meaning = selectedCandidate?.name?.let {
+                NameMeaningDatabase.shared?.find(it.name)
+            },
             position = (selectedPosition + 1).coerceAtLeast(0),
             total = sortedIds.size,
             candidateCount = candidates.size,
@@ -1386,7 +1387,7 @@ internal fun SharedRunReviewContent(
                     score = rating?.value ?: 0f,
                     matchRanges = ReviewActivity.getMatches(candidate.name.name, patternWords),
                     reaction = rating?.reaction ?: rating?.value?.let(::ratingReaction),
-                    meaning = meaningDatabase.find(candidate.name.name),
+                    meaning = NameMeaningDatabase.shared?.find(candidate.name.name),
                     genderIcon = reviewGenderIcon(candidate.name)
                 )
             },
@@ -1428,11 +1429,9 @@ internal fun SharedRunTopNamesContent(
     onSpeak: (String) -> Unit,
     onSearchWiktionary: (String) -> Unit
 ) {
-    val context = LocalContext.current
     val candidates = remember(session.manifest) {
         sharedRunReviewCandidates(session.manifest)
     }
-    val meaningDatabase = remember(session.id) { NameMeaningDatabase.load(context) }
     val names = remember(session.localState.ratings, judgmentMode, candidates) {
         candidates.mapNotNull { candidate ->
             val rating = session.localState.ratings[candidate.candidateId]
@@ -1459,7 +1458,7 @@ internal fun SharedRunTopNamesContent(
                     score = score,
                     matchRanges = emptyList(),
                     reaction = rating.reaction ?: nearestRatingReaction(score),
-                    meaning = meaningDatabase.find(candidate.name.name),
+                    meaning = NameMeaningDatabase.shared?.find(candidate.name.name),
                     genderIcon = reviewGenderIcon(candidate.name)
                 )
             )
@@ -1626,12 +1625,8 @@ internal fun SharedRunResultsContent(
     onSearchWiktionary: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val context = LocalContext.current
     var selectedMatch by remember(matches) { mutableStateOf<SharedRunMatch?>(null) }
     selectedMatch?.let { match ->
-        val meaningDatabase = remember(match.candidate.id) {
-            NameMeaningDatabase.load(context)
-        }
         val score = requireNotNull(match.localRating.value) {
             "A shared result must have a local rating"
         }
@@ -1652,7 +1647,7 @@ internal fun SharedRunResultsContent(
                 score = score,
                 matchRanges = emptyList(),
                 reaction = match.localRating.reaction ?: nearestRatingReaction(score),
-                meaning = meaningDatabase.find(match.candidate.name),
+                meaning = NameMeaningDatabase.shared?.find(match.candidate.name),
                 genderIcon = reviewGenderIcon(babyName)
             ),
             judgmentMode = judgmentMode,

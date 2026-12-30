@@ -25,6 +25,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performScrollTo
@@ -165,9 +166,9 @@ class ReviewScreenInteractionTest {
         compose.onNodeWithContentDescription(
             context.getString(R.string.review_search_action)
         ).performClick()
+        compose.onNodeWithTag("reviewSearchInput").assertIsDisplayed()
         compose.onNodeWithText(context.getString(R.string.review_add_name)).assertDoesNotExist()
-        compose.onNodeWithText(context.getString(R.string.cancel)).assertIsDisplayed()
-        compose.onNodeWithText(context.getString(R.string.cancel)).performClick()
+        compose.onNodeWithTag("reviewSearchInput").performImeAction()
         compose.onNodeWithText(context.getString(R.string.shared_run_finish)).performClick()
         compose.runOnIdle { assertTrue(finished) }
     }
@@ -311,6 +312,51 @@ class ReviewScreenInteractionTest {
     }
 
     @Test
+    fun searchingShortlistOpensOverlayForFilteredOutNameAndAllowsRating() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val filters = mutableStateOf(ReviewFilters())
+        var ratedName: Pair<Int, Float>? = null
+        compose.setContent {
+            MaterialTheme {
+                ListReviewScreen(
+                    title = "Review",
+                    filters = filters.value,
+                    origins = emptyList(),
+                    matchCount = 0,
+                    total = 2,
+                    sortRevision = 0,
+                    items = listOf(1),
+                    itemForId = {
+                        ReviewListItem(it, if (it == 1) "Alex" else "Bea", "", 0f, emptyList())
+                    },
+                    judgmentMode = ReviewJudgmentMode.STARS,
+                    candidates = listOf(1 to "Alex", 2 to "Bea"),
+                    scrollTarget = null,
+                    onSelectCandidate = {},
+                    onAddCandidate = { false },
+                    onBack = {},
+                    onFiltersChange = { filters.value = it },
+                    onRatingChange = { id, rating -> ratedName = id to rating },
+                    onReactionChange = { _, _ -> },
+                    onSpeak = {},
+                    onMenuAction = {}
+                )
+            }
+        }
+
+        compose.onNodeWithTag("reviewSearchAction").performClick()
+        compose.onNodeWithTag("reviewSearchInput").performClick().performTextInput("Bea")
+        compose.onNodeWithTag("reviewSearchCandidate-2").performClick()
+        compose.onNodeWithTag("reviewListItemCard-2").assertDoesNotExist()
+        compose.onNodeWithTag("reviewDetailOverlayCard").assertIsDisplayed()
+        compose.onNodeWithTag("reviewDetailName").assert(hasText("Bea"))
+        compose.onNodeWithContentDescription(
+            context.getString(R.string.review_rating_accessibility, "Bea")
+        ).performSemanticsAction(SemanticsActions.SetProgress) { setProgress -> setProgress(5f) }
+        compose.runOnIdle { assertEquals(2 to 5f, ratedName) }
+    }
+
+    @Test
     fun listRowsKeepMeaningAndGenderIconButHideOriginDetails() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val saved = mutableListOf<Float>()
@@ -349,7 +395,7 @@ class ReviewScreenInteractionTest {
                 }
             }
         }
-        val meaning = compose.onNodeWithText(context.getString(R.string.review_name_meaning, "Defender"))
+        val meaning = compose.onNodeWithText("Defender")
         val origin = compose.onNodeWithText("Origin")
         val details = compose.onNodeWithText("Country: Male (1:100)")
         meaning.assertIsDisplayed()
@@ -413,7 +459,7 @@ class ReviewScreenInteractionTest {
     fun listRowsReserveOneMeaningLineAndOpenTheFullMeaningInDetails() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val longMeaning = "A remarkably extensive meaning that must remain available in full detail. ".repeat(12)
-        val fullMeaningText = context.getString(R.string.review_name_meaning, longMeaning)
+        val fullMeaningText = longMeaning
         compose.setContent {
             MaterialTheme {
                 Box(Modifier.width(360.dp)) {
@@ -501,8 +547,9 @@ class ReviewScreenInteractionTest {
     }
 
     @Test
-    fun listDetailsOfferWiktionaryWhenMeaningIsUnavailable() {
+    fun listDetailsOfferWikipediaAboveWiktionaryWhenMeaningIsUnavailable() {
         var searchedName: String? = null
+        var wikipediaName: String? = null
         compose.setContent {
             MaterialTheme {
                 ListReviewScreen(
@@ -533,16 +580,27 @@ class ReviewScreenInteractionTest {
                     onReactionChange = { _, _ -> },
                     onSpeak = {},
                     onMenuAction = {},
-                    onSearchWiktionary = { searchedName = it }
+                    onSearchWiktionary = { searchedName = it },
+                    onSearchWikipedia = { wikipediaName = it }
                 )
             }
         }
 
         compose.onNodeWithTag("reviewListItemCard-42").performClick()
-        compose.onNodeWithTag("reviewDetailWiktionaryButton")
+        val wikipedia = compose.onNodeWithTag("reviewDetailWikipediaButton")
             .assertIsDisplayed()
-            .performClick()
-        compose.runOnIdle { assertEquals("Bo", searchedName) }
+        val wiktionary = compose.onNodeWithTag("reviewDetailWiktionaryButton")
+            .assertIsDisplayed()
+        assertTrue(
+            wikipedia.fetchSemanticsNode().boundsInRoot.bottom <=
+                wiktionary.fetchSemanticsNode().boundsInRoot.top
+        )
+        wikipedia.performClick()
+        wiktionary.performClick()
+        compose.runOnIdle {
+            assertEquals("Bo", wikipediaName)
+            assertEquals("Bo", searchedName)
+        }
     }
 
     @Test
