@@ -59,4 +59,23 @@ right. The app preserves the original run in its private recovery-backups direct
 
 ## Credits and license
 
-The app is open source under [GPL-3.0-or-later](LICENSE). Name data includes Jörg Michael's database (GFDL-1.2-or-later); see [data sources](tools/README.md) for details. Name meanings and aliases use [bluzi/name-db](https://github.com/bluzi/name-db) (MIT), and variant relationships use [Onomaverse Names Datasets](https://onomaverse.com/datasets) (CC BY 4.0). Icons are from [Google Material Design](https://fonts.google.com/icons).
+The app is open source under [GPL-3.0-or-later](LICENSE). Icons are from [Google Material Design](https://fonts.google.com/icons). See [data sources](tools/README.md) for how the data is processed.
+
+Names:
+
+* [Jörg Michael's name database](https://www.heise.de/ct/ftp/07/17/182/) ([GFDL-1.2-or-later](https://www.gnu.org/licenses/old-licenses/fdl-1.2.html))
+* [lexique.org first names](http://www.lexique.org/public/prenoms.php) (link defunct), based on data by Mike Campbell and Boris New ([GFDL-1.2-or-later](https://www.gnu.org/licenses/old-licenses/fdl-1.2.html))
+* Birth statistics, filtered and converted:
+  * BerlinOnline GmbH, [based on data of the Berliner LABO](https://github.com/berlin/haeufige-vornamen-berlin) ([CC BY 3.0 DE](https://creativecommons.org/licenses/by/3.0/de/))
+  * [Statistik Austria](https://data.statistik.gv.at) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/))
+  * [Bundesamt für Statistik (BFS)](https://www.bfs.admin.ch), Switzerland
+  * [Office for National Statistics](https://www.ons.gov.uk): contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
+  * [Insee](https://www.insee.fr), Fichier des prénoms ([Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/))
+
+Meanings, origins and variants:
+
+* [bluzi/name-db](https://github.com/bluzi/name-db): meanings and aliases (MIT)
+* [English Wiktionary](https://en.wiktionary.org), [German Wikipedia](https://de.wikipedia.org) and [English Wikipedia](https://en.wikipedia.org) contributors: meanings, and from Wiktionary the languages of origin of the birth-statistics names ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). Wikipedia texts were condensed, and German ones translated, with AI assistance. Each meaning links its source in [name_meanings.json](app/src/main/assets/name_meanings.json).
+* [Onomaverse Names Datasets](https://onomaverse.com/datasets): variant relationships ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/))
+
+Which birth-statistics names are of foreign origin, and from where, was mostly judged by AI without a source and may be wrong.
