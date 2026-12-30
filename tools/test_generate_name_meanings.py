@@ -5,7 +5,7 @@ from generate_name_meanings import (
     correct_links, redirect_variants,
 )
 from import_wiktionary_meanings import base_records, extract
-from wikipedia_name_meanings import find_articles, merge_entries, merge_published, source_url
+from wikipedia_name_meanings import excerpt, find_articles, merge_entries, merge_published, source_url
 
 
 def edge(left, right, relation="variant", target_type="fn"):
@@ -231,6 +231,18 @@ class WiktionaryImportTest(unittest.TestCase):
 
 
 class WikipediaMergeTest(unittest.TestCase):
+    def test_excerpt_keeps_subsections_of_the_origin_section(self):
+        text = (
+            "Intro\n== Herkunft und Bedeutung ==\n\n=== Vorname ===\nMann des Volkes\n"
+            "=== Familienname ===\nPatronym\n== Namensträger ==\nJemand"
+        )
+
+        result = excerpt(text)
+
+        self.assertIn("Mann des Volkes", result)
+        self.assertNotIn("Patronym", result)
+        self.assertNotIn("Jemand", result)
+
     PAGES = {
         name: {"title": name, "revision": 1, "text": "Eine Form von [[Julia]]."}
         for name in ("Julie", "Juliette", "Yulia")

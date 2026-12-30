@@ -355,7 +355,7 @@
   },
   {
     "name": "alphonsa",
-    "reason": "The excerpt does not mention this spelling.",
+    "reason": "The excerpt explains Alfons but does not state an origin or establish a relationship for Alphonsa.",
     "source": "https://de.wikipedia.org/w/index.php?title=Alfons&oldid=269323422"
   },
   {
@@ -722,7 +722,7 @@
   },
   {
     "name": "arthur",
-    "reason": "No etymology given.",
+    "reason": "Several competing Celtic and Norse derivations are listed, and the discussion is truncated.",
     "source": "https://de.wikipedia.org/w/index.php?title=Arthur&oldid=273224790"
   },
   {
@@ -888,7 +888,7 @@
   },
   {
     "name": "ava",
-    "reason": "The excerpt gives no name meaning or origin.",
+    "reason": "Too many unrelated Persian, Germanic, Latinized, English and Greenlandic derivations to summarize reliably in two short sentences.",
     "source": "https://de.wikipedia.org/w/index.php?title=Ava_(Vorname)&oldid=263382725"
   },
   {
@@ -1315,11 +1315,6 @@
     "source": "https://de.wikipedia.org/w/index.php?title=Brooke&oldid=273400945"
   },
   {
-    "name": "brun",
-    "reason": "The excerpt gives no name meaning or origin.",
-    "source": "https://de.wikipedia.org/w/index.php?title=Brun&oldid=271155205"
-  },
-  {
     "name": "brunhilda",
     "reason": "Spelling not mentioned in the excerpt.",
     "source": "https://de.wikipedia.org/w/index.php?title=Brunhild_(Vorname)&oldid=271887316"
@@ -1460,11 +1455,6 @@
     "name": "cary",
     "reason": "The excerpt gives no name meaning or origin.",
     "source": "https://de.wikipedia.org/w/index.php?title=Cary_(Name)&oldid=265969431"
-  },
-  {
-    "name": "casimir",
-    "reason": "Excerpt does not explain this spelling.",
-    "source": "https://de.wikipedia.org/w/index.php?title=Kasimir&oldid=270725958"
   },
   {
     "name": "cassie",
@@ -2643,11 +2633,6 @@
     "source": "https://de.wikipedia.org/w/index.php?title=Eskild&oldid=242274675"
   },
   {
-    "name": "esra",
-    "reason": "The excerpt gives no clear name meaning or relevant origin.",
-    "source": "https://de.wikipedia.org/w/index.php?title=Esra_(Name)&oldid=270753854"
-  },
-  {
     "name": "esteban",
     "reason": "base name without meaning: stephan"
   },
@@ -3180,7 +3165,7 @@
   },
   {
     "name": "germann",
-    "reason": "Several possible origins, primarily concerning the surname.",
+    "reason": "The origins discussed are explicitly surname origins; no given-name etymology is supplied.",
     "source": "https://de.wikipedia.org/w/index.php?title=Germann&oldid=271634659"
   },
   {
@@ -3999,11 +3984,6 @@
     "source": "https://de.wikipedia.org/w/index.php?title=Hannu&oldid=255507130"
   },
   {
-    "name": "hansi",
-    "reason": "Multiple possible base names.",
-    "source": "https://de.wikipedia.org/w/index.php?title=Hansi&oldid=268024191"
-  },
-  {
     "name": "hansl",
     "reason": "Multiple possible base names.",
     "source": "https://de.wikipedia.org/w/index.php?title=Hansl&oldid=259023871"
@@ -4194,11 +4174,6 @@
     "source": "https://de.wikipedia.org/w/index.php?title=Hector_(Name)&oldid=270884198"
   },
   {
-    "name": "hedi",
-    "reason": "No etymology in excerpt.",
-    "source": "https://de.wikipedia.org/w/index.php?title=Hedi&oldid=247777409"
-  },
-  {
     "name": "heidy",
     "reason": "Excerpt does not mention this spelling.",
     "source": "https://de.wikipedia.org/w/index.php?title=Heidi&oldid=269837656"
@@ -4262,11 +4237,6 @@
     "name": "heliane",
     "reason": "Truncated excerpt and potentially unreliable etymology.",
     "source": "https://de.wikipedia.org/w/index.php?title=Heliane&oldid=229133617"
-  },
-  {
-    "name": "helke",
-    "reason": "The excerpt gives no sufficiently clear name meaning or origin.",
-    "source": "https://de.wikipedia.org/w/index.php?title=Helke&oldid=260138297"
   },
   {
     "name": "helko",
@@ -5063,11 +5033,6 @@
     "reason": "base name without meaning: hippolytos"
   },
   {
-    "name": "ira",
-    "reason": "No etymology or meaning.",
-    "source": "https://de.wikipedia.org/w/index.php?title=Ira_(Vorname)&oldid=260062501"
-  },
-  {
     "name": "irakli",
     "reason": "base name without meaning: herakles"
   },
@@ -5300,15 +5265,6 @@
     "name": "jella",
     "reason": "The excerpt does not provide a clear meaning or origin for this name.",
     "source": "https://de.wikipedia.org/w/index.php?title=Jella&oldid=261900981"
-  },
-  {
-    "name": "jelle",
-    "reason": "The excerpt does not provide a clear meaning or origin for this name.",
-    "source": "https://de.wikipedia.org/w/index.php?title=Jelle&oldid=267293291"
-  },
-  {
-    "name": "jelto",
-    "reason": "base name without meaning: jelle"
   },
   {
     "name": "jeppe",
@@ -5572,11 +5528,6 @@
     "source": "https://de.wikipedia.org/w/index.php?title=Kamel_(Name)&oldid=263961986"
   },
   {
-    "name": "kamil",
-    "reason": "The excerpt does not provide a clear meaning or origin for this name.",
-    "source": "https://de.wikipedia.org/w/index.php?title=Kamil&oldid=261370228"
-  },
-  {
     "name": "karen",
     "reason": "The excerpt is truncated and discusses multiple names.",
     "source": "https://de.wikipedia.org/w/index.php?title=Karen_(Vorname)&oldid=270622597"
@@ -5748,11 +5699,6 @@
   {
     "name": "keven",
     "reason": "base name without meaning: kevin"
-  },
-  {
-    "name": "kiernan",
-    "reason": "The excerpt gives no clear name meaning or origin.",
-    "source": "https://de.wikipedia.org/w/index.php?title=Kiernan&oldid=249905625"
   },
   {
     "name": "kieron",
@@ -6006,15 +5952,6 @@
   {
     "name": "leana",
     "reason": "base name without meaning: lea"
-  },
-  {
-    "name": "leander",
-    "reason": "No origin or meaning is given.",
-    "source": "https://de.wikipedia.org/w/index.php?title=Leander_(Name)&oldid=271717309"
-  },
-  {
-    "name": "leandra",
-    "reason": "base name without meaning: leander"
   },
   {
     "name": "leandro",
@@ -6438,10 +6375,6 @@
     "source": "https://de.wikipedia.org/w/index.php?title=Lea&oldid=269555671"
   },
   {
-    "name": "léandre",
-    "reason": "base name without meaning: leander"
-  },
-  {
     "name": "ma",
     "reason": "The excerpt gives no clear name meaning or origin.",
     "source": "https://de.wikipedia.org/w/index.php?title=Ma_(Name)&oldid=272837067"
@@ -6576,11 +6509,6 @@
     "source": "https://de.wikipedia.org/w/index.php?title=Malia_(Name)&oldid=258724713"
   },
   {
-    "name": "malik",
-    "reason": "The excerpt gives no clear name meaning or origin.",
-    "source": "https://de.wikipedia.org/w/index.php?title=Malik_(Name)&oldid=272799230"
-  },
-  {
     "name": "malte",
     "reason": "Truncated and ambiguous excerpt.",
     "source": "https://de.wikipedia.org/w/index.php?title=Malte&oldid=272751906"
@@ -6665,7 +6593,7 @@
   },
   {
     "name": "mari",
-    "reason": "The excerpt states that several origins exist but does not give them.",
+    "reason": "Multiple unrelated Japanese, Basque and Maria-related derivations are given, with the last explanation truncated.",
     "source": "https://de.wikipedia.org/w/index.php?title=Mari_(Vorname)&oldid=264851024"
   },
   {
@@ -7043,7 +6971,7 @@
   },
   {
     "name": "michał",
-    "reason": "The excerpt does not provide a clear meaning or origin.",
+    "reason": "The excerpt gives competing origins for feminine Michal, while the masculine explanation is truncated and does not establish the origin of Michał.",
     "source": "https://de.wikipedia.org/w/index.php?title=Michal_(Vorname)&oldid=273178364"
   },
   {
@@ -7661,11 +7589,6 @@
     "source": "https://de.wikipedia.org/w/index.php?title=Noa_(Vorname)&oldid=268483459"
   },
   {
-    "name": "noah",
-    "reason": "No etymology given.",
-    "source": "https://de.wikipedia.org/w/index.php?title=Noah_(Name)&oldid=273097318"
-  },
-  {
     "name": "nobuko",
     "reason": "Excerpt gives no usable meaning for this name.",
     "source": "https://de.wikipedia.org/w/index.php?title=Nobuko&oldid=270599756"
@@ -7704,17 +7627,9 @@
     "source": "https://de.wikipedia.org/w/index.php?title=Notker&oldid=243720943"
   },
   {
-    "name": "noé",
-    "reason": "base name without meaning: noah"
-  },
-  {
     "name": "noëmi",
     "reason": "Excerpt does not clearly describe this spelling and is truncated.",
     "source": "https://de.wikipedia.org/w/index.php?title=Noemi&oldid=261605376"
-  },
-  {
-    "name": "nuh",
-    "reason": "base name without meaning: noah"
   },
   {
     "name": "numan",
@@ -8620,11 +8535,6 @@
     "name": "ruedi",
     "reason": "The excerpt does not mention this spelling.",
     "source": "https://de.wikipedia.org/w/index.php?title=Rudolf&oldid=273006749"
-  },
-  {
-    "name": "rui",
-    "reason": "The excerpt does not provide a clear name meaning or origin.",
-    "source": "https://de.wikipedia.org/w/index.php?title=Rui_(Name)&oldid=266836394"
   },
   {
     "name": "rush",
@@ -10073,16 +9983,6 @@
     "source": "https://de.wikipedia.org/w/index.php?title=Vivian_(Vorname)&oldid=257633136"
   },
   {
-    "name": "vivien",
-    "reason": "No origin or meaning given.",
-    "source": "https://de.wikipedia.org/w/index.php?title=Vivien&oldid=269557305"
-  },
-  {
-    "name": "vivienne",
-    "reason": "The excerpt does not mention this spelling.",
-    "source": "https://de.wikipedia.org/w/index.php?title=Vivien&oldid=269557305"
-  },
-  {
     "name": "vlada",
     "reason": "The excerpt does not provide a clear meaning for this name.",
     "source": "https://de.wikipedia.org/w/index.php?title=Vlada_(Vorname)&oldid=255713074"
@@ -10446,11 +10346,6 @@
     "name": "zachery",
     "reason": "The excerpt does not provide a clear meaning for this name.",
     "source": "https://de.wikipedia.org/w/index.php?title=Zachary&oldid=270621795"
-  },
-  {
-    "name": "zarah",
-    "reason": "The excerpt does not provide a clear meaning for this name.",
-    "source": "https://de.wikipedia.org/w/index.php?title=Zarah&oldid=261281908"
   },
   {
     "name": "zbyněk",

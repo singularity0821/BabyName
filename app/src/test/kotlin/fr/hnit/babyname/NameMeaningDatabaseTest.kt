@@ -82,6 +82,27 @@ class NameMeaningDatabaseTest {
     }
 
     @Test
+    fun accentsAreIgnoredWhenTheExactSpellingIsUnknown() {
+        val database = NameMeaningDatabase(
+            records = listOf(
+                NameMeaningRecord("Cedric", "Plain", emptyList()),
+                NameMeaningRecord("Efraín", "Accented", emptyList()),
+                NameMeaningRecord("Åsa", "Ring", emptyList()),
+                NameMeaningRecord("Salomon", "One", emptyList()),
+                NameMeaningRecord("Salomón", "Two", emptyList()),
+                NameMeaningRecord("Béa", "Three", emptyList()),
+                NameMeaningRecord("Bèa", "Four", emptyList())
+            )
+        )
+
+        assertEquals("Plain", database.find("Cédric")?.meaning)
+        assertEquals("Accented", database.find("Efrain")?.meaning)
+        assertEquals("Two", database.find("Salomón")?.meaning)
+        assertNull(database.find("Asa"))
+        assertNull(database.find("Bea"))
+    }
+
+    @Test
     fun missingOrBlankNameHasNoMeaning() {
         val database = NameMeaningDatabase(
             records = listOf(NameMeaningRecord("Alexander", "Defender", emptyList()))

@@ -153,11 +153,25 @@ def excerpt(text, limit=1200, language="de"):
     intro = re.split(r"^==", text, maxsplit=1, flags=re.M)[0]
     # German introductions end with the definition, English ones start with it.
     parts = [intro[-500:] if language == "de" else strip_boxes(intro).strip()[:700]]
-    parts += [
-        re.split(r"^==", section, maxsplit=1, flags=re.M)[0]
-        for section in WIKIS[language]["origin_heading"].split(text)[1:]
-    ]
+    parts += origin_sections(text, WIKIS[language]["origin_heading"])
     return "\n".join(part.strip() for part in parts)[:limit]
+
+
+def origin_sections(text, origin_heading):
+    """Each origin section including its subsections, except those about the surname."""
+    sections, end = [], 0
+    for heading in origin_heading.finditer(text):
+        if heading.start() < end:
+            continue
+        level = len(heading[0]) - len(heading[0].lstrip("="))
+        next_section = re.compile(rf"^={{2,{level}}}[^=]", re.M).search(text, heading.end())
+        end = next_section.start() if next_section else len(text)
+        parts = re.split(r"^(?===)", text[heading.end():end], flags=re.M)
+        sections.append("".join(
+            part for part in parts
+            if not re.match(r"=+[^=\n]*(Familienname|Nachname|surname|family name)", part, re.I)
+        ))
+    return sections
 
 
 def source_url(page):
