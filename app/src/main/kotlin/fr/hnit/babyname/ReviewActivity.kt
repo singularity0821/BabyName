@@ -166,6 +166,9 @@ class ReviewActivity : AppCompatActivity() {
                 val candidates = remember(visibleIds) {
                     visibleIds.map { it to MainActivity.database.getName(it).name }
                 }
+                val shortlistCandidates = remember(currentListRevision, revision) {
+                    nexts.map { it to MainActivity.database.getName(it).name }
+                }
                 if (viewMode == NameReviewMode.FLIP) {
                     val currentId = resolveActiveId(visibleIds)
                     val babyName = currentId?.let(MainActivity.database::getName)
@@ -239,7 +242,7 @@ class ReviewActivity : AppCompatActivity() {
                         items = visibleIds,
                         itemForId = itemForId,
                         judgmentMode = MainActivity.settings.judgmentMode,
-                        candidates = candidates,
+                        candidates = shortlistCandidates,
                         scrollTarget = scrollTarget,
                         onSelectCandidate = { id -> selectCandidate(id) },
                         onAddCandidate = { name -> addCandidate(name) },
