@@ -336,7 +336,7 @@ class ReviewScreenInteractionTest {
                 }
             }
         }
-        val meaning = compose.onNodeWithText(context.getString(R.string.review_name_meaning, "Defender"))
+        val meaning = compose.onNodeWithText("Defender")
         val origin = compose.onNodeWithText("Origin")
         val details = compose.onNodeWithText("Country: Male (1:100)")
         meaning.assertIsDisplayed()
@@ -400,7 +400,7 @@ class ReviewScreenInteractionTest {
     fun listRowsReserveOneMeaningLineAndOpenTheFullMeaningInDetails() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val longMeaning = "A remarkably extensive meaning that must remain available in full detail. ".repeat(12)
-        val fullMeaningText = context.getString(R.string.review_name_meaning, longMeaning)
+        val fullMeaningText = longMeaning
         compose.setContent {
             MaterialTheme {
                 Box(Modifier.width(360.dp)) {
@@ -488,8 +488,9 @@ class ReviewScreenInteractionTest {
     }
 
     @Test
-    fun listDetailsOfferWiktionaryWhenMeaningIsUnavailable() {
+    fun listDetailsOfferWikipediaAboveWiktionaryWhenMeaningIsUnavailable() {
         var searchedName: String? = null
+        var wikipediaName: String? = null
         compose.setContent {
             MaterialTheme {
                 ListReviewScreen(
@@ -520,16 +521,27 @@ class ReviewScreenInteractionTest {
                     onReactionChange = { _, _ -> },
                     onSpeak = {},
                     onMenuAction = {},
-                    onSearchWiktionary = { searchedName = it }
+                    onSearchWiktionary = { searchedName = it },
+                    onSearchWikipedia = { wikipediaName = it }
                 )
             }
         }
 
         compose.onNodeWithTag("reviewListItemCard-42").performClick()
-        compose.onNodeWithTag("reviewDetailWiktionaryButton")
+        val wikipedia = compose.onNodeWithTag("reviewDetailWikipediaButton")
             .assertIsDisplayed()
-            .performClick()
-        compose.runOnIdle { assertEquals("Bo", searchedName) }
+        val wiktionary = compose.onNodeWithTag("reviewDetailWiktionaryButton")
+            .assertIsDisplayed()
+        assertTrue(
+            wikipedia.fetchSemanticsNode().boundsInRoot.bottom <=
+                wiktionary.fetchSemanticsNode().boundsInRoot.top
+        )
+        wikipedia.performClick()
+        wiktionary.performClick()
+        compose.runOnIdle {
+            assertEquals("Bo", wikipediaName)
+            assertEquals("Bo", searchedName)
+        }
     }
 
     @Test

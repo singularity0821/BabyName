@@ -1,0 +1,20 @@
+{
+  "redirect": {
+    "greta": "margaret",
+    "margarita": "margaret",
+    "margherita": "margaret",
+    "peggy": "margaret"
+  },
+  "remove": [
+    "aamir", "abdelali", "ad", "adalberto", "adela", "adi", "allie", "amal", "amani", "amara",
+    "amer", "amir", "ammar", "an", "anabel", "arie", "ariel", "arman", "armand", "bashar",
+    "bert", "boy", "brice", "celia", "chandra", "dee", "diana marcela", "diego fernando", "eli",
+    "em", "evandro", "freddie", "grzegorz", "harold", "haruna", "hazal", "hermann", "ima",
+    "ivo", "jacek", "jay", "jo", "jojo", "juan felipe", "kim", "lin", "lu", "lulu", "mar",
+    "mari", "martha cecilia", "maxwell", "may", "mino", "muhammad", "nahman", "nam", "nancy",
+    "nika", "nikki", "omar", "omri", "rafik", "raj", "raja", "rajan", "rajeev", "rajendra",
+    "raul", "rayan", "rayen", "riaan", "rica", "rickey", "rickie", "rico", "ruan", "rubel",
+    "salvador", "samia", "samir", "samson", "savannah", "serdal", "shelley", "subhash", "sunny",
+    "suresh", "tam", "umair", "vita", "vladimir", "ася", "جنة", "سهير"
+  ]
+}

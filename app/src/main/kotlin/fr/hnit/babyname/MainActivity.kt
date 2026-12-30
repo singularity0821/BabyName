@@ -178,7 +178,10 @@ class MainActivity : UpdateViewListener, AppCompatActivity() {
 
                 if (!database.isLoaded) {
                     try {
-                        database.initialize(this)
+                        synchronized(database) {
+                            DatabaseUpgrade.run(applicationContext, settings)
+                            database.initialize(this)
+                        }
                     } catch (e: Exception) {
                         runOnUiThread {
                             Toast.makeText(applicationContext, e.message, Toast.LENGTH_LONG).show()
@@ -395,10 +398,13 @@ class MainActivity : UpdateViewListener, AppCompatActivity() {
             BackupRestoreTransaction.recover(context.filesDir)
             projects_isLoaded = false
             projects.clear()
-            database.loadDatabase(context)
             settings.isLoaded = false
             settings.load(context)
             check(settings.isLoaded) { "Cannot load restored settings" }
+            synchronized(database) {
+                DatabaseUpgrade.run(context, settings)
+                database.loadDatabase(context)
+            }
             instance?.reloadProjects()
         }
 

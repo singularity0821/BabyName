@@ -6,8 +6,13 @@
 package fr.hnit.babyname
 
 import android.content.Context
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import org.json.JSONArray
+import java.text.Normalizer
 import java.util.Locale
+import kotlin.concurrent.thread
 
 internal data class NameMeaningRecord(
     val name: String,
@@ -60,21 +65,45 @@ internal class NameMeaningDatabase(
         variantsByName = variantNames
     }
 
+    private val exactIndexes by lazy {
+        listOf(
+            NameMeaningMatchType.DIRECT to recordsByName.mapValues { setOf(it.value) },
+            NameMeaningMatchType.ALIAS to aliasesByName,
+            NameMeaningMatchType.VARIANT to variantsByName
+        )
+    }
+    private val unaccentedIndexes by lazy {
+        exactIndexes.map { (type, index) ->
+            val merged = mutableMapOf<String, MutableSet<NameMeaningRecord>>()
+            for ((key, candidates) in index) {
+                merged.getOrPut(withoutAccents(key)) { mutableSetOf() }.addAll(candidates)
+            }
+            type to merged
+        }
+    }
+
     fun find(name: String): NameMeaningMatch? {
         val key = normalize(name)
         if (key.isEmpty()) return null
 
-        recordsByName[key]?.let { return it.toMatch(NameMeaningMatchType.DIRECT) }
-
-        aliasesByName[key]?.let { candidates ->
-            if (candidates.size != 1) return null
-            return candidates.single().toMatch(NameMeaningMatchType.ALIAS)
-        }
-
-        val candidates = variantsByName[key] ?: return null
-        if (candidates.size != 1) return null
-        return candidates.single().toMatch(NameMeaningMatchType.VARIANT)
+        // The exact spelling wins, then the spelling without accents, then other accented spellings.
+        val plain = withoutAccents(key)
+        val (type, candidates) = search(exactIndexes, key)
+            ?: search(exactIndexes, plain)
+            ?: search(unaccentedIndexes, plain)
+            ?: return null
+        return candidates.singleOrNull()?.toMatch(type)
     }
+
+    private fun search(
+        indexes: List<Pair<NameMeaningMatchType, Map<String, Set<NameMeaningRecord>>>>,
+        key: String
+    ) = indexes.firstNotNullOfOrNull { (type, index) -> index[key]?.let { type to it } }
+
+    private fun withoutAccents(value: String) = Normalizer.normalize(
+        Normalizer.normalize(value, Normalizer.Form.NFD).replace(ACCENTS, ""),
+        Normalizer.Form.NFC
+    )
 
     private fun NameMeaningRecord.toMatch(matchType: NameMeaningMatchType) =
         NameMeaningMatch(name, meaning, matchType)
@@ -82,7 +111,20 @@ internal class NameMeaningDatabase(
     private fun normalize(value: String) = value.trim().lowercase(Locale.ROOT)
 
     companion object {
-        fun load(context: Context): NameMeaningDatabase {
+        // Accents on Latin letters, except the ring: Å is its own letter (Åsa is not Asa).
+        private val ACCENTS = Regex("(?<=[a-z][\\u0300-\\u036F]{0,2})[\\u0300-\\u0309\\u030B-\\u036F]")
+
+        // Observable, so a screen opened before loading has finished shows the meanings afterwards.
+        var shared by mutableStateOf<NameMeaningDatabase?>(null)
+            private set
+
+        /** Parses the assets once per process, off the main thread. */
+        fun preload(context: Context) {
+            val appContext = context.applicationContext
+            thread { shared = load(appContext) }
+        }
+
+        private fun load(context: Context): NameMeaningDatabase {
             val recordsJson = context.assets.open("name_meanings.json")
                 .bufferedReader(Charsets.UTF_8)
                 .use { it.readText() }
