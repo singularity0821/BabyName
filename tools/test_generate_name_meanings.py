@@ -5,7 +5,7 @@ from generate_name_meanings import (
     redirect_variants,
 )
 from import_wiktionary_meanings import base_records, extract
-from wikipedia_name_meanings import find_articles, merge_entries, source_url
+from wikipedia_name_meanings import find_articles, merge_entries, merge_published, source_url
 
 
 def edge(left, right, relation="variant", target_type="fn"):
@@ -239,6 +239,14 @@ class WikipediaMergeTest(unittest.TestCase):
             "A form of Julie. Julie: A form of Julia. Julia: Youthful.", meanings["juliette"]
         )
         self.assertEqual(["yulia"], [item["name"] for item in review])
+
+    def test_rejecting_an_entry_keeps_the_other_wikis_record(self):
+        existing = [
+            {"name": "julie", "source": "https://en.wikipedia.org/j"},
+            {"name": "yulia", "source": "https://de.wikipedia.org/y"},
+        ]
+        merged = merge_published(existing, [], {"julie", "yulia"}, "de")
+        self.assertEqual(["julie"], [item["name"] for item in merged])
 
     def test_base_only_entries_are_used_but_not_published(self):
         records, review = merge_entries(

@@ -227,6 +227,17 @@ def merge_entries(entries, pages, known):
     return [record for record in records if not record.get("baseOnly")], review
 
 
+def merge_published(existing, records, names, language):
+    """Replace this wiki's records for the answered names, keeping other wikis' records."""
+    new = {record["name"]: record for record in records}
+    host = f"://{language}.wikipedia.org/"
+    kept = [
+        item for item in existing
+        if item["name"] not in new and (item["name"] not in names or host not in item["source"])
+    ]
+    return kept + list(new.values())
+
+
 def lookup_table(records, variants):
     """Mirror the app's lookup: direct records, then unique aliases, then unique variants."""
     direct = {record["name"]: record for record in records}
@@ -306,9 +317,10 @@ def merge_command(directory):
     records, review = merge_entries(entries, pages, known)
     names = {entry["name"].lower() for entry in entries}
     language = next(iter(pages.values()), {}).get("language", "de")
-    for path, new_items in ((PUBLISHED, records), (WIKIS[language]["review"], review)):
-        kept = [item for item in read_json(path) if item["name"] not in names]
-        write_json(path, kept + list({item["name"]: item for item in new_items}.values()))
+    write_json(PUBLISHED, merge_published(read_json(PUBLISHED), records, names, language))
+    path = WIKIS[language]["review"]
+    kept = [item for item in read_json(path) if item["name"] not in names]
+    write_json(path, kept + list({item["name"]: item for item in review}.values()))
     missing = sorted(set(pages) - {entry["name"] for entry in entries})
     print(f"Published {len(records)}, queued {len(review)} for review, "
           f"{len(missing)} unanswered: {missing[:20]}")
