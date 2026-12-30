@@ -620,6 +620,7 @@ private fun ReviewOriginDetails(
         onClick = onToggle,
         modifier = Modifier
             .fillMaxWidth()
+            .padding(horizontal = 16.dp)
             .heightIn(min = 48.dp)
             .testTag("${testTagPrefix}OriginDetailsToggle")
     ) {
@@ -635,6 +636,7 @@ private fun ReviewOriginDetails(
         visibleState = visibilityState,
         modifier = Modifier
             .fillMaxWidth()
+            .padding(horizontal = 16.dp)
             .testTag("${testTagPrefix}OriginDetails"),
         enter = slideInVertically(
             animationSpec = tween(220, easing = FastOutSlowInEasing)
