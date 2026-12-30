@@ -68,7 +68,7 @@
     <string name="backup_error_title">Backup or restore failed</string>
     <string name="backup_success_title">Operation completed</string>
     <string name="about_app_title">Baby Name %1$s</string>
-    <string name="about_app">This application allows you to find your favorite baby name from a collection of >40000 names.\n\nThis application is entirely Open-Source (GPL-3.0-or-later). Any suggestion, help or question is welcome. Visit https://github.com/mdecorde/BabyName for more information.\n\nDatabase under Copyright 2007-2008 by Jörg MICHAEL, GFDL-1.2-or-later.</string>
+    <string name="about_app">This application allows you to find your favorite baby name from a collection of >40000 names.\n\nThis application is entirely Open-Source (GPL-3.0-or-later). Any suggestion, help or question is welcome. Visit https://github.com/mdecorde/BabyName for more information.\n\nDatabase under Copyright 2007-2008 by Jörg MICHAEL, GFDL-1.2-or-later.\n\nIt also contains names from lexique.org, based on data by Mike Campbell and Boris New, GFDL-1.2-or-later: http://www.lexique.org/public/prenoms.php\nLicense: https://www.gnu.org/licenses/old-licenses/fdl-1.2.html</string>
     <string name="about_button">About</string>
     <string name="about_compound_names">A plus char (\'+\') "inside" a name symbolizes a \'-\', \' \' or an empty string. This usually applies to Arabic, Chinese and Korean names. Thus, "Jun+Wei" represents the names "Jun-Wei", "Jun Wei" and "Junwei".</string>
     <string name="about_genders_title">Legend</string>
@@ -400,10 +400,12 @@
         <item quantity="one">%d name total</item>
         <item quantity="other">%d names total</item>
     </plurals>
-    <string name="review_name_meaning">Meaning: %1$s</string>
     <string name="review_name_meaning_variant">Meaning of related variant %1$s: %2$s</string>
+    <string name="review_search_wikipedia">Search Wikipedia</string>
+    <string name="wikipedia_language" translatable="false">en</string>
+    <string name="wikipedia_search_query">%1$s name</string>
     <string name="review_search_wiktionary">Search Wiktionary</string>
-    <string name="review_no_browser">No browser available to open Wiktionary.</string>
+    <string name="review_no_browser">No browser available to open the search.</string>
     <string name="review_rating_label">Your rating · 0 to 7 stars</string>
     <string name="review_rating_value">%1$.1f / 7</string>
     <string name="review_rating_accessibility">Rate %1$s</string>
@@ -417,7 +419,7 @@
     <string name="speak_name">Listen</string>
     <string name="speak_name_accessibility">Listen to %1$s</string>
     <string name="speech_unavailable">Speech is unavailable. Check your device’s text-to-speech settings and try again.</string>
-    <string name="name_meaning_sources">Name meanings and aliases from bluzi/name-db (MIT License; Copyright 2017 Eliran Pe\'er): https://github.com/bluzi/name-db. Variant relationships from Onomaverse Names Datasets v2026.10 (CC BY 4.0). Names data from Onomaverse (https://onomaverse.com/datasets), licensed CC BY 4.0.</string>
+    <string name="name_meaning_sources">Name meanings and aliases from bluzi/name-db (MIT License; Copyright 2017 Eliran Pe\'er): https://github.com/bluzi/name-db. Variant relationships from Onomaverse Names Datasets v2026.10 (CC BY 4.0). Names data from Onomaverse (https://onomaverse.com/datasets), licensed CC BY 4.0. Selected name etymologies adapted from English Wiktionary and German and English Wikipedia contributors (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/. Wikipedia texts were condensed, and German ones translated, with AI assistance. Individual sources: https://github.com/singularity0821/BabyName/blob/master/app/src/main/assets/name_meanings.json\n\nAdditional names from birth statistics:\n• BerlinOnline GmbH, based on data of the Berliner LABO (CC BY 3.0 DE, https://creativecommons.org/licenses/by/3.0/de/): https://github.com/berlin/haeufige-vornamen-berlin\n• Statistik Austria (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/): https://data.statistik.gv.at\n• Bundesamt für Statistik (BFS), Switzerland: https://www.bfs.admin.ch\n• Office for National Statistics: https://www.ons.gov.uk – contains public sector information licensed under the Open Government Licence v3.0: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/\n• Insee (Licence Ouverte 2.0, https://www.etalab.gouv.fr/licence-ouverte-open-licence/): https://www.insee.fr\nThe data was filtered and converted. The languages of origin of these names come from English Wiktionary contributors (CC BY-SA 4.0). Origins of foreign names were mostly judged by AI and may be wrong.</string>
     <string name="review_match_count">%1$d names match · %2$d total</string>
     <string name="review_filters">Filters</string>
     <string name="review_filters_active">Filters · active</string>

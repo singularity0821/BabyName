@@ -45,9 +45,8 @@ class BabyNameDatabase {
             "Cannot change the database during restore"
         }
         // Overwrite database with database from assets.
-        val csv = BufferedReader(InputStreamReader(ctx.assets.open("babynames_original.csv")))
-            .use(BufferedReader::readText)
-        writeInternalFile(ctx, DATABASE_PATH, csv.toByteArray())
+        writeInternalFile(ctx, DATABASE_PATH, readAsset(ctx, ORIGINAL_ASSET).toByteArray(),
+            "\n".toByteArray(), readAsset(ctx, SUPPLEMENT_ASSET).toByteArray())
         loadDatabase(ctx)
     }
 
@@ -56,15 +55,7 @@ class BabyNameDatabase {
         val databaseBytes = readInternalFile(ctx, DATABASE_PATH)
         val databaseString = String(databaseBytes, Charsets.UTF_8)
         val names = deserializeNames(databaseString)
-        val customFile = AtomicFile(File(ctx.filesDir, CUSTOM_NAMES_PATH))
-        customNames = if (customFile.baseFile.exists() ||
-            File(ctx.filesDir, "$CUSTOM_NAMES_PATH.bak").exists()
-        ) {
-            val array = JSONArray(customFile.readFully().toString(Charsets.UTF_8))
-            List(array.length()) { array.getString(it) }
-        } else {
-            emptyList()
-        }
+        customNames = readCustomNames(ctx)
         //Log.d(this, "Loaded ${allNames.size} names")
         setNames(names)
     }
@@ -246,6 +237,20 @@ class BabyNameDatabase {
     companion object {
         const val DATABASE_PATH = "babynames.csv"
         internal const val CUSTOM_NAMES_PATH = "custom_names.json"
+        internal const val ORIGINAL_ASSET = "babynames_original.csv"
+        internal const val SUPPLEMENT_ASSET = "babynames_supplement.csv"
+
+        internal fun readAsset(ctx: Context, name: String): String =
+            BufferedReader(InputStreamReader(ctx.assets.open(name))).use(BufferedReader::readText)
+
+        internal fun readCustomNames(ctx: Context): List<String> {
+            val file = AtomicFile(File(ctx.filesDir, CUSTOM_NAMES_PATH))
+            if (!file.baseFile.exists() && !File(ctx.filesDir, "$CUSTOM_NAMES_PATH.bak").exists()) {
+                return emptyList()
+            }
+            val array = JSONArray(file.readFully().toString(Charsets.UTF_8))
+            return List(array.length()) { array.getString(it) }
+        }
 
         internal fun isValidCustomName(name: String): Boolean =
             name.isNotBlank() && name.none { it.isISOControl() }
