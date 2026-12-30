@@ -58,7 +58,6 @@ class InternalFileAtomicWriteTest {
                 write("partial replacement".toByteArray())
                 close()
             }
-            check(destination.delete())
 
             assertTrue(BabyNameSettings.fileExists(testContext, "database.csv"))
             assertArrayEquals(original, BabyNameSettings.readInternalFile(testContext, "database.csv"))

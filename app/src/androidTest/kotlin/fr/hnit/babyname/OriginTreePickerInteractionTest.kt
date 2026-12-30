@@ -63,6 +63,12 @@ class OriginTreePickerInteractionTest {
 
         europe.performClick()
         compose.runOnIdle {
+            assertEquals(setOf("France", "Germany"), selectedOrigins.value)
+        }
+        europe.assertIsOn()
+
+        europe.performClick()
+        compose.runOnIdle {
             assertEquals(emptySet<String>(), selectedOrigins.value)
         }
     }
