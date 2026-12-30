@@ -400,10 +400,12 @@
         <item quantity="one">%d Name insgesamt</item>
         <item quantity="other">%d Namen insgesamt</item>
     </plurals>
-    <string name="review_name_meaning">Bedeutung: %1$s</string>
     <string name="review_name_meaning_variant">Bedeutung der verwandten Variante %1$s: %2$s</string>
+    <string name="review_search_wikipedia">Wikipedia durchsuchen</string>
+    <string name="wikipedia_language" translatable="false">de</string>
+    <string name="wikipedia_search_query">%1$s Vorname</string>
     <string name="review_search_wiktionary">Wiktionary durchsuchen</string>
-    <string name="review_no_browser">Kein Browser zum Öffnen des Wiktionarys verfügbar.</string>
+    <string name="review_no_browser">Kein Browser zum Öffnen der Suche verfügbar.</string>
     <string name="review_rating_label">Ihre Bewertung · 0 bis 7 Sterne</string>
     <string name="review_rating_value">%1$.1f / 7</string>
     <string name="review_rating_accessibility">%1$s bewerten</string>
@@ -417,7 +419,7 @@
     <string name="speak_name">Anhören</string>
     <string name="speak_name_accessibility">%1$s anhören</string>
     <string name="speech_unavailable">Sprachausgabe ist nicht verfügbar. Prüfen Sie die Text-in-Sprache-Einstellungen Ihres Geräts und versuchen Sie es erneut.</string>
-    <string name="name_meaning_sources">Namensbedeutungen und Aliase aus bluzi/name-db (MIT-Lizenz; Copyright 2017 Eliran Pe\'er): https://github.com/bluzi/name-db. Variantenbeziehungen aus Onomaverse Names Datasets v2026.10 (CC BY 4.0). Namensdaten von Onomaverse (https://onomaverse.com/datasets), lizenziert unter CC BY 4.0.</string>
+    <string name="name_meaning_sources">Namensbedeutungen und Aliase aus bluzi/name-db (MIT-Lizenz; Copyright 2017 Eliran Pe\'er): https://github.com/bluzi/name-db. Variantenbeziehungen aus Onomaverse Names Datasets v2026.10 (CC BY 4.0). Namensdaten von Onomaverse (https://onomaverse.com/datasets), lizenziert unter CC BY 4.0. Ausgewählte Namenetymologien wurden von Beitragenden des englischen Wiktionary und der deutschen Wikipedia übernommen und angepasst (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/. Wikipedia-Texte wurden mit KI-Unterstützung gekürzt und übersetzt. Einzelquellen: https://github.com/singularity0821/BabyName/blob/master/app/src/main/assets/name_meanings.json</string>
     <string name="review_match_count">%1$d passende Namen · %2$d insgesamt</string>
     <string name="review_filters">Filter</string>
     <string name="review_filters_active">Filter · aktiv</string>

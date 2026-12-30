@@ -20,7 +20,6 @@ import fr.hnit.babyname.ui.theme.BabyNameTheme
 
 class TopNamesActivity : AppCompatActivity() {
     private lateinit var project: BabyNameProject
-    private lateinit var meaningDatabase: NameMeaningDatabase
     private var speechPreview: NameSpeechPreview? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -34,7 +33,6 @@ class TopNamesActivity : AppCompatActivity() {
             return
         }
         project = MainActivity.projects[index]
-        meaningDatabase = NameMeaningDatabase.load(this)
 
         setContent {
             BabyNameTheme {
@@ -51,7 +49,7 @@ class TopNamesActivity : AppCompatActivity() {
                             score = score,
                             matchRanges = emptyList(),
                             reaction = ratingReaction(score),
-                            meaning = meaningDatabase.find(babyName.name),
+                            meaning = NameMeaningDatabase.shared?.find(babyName.name),
                             genderIcon = reviewGenderIcon(babyName)
                         )
                     )
@@ -63,7 +61,8 @@ class TopNamesActivity : AppCompatActivity() {
                     onBack = { finish() },
                     onCopy = { copyTopNames(names) },
                     onSpeak = { speak(it) },
-                    onSearchWiktionary = { searchWiktionary(it) }
+                    onSearchWiktionary = { searchWiktionary(it) },
+                    onSearchWikipedia = { searchWikipedia(it) }
                 )
             }
         }
@@ -82,8 +81,17 @@ class TopNamesActivity : AppCompatActivity() {
         preview.preview(name)
     }
 
-    private fun searchWiktionary(name: String) {
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(wiktionarySearchUrl(name)))
+    private fun searchWiktionary(name: String) = openSearch(wiktionarySearchUrl(name))
+
+    private fun searchWikipedia(name: String) = openSearch(
+        wikipediaSearchUrl(
+            getString(R.string.wikipedia_language),
+            getString(R.string.wikipedia_search_query, name)
+        )
+    )
+
+    private fun openSearch(url: String) {
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
         try {
             startActivity(intent)
         } catch (_: ActivityNotFoundException) {

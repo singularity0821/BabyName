@@ -6,8 +6,12 @@
 package fr.hnit.babyname
 
 import android.content.Context
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import org.json.JSONArray
 import java.util.Locale
+import kotlin.concurrent.thread
 
 internal data class NameMeaningRecord(
     val name: String,
@@ -82,7 +86,17 @@ internal class NameMeaningDatabase(
     private fun normalize(value: String) = value.trim().lowercase(Locale.ROOT)
 
     companion object {
-        fun load(context: Context): NameMeaningDatabase {
+        // Observable, so a screen opened before loading has finished shows the meanings afterwards.
+        var shared by mutableStateOf<NameMeaningDatabase?>(null)
+            private set
+
+        /** Parses the assets once per process, off the main thread. */
+        fun preload(context: Context) {
+            val appContext = context.applicationContext
+            thread { shared = load(appContext) }
+        }
+
+        private fun load(context: Context): NameMeaningDatabase {
             val recordsJson = context.assets.open("name_meanings.json")
                 .bufferedReader(Charsets.UTF_8)
                 .use { it.readText() }

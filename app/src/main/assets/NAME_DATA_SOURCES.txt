@@ -4,4 +4,10 @@ Name meanings and aliases are from bluzi/name-db, pinned to commit 6ee263a5d561e
 
 Variant relationships are derived from the Onomaverse Name Equivalence Graph, release v2026.10 (CC BY 4.0). Required attribution: Names data from Onomaverse (https://onomaverse.com/datasets), licensed CC BY 4.0. Source: https://github.com/onomaverse/datasets
 
+Selected name etymologies are adapted from English Wiktionary contributors, CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/. Their individual source pages and contributor histories are linked in name_meanings.json. Text has been condensed and adapted; the editable curated data is in tools/curated_name_meanings.json. Entries in tools/wiktionary_name_meanings.json were extracted automatically by tools/import_wiktionary_meanings.py and have only been spot-checked.
+
+Further name etymologies are adapted from German Wikipedia contributors, CC BY-SA 4.0. Each entry's source in name_meanings.json links the article revision, whose history lists its authors. The text was condensed and translated into English with AI assistance; entries are only spot-checked. tools/wikipedia_name_meanings.json records the German sentence each entry is based on.
+
+Some bluzi/name-db entries were wrong. tools/bluzi_corrections.json removes them or replaces them with AI-assisted summaries of German Wikipedia or English Wiktionary (CC BY-SA 4.0), linked per entry. Other bluzi/name-db meanings cite no sources.
+
 Only forename-to-forename edges labeled "variant" are used. A variant match is displayed as the linked name's meaning, not asserted as the meaning of the requested spelling. Similar and cultural-equivalent edges are excluded.

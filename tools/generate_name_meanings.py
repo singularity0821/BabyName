@@ -85,6 +85,61 @@ def build_variant_mappings(records, edges):
     ]
 
 
+def redirect_variants(variants, redirects):
+    """Point variants of a gender-specific record at a neutral one, e.g. Andrej at Andreas."""
+    return [
+        {**item, "variantOf": redirects.get(item["variantOf"], item["variantOf"])}
+        for item in variants
+        if item["name"] != redirects.get(item["variantOf"])
+    ]
+
+
+def apply_corrections(records, corrections):
+    """Replace, remove or trim upstream records that are wrong."""
+    by_name = {record["name"]: record for record in records}
+    for item in corrections:
+        record = by_name.get(item["name"])
+        if record is None:
+            raise ValueError(f"Correction for unknown name: {item['name']}")
+        if "remove" in item:
+            del by_name[item["name"]]
+            continue
+        if "meaning" in item:
+            if not item.get("source", "").startswith("https://"):
+                raise ValueError(f"Correction without source: {item['name']}")
+            record["meaning"] = item["meaning"]
+            record["source"] = item["source"]
+        dropped = set(item.get("dropAliases", []))
+        record["aliases"] = [alias for alias in record["aliases"] if alias not in dropped]
+    records[:] = [record for record in records if record["name"] in by_name]
+
+
+def add_curated_records(records, curated):
+    existing_names = {normalize(record["name"]) for record in records}
+    for item in curated:
+        name = normalize(item["name"])
+        meaning = item["meaning"].strip()
+        source = item["source"].strip()
+        if not name or not meaning or not source.startswith("https://"):
+            raise ValueError(f"Invalid curated meaning: {item!r}")
+        if name in existing_names:
+            raise ValueError(f"Curated name conflicts with another meaning: {name}")
+        record = {"name": name, "meaning": meaning, "aliases": [], "source": source}
+        if "baseSource" in item:
+            record["baseSource"] = item["baseSource"]
+        records.append(record)
+        existing_names.add(name)
+    records.sort(key=lambda record: record["name"])
+
+
+def add_imported_records(records, imported):
+    """Add automatically imported records without overriding reviewed ones."""
+    existing_names = {normalize(record["name"]) for record in records}
+    add_curated_records(
+        records, [item for item in imported if normalize(item["name"]) not in existing_names]
+    )
+
+
 def main():
     archive_url = f"https://github.com/bluzi/name-db/archive/{NAME_DB_COMMIT}.zip"
     with zipfile.ZipFile(io.BytesIO(download(archive_url))) as archive:
@@ -112,16 +167,31 @@ def main():
                     if isinstance(alias, str) and normalize(alias) and normalize(alias) != name
                 }
             )
-            record = {"name": name, "meaning": meaning, "aliases": aliases}
+            record = {
+                "name": name,
+                "meaning": meaning,
+                "aliases": aliases,
+                "source": f"https://github.com/bluzi/name-db/blob/{NAME_DB_COMMIT}/{path.split('/', 1)[1]}",
+            }
             records.append(record)
             records_by_name[name] = record
+
+    corrections = json.loads((ROOT / "tools" / "bluzi_corrections.json").read_text(encoding="utf-8"))
+    apply_corrections(records, corrections)
 
     graph_url = (
         "https://github.com/onomaverse/datasets/releases/download/"
         f"{ONOMAVERSE_RELEASE}/name-equivalence.csv"
     )
     graph = csv.DictReader(io.StringIO(download(graph_url).decode("utf-8")))
-    variants = build_variant_mappings(records, graph)
+    variants = redirect_variants(build_variant_mappings(records, graph), {"andrea": "andreas"})
+
+    curated = json.loads((ROOT / "tools" / "curated_name_meanings.json").read_text(encoding="utf-8"))
+    add_curated_records(records, curated)
+    for imported_file in ("wiktionary_name_meanings.json", "wikipedia_name_meanings.json"):
+        add_imported_records(
+            records, json.loads((ROOT / "tools" / imported_file).read_text(encoding="utf-8"))
+        )
 
     license_text = download(
         f"https://raw.githubusercontent.com/bluzi/name-db/{NAME_DB_COMMIT}/LICENSE"
@@ -134,6 +204,12 @@ def main():
 Name meanings and aliases are from bluzi/name-db, pinned to commit {NAME_DB_COMMIT} (MIT License). The upstream repository's full license and copyright notice are included in NAME_DB_LICENSE.txt. Source: https://github.com/bluzi/name-db
 
 Variant relationships are derived from the Onomaverse Name Equivalence Graph, release {ONOMAVERSE_RELEASE} (CC BY 4.0). Required attribution: Names data from Onomaverse (https://onomaverse.com/datasets), licensed CC BY 4.0. Source: https://github.com/onomaverse/datasets
+
+Selected name etymologies are adapted from English Wiktionary contributors, CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/. Their individual source pages and contributor histories are linked in name_meanings.json. Text has been condensed and adapted; the editable curated data is in tools/curated_name_meanings.json. Entries in tools/wiktionary_name_meanings.json were extracted automatically by tools/import_wiktionary_meanings.py and have only been spot-checked.
+
+Further name etymologies are adapted from German Wikipedia contributors, CC BY-SA 4.0. Each entry's source in name_meanings.json links the article revision, whose history lists its authors. The text was condensed and translated into English with AI assistance; entries are only spot-checked. tools/wikipedia_name_meanings.json records the German sentence each entry is based on.
+
+Some bluzi/name-db entries were wrong. tools/bluzi_corrections.json removes them or replaces them with AI-assisted summaries of German Wikipedia or English Wiktionary (CC BY-SA 4.0), linked per entry. Other bluzi/name-db meanings cite no sources.
 
 Only forename-to-forename edges labeled "variant" are used. A variant match is displayed as the linked name's meaning, not asserted as the meaning of the requested spelling. Similar and cultural-equivalent edges are excluded.
 """
