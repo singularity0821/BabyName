@@ -53,7 +53,11 @@ COMPOUNDS = {"com", "compound", "af", "affix", "suffix", "prefix", "blend", "uni
 
 
 def download_pages(titles):
-    """Return {title: (revision id, wikitext)} for the titles that exist."""
+    """Return {title: (revision id, wikitext)} for the titles that exist.
+
+    Sends at most one request per second, backs off while the servers are busy
+    (`maxlag`) and waits as long as `Retry-After` asks when throttled.
+    """
     pages = {}
     for start in range(0, len(titles), 50):
         parameters = {
@@ -63,6 +67,7 @@ def download_pages(titles):
             "rvslots": "main",
             "format": "json",
             "formatversion": "2",
+            "maxlag": "5",
             "titles": "|".join(titles[start:start + 50]),
         }
         more = {}
@@ -74,14 +79,17 @@ def download_pages(titles):
             for attempt in range(5):
                 try:
                     with urllib.request.urlopen(request, timeout=60) as response:
-                        result = json.load(response)
-                    break
-                except (urllib.error.URLError, TimeoutError) as error:
-                    status = getattr(error, "code", None)
-                    if status not in (None, 429, 503) or attempt == 4:
+                        result, headers = json.load(response), response.headers
+                    if result.get("error", {}).get("code") != "maxlag":
+                        break
+                    failure = RuntimeError(result["error"]["info"])
+                except OSError as error:
+                    if getattr(error, "code", None) not in (None, 429, 500, 502, 503, 504):
                         raise
-                    headers = getattr(error, "headers", None)
-                    time.sleep(int(headers and headers.get("Retry-After") or 5 * (attempt + 1)))
+                    failure, headers = error, getattr(error, "headers", None)
+                if attempt == 4:
+                    raise failure
+                time.sleep(int(headers and headers.get("Retry-After") or 10 * (attempt + 1)))
             if "error" in result:
                 raise ValueError(f"Wiktionary API error: {result['error']}")
             for page in result["query"]["pages"]:
@@ -89,9 +97,9 @@ def download_pages(titles):
                     revision = page["revisions"][0]
                     pages[page["title"]] = (revision["revid"], revision["slots"]["main"]["content"])
             more = result.get("continue")
+            time.sleep(1)
             if not more:
                 break
-        time.sleep(0.2)
     return pages
 
 
@@ -478,12 +486,19 @@ def main():
     if not targets:
         parser.error("no names without a meaning match these countries")
 
-    records, review = extract(targets, known, languages)
-
-    target_names = {name.lower() for name in targets}
-    for path, new_items in ((IMPORTED, records), (REVIEW, review)):
-        kept = [item for item in read_json(path) if item["name"] not in target_names]
-        write_json(path, kept + list({item["name"]: item for item in new_items}.values()))
+    records, review = [], []
+    # Save after every chunk so that a failed request does not lose a long run.
+    for start in range(0, len(targets), 1000):
+        chunk = targets[start:start + 1000]
+        chunk_records, chunk_review = extract(chunk, known, languages)
+        chunk_names = {name.lower() for name in chunk}
+        for path, new_items in ((IMPORTED, chunk_records), (REVIEW, chunk_review)):
+            kept = [item for item in read_json(path) if item["name"] not in chunk_names]
+            write_json(path, kept + list({item["name"]: item for item in new_items}.values()))
+        records += chunk_records
+        review += chunk_review
+        print(f"{start + len(chunk)}/{len(targets)} names checked, {len(records)} published",
+              flush=True)
 
     print(f"{len(targets)} names without a meaning: published {len(records)}, "
           f"queued {len(review)} for review.")

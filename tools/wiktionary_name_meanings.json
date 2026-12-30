@@ -1,5 +1,63 @@
 [
   {
+    "name": "aalbert",
+    "source": "https://en.wiktionary.org/w/index.php?title=Aalbert&oldid=83830329",
+    "meaning": "In Dutch, a variant of Albert. Albert: In English, from elements meaning “noble” and “bright, famous”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Albert&oldid=96594332"
+  },
+  {
+    "name": "aard",
+    "source": "https://en.wiktionary.org/w/index.php?title=Aard&oldid=83830316",
+    "meaning": "In Dutch, a variant of Arnold. Arnold: In English, from elements meaning “eagle” and “power”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Arnold&oldid=95117578"
+  },
+  {
+    "name": "ab",
+    "source": "https://en.wiktionary.org/w/index.php?title=Ab&oldid=96365372",
+    "meaning": "In English, a diminutive of Abner. Abner: In English, from elements meaning “father” and “light”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Abner&oldid=95937987"
+  },
+  {
+    "name": "abbondanza",
+    "source": "https://en.wiktionary.org/w/index.php?title=Abbondanza&oldid=87768897",
+    "meaning": "In Italian, from Italian abbondanza, meaning “abundance, wealth”."
+  },
+  {
+    "name": "abdon",
+    "source": "https://en.wiktionary.org/w/index.php?title=Abdon&oldid=95938880",
+    "meaning": "In English, from Hebrew עבדון, meaning “servant”."
+  },
+  {
+    "name": "abed",
+    "source": "https://en.wiktionary.org/w/index.php?title=Abed&oldid=87356284",
+    "meaning": "In English, from Arabic عَابِد, meaning “servant, worshipper”."
+  },
+  {
+    "name": "abhay",
+    "source": "https://en.wiktionary.org/w/index.php?title=Abhay&oldid=90798410",
+    "meaning": "In English, from Sanskrit अभय, meaning “fearless”."
+  },
+  {
+    "name": "abhilasha",
+    "source": "https://en.wiktionary.org/w/index.php?title=Abhilasha&oldid=91312345",
+    "meaning": "In English, from Sanskrit अभिलाषा, meaning “desire, want, wish”."
+  },
+  {
+    "name": "abner",
+    "source": "https://en.wiktionary.org/w/index.php?title=Abner&oldid=95937987",
+    "meaning": "In English, from elements meaning “father” and “light”."
+  },
+  {
+    "name": "abram",
+    "source": "https://en.wiktionary.org/w/index.php?title=Abram&oldid=96663729",
+    "meaning": "In English, from elements meaning “father” and “high, exalted”."
+  },
+  {
+    "name": "adalet",
+    "source": "https://en.wiktionary.org/w/index.php?title=Adalet&oldid=91920596",
+    "meaning": "In Turkish, from Turkish adalet, meaning “justice”."
+  },
+  {
     "name": "adelbert",
     "source": "https://en.wiktionary.org/w/index.php?title=Adelbert&oldid=95835557",
     "meaning": "In German, a variant of Albert. Albert: In English, from elements meaning “noble” and “bright, famous”.",
@@ -20,6 +78,54 @@
     "name": "agatha",
     "source": "https://en.wiktionary.org/w/index.php?title=Agatha&oldid=96575900",
     "meaning": "In English, from Ancient Greek ἀγαθός, meaning “good”."
+  },
+  {
+    "name": "agilbert",
+    "source": "https://en.wiktionary.org/w/index.php?title=Agilbert&oldid=92244659",
+    "meaning": "In Latin, from elements meaning “Egil, legendary archer” and “bright”."
+  },
+  {
+    "name": "agnello",
+    "source": "https://en.wiktionary.org/w/index.php?title=Agnello&oldid=79247257",
+    "meaning": "In Italian, from Italian agnello, meaning “lamb”."
+  },
+  {
+    "name": "agnete",
+    "source": "https://en.wiktionary.org/w/index.php?title=Agnete&oldid=92642655",
+    "meaning": "In Danish, a variant of Agnes. Agnes: In German, from Ancient Greek ἁγνός, meaning “pure, chaste”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Agnes&oldid=95985068"
+  },
+  {
+    "name": "agnethe",
+    "source": "https://en.wiktionary.org/w/index.php?title=Agnethe&oldid=83831145",
+    "meaning": "In Danish, a variant of Agnete. Agnete: In Danish, a variant of Agnes. Agnes: In German, from Ancient Greek ἁγνός, meaning “pure, chaste”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Agnete&oldid=92642655"
+  },
+  {
+    "name": "ahmad",
+    "source": "https://en.wiktionary.org/w/index.php?title=Ahmad&oldid=92544304",
+    "meaning": "In English, meaning “most praiseworthy”."
+  },
+  {
+    "name": "ahmed",
+    "source": "https://en.wiktionary.org/w/index.php?title=Ahmed&oldid=94534350",
+    "meaning": "In English, a variant of Ahmad. Ahmad: In English, meaning “most praiseworthy”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Ahmad&oldid=92544304"
+  },
+  {
+    "name": "aimee",
+    "source": "https://en.wiktionary.org/w/index.php?title=Aimee&oldid=79973823",
+    "meaning": "In English, from French Aimée, meaning “beloved”."
+  },
+  {
+    "name": "aisling",
+    "source": "https://en.wiktionary.org/w/index.php?title=Aisling&oldid=93335312",
+    "meaning": "In Irish, from Irish aisling, meaning “dream, vision”."
+  },
+  {
+    "name": "alaric",
+    "source": "https://en.wiktionary.org/w/index.php?title=Alaric&oldid=89550737",
+    "meaning": "In English, from elements meaning “all” and “ruler”."
   },
   {
     "name": "alban",
@@ -43,15 +149,92 @@
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Albert&oldid=96594332"
   },
   {
+    "name": "alda",
+    "source": "https://en.wiktionary.org/w/index.php?title=Alda&oldid=95376605",
+    "meaning": "In Old English, from Old English ald, meaning “wise, old”."
+  },
+  {
+    "name": "alden",
+    "source": "https://en.wiktionary.org/w/index.php?title=Alden&oldid=94190779",
+    "meaning": "In English, from elements meaning “old” and “friend”."
+  },
+  {
+    "name": "alderico",
+    "source": "https://en.wiktionary.org/w/index.php?title=Alderico&oldid=87869157",
+    "meaning": "In Italian, from elements meaning “old” and “king”."
+  },
+  {
     "name": "alexia",
     "source": "https://en.wiktionary.org/w/index.php?title=Alexia&oldid=86125205",
     "meaning": "In English, a feminine form of Alexius. Alexius: In English, from Ancient Greek Ἄλεξις, meaning “helper, defender”.",
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Alexius&oldid=92937514"
   },
   {
+    "name": "alexius",
+    "source": "https://en.wiktionary.org/w/index.php?title=Alexius&oldid=92937514",
+    "meaning": "In English, from Ancient Greek Ἄλεξις, meaning “helper, defender”."
+  },
+  {
+    "name": "alfiero",
+    "source": "https://en.wiktionary.org/w/index.php?title=Alfiero&oldid=90115393",
+    "meaning": "In Italian, from elements meaning “nobility” and “journey”."
+  },
+  {
+    "name": "alighiero",
+    "source": "https://en.wiktionary.org/w/index.php?title=Alighiero&oldid=71386365",
+    "meaning": "In Italian, from elements meaning “noble” and “spear”."
+  },
+  {
+    "name": "alok",
+    "source": "https://en.wiktionary.org/w/index.php?title=Alok&oldid=92015554",
+    "meaning": "In English, from Sanskrit आलोक, meaning “light, radiance”."
+  },
+  {
+    "name": "alondra",
+    "source": "https://en.wiktionary.org/w/index.php?title=Alondra&oldid=73445226",
+    "meaning": "In Spanish, from Spanish alondra, meaning “lark”."
+  },
+  {
+    "name": "alrik",
+    "source": "https://en.wiktionary.org/w/index.php?title=Alrik&oldid=83051747",
+    "meaning": "In Swedish, from Old Norse Alfrekr, meaning “elf-ruler”."
+  },
+  {
+    "name": "altagracia",
+    "source": "https://en.wiktionary.org/w/index.php?title=Altagracia&oldid=85312114",
+    "meaning": "In Spanish, from elements meaning “high” and “grace”."
+  },
+  {
+    "name": "alton",
+    "source": "https://en.wiktionary.org/w/index.php?title=Alton&oldid=95852874",
+    "meaning": "In English, from elements meaning “river source” and “settlement, town”."
+  },
+  {
+    "name": "alvin",
+    "source": "https://en.wiktionary.org/w/index.php?title=Alvin&oldid=93486873",
+    "meaning": "In English, from elements meaning “elf” and “friend”."
+  },
+  {
+    "name": "alvina",
+    "source": "https://en.wiktionary.org/w/index.php?title=Alvina&oldid=80656010",
+    "meaning": "In English, a feminine form of Alvin. Alvin: In English, from elements meaning “elf” and “friend”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Alvin&oldid=93486873"
+  },
+  {
     "name": "alwin",
     "source": "https://en.wiktionary.org/w/index.php?title=Alwin&oldid=94534414",
     "meaning": "In German, from elements meaning “noble” and “friend”."
+  },
+  {
+    "name": "alwyn",
+    "source": "https://en.wiktionary.org/w/index.php?title=Alwyn&oldid=93649444",
+    "meaning": "In English, a variant of Alwin. Alwin: In German, from elements meaning “noble” and “friend”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Alwin&oldid=94534414"
+  },
+  {
+    "name": "alys",
+    "source": "https://en.wiktionary.org/w/index.php?title=Alys&oldid=96575918",
+    "meaning": "In Welsh, from elements meaning “noble” and “character”."
   },
   {
     "name": "amadea",
@@ -64,9 +247,60 @@
     "meaning": "In English, from elements meaning “love” and “god”."
   },
   {
+    "name": "amand",
+    "source": "https://en.wiktionary.org/w/index.php?title=Amand&oldid=93950644",
+    "meaning": "In French, from Latin amandus, meaning “lovable”."
+  },
+  {
+    "name": "amanzio",
+    "source": "https://en.wiktionary.org/w/index.php?title=Amanzio&oldid=87930950",
+    "meaning": "In Italian, from Latin amans, meaning “loving”."
+  },
+  {
+    "name": "ambika",
+    "source": "https://en.wiktionary.org/w/index.php?title=Ambika&oldid=95837439",
+    "meaning": "In English, from Sanskrit अम्बिका, meaning “mother, good woman”."
+  },
+  {
+    "name": "ambrogio",
+    "source": "https://en.wiktionary.org/w/index.php?title=Ambrogio&oldid=92424628",
+    "meaning": "In Italian, from Ancient Greek ᾰ̓μβρόσῐος, meaning “immortal”."
+  },
+  {
+    "name": "amory",
+    "source": "https://en.wiktionary.org/w/index.php?title=Amory&oldid=93669736",
+    "meaning": "In English, from elements meaning “vigor, bravery” and “ruler”."
+  },
+  {
     "name": "anastasia",
     "source": "https://en.wiktionary.org/w/index.php?title=Anastasia&oldid=95805865",
     "meaning": "In English, from Ancient Greek ἀνάστασις, meaning “resurrection”."
+  },
+  {
+    "name": "anatole",
+    "source": "https://en.wiktionary.org/w/index.php?title=Anatole&oldid=93950363",
+    "meaning": "In English, from Ancient Greek ἀνατολή, meaning “sunrise”."
+  },
+  {
+    "name": "anatolius",
+    "source": "https://en.wiktionary.org/w/index.php?title=Anatolius&oldid=92696228",
+    "meaning": "In English, from Ancient Greek ἀνατολή, meaning “sunrise”."
+  },
+  {
+    "name": "angelica",
+    "source": "https://en.wiktionary.org/w/index.php?title=Angelica&oldid=93741694",
+    "meaning": "In Italian, from Latin angelica, meaning “angelic”."
+  },
+  {
+    "name": "aniceto",
+    "source": "https://en.wiktionary.org/w/index.php?title=Aniceto&oldid=83282695",
+    "meaning": "In Spanish, from Ancient Greek ἀνίκητος, meaning “invincible”."
+  },
+  {
+    "name": "aniello",
+    "source": "https://en.wiktionary.org/w/index.php?title=Aniello&oldid=79247254",
+    "meaning": "In Italian, a variant of Agnello. Agnello: In Italian, from Italian agnello, meaning “lamb”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Agnello&oldid=79247257"
   },
   {
     "name": "anselm",
@@ -77,6 +311,52 @@
     "name": "ansgar",
     "source": "https://en.wiktionary.org/w/index.php?title=Ansgar&oldid=92172519",
     "meaning": "In German, from elements meaning “god” and “spear”."
+  },
+  {
+    "name": "anshu",
+    "source": "https://en.wiktionary.org/w/index.php?title=Anshu&oldid=91337232",
+    "meaning": "In English, from Sanskrit अंशु, meaning “ray, beam, sunbeam”."
+  },
+  {
+    "name": "ansley",
+    "source": "https://en.wiktionary.org/w/index.php?title=Ansley&oldid=76091582",
+    "meaning": "In English, from elements meaning “hermitage” and “woodland clearing, glade”."
+  },
+  {
+    "name": "anuja",
+    "source": "https://en.wiktionary.org/w/index.php?title=Anuja&oldid=91312289",
+    "meaning": "In English, from Sanskrit अनुजा, meaning “younger sister”."
+  },
+  {
+    "name": "aodh",
+    "source": "https://en.wiktionary.org/w/index.php?title=Aodh&oldid=93366664",
+    "meaning": "In Irish, from Old Irish áed, meaning “fire”."
+  },
+  {
+    "name": "araceli",
+    "source": "https://en.wiktionary.org/w/index.php?title=Araceli&oldid=83107502",
+    "meaning": "In Spanish, from elements meaning “altar” and “of heaven”."
+  },
+  {
+    "name": "aradhana",
+    "source": "https://en.wiktionary.org/w/index.php?title=Aradhana&oldid=91312740",
+    "meaning": "In English, from Sanskrit आराधना, meaning “worship, adoration”."
+  },
+  {
+    "name": "arianwen",
+    "source": "https://en.wiktionary.org/w/index.php?title=Arianwen&oldid=93649800",
+    "meaning": "In Welsh, from elements meaning “silver” and “blessed”."
+  },
+  {
+    "name": "armağan",
+    "source": "https://en.wiktionary.org/w/index.php?title=Arma%C4%9Fan&oldid=92650469",
+    "meaning": "In Turkish, from Turkish armağan, meaning “gift, present”."
+  },
+  {
+    "name": "arnie",
+    "source": "https://en.wiktionary.org/w/index.php?title=Arnie&oldid=92426537",
+    "meaning": "In English, a diminutive of Arnold. Arnold: In English, from elements meaning “eagle” and “power”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Arnold&oldid=95117578"
   },
   {
     "name": "arno",
@@ -95,14 +375,173 @@
     "meaning": "In German, from elements meaning “eagle” and “wolf”."
   },
   {
+    "name": "arrigo",
+    "source": "https://en.wiktionary.org/w/index.php?title=Arrigo&oldid=83831602",
+    "meaning": "In Italian, from elements meaning “home” and “ruler”."
+  },
+  {
+    "name": "arsenio",
+    "source": "https://en.wiktionary.org/w/index.php?title=Arsenio&oldid=79222900",
+    "meaning": "In Italian, from Ancient Greek ἄρσην, meaning “masculine, virile”."
+  },
+  {
+    "name": "arvind",
+    "source": "https://en.wiktionary.org/w/index.php?title=Arvind&oldid=91185511",
+    "meaning": "In English, from Hindi अरविंद, meaning “lotus”."
+  },
+  {
+    "name": "asha",
+    "source": "https://en.wiktionary.org/w/index.php?title=Asha&oldid=92181801",
+    "meaning": "In English, from Sanskrit आशा, meaning “hope, wish”."
+  },
+  {
+    "name": "ashlee",
+    "source": "https://en.wiktionary.org/w/index.php?title=Ashlee&oldid=83831181",
+    "meaning": "In English, a variant of Ashley. Ashley: In English, from elements meaning “ash tree” and “wood, clearing”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Ashley&oldid=96355584"
+  },
+  {
+    "name": "ashleigh",
+    "source": "https://en.wiktionary.org/w/index.php?title=Ashleigh&oldid=83830354",
+    "meaning": "In English, a variant of Ashley. Ashley: In English, from elements meaning “ash tree” and “wood, clearing”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Ashley&oldid=96355584"
+  },
+  {
+    "name": "ashley",
+    "source": "https://en.wiktionary.org/w/index.php?title=Ashley&oldid=96355584",
+    "meaning": "In English, from elements meaning “ash tree” and “wood, clearing”."
+  },
+  {
+    "name": "ashutosh",
+    "source": "https://en.wiktionary.org/w/index.php?title=Ashutosh&oldid=91183468",
+    "meaning": "In English, from Sanskrit आशुतोष, meaning “easily pleased”."
+  },
+  {
+    "name": "assar",
+    "source": "https://en.wiktionary.org/w/index.php?title=Assar&oldid=83051159",
+    "meaning": "In Swedish, from Old Norse Ǫzurr, meaning “answerer”."
+  },
+  {
+    "name": "athanasius",
+    "source": "https://en.wiktionary.org/w/index.php?title=Athanasius&oldid=93669382",
+    "meaning": "In English, from Ancient Greek ἀθάνατος, meaning “immortal”."
+  },
+  {
+    "name": "atlas",
+    "source": "https://en.wiktionary.org/w/index.php?title=Atlas&oldid=96575965",
+    "meaning": "In German, from Ancient Greek Ἄτλας, meaning “Bearer (of the Heavens)”."
+  },
+  {
     "name": "augustus",
     "source": "https://en.wiktionary.org/w/index.php?title=Augustus&oldid=96580025",
     "meaning": "In English, from Latin augustus, meaning “majestic, venerable”."
   },
   {
+    "name": "aurea",
+    "source": "https://en.wiktionary.org/w/index.php?title=Aurea&oldid=90353140",
+    "meaning": "In Latin, from Latin aureus, meaning “golden”."
+  },
+  {
     "name": "aurelia",
     "source": "https://en.wiktionary.org/w/index.php?title=Aurelia&oldid=96341668",
     "meaning": "In English, from Latin aureus, meaning “golden”."
+  },
+  {
+    "name": "aurelian",
+    "source": "https://en.wiktionary.org/w/index.php?title=Aurelian&oldid=93136979",
+    "meaning": "In English, from Latin Aurelius, meaning “golden”."
+  },
+  {
+    "name": "auri",
+    "source": "https://en.wiktionary.org/w/index.php?title=Auri&oldid=92282056",
+    "meaning": "In Spanish, a diminutive of Aurora. Aurora: In Italian, from Latin aurōra, meaning “dawn, sunrise”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Aurora&oldid=96341674"
+  },
+  {
+    "name": "aurélien",
+    "source": "https://en.wiktionary.org/w/index.php?title=Aur%C3%A9lien&oldid=86487806",
+    "meaning": "In French, from Latin aureus, meaning “golden”."
+  },
+  {
+    "name": "ausilio",
+    "source": "https://en.wiktionary.org/w/index.php?title=Ausilio&oldid=90115321",
+    "meaning": "In Italian, from Italian ausilio, meaning “help, assistance”."
+  },
+  {
+    "name": "averil",
+    "source": "https://en.wiktionary.org/w/index.php?title=Averil&oldid=96659603",
+    "meaning": "In English, from elements meaning “boar” and “battle”."
+  },
+  {
+    "name": "avinash",
+    "source": "https://en.wiktionary.org/w/index.php?title=Avinash&oldid=90247397",
+    "meaning": "In English, from Hindi अविनाश, meaning “indestructible”."
+  },
+  {
+    "name": "aymeric",
+    "source": "https://en.wiktionary.org/w/index.php?title=Aymeric&oldid=86487808",
+    "meaning": "In French, a variant of Émeric. Émeric: In French, from elements meaning “home” and “ruler”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=%C3%89meric&oldid=86489544"
+  },
+  {
+    "name": "azucena",
+    "source": "https://en.wiktionary.org/w/index.php?title=Azucena&oldid=95831997",
+    "meaning": "In Spanish, from Spanish azucena, meaning “lily”."
+  },
+  {
+    "name": "babs",
+    "source": "https://en.wiktionary.org/w/index.php?title=Babs&oldid=83829685",
+    "meaning": "In English, a diminutive of Barbara. Barbara: In French, from Ancient Greek βάρβαρος, meaning “strange, foreign”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Barbara&oldid=96594366"
+  },
+  {
+    "name": "babsi",
+    "source": "https://en.wiktionary.org/w/index.php?title=Babsi&oldid=87102158",
+    "meaning": "In German, a diminutive of Barbara. Barbara: In French, from Ancient Greek βάρβαρος, meaning “strange, foreign”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Barbara&oldid=96594366"
+  },
+  {
+    "name": "baha",
+    "source": "https://en.wiktionary.org/w/index.php?title=Baha&oldid=85376715",
+    "meaning": "In English, from Arabic بَهَاء, meaning “splendor, glory”."
+  },
+  {
+    "name": "bairbre",
+    "source": "https://en.wiktionary.org/w/index.php?title=Bairbre&oldid=55054792",
+    "meaning": "In Irish, from Ancient Greek βάρβαρος, meaning “strange, foreign”."
+  },
+  {
+    "name": "bambi",
+    "source": "https://en.wiktionary.org/w/index.php?title=Bambi&oldid=88267959",
+    "meaning": "In English, from Italian bambina, meaning “young girl”."
+  },
+  {
+    "name": "barb",
+    "source": "https://en.wiktionary.org/w/index.php?title=Barb&oldid=95993856",
+    "meaning": "In English, a diminutive of Barbara. Barbara: In French, from Ancient Greek βάρβαρος, meaning “strange, foreign”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Barbara&oldid=96594366"
+  },
+  {
+    "name": "barbe",
+    "source": "https://en.wiktionary.org/w/index.php?title=Barbe&oldid=87108076",
+    "meaning": "In French, a variant of Barbara. Barbara: In French, from Ancient Greek βάρβαρος, meaning “strange, foreign”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Barbara&oldid=96594366"
+  },
+  {
+    "name": "barbie",
+    "source": "https://en.wiktionary.org/w/index.php?title=Barbie&oldid=96743846",
+    "meaning": "In English, a diminutive of Barbara. Barbara: In French, from Ancient Greek βάρβαρος, meaning “strange, foreign”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Barbara&oldid=96594366"
+  },
+  {
+    "name": "barnaby",
+    "source": "https://en.wiktionary.org/w/index.php?title=Barnaby&oldid=93950625",
+    "meaning": "In English, from elements meaning “young warrior”, “rule” and “farmstead”."
+  },
+  {
+    "name": "barton",
+    "source": "https://en.wiktionary.org/w/index.php?title=Barton&oldid=95509719",
+    "meaning": "In English, from elements meaning “barley” and “enclosure”."
   },
   {
     "name": "bea",
@@ -111,9 +550,42 @@
     "baseSource": "https://en.wiktionary.org/wiki/Beatrice#English"
   },
   {
+    "name": "beckie",
+    "source": "https://en.wiktionary.org/w/index.php?title=Beckie&oldid=83835928",
+    "meaning": "In English, a diminutive of Rebecca. Rebecca: In Italian, from Hebrew רִבְקָה, meaning “enchantingly beautiful, captivating, snare”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Rebecca&oldid=96366335"
+  },
+  {
+    "name": "bee",
+    "source": "https://en.wiktionary.org/w/index.php?title=Bee&oldid=96393495",
+    "meaning": "In English, a diminutive of Beatrice. Beatrice: In English, possibly from a Latin name meaning she who makes happy; another derivation has also been proposed.",
+    "baseSource": "https://en.wiktionary.org/wiki/Beatrice#English"
+  },
+  {
     "name": "benedikt",
     "source": "https://en.wiktionary.org/w/index.php?title=Benedikt&oldid=91421486",
     "meaning": "In German, from elements meaning “well” and “to speak”."
+  },
+  {
+    "name": "bengü",
+    "source": "https://en.wiktionary.org/w/index.php?title=Beng%C3%BC&oldid=89723759",
+    "meaning": "In Turkish, from Turkish bengü, meaning “eternal”."
+  },
+  {
+    "name": "benigno",
+    "source": "https://en.wiktionary.org/w/index.php?title=Benigno&oldid=87766255",
+    "meaning": "In Italian, from Italian benigno, meaning “benign”."
+  },
+  {
+    "name": "bep",
+    "source": "https://en.wiktionary.org/w/index.php?title=Bep&oldid=86561370",
+    "meaning": "In Dutch, a diminutive of Elizabeth. Elizabeth: In English, from Biblical Hebrew אלישבע, meaning “my God is an oath”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Elizabeth&oldid=96354379"
+  },
+  {
+    "name": "beril",
+    "source": "https://en.wiktionary.org/w/index.php?title=Beril&oldid=90545259",
+    "meaning": "In Turkish, from Turkish beril, meaning “beryl”."
   },
   {
     "name": "bernd",
@@ -133,15 +605,132 @@
     "meaning": "In English, from elements meaning “bright” and “raven”."
   },
   {
+    "name": "bertrando",
+    "source": "https://en.wiktionary.org/w/index.php?title=Bertrando&oldid=87921385",
+    "meaning": "In Italian, from elements meaning “bright” and “raven”."
+  },
+  {
+    "name": "bess",
+    "source": "https://en.wiktionary.org/w/index.php?title=Bess&oldid=85197636",
+    "meaning": "In English, a diminutive of Elizabeth. Elizabeth: In English, from Biblical Hebrew אלישבע, meaning “my God is an oath”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Elizabeth&oldid=96354379"
+  },
+  {
+    "name": "bessie",
+    "source": "https://en.wiktionary.org/w/index.php?title=Bessie&oldid=96341720",
+    "meaning": "In English, a diminutive of Elizabeth. Elizabeth: In English, from Biblical Hebrew אלישבע, meaning “my God is an oath”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Elizabeth&oldid=96354379"
+  },
+  {
+    "name": "bessy",
+    "source": "https://en.wiktionary.org/w/index.php?title=Bessy&oldid=90596334",
+    "meaning": "In English, a diminutive of Elizabeth. Elizabeth: In English, from Biblical Hebrew אלישבע, meaning “my God is an oath”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Elizabeth&oldid=96354379"
+  },
+  {
+    "name": "betsi",
+    "source": "https://en.wiktionary.org/w/index.php?title=Betsi&oldid=83835423",
+    "meaning": "In English, a diminutive of Elizabeth. Elizabeth: In English, from Biblical Hebrew אלישבע, meaning “my God is an oath”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Elizabeth&oldid=96354379"
+  },
+  {
+    "name": "betsie",
+    "source": "https://en.wiktionary.org/w/index.php?title=Betsie&oldid=83835874",
+    "meaning": "In English, a diminutive of Elizabeth. Elizabeth: In English, from Biblical Hebrew אלישבע, meaning “my God is an oath”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Elizabeth&oldid=96354379"
+  },
+  {
+    "name": "bettie",
+    "source": "https://en.wiktionary.org/w/index.php?title=Bettie&oldid=91558974",
+    "meaning": "In English, a diminutive of Elizabeth. Elizabeth: In English, from Biblical Hebrew אלישבע, meaning “my God is an oath”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Elizabeth&oldid=96354379"
+  },
+  {
     "name": "betty",
     "source": "https://en.wiktionary.org/w/index.php?title=Betty&oldid=96424594",
     "meaning": "In English, a diminutive of Elizabeth. Elizabeth: In English, from Biblical Hebrew אלישבע, meaning “my God is an oath”.",
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Elizabeth&oldid=96354379"
   },
   {
+    "name": "bhavana",
+    "source": "https://en.wiktionary.org/w/index.php?title=Bhavana&oldid=90751690",
+    "meaning": "In English, from Sanskrit भावना, meaning “feeling, emotion”."
+  },
+  {
+    "name": "bhavna",
+    "source": "https://en.wiktionary.org/w/index.php?title=Bhavna&oldid=90751689",
+    "meaning": "In English, from Sanskrit भावना, meaning “feeling, emotion”."
+  },
+  {
+    "name": "birdie",
+    "source": "https://en.wiktionary.org/w/index.php?title=Birdie&oldid=87175884",
+    "meaning": "In English, from English birdie, meaning “little bird”."
+  },
+  {
     "name": "blanche",
     "source": "https://en.wiktionary.org/w/index.php?title=Blanche&oldid=93669463",
     "meaning": "In English, from Old French blanc, meaning “white”."
+  },
+  {
+    "name": "bouchra",
+    "source": "https://en.wiktionary.org/w/index.php?title=Bouchra&oldid=87868370",
+    "meaning": "In French, from Arabic بُشْرَى, meaning “good news”."
+  },
+  {
+    "name": "bowen",
+    "source": "https://en.wiktionary.org/w/index.php?title=Bowen&oldid=93442223",
+    "meaning": "In English, from Welsh ab Owain, meaning “son of Owen”."
+  },
+  {
+    "name": "boyce",
+    "source": "https://en.wiktionary.org/w/index.php?title=Boyce&oldid=85853876",
+    "meaning": "In English, from Old French bois, meaning “wood”."
+  },
+  {
+    "name": "bradford",
+    "source": "https://en.wiktionary.org/w/index.php?title=Bradford&oldid=96184179",
+    "meaning": "In English, from elements meaning “broad” and “ford”."
+  },
+  {
+    "name": "bradley",
+    "source": "https://en.wiktionary.org/w/index.php?title=Bradley&oldid=94535014",
+    "meaning": "In English, from elements meaning “broad” and “woodland”."
+  },
+  {
+    "name": "bragi",
+    "source": "https://en.wiktionary.org/w/index.php?title=Bragi&oldid=93950779",
+    "meaning": "In Old Norse, from Proto-Germanic *bragz, meaning “the first, premier, chief”."
+  },
+  {
+    "name": "brigid",
+    "source": "https://en.wiktionary.org/w/index.php?title=Brigid&oldid=95419378",
+    "meaning": "In English, from Proto-Celtic *Brigantī, meaning “high, exalted”."
+  },
+  {
+    "name": "brigit",
+    "source": "https://en.wiktionary.org/w/index.php?title=Brigit&oldid=85872660",
+    "meaning": "In Old Irish, from Proto-Celtic *Brigantī, meaning “high, exalted”."
+  },
+  {
+    "name": "bronisław",
+    "source": "https://en.wiktionary.org/w/index.php?title=Bronis%C5%82aw&oldid=95510371",
+    "meaning": "In Polish, from elements meaning “to protect” and “fame, glory”."
+  },
+  {
+    "name": "bronwen",
+    "source": "https://en.wiktionary.org/w/index.php?title=Bronwen&oldid=90610164",
+    "meaning": "In Welsh, from Welsh bronwen, meaning “white-breasted”."
+  },
+  {
+    "name": "brooklyn",
+    "source": "https://en.wiktionary.org/w/index.php?title=Brooklyn&oldid=95430064",
+    "meaning": "In English, from Dutch broek, meaning “wetland, marsh”."
+  },
+  {
+    "name": "brooklynn",
+    "source": "https://en.wiktionary.org/w/index.php?title=Brooklynn&oldid=83830721",
+    "meaning": "In English, a variant of Brooklyn. Brooklyn: In English, from Dutch broek, meaning “wetland, marsh”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Brooklyn&oldid=95430064"
   },
   {
     "name": "brunhild",
@@ -154,6 +743,11 @@
     "meaning": "In German, from elements meaning “breastplate” and “battle, fight”."
   },
   {
+    "name": "bríd",
+    "source": "https://en.wiktionary.org/w/index.php?title=Br%C3%ADd&oldid=83825604",
+    "meaning": "In Irish, from Proto-Celtic *Brigantī, meaning “high, exalted”."
+  },
+  {
     "name": "brünhild",
     "source": "https://en.wiktionary.org/w/index.php?title=Br%C3%BCnhild&oldid=83831804",
     "meaning": "In German, a variant of Brunhilde. Brunhilde: In German, from elements meaning “breastplate” and “battle, fight”.",
@@ -163,6 +757,12 @@
     "name": "brünhilde",
     "source": "https://en.wiktionary.org/w/index.php?title=Br%C3%BCnhilde&oldid=88167715",
     "meaning": "In German, from elements meaning “breastplate” and “battle, fight”."
+  },
+  {
+    "name": "buffy",
+    "source": "https://en.wiktionary.org/w/index.php?title=Buffy&oldid=92530992",
+    "meaning": "In English, a diminutive of Elizabeth. Elizabeth: In English, from Biblical Hebrew אלישבע, meaning “my God is an oath”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Elizabeth&oldid=96354379"
   },
   {
     "name": "burghard",
@@ -190,15 +790,73 @@
     "meaning": "In German, from elements meaning “castle, fortress” and “hard”."
   },
   {
+    "name": "buğra",
+    "source": "https://en.wiktionary.org/w/index.php?title=Bu%C4%9Fra&oldid=89723853",
+    "meaning": "In Turkish, from Turkish buğra, meaning “male camel”."
+  },
+  {
+    "name": "caerwyn",
+    "source": "https://en.wiktionary.org/w/index.php?title=Caerwyn&oldid=84066307",
+    "meaning": "In English, from elements meaning “fort” and “white”."
+  },
+  {
+    "name": "calogero",
+    "source": "https://en.wiktionary.org/w/index.php?title=Calogero&oldid=88003163",
+    "meaning": "In Italian, from elements meaning “good, beautiful” and “old age”."
+  },
+  {
+    "name": "camden",
+    "source": "https://en.wiktionary.org/w/index.php?title=Camden&oldid=94535276",
+    "meaning": "In English, from elements meaning “enclosure” and “valley”."
+  },
+  {
     "name": "candida",
     "source": "https://en.wiktionary.org/w/index.php?title=Candida&oldid=89698297",
     "meaning": "In English, from Latin candidus, meaning “shining white”."
+  },
+  {
+    "name": "capucine",
+    "source": "https://en.wiktionary.org/w/index.php?title=Capucine&oldid=73904170",
+    "meaning": "In French, from French capucine, meaning “nasturtium”."
+  },
+  {
+    "name": "caren",
+    "source": "https://en.wiktionary.org/w/index.php?title=Caren&oldid=91619889",
+    "meaning": "In German, a variant of Karen. Karen: In Danish, a variant of Katharina. Katharina: A form of Catherine, a name of Greek origin linked by folk etymology to the word for “pure”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Karen&oldid=96417194"
+  },
+  {
+    "name": "caridad",
+    "source": "https://en.wiktionary.org/w/index.php?title=Caridad&oldid=83600817",
+    "meaning": "In Spanish, from Spanish caridad, meaning “charity”."
+  },
+  {
+    "name": "carina",
+    "source": "https://en.wiktionary.org/w/index.php?title=Carina&oldid=92481671",
+    "meaning": "In French, a variant of Karina. Karina: In German, a variant of Karin. Karin: In English, a variant of Karen. Karen: In Danish, a variant of Katharina. Katharina: A form of Catherine, a name of Greek origin linked by folk etymology to the word for “pure”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Karina&oldid=92997770"
+  },
+  {
+    "name": "carline",
+    "source": "https://en.wiktionary.org/w/index.php?title=Carline&oldid=83832458",
+    "meaning": "In English, a variant of Caroline. Caroline: From Latin Carolina, a feminine form of Carolus (Charles).",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Caroline&oldid=94535336"
+  },
+  {
+    "name": "carmel",
+    "source": "https://en.wiktionary.org/w/index.php?title=Carmel&oldid=96592539",
+    "meaning": "In English, from Hebrew כַּרְמֶל, meaning “vineyard of El/God”."
   },
   {
     "name": "carolin",
     "source": "https://en.wiktionary.org/w/index.php?title=Carolin&oldid=83830937",
     "meaning": "In German, a variant of Caroline. Caroline: From Latin Carolina, a feminine form of Carolus (Charles).",
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Caroline&oldid=94535336"
+  },
+  {
+    "name": "carys",
+    "source": "https://en.wiktionary.org/w/index.php?title=Carys&oldid=96608501",
+    "meaning": "In English, from Welsh caru, meaning “love”."
   },
   {
     "name": "catharina",
@@ -219,15 +877,127 @@
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Katrin&oldid=86987479"
   },
   {
+    "name": "cayetana",
+    "source": "https://en.wiktionary.org/w/index.php?title=Cayetana&oldid=85298737",
+    "meaning": "In Spanish, from Latin Caiētānus, meaning “inhabitant of Gaeta”."
+  },
+  {
+    "name": "cecil",
+    "source": "https://en.wiktionary.org/w/index.php?title=Cecil&oldid=95819107",
+    "meaning": "In English, from Latin caecus, meaning “blind”."
+  },
+  {
     "name": "celeste",
     "source": "https://en.wiktionary.org/w/index.php?title=Celeste&oldid=92412566",
     "meaning": "In English, from Latin caelestis, meaning “heavenly”."
+  },
+  {
+    "name": "celestin",
+    "source": "https://en.wiktionary.org/w/index.php?title=Celestin&oldid=88799594",
+    "meaning": "In English, from French célestin, meaning “celestine”."
   },
   {
     "name": "celina",
     "source": "https://en.wiktionary.org/w/index.php?title=Celina&oldid=95510759",
     "meaning": "In German, a variant of Celine. Celine: In English, from Latin caelum, meaning “heaven”.",
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Celine&oldid=87440330"
+  },
+  {
+    "name": "celyn",
+    "source": "https://en.wiktionary.org/w/index.php?title=Celyn&oldid=93695112",
+    "meaning": "In Welsh, from Welsh celyn, meaning “holly”."
+  },
+  {
+    "name": "cennet",
+    "source": "https://en.wiktionary.org/w/index.php?title=Cennet&oldid=89389287",
+    "meaning": "In Turkish, from Turkish cennet, meaning “heaven”."
+  },
+  {
+    "name": "cerys",
+    "source": "https://en.wiktionary.org/w/index.php?title=Cerys&oldid=93579484",
+    "meaning": "In English, a variant of Carys. Carys: In English, from Welsh caru, meaning “love”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Carys&oldid=96608501"
+  },
+  {
+    "name": "cesco",
+    "source": "https://en.wiktionary.org/w/index.php?title=Cesco&oldid=83834388",
+    "meaning": "In Italian, a diminutive of Francesco. Francesco: In Italian, from Proto-Germanic *frankô, meaning “javelin”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Francesco&oldid=91965224"
+  },
+  {
+    "name": "chaya",
+    "source": "https://en.wiktionary.org/w/index.php?title=Chaya&oldid=92746244",
+    "meaning": "In English, from Hebrew חַיָּה, meaning “living”."
+  },
+  {
+    "name": "chelo",
+    "source": "https://en.wiktionary.org/w/index.php?title=Chelo&oldid=83834939",
+    "meaning": "In Spanish, a diminutive of Consuelo. Consuelo: In Spanish, from Spanish consuelo, meaning “solace”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Consuelo&oldid=84732925"
+  },
+  {
+    "name": "chelsea",
+    "source": "https://en.wiktionary.org/w/index.php?title=Chelsea&oldid=95499590",
+    "meaning": "In English, from elements meaning “chalk” and “landing place”."
+  },
+  {
+    "name": "chelsey",
+    "source": "https://en.wiktionary.org/w/index.php?title=Chelsey&oldid=92389605",
+    "meaning": "In English, a variant of Chelsea. Chelsea: In English, from elements meaning “chalk” and “landing place”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Chelsea&oldid=95499590"
+  },
+  {
+    "name": "chelsie",
+    "source": "https://en.wiktionary.org/w/index.php?title=Chelsie&oldid=92434771",
+    "meaning": "In English, a variant of Chelsea. Chelsea: In English, from elements meaning “chalk” and “landing place”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Chelsea&oldid=95499590"
+  },
+  {
+    "name": "cherine",
+    "source": "https://en.wiktionary.org/w/index.php?title=Cherine&oldid=70901545",
+    "meaning": "In English, from Persian شیرین, meaning “sweet”."
+  },
+  {
+    "name": "chhaya",
+    "source": "https://en.wiktionary.org/w/index.php?title=Chhaya&oldid=92757305",
+    "meaning": "In English, from Sanskrit छाया, meaning “shadow, silhouette”."
+  },
+  {
+    "name": "chloe",
+    "source": "https://en.wiktionary.org/w/index.php?title=Chloe&oldid=96572430",
+    "meaning": "In English, from Ancient Greek χλόη, meaning “young green shoot”."
+  },
+  {
+    "name": "chloé",
+    "source": "https://en.wiktionary.org/w/index.php?title=Chlo%C3%A9&oldid=88039848",
+    "meaning": "In French, from Ancient Greek χλόη, meaning “young green shoot”."
+  },
+  {
+    "name": "christophorus",
+    "source": "https://en.wiktionary.org/w/index.php?title=Christophorus&oldid=88801719",
+    "meaning": "In Latin, from elements meaning “anointed one” and “to bear, bring”."
+  },
+  {
+    "name": "ciccio",
+    "source": "https://en.wiktionary.org/w/index.php?title=Ciccio&oldid=83834387",
+    "meaning": "In Italian, a diminutive of Francesco. Francesco: In Italian, from Proto-Germanic *frankô, meaning “javelin”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Francesco&oldid=91965224"
+  },
+  {
+    "name": "ciriaco",
+    "source": "https://en.wiktionary.org/w/index.php?title=Ciriaco&oldid=93487051",
+    "meaning": "In Italian, from Ancient Greek κυριακός, meaning “belonging to the Lord”."
+  },
+  {
+    "name": "clarisa",
+    "source": "https://en.wiktionary.org/w/index.php?title=Clarisa&oldid=89698242",
+    "meaning": "In Spanish, a variant of Clara. Clara: In English, from Latin clārus, meaning “bright, shining, clear”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Clara&oldid=93670599"
+  },
+  {
+    "name": "clark",
+    "source": "https://en.wiktionary.org/w/index.php?title=Clark&oldid=92412762",
+    "meaning": "In English, from Old English clerc, meaning “clergyman; learned man”."
   },
   {
     "name": "claus",
@@ -241,9 +1011,73 @@
     "meaning": "In English, from Latin clēmēns, meaning “merciful”."
   },
   {
+    "name": "clement",
+    "source": "https://en.wiktionary.org/w/index.php?title=Clement&oldid=96572438",
+    "meaning": "In English, from Latin clēmens, meaning “merciful”."
+  },
+  {
     "name": "clementine",
     "source": "https://en.wiktionary.org/w/index.php?title=Clementine&oldid=93743755",
     "meaning": "In English, from Latin clēmens, meaning “merciful”."
+  },
+  {
+    "name": "cleopatra",
+    "source": "https://en.wiktionary.org/w/index.php?title=Cleopatra&oldid=95876798",
+    "meaning": "In English, from elements meaning “glory” and “father”."
+  },
+  {
+    "name": "cletus",
+    "source": "https://en.wiktionary.org/w/index.php?title=Cletus&oldid=91984907",
+    "meaning": "In English, from Ancient Greek ἀνάκλητος, meaning “invoked”."
+  },
+  {
+    "name": "clifford",
+    "source": "https://en.wiktionary.org/w/index.php?title=Clifford&oldid=95986881",
+    "meaning": "In English, from elements meaning “cliff” and “ford”."
+  },
+  {
+    "name": "coen",
+    "source": "https://en.wiktionary.org/w/index.php?title=Coen&oldid=92749280",
+    "meaning": "In Dutch, a diminutive of Coenraad. Coenraad: In Dutch, a variant of Koenraad. Koenraad: In Dutch, from elements meaning “courageous” and “counsel”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Coenraad&oldid=68737125"
+  },
+  {
+    "name": "coenraad",
+    "source": "https://en.wiktionary.org/w/index.php?title=Coenraad&oldid=68737125",
+    "meaning": "In Dutch, a variant of Koenraad. Koenraad: In Dutch, from elements meaning “courageous” and “counsel”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Koenraad&oldid=81322417"
+  },
+  {
+    "name": "colman",
+    "source": "https://en.wiktionary.org/w/index.php?title=Colman&oldid=75682350",
+    "meaning": "In English, from Latin columba, meaning “dove”."
+  },
+  {
+    "name": "columbus",
+    "source": "https://en.wiktionary.org/w/index.php?title=Columbus&oldid=96196472",
+    "meaning": "In English, from Latin columbus, meaning “a dove”."
+  },
+  {
+    "name": "conall",
+    "source": "https://en.wiktionary.org/w/index.php?title=Conall&oldid=95591612",
+    "meaning": "In English, from elements meaning “dog, hound” and “prince, chief”."
+  },
+  {
+    "name": "concepción",
+    "source": "https://en.wiktionary.org/w/index.php?title=Concepci%C3%B3n&oldid=95876799",
+    "meaning": "In Spanish, from Spanish concepción, meaning “conception”."
+  },
+  {
+    "name": "concha",
+    "source": "https://en.wiktionary.org/w/index.php?title=Concha&oldid=85441314",
+    "meaning": "In Spanish, a diminutive of Concepción. Concepción: In Spanish, from Spanish concepción, meaning “conception”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Concepci%C3%B3n&oldid=95876799"
+  },
+  {
+    "name": "conchita",
+    "source": "https://en.wiktionary.org/w/index.php?title=Conchita&oldid=93487067",
+    "meaning": "In Spanish, a diminutive of Concepción. Concepción: In Spanish, from Spanish concepción, meaning “conception”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Concepci%C3%B3n&oldid=95876799"
   },
   {
     "name": "conrad",
@@ -251,9 +1085,97 @@
     "meaning": "In English, from elements meaning “bold, brave” and “counsel”."
   },
   {
+    "name": "consalvo",
+    "source": "https://en.wiktionary.org/w/index.php?title=Consalvo&oldid=87781369",
+    "meaning": "In Italian, from elements meaning “war, battle” and “settler, assuager”."
+  },
+  {
+    "name": "consolación",
+    "source": "https://en.wiktionary.org/w/index.php?title=Consolaci%C3%B3n&oldid=84754717",
+    "meaning": "In Spanish, from Spanish consolación, meaning “consolation”."
+  },
+  {
+    "name": "consuelo",
+    "source": "https://en.wiktionary.org/w/index.php?title=Consuelo&oldid=84732925",
+    "meaning": "In Spanish, from Spanish consuelo, meaning “solace”."
+  },
+  {
+    "name": "core",
+    "source": "https://en.wiktionary.org/w/index.php?title=Core&oldid=89711276",
+    "meaning": "In English, from Ancient Greek κόρη, meaning “maiden”."
+  },
+  {
     "name": "corinne",
     "source": "https://en.wiktionary.org/w/index.php?title=Corinne&oldid=87605875",
     "meaning": "In English, from Ancient Greek κόρη, meaning “girl, maiden, daughter”."
+  },
+  {
+    "name": "courtenay",
+    "source": "https://en.wiktionary.org/w/index.php?title=Courtenay&oldid=92182012",
+    "meaning": "In English, from Latin curtus, meaning “short”."
+  },
+  {
+    "name": "courteney",
+    "source": "https://en.wiktionary.org/w/index.php?title=Courteney&oldid=86808347",
+    "meaning": "In English, a variant of Courtney. Courtney: In English, a variant of Courtenay. Courtenay: In English, from Latin curtus, meaning “short”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Courtney&oldid=88710249"
+  },
+  {
+    "name": "courtney",
+    "source": "https://en.wiktionary.org/w/index.php?title=Courtney&oldid=88710249",
+    "meaning": "In English, a variant of Courtenay. Courtenay: In English, from Latin curtus, meaning “short”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Courtenay&oldid=92182012"
+  },
+  {
+    "name": "céline",
+    "source": "https://en.wiktionary.org/w/index.php?title=C%C3%A9line&oldid=86487872",
+    "meaning": "In French, from Latin caelum, meaning “heaven”."
+  },
+  {
+    "name": "dag",
+    "source": "https://en.wiktionary.org/w/index.php?title=Dag&oldid=89559722",
+    "meaning": "In Swedish, from Old Norse dagr, meaning “day”."
+  },
+  {
+    "name": "dagný",
+    "source": "https://en.wiktionary.org/w/index.php?title=Dagn%C3%BD&oldid=85763130",
+    "meaning": "In Old Norse, from elements meaning “day” and “new, young”."
+  },
+  {
+    "name": "darby",
+    "source": "https://en.wiktionary.org/w/index.php?title=Darby&oldid=96085549",
+    "meaning": "In English, from elements meaning “deer” and “settlement”."
+  },
+  {
+    "name": "darwin",
+    "source": "https://en.wiktionary.org/w/index.php?title=Darwin&oldid=96762906",
+    "meaning": "In English, from elements meaning “dear” and “friend”."
+  },
+  {
+    "name": "daya",
+    "source": "https://en.wiktionary.org/w/index.php?title=Daya&oldid=91312055",
+    "meaning": "In English, from Sanskrit दया, meaning “pity, mercy, compassion”."
+  },
+  {
+    "name": "deepika",
+    "source": "https://en.wiktionary.org/w/index.php?title=Deepika&oldid=91775352",
+    "meaning": "In English, from Sanskrit दीपिका, meaning “lamp”."
+  },
+  {
+    "name": "deepti",
+    "source": "https://en.wiktionary.org/w/index.php?title=Deepti&oldid=91506445",
+    "meaning": "In English, from Sanskrit दीप्ति, meaning “brightness, light, splendour”."
+  },
+  {
+    "name": "delores",
+    "source": "https://en.wiktionary.org/w/index.php?title=Delores&oldid=83830583",
+    "meaning": "In English, a variant of Dolores. Dolores: In Spanish, from Spanish dolores, meaning “sorrows”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Dolores&oldid=96341850"
+  },
+  {
+    "name": "demetrius",
+    "source": "https://en.wiktionary.org/w/index.php?title=Demetrius&oldid=95938685",
+    "meaning": "In English, from elements meaning “earth” and “mother”."
   },
   {
     "name": "desirée",
@@ -262,9 +1184,34 @@
     "baseSource": "https://en.wiktionary.org/w/index.php?title=D%C3%A9sir%C3%A9e&oldid=88620829"
   },
   {
+    "name": "devendra",
+    "source": "https://en.wiktionary.org/w/index.php?title=Devendra&oldid=91625035",
+    "meaning": "In English, from Sanskrit देवेन्द्र, meaning “chief of the gods”."
+  },
+  {
+    "name": "devi",
+    "source": "https://en.wiktionary.org/w/index.php?title=Devi&oldid=81975864",
+    "meaning": "In English, from Sanskrit देवी, meaning “goddess, female deity”."
+  },
+  {
+    "name": "devrim",
+    "source": "https://en.wiktionary.org/w/index.php?title=Devrim&oldid=54924988",
+    "meaning": "In Turkish, from Turkish devrim, meaning “revolution”."
+  },
+  {
     "name": "dietmar",
     "source": "https://en.wiktionary.org/w/index.php?title=Dietmar&oldid=86873848",
     "meaning": "In German, from elements meaning “people” and “fame”."
+  },
+  {
+    "name": "diletta",
+    "source": "https://en.wiktionary.org/w/index.php?title=Diletta&oldid=87929382",
+    "meaning": "In Italian, from Italian diletta, meaning “beloved”."
+  },
+  {
+    "name": "divya",
+    "source": "https://en.wiktionary.org/w/index.php?title=Divya&oldid=90896030",
+    "meaning": "In English, from Sanskrit दिव्य, meaning “divine, charming, heavenly”."
   },
   {
     "name": "dominikus",
@@ -272,9 +1219,64 @@
     "meaning": "In German, from Latin dominicus, meaning “pertaining to the Lord”."
   },
   {
+    "name": "donn",
+    "source": "https://en.wiktionary.org/w/index.php?title=Donn&oldid=93341236",
+    "meaning": "In Irish, from Irish donn, meaning “noble, prince”."
+  },
+  {
+    "name": "dorcas",
+    "source": "https://en.wiktionary.org/w/index.php?title=Dorcas&oldid=96390072",
+    "meaning": "In English, from Ancient Greek Δορκάς, meaning “gazelle”."
+  },
+  {
+    "name": "dorotheus",
+    "source": "https://en.wiktionary.org/w/index.php?title=Dorotheus&oldid=88569506",
+    "meaning": "In English, from elements meaning “gift” and “God”."
+  },
+  {
+    "name": "dougal",
+    "source": "https://en.wiktionary.org/w/index.php?title=Dougal&oldid=93670803",
+    "meaning": "In English, from elements meaning “black” and “stranger”."
+  },
+  {
+    "name": "dov",
+    "source": "https://en.wiktionary.org/w/index.php?title=Dov&oldid=90701995",
+    "meaning": "In English, from Hebrew דוב, meaning “bear”."
+  },
+  {
+    "name": "dror",
+    "source": "https://en.wiktionary.org/w/index.php?title=Dror&oldid=84073803",
+    "meaning": "In English, from Hebrew דְּרוֹר, meaning “Dror, freedom, sparrow”."
+  },
+  {
+    "name": "dulce",
+    "source": "https://en.wiktionary.org/w/index.php?title=Dulce&oldid=93487115",
+    "meaning": "In Spanish, from Spanish dulce, meaning “sweet”."
+  },
+  {
+    "name": "durante",
+    "source": "https://en.wiktionary.org/w/index.php?title=Durante&oldid=88985015",
+    "meaning": "In Italian, from Latin dūrāre, meaning “to endure”."
+  },
+  {
+    "name": "duru",
+    "source": "https://en.wiktionary.org/w/index.php?title=Duru&oldid=93049486",
+    "meaning": "In Turkish, from Turkish duru, meaning “clean, pure”."
+  },
+  {
     "name": "désirée",
     "source": "https://en.wiktionary.org/w/index.php?title=D%C3%A9sir%C3%A9e&oldid=88620829",
     "meaning": "In English, from French Désirée, meaning “desired”."
+  },
+  {
+    "name": "earl",
+    "source": "https://en.wiktionary.org/w/index.php?title=Earl&oldid=95861420",
+    "meaning": "In English, from English earl, meaning “nobleman”."
+  },
+  {
+    "name": "easton",
+    "source": "https://en.wiktionary.org/w/index.php?title=Easton&oldid=95818204",
+    "meaning": "In English, from elements meaning “east” and “settlement”."
   },
   {
     "name": "eckard",
@@ -318,6 +1320,12 @@
     "meaning": "In English, from elements meaning “rich” and “spear”."
   },
   {
+    "name": "edie",
+    "source": "https://en.wiktionary.org/w/index.php?title=Edie&oldid=91526653",
+    "meaning": "In English, a diminutive of Edith. Edith: In English, from elements meaning “wealth, riches” and “battle”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Edith&oldid=93670868"
+  },
+  {
     "name": "edith",
     "source": "https://en.wiktionary.org/w/index.php?title=Edith&oldid=93670868",
     "meaning": "In English, from elements meaning “wealth, riches” and “battle”."
@@ -328,9 +1336,42 @@
     "meaning": "In English, from elements meaning “prosperity” and “protection”."
   },
   {
+    "name": "edna",
+    "source": "https://en.wiktionary.org/w/index.php?title=Edna&oldid=95987225",
+    "meaning": "In English, from Hebrew עֶדְנָה, meaning “pleasure; delight”."
+  },
+  {
+    "name": "edo",
+    "source": "https://en.wiktionary.org/w/index.php?title=Edo&oldid=92756864",
+    "meaning": "In Italian, a diminutive of Edoardo. Edoardo: In Italian, from elements meaning “rich” and “guard”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Edoardo&oldid=90836507"
+  },
+  {
+    "name": "edythe",
+    "source": "https://en.wiktionary.org/w/index.php?title=Edythe&oldid=83831539",
+    "meaning": "In English, a variant of Edith. Edith: In English, from elements meaning “wealth, riches” and “battle”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Edith&oldid=93670868"
+  },
+  {
+    "name": "efe",
+    "source": "https://en.wiktionary.org/w/index.php?title=Efe&oldid=95376881",
+    "meaning": "In Turkish, from Turkish efe, meaning “brave person; elder brother”."
+  },
+  {
+    "name": "eftychia",
+    "source": "https://en.wiktionary.org/w/index.php?title=Eftychia&oldid=79344111",
+    "meaning": "In English, from Ancient Greek εὐτυχία, meaning “good luck”."
+  },
+  {
     "name": "egbert",
     "source": "https://en.wiktionary.org/w/index.php?title=Egbert&oldid=88472958",
     "meaning": "In English, from elements meaning “edge (of a blade)” and “bright”."
+  },
+  {
+    "name": "eggert",
+    "source": "https://en.wiktionary.org/w/index.php?title=Eggert&oldid=95866479",
+    "meaning": "In German, a variant of Ekkehard. Ekkehard: In German, from elements meaning “sharp point” and “hard”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Ekkehard&oldid=83324982"
   },
   {
     "name": "ekkehard",
@@ -342,6 +1383,37 @@
     "source": "https://en.wiktionary.org/w/index.php?title=Ekkehart&oldid=83836661",
     "meaning": "In German, a variant of Ekkehard. Ekkehard: In German, from elements meaning “sharp point” and “hard”.",
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Ekkehard&oldid=83324982"
+  },
+  {
+    "name": "ekta",
+    "source": "https://en.wiktionary.org/w/index.php?title=Ekta&oldid=91312951",
+    "meaning": "In English, from Sanskrit एकता, meaning “unity, oneness”."
+  },
+  {
+    "name": "elbert",
+    "source": "https://en.wiktionary.org/w/index.php?title=Elbert&oldid=92283069",
+    "meaning": "In Dutch, a variant of Albert. Albert: In English, from elements meaning “noble” and “bright, famous”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Albert&oldid=96594332"
+  },
+  {
+    "name": "eletto",
+    "source": "https://en.wiktionary.org/w/index.php?title=Eletto&oldid=84385815",
+    "meaning": "In Italian, from Italian eletto, meaning “elected, chosen”."
+  },
+  {
+    "name": "elettra",
+    "source": "https://en.wiktionary.org/w/index.php?title=Elettra&oldid=92182026",
+    "meaning": "In Italian, from Ancient Greek ἤλεκτρον, meaning “amber”."
+  },
+  {
+    "name": "elham",
+    "source": "https://en.wiktionary.org/w/index.php?title=Elham&oldid=96341877",
+    "meaning": "In English, from Arabic إِلْهَام, meaning “inspiration”."
+  },
+  {
+    "name": "eliel",
+    "source": "https://en.wiktionary.org/w/index.php?title=Eliel&oldid=96572447",
+    "meaning": "In English, from Hebrew אֱלִיאֵל, meaning “El is my lord”."
   },
   {
     "name": "elisa",
@@ -362,6 +1434,17 @@
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Elisabeth&oldid=96501229"
   },
   {
+    "name": "ellis",
+    "source": "https://en.wiktionary.org/w/index.php?title=Ellis&oldid=95374182",
+    "meaning": "In Danish, a variant of Alice. Alice: In English, from an Old High German name proposed to derive from elements meaning noble and character.",
+    "baseSource": "https://en.wiktionary.org/wiki/Alice#English"
+  },
+  {
+    "name": "elmer",
+    "source": "https://en.wiktionary.org/w/index.php?title=Elmer&oldid=95987259",
+    "meaning": "In English, from elements meaning “noble” and “famous”."
+  },
+  {
     "name": "elsa",
     "source": "https://en.wiktionary.org/w/index.php?title=Elsa&oldid=96576142",
     "meaning": "In German, a diminutive of Elisabeth. Elisabeth: A spelling of Elizabeth, from Hebrew, meaning “my God is an oath”.",
@@ -372,6 +1455,60 @@
     "source": "https://en.wiktionary.org/w/index.php?title=Elsbeth&oldid=83831182",
     "meaning": "In German, a diminutive of Elisabeth. Elisabeth: A spelling of Elizabeth, from Hebrew, meaning “my God is an oath”.",
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Elisabeth&oldid=96501229"
+  },
+  {
+    "name": "elsebeth",
+    "source": "https://en.wiktionary.org/w/index.php?title=Elsebeth&oldid=83831273",
+    "meaning": "In Danish, a variant of Elisabeth. Elisabeth: A spelling of Elizabeth, from Hebrew, meaning “my God is an oath”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Elisabeth&oldid=96501229"
+  },
+  {
+    "name": "elvin",
+    "source": "https://en.wiktionary.org/w/index.php?title=Elvin&oldid=74824796",
+    "meaning": "In English, a variant of Alvin. Alvin: In English, from elements meaning “elf” and “friend”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Alvin&oldid=93486873"
+  },
+  {
+    "name": "emlyn",
+    "source": "https://en.wiktionary.org/w/index.php?title=Emlyn&oldid=93652674",
+    "meaning": "In Welsh, from elements meaning “around” and “valley”."
+  },
+  {
+    "name": "emrys",
+    "source": "https://en.wiktionary.org/w/index.php?title=Emrys&oldid=79355293",
+    "meaning": "In Welsh, from Ancient Greek ἀμβρόσιος, meaning “immortal, divine”."
+  },
+  {
+    "name": "encarna",
+    "source": "https://en.wiktionary.org/w/index.php?title=Encarna&oldid=86570564",
+    "meaning": "In Spanish, a diminutive of Encarnación. Encarnación: In Spanish, from Spanish encarnación, meaning “incarnation”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Encarnaci%C3%B3n&oldid=89607761"
+  },
+  {
+    "name": "encarnación",
+    "source": "https://en.wiktionary.org/w/index.php?title=Encarnaci%C3%B3n&oldid=89607761",
+    "meaning": "In Spanish, from Spanish encarnación, meaning “incarnation”."
+  },
+  {
+    "name": "engelbrecht",
+    "source": "https://en.wiktionary.org/w/index.php?title=Engelbrecht&oldid=95512134",
+    "meaning": "In German, a variant of Engelbert. Engelbert: In Dutch, from elements meaning “angel, Angle” and “bright - now only found as personal name”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Engelbert&oldid=87956571"
+  },
+  {
+    "name": "enos",
+    "source": "https://en.wiktionary.org/w/index.php?title=Enos&oldid=96194133",
+    "meaning": "In English, from Hebrew אֱנוֹשׁ, meaning “mortal man”."
+  },
+  {
+    "name": "epifania",
+    "source": "https://en.wiktionary.org/w/index.php?title=Epifania&oldid=95512150",
+    "meaning": "In Italian, meaning “someone born around Epiphany”."
+  },
+  {
+    "name": "erasmo",
+    "source": "https://en.wiktionary.org/w/index.php?title=Erasmo&oldid=93134889",
+    "meaning": "In Italian, from Ancient Greek ἐράσμιος, meaning “pleasant”."
   },
   {
     "name": "erdmute",
@@ -414,14 +1551,35 @@
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Erica&oldid=95494173"
   },
   {
+    "name": "errico",
+    "source": "https://en.wiktionary.org/w/index.php?title=Errico&oldid=83834055",
+    "meaning": "In Italian, from elements meaning “home” and “ruler”."
+  },
+  {
     "name": "erwin",
     "source": "https://en.wiktionary.org/w/index.php?title=Erwin&oldid=89447542",
     "meaning": "In German, from elements meaning “army” and “friend”."
   },
   {
+    "name": "esbjörn",
+    "source": "https://en.wiktionary.org/w/index.php?title=Esbj%C3%B6rn&oldid=68723779",
+    "meaning": "In Swedish, from elements meaning “god” and “bear”."
+  },
+  {
+    "name": "estrid",
+    "source": "https://en.wiktionary.org/w/index.php?title=Estrid&oldid=83831056",
+    "meaning": "In Swedish, a variant of Astrid. Astrid: In Danish, from elements meaning “god” and “beautiful, originally beloved”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Astrid&oldid=92249620"
+  },
+  {
     "name": "ewald",
     "source": "https://en.wiktionary.org/w/index.php?title=Ewald&oldid=89931361",
     "meaning": "In German, from elements meaning “law” and “to rule”."
+  },
+  {
+    "name": "ezekiel",
+    "source": "https://en.wiktionary.org/w/index.php?title=Ezekiel&oldid=95938746",
+    "meaning": "In English, from Biblical Hebrew יְחֶזְקֵאל, meaning “God strengthens”."
   },
   {
     "name": "fabian",
@@ -434,9 +1592,84 @@
     "meaning": "In German, from German Falke, meaning “falcon”."
   },
   {
+    "name": "faouzi",
+    "source": "https://en.wiktionary.org/w/index.php?title=Faouzi&oldid=91520922",
+    "meaning": "In English, from Arabic فوزي, meaning “triumph”."
+  },
+  {
+    "name": "farah",
+    "source": "https://en.wiktionary.org/w/index.php?title=Farah&oldid=93401999",
+    "meaning": "In English, from Arabic فَرَح, meaning “joy”."
+  },
+  {
+    "name": "faustino",
+    "source": "https://en.wiktionary.org/w/index.php?title=Faustino&oldid=73451187",
+    "meaning": "In Italian, from Latin faustus, meaning “favorable”."
+  },
+  {
+    "name": "fausto",
+    "source": "https://en.wiktionary.org/w/index.php?title=Fausto&oldid=93487157",
+    "meaning": "In Italian, from Latin faustus, meaning “happy”."
+  },
+  {
+    "name": "fauzia",
+    "source": "https://en.wiktionary.org/w/index.php?title=Fauzia&oldid=88558755",
+    "meaning": "In English, a variant of Fawzia. Fawzia: In English, meaning “victorious, triumphant”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Fawzia&oldid=88558837"
+  },
+  {
+    "name": "fawzi",
+    "source": "https://en.wiktionary.org/w/index.php?title=Fawzi&oldid=88559029",
+    "meaning": "In English, meaning “victorious, triumphant”."
+  },
+  {
+    "name": "fawzia",
+    "source": "https://en.wiktionary.org/w/index.php?title=Fawzia&oldid=88558837",
+    "meaning": "In English, meaning “victorious, triumphant”."
+  },
+  {
+    "name": "fedele",
+    "source": "https://en.wiktionary.org/w/index.php?title=Fedele&oldid=87715055",
+    "meaning": "In Italian, from Italian fedele, meaning “faithful”."
+  },
+  {
+    "name": "feli",
+    "source": "https://en.wiktionary.org/w/index.php?title=Feli&oldid=84601858",
+    "meaning": "In Spanish, a diminutive of Felipe. Felipe: In Spanish, from elements meaning “to love” and “horse”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Felipe&oldid=96341920"
+  },
+  {
+    "name": "felice",
+    "source": "https://en.wiktionary.org/w/index.php?title=Felice&oldid=90560659",
+    "meaning": "In Italian, from Latin Felix, meaning “fortunate, lucky, happy”."
+  },
+  {
+    "name": "felizitas",
+    "source": "https://en.wiktionary.org/w/index.php?title=Felizitas&oldid=86877778",
+    "meaning": "In German, a variant of Felicitas. Felicitas: In Latin, from Latin fēlīcitās, meaning “happiness”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Felicitas&oldid=90671025"
+  },
+  {
+    "name": "fer",
+    "source": "https://en.wiktionary.org/w/index.php?title=Fer&oldid=83835057",
+    "meaning": "In Spanish, a diminutive of Fernando. Fernando: In English, from elements meaning “peace” and “daring”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Fernando&oldid=95831973"
+  },
+  {
+    "name": "ferdie",
+    "source": "https://en.wiktionary.org/w/index.php?title=Ferdie&oldid=83834723",
+    "meaning": "In English, a diminutive of Ferdinand. Ferdinand: In German, from elements meaning “journey” and “daring”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Ferdinand&oldid=96569918"
+  },
+  {
     "name": "ferdinand",
     "source": "https://en.wiktionary.org/w/index.php?title=Ferdinand&oldid=96569918",
     "meaning": "In German, from elements meaning “journey” and “daring”."
+  },
+  {
+    "name": "fergal",
+    "source": "https://en.wiktionary.org/w/index.php?title=Fergal&oldid=85717555",
+    "meaning": "In Old Irish, from elements meaning “man” and “valour”."
   },
   {
     "name": "fernando",
@@ -444,9 +1677,65 @@
     "meaning": "In English, from elements meaning “peace” and “daring”."
   },
   {
+    "name": "feryal",
+    "source": "https://en.wiktionary.org/w/index.php?title=Feryal&oldid=88661130",
+    "meaning": "In Turkish, meaning “the one with a beautiful neck, good neck”."
+  },
+  {
+    "name": "festus",
+    "source": "https://en.wiktionary.org/w/index.php?title=Festus&oldid=94591957",
+    "meaning": "In English, from Latin fēstus, meaning “joyful, merry”."
+  },
+  {
+    "name": "ffion",
+    "source": "https://en.wiktionary.org/w/index.php?title=Ffion&oldid=83853541",
+    "meaning": "In Welsh, from Welsh ffion, meaning “foxglove”."
+  },
+  {
+    "name": "figen",
+    "source": "https://en.wiktionary.org/w/index.php?title=Figen&oldid=93000184",
+    "meaning": "In Turkish, meaning “the one who throws, casts, or flings”."
+  },
+  {
+    "name": "finnian",
+    "source": "https://en.wiktionary.org/w/index.php?title=Finnian&oldid=81229155",
+    "meaning": "In English, from Irish fionn, meaning “fair”."
+  },
+  {
+    "name": "fionn",
+    "source": "https://en.wiktionary.org/w/index.php?title=Fionn&oldid=93371048",
+    "meaning": "In Irish, from Old Irish find, meaning “white, bright, fair, handsome”."
+  },
+  {
+    "name": "fionnghuala",
+    "source": "https://en.wiktionary.org/w/index.php?title=Fionnghuala&oldid=86821894",
+    "meaning": "In Irish, from elements meaning “fair” and “shoulder”."
+  },
+  {
+    "name": "firdevs",
+    "source": "https://en.wiktionary.org/w/index.php?title=Firdevs&oldid=89724053",
+    "meaning": "In Turkish, from Turkish firdevs, meaning “heaven”."
+  },
+  {
     "name": "firmin",
     "source": "https://en.wiktionary.org/w/index.php?title=Firmin&oldid=81231300",
     "meaning": "In English, from Latin firmus, meaning “firm”."
+  },
+  {
+    "name": "folkmar",
+    "source": "https://en.wiktionary.org/w/index.php?title=Folkmar&oldid=85721990",
+    "meaning": "In Danish, from elements meaning “people” and “famous, glorious”."
+  },
+  {
+    "name": "fouzia",
+    "source": "https://en.wiktionary.org/w/index.php?title=Fouzia&oldid=88558793",
+    "meaning": "In English, a variant of Fawzia. Fawzia: In English, meaning “victorious, triumphant”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Fawzia&oldid=88558837"
+  },
+  {
+    "name": "francesco",
+    "source": "https://en.wiktionary.org/w/index.php?title=Francesco&oldid=91965224",
+    "meaning": "In Italian, from Proto-Germanic *frankô, meaning “javelin”."
   },
   {
     "name": "frank",
@@ -458,6 +1747,11 @@
     "source": "https://en.wiktionary.org/w/index.php?title=Freddy&oldid=96454998",
     "meaning": "In English, a diminutive of Frederick. Frederick: In English, from Germanic elements meaning peace and ruler.",
     "baseSource": "https://en.wiktionary.org/wiki/Frederick#English"
+  },
+  {
+    "name": "frederik",
+    "source": "https://en.wiktionary.org/w/index.php?title=Frederik&oldid=93608113",
+    "meaning": "In Dutch, from elements meaning “peace” and “king”."
   },
   {
     "name": "friedbert",
@@ -485,6 +1779,57 @@
     "source": "https://en.wiktionary.org/w/index.php?title=Fritz&oldid=94539447",
     "meaning": "In German, a diminutive of Friedrich. Friedrich: In German, from Old High German elements meaning peace and king or ruler.",
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Friedrich&oldid=94539439#German"
+  },
+  {
+    "name": "galadriel",
+    "source": "https://en.wiktionary.org/w/index.php?title=Galadriel&oldid=96020335",
+    "meaning": "In English, from elements meaning “light, radiance” and “garlanded maiden”."
+  },
+  {
+    "name": "galileo",
+    "source": "https://en.wiktionary.org/w/index.php?title=Galileo&oldid=96576206",
+    "meaning": "In Italian, from Latin Galilaeus, meaning “Galilean; Christian”."
+  },
+  {
+    "name": "garance",
+    "source": "https://en.wiktionary.org/w/index.php?title=Garance&oldid=84639959",
+    "meaning": "In French, from French garance, meaning “madder”."
+  },
+  {
+    "name": "garfield",
+    "source": "https://en.wiktionary.org/w/index.php?title=Garfield&oldid=93475392",
+    "meaning": "In English, from elements meaning “spear” and “field”."
+  },
+  {
+    "name": "garima",
+    "source": "https://en.wiktionary.org/w/index.php?title=Garima&oldid=90967735",
+    "meaning": "In English, from Sanskrit गरिमा, meaning “dignity, prestige”."
+  },
+  {
+    "name": "geertruida",
+    "source": "https://en.wiktionary.org/w/index.php?title=Geertruida&oldid=91144815",
+    "meaning": "In Dutch, from elements meaning “spear” and “strength”."
+  },
+  {
+    "name": "geeta",
+    "source": "https://en.wiktionary.org/w/index.php?title=Geeta&oldid=83836314",
+    "meaning": "In English, a variant of Gita. Gita: In English, from Sanskrit गीता, meaning “song”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Gita&oldid=90534281"
+  },
+  {
+    "name": "geltrude",
+    "source": "https://en.wiktionary.org/w/index.php?title=Geltrude&oldid=87768182",
+    "meaning": "In Italian, from elements meaning “spear” and “strength”."
+  },
+  {
+    "name": "genesis",
+    "source": "https://en.wiktionary.org/w/index.php?title=Genesis&oldid=96341967",
+    "meaning": "In English, from Ancient Greek γένεσις, meaning “creation, beginning, origin”."
+  },
+  {
+    "name": "geraint",
+    "source": "https://en.wiktionary.org/w/index.php?title=Geraint&oldid=83835291",
+    "meaning": "In English, from Ancient Greek γέρων, meaning “old man”."
   },
   {
     "name": "gerald",
@@ -519,10 +1864,21 @@
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Gerald&oldid=95504565"
   },
   {
+    "name": "geronimo",
+    "source": "https://en.wiktionary.org/w/index.php?title=Geronimo&oldid=91172483",
+    "meaning": "In Italian, from Ancient Greek Ἱερώνυμος, meaning “holy name”."
+  },
+  {
     "name": "gert",
     "source": "https://en.wiktionary.org/w/index.php?title=Gert&oldid=84559093",
     "meaning": "In German, a diminutive of Gerhard. Gerhard: In German, from Germanic elements meaning spear and brave or hardy.",
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Gerhard&oldid=92286558#German"
+  },
+  {
+    "name": "gertie",
+    "source": "https://en.wiktionary.org/w/index.php?title=Gertie&oldid=86611034",
+    "meaning": "In English, a diminutive of Gertrude. Gertrude: In German, from elements meaning “spear” and “strength”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Gertrude&oldid=93671249"
   },
   {
     "name": "gertraud",
@@ -547,9 +1903,19 @@
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Gerald&oldid=95504565"
   },
   {
+    "name": "gianmarco",
+    "source": "https://en.wiktionary.org/w/index.php?title=Gianmarco&oldid=70730552",
+    "meaning": "In Italian, from elements meaning “John” and “Mark”."
+  },
+  {
     "name": "gilbert",
     "source": "https://en.wiktionary.org/w/index.php?title=Gilbert&oldid=94493659",
     "meaning": "In English, from elements meaning “pledge” and “bright, famous”."
+  },
+  {
+    "name": "gilmore",
+    "source": "https://en.wiktionary.org/w/index.php?title=Gilmore&oldid=94539656",
+    "meaning": "In English, from elements meaning “servant lad” and “Mary mother of Jesus”."
   },
   {
     "name": "gina",
@@ -558,9 +1924,39 @@
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Regina&oldid=96438961"
   },
   {
+    "name": "gita",
+    "source": "https://en.wiktionary.org/w/index.php?title=Gita&oldid=90534281",
+    "meaning": "In English, from Sanskrit गीता, meaning “song”."
+  },
+  {
+    "name": "glenna",
+    "source": "https://en.wiktionary.org/w/index.php?title=Glenna&oldid=89265075",
+    "meaning": "In English, from English glen, meaning “secluded valley”."
+  },
+  {
     "name": "gloria",
     "source": "https://en.wiktionary.org/w/index.php?title=Gloria&oldid=95986852",
     "meaning": "In English, from Latin gloria, meaning “glory”."
+  },
+  {
+    "name": "godofredo",
+    "source": "https://en.wiktionary.org/w/index.php?title=Godofredo&oldid=90799898",
+    "meaning": "In Spanish, from elements meaning “good” and “peace”."
+  },
+  {
+    "name": "godwin",
+    "source": "https://en.wiktionary.org/w/index.php?title=Godwin&oldid=96768119",
+    "meaning": "In English, from Old English Godwine, meaning “God's friend”."
+  },
+  {
+    "name": "gore",
+    "source": "https://en.wiktionary.org/w/index.php?title=Gore&oldid=94539717",
+    "meaning": "In English, from English gore, meaning “a triangular piece of land where roads meet”."
+  },
+  {
+    "name": "gorm",
+    "source": "https://en.wiktionary.org/w/index.php?title=Gorm&oldid=68728574",
+    "meaning": "In Danish, from elements meaning “god” and “to spare, respect”."
   },
   {
     "name": "gottfried",
@@ -571,6 +1967,11 @@
     "name": "gotthard",
     "source": "https://en.wiktionary.org/w/index.php?title=Gotthard&oldid=67864221",
     "meaning": "In German, from elements meaning “God” and “hard, strong”."
+  },
+  {
+    "name": "govinda",
+    "source": "https://en.wiktionary.org/w/index.php?title=Govinda&oldid=92503328",
+    "meaning": "In English, from Sanskrit गोविन्द, meaning “finder of cows”."
   },
   {
     "name": "gretchen",
@@ -591,6 +1992,26 @@
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Margaret&oldid=95978606"
   },
   {
+    "name": "guenièvre",
+    "source": "https://en.wiktionary.org/w/index.php?title=Gueni%C3%A8vre&oldid=87939345",
+    "meaning": "In French, from elements meaning “white, fair” and “magical being”."
+  },
+  {
+    "name": "gumersindo",
+    "source": "https://en.wiktionary.org/w/index.php?title=Gumersindo&oldid=93487189",
+    "meaning": "In Spanish, from elements meaning “man” and “journey; companion”."
+  },
+  {
+    "name": "gunde",
+    "source": "https://en.wiktionary.org/w/index.php?title=Gunde&oldid=95833095",
+    "meaning": "In Danish, from Proto-Germanic *gunþiz, meaning “battle, war”."
+  },
+  {
+    "name": "gunder",
+    "source": "https://en.wiktionary.org/w/index.php?title=Gunder&oldid=92065206",
+    "meaning": "In Danish, from Proto-Germanic *gunþiz, meaning “battle war”."
+  },
+  {
     "name": "gunter",
     "source": "https://en.wiktionary.org/w/index.php?title=Gunter&oldid=92415061",
     "meaning": "In German, from elements meaning “battle” and “army”."
@@ -606,9 +2027,52 @@
     "meaning": "In German, from elements meaning “battle” and “battle”."
   },
   {
+    "name": "gurjit",
+    "source": "https://en.wiktionary.org/w/index.php?title=Gurjit&oldid=96018978",
+    "meaning": "In English, from elements meaning “sage, teacher” and “victory”."
+  },
+  {
     "name": "gustav",
     "source": "https://en.wiktionary.org/w/index.php?title=Gustav&oldid=92994193",
     "meaning": "In English, from elements meaning “Geat/Goth” and “staff”."
+  },
+  {
+    "name": "gustave",
+    "source": "https://en.wiktionary.org/w/index.php?title=Gustave&oldid=90780682",
+    "meaning": "In English, a variant of Gustav. Gustav: In English, from elements meaning “Geat/Goth” and “staff”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Gustav&oldid=92994193"
+  },
+  {
+    "name": "gwendolen",
+    "source": "https://en.wiktionary.org/w/index.php?title=Gwendolen&oldid=95852892",
+    "meaning": "In English, from elements meaning “white, fair, blessed” and “ring, bow, hair, brow”."
+  },
+  {
+    "name": "gwendolyn",
+    "source": "https://en.wiktionary.org/w/index.php?title=Gwendolyn&oldid=95852909",
+    "meaning": "In English, a variant of Gwendolen. Gwendolen: In English, from elements meaning “white, fair, blessed” and “ring, bow, hair, brow”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Gwendolen&oldid=95852892"
+  },
+  {
+    "name": "gwilym",
+    "source": "https://en.wiktionary.org/w/index.php?title=Gwilym&oldid=93457537",
+    "meaning": "In Welsh, from elements meaning “will” and “helmet”."
+  },
+  {
+    "name": "gwyneira",
+    "source": "https://en.wiktionary.org/w/index.php?title=Gwyneira&oldid=93653640",
+    "meaning": "In Welsh, from elements meaning “white, fair” and “snow”."
+  },
+  {
+    "name": "gösta",
+    "source": "https://en.wiktionary.org/w/index.php?title=G%C3%B6sta&oldid=83830918",
+    "meaning": "In Swedish, a variant of Gustav. Gustav: In English, from elements meaning “Geat/Goth” and “staff”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Gustav&oldid=92994193"
+  },
+  {
+    "name": "gülşah",
+    "source": "https://en.wiktionary.org/w/index.php?title=G%C3%BCl%C5%9Fah&oldid=75657833",
+    "meaning": "In Turkish, from elements meaning “rose” and “king”."
   },
   {
     "name": "günter",
@@ -619,6 +2083,92 @@
     "name": "günther",
     "source": "https://en.wiktionary.org/w/index.php?title=G%C3%BCnther&oldid=86881380",
     "meaning": "In German, from elements meaning “battle” and “army”."
+  },
+  {
+    "name": "güven",
+    "source": "https://en.wiktionary.org/w/index.php?title=G%C3%BCven&oldid=88560064",
+    "meaning": "In Turkish, from Turkish güven, meaning “trust, confidence”."
+  },
+  {
+    "name": "habib",
+    "source": "https://en.wiktionary.org/w/index.php?title=Habib&oldid=87349366",
+    "meaning": "In English, from Arabic حبيب, meaning “beloved”."
+  },
+  {
+    "name": "hadassah",
+    "source": "https://en.wiktionary.org/w/index.php?title=Hadassah&oldid=95939285",
+    "meaning": "In English, from Hebrew הֲדַסָּה, meaning “myrtle”."
+  },
+  {
+    "name": "hadley",
+    "source": "https://en.wiktionary.org/w/index.php?title=Hadley&oldid=96165454",
+    "meaning": "In English, from elements meaning “heath” and “woodland clearing”."
+  },
+  {
+    "name": "hagar",
+    "source": "https://en.wiktionary.org/w/index.php?title=Hagar&oldid=96572456",
+    "meaning": "In English, from Hebrew הָגָר, meaning “stranger”."
+  },
+  {
+    "name": "hailey",
+    "source": "https://en.wiktionary.org/w/index.php?title=Hailey&oldid=92534201",
+    "meaning": "In English, from elements meaning “hay” and “clearing”."
+  },
+  {
+    "name": "hailie",
+    "source": "https://en.wiktionary.org/w/index.php?title=Hailie&oldid=89015655",
+    "meaning": "In English, a variant of Hayley. Hayley: In English, from elements meaning “hay” and “wood, clearing”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Hayley&oldid=87946216"
+  },
+  {
+    "name": "hakim",
+    "source": "https://en.wiktionary.org/w/index.php?title=Hakim&oldid=92944202",
+    "meaning": "In English, from Arabic حَكِيم, meaning “wise”."
+  },
+  {
+    "name": "haleigh",
+    "source": "https://en.wiktionary.org/w/index.php?title=Haleigh&oldid=93541376",
+    "meaning": "In English, a variant of Haley. Haley: In English, a variant of Hayley. Hayley: In English, from elements meaning “hay” and “wood, clearing”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Haley&oldid=93671430"
+  },
+  {
+    "name": "haley",
+    "source": "https://en.wiktionary.org/w/index.php?title=Haley&oldid=93671430",
+    "meaning": "In English, a variant of Hayley. Hayley: In English, from elements meaning “hay” and “wood, clearing”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Hayley&oldid=87946216"
+  },
+  {
+    "name": "hamad",
+    "source": "https://en.wiktionary.org/w/index.php?title=Hamad&oldid=92944199",
+    "meaning": "In English, from Arabic حَمِدَ, meaning “praise”."
+  },
+  {
+    "name": "hamilton",
+    "source": "https://en.wiktionary.org/w/index.php?title=Hamilton&oldid=96434488",
+    "meaning": "In English, from elements meaning “blunt, flat-topped” and “hill”."
+  },
+  {
+    "name": "hammy",
+    "source": "https://en.wiktionary.org/w/index.php?title=Hammy&oldid=83834823",
+    "meaning": "In English, a diminutive of Hamilton. Hamilton: In English, from elements meaning “blunt, flat-topped” and “hill”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Hamilton&oldid=96434488"
+  },
+  {
+    "name": "hania",
+    "source": "https://en.wiktionary.org/w/index.php?title=Hania&oldid=96594289",
+    "meaning": "In Polish, a diminutive of Hanna. Hanna: In German, a diminutive of Johanna. Johanna: A feminine form of John, from Hebrew Yohanah, meaning “God is gracious”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Hanna&oldid=95513341"
+  },
+  {
+    "name": "hanif",
+    "source": "https://en.wiktionary.org/w/index.php?title=Hanif&oldid=87753773",
+    "meaning": "In English, from Arabic حَنِيف, meaning “true believer, righteous (person)”."
+  },
+  {
+    "name": "hanka",
+    "source": "https://en.wiktionary.org/w/index.php?title=Hanka&oldid=95513327",
+    "meaning": "In Polish, a diminutive of Hanna. Hanna: In German, a diminutive of Johanna. Johanna: A feminine form of John, from Hebrew Yohanah, meaning “God is gracious”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Hanna&oldid=95513341"
   },
   {
     "name": "hanna",
@@ -645,9 +2195,61 @@
     "baseSource": "https://en.wiktionary.org/w/index.php?title=John&oldid=96599802"
   },
   {
+    "name": "harlan",
+    "source": "https://en.wiktionary.org/w/index.php?title=Harlan&oldid=88011330",
+    "meaning": "In English, from elements meaning “hare” and “land”."
+  },
+  {
+    "name": "harley",
+    "source": "https://en.wiktionary.org/w/index.php?title=Harley&oldid=94539960",
+    "meaning": "In English, from elements meaning “hare” and “wood, clearing”."
+  },
+  {
+    "name": "harlow",
+    "source": "https://en.wiktionary.org/w/index.php?title=Harlow&oldid=96202543",
+    "meaning": "In English, from elements meaning “army” and “hill”."
+  },
+  {
+    "name": "harm",
+    "source": "https://en.wiktionary.org/w/index.php?title=Harm&oldid=86884791",
+    "meaning": "In Dutch, meaning “army man”."
+  },
+  {
     "name": "hartmut",
     "source": "https://en.wiktionary.org/w/index.php?title=Hartmut&oldid=86884574",
     "meaning": "In German, from elements meaning “hard, strong” and “spirit”."
+  },
+  {
+    "name": "hasan",
+    "source": "https://en.wiktionary.org/w/index.php?title=Hasan&oldid=94539970",
+    "meaning": "In English, from Arabic حَسَن, meaning “fine, good, good-looking, handsome, manly; strong”."
+  },
+  {
+    "name": "hassan",
+    "source": "https://en.wiktionary.org/w/index.php?title=Hassan&oldid=94539963",
+    "meaning": "In English, from Arabic حَسَّان, meaning “doer of good”."
+  },
+  {
+    "name": "hasse",
+    "source": "https://en.wiktionary.org/w/index.php?title=Hasse&oldid=87039787",
+    "meaning": "In Swedish, a diminutive of Hans. Hans: In Dutch, a diminutive of Johannes. Johannes: A form of John, from Hebrew Yohanan, perhaps contracted from a name meaning “God is gracious”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Hans&oldid=96429396"
+  },
+  {
+    "name": "hayat",
+    "source": "https://en.wiktionary.org/w/index.php?title=Hayat&oldid=92944209",
+    "meaning": "In Turkish, from Turkish hayat, meaning “life”."
+  },
+  {
+    "name": "haylee",
+    "source": "https://en.wiktionary.org/w/index.php?title=Haylee&oldid=83830643",
+    "meaning": "In English, a variant of Hayley. Hayley: In English, from elements meaning “hay” and “wood, clearing”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Hayley&oldid=87946216"
+  },
+  {
+    "name": "hayley",
+    "source": "https://en.wiktionary.org/w/index.php?title=Hayley&oldid=87946216",
+    "meaning": "In English, from elements meaning “hay” and “wood, clearing”."
   },
   {
     "name": "hedwig",
@@ -664,6 +2266,12 @@
     "name": "heiko",
     "source": "https://en.wiktionary.org/w/index.php?title=Heiko&oldid=86884576",
     "meaning": "In German, a variant of Heinrich. Heinrich: In German, from Old High German elements meaning home and king or ruler.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Heinrich&oldid=94540007#German"
+  },
+  {
+    "name": "hein",
+    "source": "https://en.wiktionary.org/w/index.php?title=Hein&oldid=93753481",
+    "meaning": "In German, a diminutive of Heinrich. Heinrich: In German, from Old High German elements meaning home and king or ruler.",
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Heinrich&oldid=94540007#German"
   },
   {
@@ -690,6 +2298,27 @@
     "meaning": "In English, from Old Norse Helga, meaning “holy”."
   },
   {
+    "name": "helgi",
+    "source": "https://en.wiktionary.org/w/index.php?title=Helgi&oldid=93951521",
+    "meaning": "In Old Norse, from Old Norse *heiligr, meaning “happy, lucky”."
+  },
+  {
+    "name": "hema",
+    "source": "https://en.wiktionary.org/w/index.php?title=Hema&oldid=91382058",
+    "meaning": "In English, from Sanskrit हेमा, meaning “gold”."
+  },
+  {
+    "name": "henrique",
+    "source": "https://en.wiktionary.org/w/index.php?title=Henrique&oldid=85527646",
+    "meaning": "In Spanish, a variant of Enrique. Enrique: In Spanish, from elements meaning “home” and “ruler”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Enrique&oldid=93487137"
+  },
+  {
+    "name": "herdis",
+    "source": "https://en.wiktionary.org/w/index.php?title=Herdis&oldid=85763607",
+    "meaning": "In Danish, from elements meaning “army” and “minor goddess”."
+  },
+  {
     "name": "herman",
     "source": "https://en.wiktionary.org/w/index.php?title=Herman&oldid=92164629",
     "meaning": "In English, from elements meaning “army” and “man”."
@@ -700,10 +2329,52 @@
     "meaning": "In English, from Ancient Greek Ἱερώνυμος, meaning “having a holy name”."
   },
   {
+    "name": "hikmet",
+    "source": "https://en.wiktionary.org/w/index.php?title=Hikmet&oldid=88560090",
+    "meaning": "In Turkish, from Turkish hikmet, meaning “knowledge, wisdom”."
+  },
+  {
+    "name": "hilary",
+    "source": "https://en.wiktionary.org/w/index.php?title=Hilary&oldid=95513399",
+    "meaning": "In English, from Latin Hilarius, meaning “cheerful, happy”."
+  },
+  {
+    "name": "hilbert",
+    "source": "https://en.wiktionary.org/w/index.php?title=Hilbert&oldid=85763632",
+    "meaning": "In English, from elements meaning “battle” and “bright”."
+  },
+  {
     "name": "hildegarde",
     "source": "https://en.wiktionary.org/w/index.php?title=Hildegarde&oldid=83831126",
     "meaning": "In English, a variant of Hildegard. Hildegard: In German, from Germanic elements meaning battle and enclosure, approximately battle protector.",
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Hildegard&oldid=93951588#German"
+  },
+  {
+    "name": "hilding",
+    "source": "https://en.wiktionary.org/w/index.php?title=Hilding&oldid=91449124",
+    "meaning": "In Swedish, from Old Norse hildingr, meaning “ruler, war chief”."
+  },
+  {
+    "name": "hinrich",
+    "source": "https://en.wiktionary.org/w/index.php?title=Hinrich&oldid=83831846",
+    "meaning": "In German, a variant of Heinrich. Heinrich: In German, from Old High German elements meaning home and king or ruler.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Heinrich&oldid=94540007#German"
+  },
+  {
+    "name": "hjalmar",
+    "source": "https://en.wiktionary.org/w/index.php?title=Hjalmar&oldid=93555931",
+    "meaning": "In Swedish, from elements meaning “helmet” and “army”."
+  },
+  {
+    "name": "howard",
+    "source": "https://en.wiktionary.org/w/index.php?title=Howard&oldid=95859844",
+    "meaning": "In English, from elements meaning “high” and “guard”."
+  },
+  {
+    "name": "howie",
+    "source": "https://en.wiktionary.org/w/index.php?title=Howie&oldid=93775444",
+    "meaning": "In English, a diminutive of Howard. Howard: In English, from elements meaning “high” and “guard”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Howard&oldid=95859844"
   },
   {
     "name": "hubert",
@@ -711,9 +2382,81 @@
     "meaning": "In English, from elements meaning “mind” and “bright, famous”."
   },
   {
+    "name": "huberta",
+    "source": "https://en.wiktionary.org/w/index.php?title=Huberta&oldid=93951578",
+    "meaning": "In Dutch, a feminine form of Hubert. Hubert: In English, from elements meaning “mind” and “bright, famous”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Hubert&oldid=96742169"
+  },
+  {
+    "name": "huda",
+    "source": "https://en.wiktionary.org/w/index.php?title=Huda&oldid=93397123",
+    "meaning": "In English, from Arabic هُدًى, meaning “guidance”."
+  },
+  {
+    "name": "hugh",
+    "source": "https://en.wiktionary.org/w/index.php?title=Hugh&oldid=93671391",
+    "meaning": "In English, from Proto-Germanic *hugiz, meaning “heart, mind”."
+  },
+  {
     "name": "humbert",
     "source": "https://en.wiktionary.org/w/index.php?title=Humbert&oldid=93671335",
     "meaning": "In German, from elements meaning “offspring, (bear) cub” and “bright”."
+  },
+  {
+    "name": "humphrey",
+    "source": "https://en.wiktionary.org/w/index.php?title=Humphrey&oldid=92164613",
+    "meaning": "In English, from elements meaning “to grant, bestow” and “peace”."
+  },
+  {
+    "name": "hypatia",
+    "source": "https://en.wiktionary.org/w/index.php?title=Hypatia&oldid=91740193",
+    "meaning": "In English, from Ancient Greek ὕπατος, meaning “highest, best”."
+  },
+  {
+    "name": "hülya",
+    "source": "https://en.wiktionary.org/w/index.php?title=H%C3%BClya&oldid=85841437",
+    "meaning": "In Turkish, from Turkish hülya, meaning “daydream”."
+  },
+  {
+    "name": "hürriyet",
+    "source": "https://en.wiktionary.org/w/index.php?title=H%C3%BCrriyet&oldid=88560077",
+    "meaning": "In Turkish, from Turkish hürriyet, meaning “freedom, liberty”."
+  },
+  {
+    "name": "hüsnü",
+    "source": "https://en.wiktionary.org/w/index.php?title=H%C3%BCsn%C3%BC&oldid=95827874",
+    "meaning": "In Turkish, from Arabic حُسْن, meaning “goodness, beauty”."
+  },
+  {
+    "name": "ilan",
+    "source": "https://en.wiktionary.org/w/index.php?title=Ilan&oldid=96024889",
+    "meaning": "In English, from Hebrew אִילָן, meaning “tree, oak tree”."
+  },
+  {
+    "name": "ildebrando",
+    "source": "https://en.wiktionary.org/w/index.php?title=Ildebrando&oldid=89042717",
+    "meaning": "In Italian, from elements meaning “battle” and “sword”."
+  },
+  {
+    "name": "imhotep",
+    "source": "https://en.wiktionary.org/w/index.php?title=Imhotep&oldid=93742556",
+    "meaning": "In English, from elements meaning “to come, to return” and “in peace, safely”."
+  },
+  {
+    "name": "ingegerd",
+    "source": "https://en.wiktionary.org/w/index.php?title=Ingegerd&oldid=90924867",
+    "meaning": "In Swedish, from Old Norse garðr, meaning “protection”."
+  },
+  {
+    "name": "ingegärd",
+    "source": "https://en.wiktionary.org/w/index.php?title=Ingeg%C3%A4rd&oldid=83831061",
+    "meaning": "In Swedish, a variant of Ingegerd. Ingegerd: In Swedish, from Old Norse garðr, meaning “protection”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Ingegerd&oldid=90924867"
+  },
+  {
+    "name": "ingemar",
+    "source": "https://en.wiktionary.org/w/index.php?title=Ingemar&oldid=79586506",
+    "meaning": "In French, from Old Norse mærr, meaning “famous”."
   },
   {
     "name": "ingram",
@@ -721,9 +2464,35 @@
     "meaning": "In English, from elements meaning “a Germanic god” and “raven”."
   },
   {
+    "name": "intissar",
+    "source": "https://en.wiktionary.org/w/index.php?title=Intissar&oldid=92775390",
+    "meaning": "In English, from Arabic انتصار, meaning “victory, triumph”."
+  },
+  {
+    "name": "iola",
+    "source": "https://en.wiktionary.org/w/index.php?title=Iola&oldid=90054173",
+    "meaning": "In English, from Ancient Greek ἴον, meaning “violet”."
+  },
+  {
     "name": "irene",
     "source": "https://en.wiktionary.org/w/index.php?title=Irene&oldid=96576307",
     "meaning": "In German, from Ancient Greek Εἰρήνη, meaning “peace”."
+  },
+  {
+    "name": "irenea",
+    "source": "https://en.wiktionary.org/w/index.php?title=Irenea&oldid=83834784",
+    "meaning": "In Spanish, a variant of Irene. Irene: In German, from Ancient Greek Εἰρήνη, meaning “peace”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Irene&oldid=96576307"
+  },
+  {
+    "name": "ireneo",
+    "source": "https://en.wiktionary.org/w/index.php?title=Ireneo&oldid=93487230",
+    "meaning": "In Spanish, from Ancient Greek εἰρήνη, meaning “peace”."
+  },
+  {
+    "name": "iride",
+    "source": "https://en.wiktionary.org/w/index.php?title=Iride&oldid=90616395",
+    "meaning": "In Italian, from Ancient Greek Ἶρις, meaning “the messenger of the gods”."
   },
   {
     "name": "iris",
@@ -731,10 +2500,90 @@
     "meaning": "In English, from Ancient Greek Ἶρις, meaning “rainbow”."
   },
   {
+    "name": "irénée",
+    "source": "https://en.wiktionary.org/w/index.php?title=Ir%C3%A9n%C3%A9e&oldid=85802797",
+    "meaning": "In French, from Ancient Greek εἰρήνη, meaning “peace”."
+  },
+  {
+    "name": "isam",
+    "source": "https://en.wiktionary.org/w/index.php?title=Isam&oldid=83833894",
+    "meaning": "In English, from Arabic عِصَام, meaning “security, pledge”."
+  },
+  {
+    "name": "islam",
+    "source": "https://en.wiktionary.org/w/index.php?title=Islam&oldid=96387778",
+    "meaning": "In English, from Arabic إِسْلَام, meaning “submission, surrender”."
+  },
+  {
+    "name": "ismaele",
+    "source": "https://en.wiktionary.org/w/index.php?title=Ismaele&oldid=93542911",
+    "meaning": "In Italian, from Hebrew יִשְׁמָעֵאל, meaning “God hears, God will hear”."
+  },
+  {
+    "name": "i̇lham",
+    "source": "https://en.wiktionary.org/w/index.php?title=%C4%B0lham&oldid=96636929",
+    "meaning": "In Turkish, from Ottoman Turkish الهام, meaning “inspiration”."
+  },
+  {
+    "name": "jaap",
+    "source": "https://en.wiktionary.org/w/index.php?title=Jaap&oldid=90634184",
+    "meaning": "In Dutch, a diminutive of Jacob. Jacob: In English, from Hebrew עָקֵב, meaning “heel of the foot”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Jacob&oldid=96206808"
+  },
+  {
+    "name": "jacopo",
+    "source": "https://en.wiktionary.org/w/index.php?title=Jacopo&oldid=92173848",
+    "meaning": "In Italian, from Hebrew עָקֵב, meaning “heel”."
+  },
+  {
+    "name": "jamila",
+    "source": "https://en.wiktionary.org/w/index.php?title=Jamila&oldid=95817593",
+    "meaning": "In English, from Arabic جَمِيلَة, meaning “beautiful”."
+  },
+  {
+    "name": "jamin",
+    "source": "https://en.wiktionary.org/w/index.php?title=Jamin&oldid=88352897",
+    "meaning": "In English, from Hebrew יָמִין, meaning “right hand or right side”."
+  },
+  {
+    "name": "jannie",
+    "source": "https://en.wiktionary.org/w/index.php?title=Jannie&oldid=83830845",
+    "meaning": "In Dutch, a diminutive of Johanna. Johanna: A feminine form of John, from Hebrew Yohanah, meaning “God is gracious”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Johanna&oldid=93878649"
+  },
+  {
+    "name": "jasmijn",
+    "source": "https://en.wiktionary.org/w/index.php?title=Jasmijn&oldid=81738750",
+    "meaning": "In Dutch, from Dutch jasmijn, meaning “jasmine”."
+  },
+  {
+    "name": "jedediah",
+    "source": "https://en.wiktionary.org/w/index.php?title=Jedediah&oldid=90142547",
+    "meaning": "In English, a variant of Jedidiah. Jedidiah: In English, from Hebrew יְדִידְיָה, meaning “beloved of Yahweh”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Jedidiah&oldid=95939076"
+  },
+  {
+    "name": "jedidiah",
+    "source": "https://en.wiktionary.org/w/index.php?title=Jedidiah&oldid=95939076",
+    "meaning": "In English, from Hebrew יְדִידְיָה, meaning “beloved of Yahweh”."
+  },
+  {
+    "name": "jena",
+    "source": "https://en.wiktionary.org/w/index.php?title=Jena&oldid=94540507",
+    "meaning": "In English, a variant of Gina. Gina: In German, a diminutive of Regina. Regina: In German, from Latin rēgīna, meaning “queen”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Gina&oldid=95987258"
+  },
+  {
     "name": "jens",
     "source": "https://en.wiktionary.org/w/index.php?title=Jens&oldid=95461416",
     "meaning": "In German, a variant of Johannes. Johannes: A form of John, from Hebrew Yohanan, perhaps contracted from a name meaning “God is gracious”.",
     "baseSource": "https://en.wiktionary.org/w/index.php?title=John&oldid=96599802"
+  },
+  {
+    "name": "jeppe",
+    "source": "https://en.wiktionary.org/w/index.php?title=Jeppe&oldid=83830915",
+    "meaning": "In Danish, a diminutive of Jacob. Jacob: In English, from Hebrew עָקֵב, meaning “heel of the foot”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Jacob&oldid=96206808"
   },
   {
     "name": "johann",
@@ -749,9 +2598,31 @@
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Johanna&oldid=93878649"
   },
   {
+    "name": "jonah",
+    "source": "https://en.wiktionary.org/w/index.php?title=Jonah&oldid=96572469",
+    "meaning": "In English, from Hebrew יוֹנָה, meaning “dove”."
+  },
+  {
     "name": "jonas",
     "source": "https://en.wiktionary.org/w/index.php?title=Jonas&oldid=96572470",
     "meaning": "In English, from Biblical Hebrew יוֹנָה, meaning “dove”."
+  },
+  {
+    "name": "judi",
+    "source": "https://en.wiktionary.org/w/index.php?title=Judi&oldid=89826961",
+    "meaning": "In English, a diminutive of Judith. Judith: In German, from Hebrew יְהוּדִית, meaning “woman from Judea, Jewess”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Judith&oldid=96572476"
+  },
+  {
+    "name": "judicaël",
+    "source": "https://en.wiktionary.org/w/index.php?title=Judica%C3%ABl&oldid=83823278",
+    "meaning": "In French, from elements meaning “lord, ruler, prince” and “generous, noble”."
+  },
+  {
+    "name": "judie",
+    "source": "https://en.wiktionary.org/w/index.php?title=Judie&oldid=83831338",
+    "meaning": "In English, a diminutive of Judith. Judith: In German, from Hebrew יְהוּדִית, meaning “woman from Judea, Jewess”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Judith&oldid=96572476"
   },
   {
     "name": "judith",
@@ -759,14 +2630,69 @@
     "meaning": "In German, from Hebrew יְהוּדִית, meaning “woman from Judea, Jewess”."
   },
   {
+    "name": "jupiter",
+    "source": "https://en.wiktionary.org/w/index.php?title=Jupiter&oldid=96655103",
+    "meaning": "In English, from elements meaning “day, sky” and “father”."
+  },
+  {
     "name": "justine",
     "source": "https://en.wiktionary.org/w/index.php?title=Justine&oldid=93487281",
     "meaning": "In English, from Latin iūstus, meaning “just”."
   },
   {
+    "name": "jyotsna",
+    "source": "https://en.wiktionary.org/w/index.php?title=Jyotsna&oldid=87992224",
+    "meaning": "In English, from Sanskrit ज्योत्स्ना, meaning “moonlight”."
+  },
+  {
     "name": "kajetan",
     "source": "https://en.wiktionary.org/w/index.php?title=Kajetan&oldid=95514183",
     "meaning": "In German, from Latin Caiētānus, meaning “inhabitant of Gaeta”."
+  },
+  {
+    "name": "kalyan",
+    "source": "https://en.wiktionary.org/w/index.php?title=Kalyan&oldid=91313063",
+    "meaning": "In English, from Sanskrit कल्याण, meaning “welfare, prosperity”."
+  },
+  {
+    "name": "kalyani",
+    "source": "https://en.wiktionary.org/w/index.php?title=Kalyani&oldid=91312981",
+    "meaning": "In English, from Sanskrit कल्याणी, meaning “auspicious, beneficial, prosperous”."
+  },
+  {
+    "name": "kanchan",
+    "source": "https://en.wiktionary.org/w/index.php?title=Kanchan&oldid=91618128",
+    "meaning": "In English, from Hindi कंचन, meaning “gold”."
+  },
+  {
+    "name": "kareem",
+    "source": "https://en.wiktionary.org/w/index.php?title=Kareem&oldid=88280478",
+    "meaning": "In English, a variant of Karim. Karim: In English, from Arabic كَرِيم, meaning “noble, generous”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Karim&oldid=94540716"
+  },
+  {
+    "name": "karen",
+    "source": "https://en.wiktionary.org/w/index.php?title=Karen&oldid=96417194",
+    "meaning": "In Danish, a variant of Katharina. Katharina: A form of Catherine, a name of Greek origin linked by folk etymology to the word for “pure”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Katherine&oldid=94540728"
+  },
+  {
+    "name": "kari",
+    "source": "https://en.wiktionary.org/w/index.php?title=Kari&oldid=96565309",
+    "meaning": "In Spanish, a diminutive of Karina. Karina: In German, a variant of Karin. Karin: In English, a variant of Karen. Karen: In Danish, a variant of Katharina. Katharina: A form of Catherine, a name of Greek origin linked by folk etymology to the word for “pure”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Karina&oldid=92997770"
+  },
+  {
+    "name": "karin",
+    "source": "https://en.wiktionary.org/w/index.php?title=Karin&oldid=94540726",
+    "meaning": "In English, a variant of Karen. Karen: In Danish, a variant of Katharina. Katharina: A form of Catherine, a name of Greek origin linked by folk etymology to the word for “pure”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Karen&oldid=96417194"
+  },
+  {
+    "name": "karina",
+    "source": "https://en.wiktionary.org/w/index.php?title=Karina&oldid=92997770",
+    "meaning": "In German, a variant of Karin. Karin: In English, a variant of Karen. Karen: In Danish, a variant of Katharina. Katharina: A form of Catherine, a name of Greek origin linked by folk etymology to the word for “pure”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Karin&oldid=94540726"
   },
   {
     "name": "karolin",
@@ -779,6 +2705,62 @@
     "source": "https://en.wiktionary.org/w/index.php?title=Karoline&oldid=94540720",
     "meaning": "In German, a variant of Caroline. Caroline: From Latin Carolina, a feminine form of Carolus (Charles).",
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Caroline&oldid=94535336"
+  },
+  {
+    "name": "karuna",
+    "source": "https://en.wiktionary.org/w/index.php?title=Karuna&oldid=92283814",
+    "meaning": "In English, from Sanskrit करुणा, meaning “compassion, kindness”."
+  },
+  {
+    "name": "kavita",
+    "source": "https://en.wiktionary.org/w/index.php?title=Kavita&oldid=91313075",
+    "meaning": "In English, from Sanskrit कविता, meaning “poem”."
+  },
+  {
+    "name": "kazik",
+    "source": "https://en.wiktionary.org/w/index.php?title=Kazik&oldid=95514407",
+    "meaning": "In Polish, a diminutive of Kazimierz. Kazimierz: In Polish, from Proto-Slavic *Kaziměrъ, *Kazimirъ, meaning “destroyer of peace”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Kazimierz&oldid=95514419"
+  },
+  {
+    "name": "kazimierz",
+    "source": "https://en.wiktionary.org/w/index.php?title=Kazimierz&oldid=95514419",
+    "meaning": "In Polish, from Proto-Slavic *Kaziměrъ, *Kazimirъ, meaning “destroyer of peace”."
+  },
+  {
+    "name": "kazimir",
+    "source": "https://en.wiktionary.org/w/index.php?title=Kazimir&oldid=92919733",
+    "meaning": "In English, from elements meaning “to destroy” and “peace”."
+  },
+  {
+    "name": "keelin",
+    "source": "https://en.wiktionary.org/w/index.php?title=Keelin&oldid=83605303",
+    "meaning": "In English, from elements meaning “thin, slender” and “light, fair”."
+  },
+  {
+    "name": "kendall",
+    "source": "https://en.wiktionary.org/w/index.php?title=Kendall&oldid=95500837",
+    "meaning": "In English, from elements meaning “spring” and “valley”."
+  },
+  {
+    "name": "kenley",
+    "source": "https://en.wiktionary.org/w/index.php?title=Kenley&oldid=88281820",
+    "meaning": "In English, from elements meaning “a man's name” and “woodland clearing”."
+  },
+  {
+    "name": "khalil",
+    "source": "https://en.wiktionary.org/w/index.php?title=Khalil&oldid=95820239",
+    "meaning": "In English, from Arabic خَلِيل, meaning “friend”."
+  },
+  {
+    "name": "kirby",
+    "source": "https://en.wiktionary.org/w/index.php?title=Kirby&oldid=96674595",
+    "meaning": "In English, from elements meaning “church” and “habitation”."
+  },
+  {
+    "name": "kirti",
+    "source": "https://en.wiktionary.org/w/index.php?title=Kirti&oldid=91318872",
+    "meaning": "In English, from Sanskrit कीर्ति, meaning “fame, renown, glory”."
   },
   {
     "name": "klara",
@@ -799,15 +2781,36 @@
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Clemens&oldid=95613543"
   },
   {
+    "name": "kokila",
+    "source": "https://en.wiktionary.org/w/index.php?title=Kokila&oldid=91313118",
+    "meaning": "In English, from Sanskrit कोकिला, meaning “cuckoo”."
+  },
+  {
     "name": "konrad",
     "source": "https://en.wiktionary.org/w/index.php?title=Konrad&oldid=95514811",
     "meaning": "In German, from elements meaning “bold, brave” and “counsel”."
+  },
+  {
+    "name": "kourtney",
+    "source": "https://en.wiktionary.org/w/index.php?title=Kourtney&oldid=92416095",
+    "meaning": "In English, a variant of Courtney. Courtney: In English, a variant of Courtenay. Courtenay: In English, from Latin curtus, meaning “short”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Courtney&oldid=88710249"
+  },
+  {
+    "name": "krzysztof",
+    "source": "https://en.wiktionary.org/w/index.php?title=Krzysztof&oldid=95515353",
+    "meaning": "In Polish, from elements meaning “messiah” and “I carry, I bear”."
   },
   {
     "name": "kurt",
     "source": "https://en.wiktionary.org/w/index.php?title=Kurt&oldid=94540937",
     "meaning": "In German, a short form of Konrad. Konrad: In German, from elements meaning “bold, brave” and “counsel”.",
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Konrad&oldid=95514811"
+  },
+  {
+    "name": "kuzey",
+    "source": "https://en.wiktionary.org/w/index.php?title=Kuzey&oldid=54928218",
+    "meaning": "In Turkish, from Turkish kuzey, meaning “north”."
   },
   {
     "name": "käte",
@@ -822,14 +2825,39 @@
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Katherine&oldid=94540728"
   },
   {
+    "name": "lalit",
+    "source": "https://en.wiktionary.org/w/index.php?title=Lalit&oldid=92360636",
+    "meaning": "In English, from Sanskrit ललित, meaning “beautiful, lovely, graceful”."
+  },
+  {
     "name": "lambert",
     "source": "https://en.wiktionary.org/w/index.php?title=Lambert&oldid=93433897",
     "meaning": "In English, from elements meaning “land” and “bright”."
   },
   {
+    "name": "lancelot",
+    "source": "https://en.wiktionary.org/w/index.php?title=Lancelot&oldid=95987706",
+    "meaning": "In English, from Proto-Germanic *landą, meaning “land”."
+  },
+  {
+    "name": "lata",
+    "source": "https://en.wiktionary.org/w/index.php?title=Lata&oldid=87893084",
+    "meaning": "In English, from Sanskrit लता, meaning “creeper”."
+  },
+  {
     "name": "laura",
     "source": "https://en.wiktionary.org/w/index.php?title=Laura&oldid=96438826",
     "meaning": "In English, from Latin laurus, meaning “laurel tree”."
+  },
+  {
+    "name": "leandro",
+    "source": "https://en.wiktionary.org/w/index.php?title=Leandro&oldid=92165372",
+    "meaning": "In Italian, from elements meaning “lion” and “man”."
+  },
+  {
+    "name": "leighton",
+    "source": "https://en.wiktionary.org/w/index.php?title=Leighton&oldid=92190976",
+    "meaning": "In English, from elements meaning “leek” and “settlement”."
   },
   {
     "name": "leoni",
@@ -841,6 +2869,12 @@
     "name": "leonie",
     "source": "https://en.wiktionary.org/w/index.php?title=Leonie&oldid=93950716",
     "meaning": "In English, from Latin leo, meaning “lion”."
+  },
+  {
+    "name": "lies",
+    "source": "https://en.wiktionary.org/w/index.php?title=Lies&oldid=90819742",
+    "meaning": "In Dutch, a diminutive of Elisabeth. Elisabeth: A spelling of Elizabeth, from Hebrew, meaning “my God is an oath”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Elisabeth&oldid=96501229"
   },
   {
     "name": "liese",
@@ -861,10 +2895,77 @@
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Elisabeth&oldid=96501229"
   },
   {
+    "name": "lillemor",
+    "source": "https://en.wiktionary.org/w/index.php?title=Lillemor&oldid=79971514",
+    "meaning": "In Swedish, from elements meaning “little” and “mother”."
+  },
+  {
     "name": "lilli",
     "source": "https://en.wiktionary.org/w/index.php?title=Lilli&oldid=93672158",
     "meaning": "In German, a diminutive of Elisabeth. Elisabeth: A spelling of Elizabeth, from Hebrew, meaning “my God is an oath”.",
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Elisabeth&oldid=96501229"
+  },
+  {
+    "name": "lindsey",
+    "source": "https://en.wiktionary.org/w/index.php?title=Lindsey&oldid=95457921",
+    "meaning": "In English, from elements meaning “lake, liquid” and “island (of land)”."
+  },
+  {
+    "name": "linwood",
+    "source": "https://en.wiktionary.org/w/index.php?title=Linwood&oldid=92187691",
+    "meaning": "In English, from elements meaning “linden tree” and “woods, forest”."
+  },
+  {
+    "name": "lissi",
+    "source": "https://en.wiktionary.org/w/index.php?title=Lissi&oldid=83831271",
+    "meaning": "In Danish, a diminutive of Elisabeth. Elisabeth: A spelling of Elizabeth, from Hebrew, meaning “my God is an oath”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Elisabeth&oldid=96501229"
+  },
+  {
+    "name": "lissie",
+    "source": "https://en.wiktionary.org/w/index.php?title=Lissie&oldid=83831272",
+    "meaning": "In Danish, a diminutive of Elisabeth. Elisabeth: A spelling of Elizabeth, from Hebrew, meaning “my God is an oath”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Elisabeth&oldid=96501229"
+  },
+  {
+    "name": "livy",
+    "source": "https://en.wiktionary.org/w/index.php?title=Livy&oldid=92416385",
+    "meaning": "In English, a diminutive of Olivia. Olivia: In English, from Latin olīva, meaning “olive; olive branch”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Olivia&oldid=96589020"
+  },
+  {
+    "name": "liz",
+    "source": "https://en.wiktionary.org/w/index.php?title=Liz&oldid=96024371",
+    "meaning": "In English, a diminutive of Elizabeth. Elizabeth: In English, from Biblical Hebrew אלישבע, meaning “my God is an oath”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Elizabeth&oldid=96354379"
+  },
+  {
+    "name": "lodewijk",
+    "source": "https://en.wiktionary.org/w/index.php?title=Lodewijk&oldid=87949711",
+    "meaning": "In Dutch, from elements meaning “famous” and “warrior”."
+  },
+  {
+    "name": "lodovico",
+    "source": "https://en.wiktionary.org/w/index.php?title=Lodovico&oldid=83833414",
+    "meaning": "In Italian, a variant of Ludovico. Ludovico: In Spanish, from elements meaning “loud, famous” and “battle”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Ludovico&oldid=90115456"
+  },
+  {
+    "name": "lola",
+    "source": "https://en.wiktionary.org/w/index.php?title=Lola&oldid=96667103",
+    "meaning": "In Spanish, a diminutive of Dolores. Dolores: In Spanish, from Spanish dolores, meaning “sorrows”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Dolores&oldid=96341850"
+  },
+  {
+    "name": "lolita",
+    "source": "https://en.wiktionary.org/w/index.php?title=Lolita&oldid=96438852",
+    "meaning": "In Spanish, a diminutive of Dolores. Dolores: In Spanish, from Spanish dolores, meaning “sorrows”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Dolores&oldid=96341850"
+  },
+  {
+    "name": "lorelei",
+    "source": "https://en.wiktionary.org/w/index.php?title=Lorelei&oldid=84387830",
+    "meaning": "In English, from German Lorelei, meaning “murmuring rock or lurking rock”."
   },
   {
     "name": "louisa",
@@ -889,10 +2990,25 @@
     "meaning": "In German, from elements meaning “famed; loud” and “battle, strife”."
   },
   {
+    "name": "luz",
+    "source": "https://en.wiktionary.org/w/index.php?title=Luz&oldid=93487356",
+    "meaning": "In Spanish, from Spanish luz, meaning “light”."
+  },
+  {
     "name": "luzie",
     "source": "https://en.wiktionary.org/w/index.php?title=Luzie&oldid=83831836",
     "meaning": "In German, a variant of Lucie. Lucie: In English, a variant of Lucy. Lucy: In English, from Latin lux, meaning “light”.",
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Lucie&oldid=96741531"
+  },
+  {
+    "name": "lyra",
+    "source": "https://en.wiktionary.org/w/index.php?title=Lyra&oldid=93672254",
+    "meaning": "In English, from Ancient Greek λύρα, meaning “a lyre; the constellation Lyra”."
+  },
+  {
+    "name": "lysistrata",
+    "source": "https://en.wiktionary.org/w/index.php?title=Lysistrata&oldid=94541294",
+    "meaning": "In English, from Ancient Greek Λυσιστράτη, meaning “army disbander”."
   },
   {
     "name": "madlen",
@@ -907,9 +3023,20 @@
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Magdalene&oldid=95938941"
   },
   {
+    "name": "madonna",
+    "source": "https://en.wiktionary.org/w/index.php?title=Madonna&oldid=95516279",
+    "meaning": "In English, from elements meaning “my” and “lady”."
+  },
+  {
     "name": "magda",
     "source": "https://en.wiktionary.org/w/index.php?title=Magda&oldid=95516288",
     "meaning": "In German, a diminutive of Magdalene. Magdalene: In German, a variant of Magdalena. Magdalena: In German, from Ancient Greek Μαγδαληνή, meaning “woman from Magdala”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Magdalene&oldid=95938941"
+  },
+  {
+    "name": "magdalen",
+    "source": "https://en.wiktionary.org/w/index.php?title=Magdalen&oldid=93952223",
+    "meaning": "In English, a variant of Magdalene. Magdalene: In German, a variant of Magdalena. Magdalena: In German, from Ancient Greek Μαγδαληνή, meaning “woman from Magdala”.",
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Magdalene&oldid=95938941"
   },
   {
@@ -936,6 +3063,48 @@
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Maria&oldid=96659081"
   },
   {
+    "name": "majka",
+    "source": "https://en.wiktionary.org/w/index.php?title=Majka&oldid=95516318",
+    "meaning": "In Polish, a diminutive of Maja. Maja: In German, a diminutive of Maria. Maria: The Latin form of Mary, from Greek and ultimately Hebrew Miryam.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Maja&oldid=95516308"
+  },
+  {
+    "name": "mallory",
+    "source": "https://en.wiktionary.org/w/index.php?title=Mallory&oldid=92180445",
+    "meaning": "In English, from elements meaning “bad” and “fortune”."
+  },
+  {
+    "name": "malte",
+    "source": "https://en.wiktionary.org/w/index.php?title=Malte&oldid=92725839",
+    "meaning": "In Danish, from elements meaning “helmet” and “to rule”."
+  },
+  {
+    "name": "mamta",
+    "source": "https://en.wiktionary.org/w/index.php?title=Mamta&oldid=83830438",
+    "meaning": "In English, from Hindi ममता, meaning “maternal love”."
+  },
+  {
+    "name": "mania",
+    "source": "https://en.wiktionary.org/w/index.php?title=Mania&oldid=95516412",
+    "meaning": "In Polish, a diminutive of Maria. Maria: The Latin form of Mary, from Greek and ultimately Hebrew Miryam.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Maria&oldid=96659081"
+  },
+  {
+    "name": "manju",
+    "source": "https://en.wiktionary.org/w/index.php?title=Manju&oldid=87671392",
+    "meaning": "In English, from Sanskrit मञ्जु, meaning “beautiful, lovely, charming, pleasant, sweet”."
+  },
+  {
+    "name": "marcantonio",
+    "source": "https://en.wiktionary.org/w/index.php?title=Marcantonio&oldid=88663175",
+    "meaning": "In Italian, from elements meaning “Mark” and “Anthony”."
+  },
+  {
+    "name": "march",
+    "source": "https://en.wiktionary.org/w/index.php?title=March&oldid=96403408",
+    "meaning": "In English, from Latin mensis Mārtius, meaning “the Martian month”."
+  },
+  {
     "name": "mareike",
     "source": "https://en.wiktionary.org/w/index.php?title=Mareike&oldid=87098430",
     "meaning": "In German, a diminutive of Maria. Maria: The Latin form of Mary, from Greek and ultimately Hebrew Miryam.",
@@ -946,6 +3115,17 @@
     "source": "https://en.wiktionary.org/w/index.php?title=Marga&oldid=84675213",
     "meaning": "In German, a diminutive of Margarete. Margarete: The German form of Margaret, from Ancient Greek margarites, meaning “pearl”.",
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Margaret&oldid=95978606"
+  },
+  {
+    "name": "margareta",
+    "source": "https://en.wiktionary.org/w/index.php?title=Margareta&oldid=89688656",
+    "meaning": "In Swedish, from Ancient Greek μαργαρίτης, meaning “pearl”."
+  },
+  {
+    "name": "margaretha",
+    "source": "https://en.wiktionary.org/w/index.php?title=Margaretha&oldid=83830810",
+    "meaning": "In German, a variant of Margareta. Margareta: In Swedish, from Ancient Greek μαργαρίτης, meaning “pearl”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Margareta&oldid=89688656"
   },
   {
     "name": "margarethe",
@@ -960,6 +3140,11 @@
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Margaret&oldid=95978606"
   },
   {
+    "name": "margriet",
+    "source": "https://en.wiktionary.org/w/index.php?title=Margriet&oldid=88018275",
+    "meaning": "In Dutch, meaning “Daisy”."
+  },
+  {
     "name": "marguerite",
     "source": "https://en.wiktionary.org/w/index.php?title=Marguerite&oldid=91645161",
     "meaning": "In English, from Ancient Greek μαργαρίτης, meaning “pearl”."
@@ -971,16 +3156,83 @@
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Marie&oldid=96602477"
   },
   {
+    "name": "marij",
+    "source": "https://en.wiktionary.org/w/index.php?title=Marij&oldid=68738219",
+    "meaning": "In Dutch, a variant of Maria. Maria: The Latin form of Mary, from Greek and ultimately Hebrew Miryam.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Maria&oldid=96659081"
+  },
+  {
+    "name": "marije",
+    "source": "https://en.wiktionary.org/w/index.php?title=Marije&oldid=79720375",
+    "meaning": "In Dutch, a variant of Maria. Maria: The Latin form of Mary, from Greek and ultimately Hebrew Miryam.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Maria&oldid=96659081"
+  },
+  {
+    "name": "marijke",
+    "source": "https://en.wiktionary.org/w/index.php?title=Marijke&oldid=79720387",
+    "meaning": "In Dutch, a variant of Maria. Maria: The Latin form of Mary, from Greek and ultimately Hebrew Miryam.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Maria&oldid=96659081"
+  },
+  {
+    "name": "mariëlle",
+    "source": "https://en.wiktionary.org/w/index.php?title=Mari%C3%ABlle&oldid=83830431",
+    "meaning": "In Dutch, a diminutive of Marie. Marie: In German, a variant of Maria. Maria: The Latin form of Mary, from Greek and ultimately Hebrew Miryam.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Marie&oldid=96602477"
+  },
+  {
+    "name": "marlee",
+    "source": "https://en.wiktionary.org/w/index.php?title=Marlee&oldid=89372372",
+    "meaning": "In English, a variant of Marley. Marley: In English, from elements meaning “marten” and “woodland clearing”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Marley&oldid=89808895"
+  },
+  {
+    "name": "marley",
+    "source": "https://en.wiktionary.org/w/index.php?title=Marley&oldid=89808895",
+    "meaning": "In English, from elements meaning “marten” and “woodland clearing”."
+  },
+  {
+    "name": "maryada",
+    "source": "https://en.wiktionary.org/w/index.php?title=Maryada&oldid=90967724",
+    "meaning": "In English, from Sanskrit मर्यादा, meaning “dignity”."
+  },
+  {
+    "name": "marzio",
+    "source": "https://en.wiktionary.org/w/index.php?title=Marzio&oldid=87685814",
+    "meaning": "In Italian, from Latin Mārtius, meaning “pertaining to Mars”."
+  },
+  {
+    "name": "matthijs",
+    "source": "https://en.wiktionary.org/w/index.php?title=Matthijs&oldid=88506748",
+    "meaning": "In Dutch, from elements meaning “gift, reward” and “YHWH, God”."
+  },
+  {
+    "name": "maury",
+    "source": "https://en.wiktionary.org/w/index.php?title=Maury&oldid=87357071",
+    "meaning": "In English, a diminutive of Maurice. Maurice: In English, from Latin Maurus, meaning “Moor; dark, swarthy”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Maurice&oldid=96194669"
+  },
+  {
     "name": "maya",
     "source": "https://en.wiktionary.org/w/index.php?title=Maya&oldid=96185831",
     "meaning": "In German, a variant of Maja. Maja: In German, a diminutive of Maria. Maria: The Latin form of Mary, from Greek and ultimately Hebrew Miryam.",
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Maja&oldid=95516308"
   },
   {
+    "name": "mecnun",
+    "source": "https://en.wiktionary.org/w/index.php?title=Mecnun&oldid=85560287",
+    "meaning": "In Turkish, from Arabic مَجْنُون, meaning “mad, crazy”."
+  },
+  {
     "name": "meike",
     "source": "https://en.wiktionary.org/w/index.php?title=Meike&oldid=87022786",
     "meaning": "In German, a diminutive of Maria. Maria: The Latin form of Mary, from Greek and ultimately Hebrew Miryam.",
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Maria&oldid=96659081"
+  },
+  {
+    "name": "melani",
+    "source": "https://en.wiktionary.org/w/index.php?title=Melani&oldid=87929926",
+    "meaning": "In German, a variant of Melanie. Melanie: In German, from Ancient Greek μέλας, meaning “black, dark”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Melanie&oldid=96619366"
   },
   {
     "name": "melanie",
@@ -998,6 +3250,17 @@
     "meaning": "In German, from Ancient Greek μέλισσα, meaning “bee”."
   },
   {
+    "name": "melonie",
+    "source": "https://en.wiktionary.org/w/index.php?title=Melonie&oldid=93952428",
+    "meaning": "In English, a variant of Melanie. Melanie: In German, from Ancient Greek μέλας, meaning “black, dark”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Melanie&oldid=96619366"
+  },
+  {
+    "name": "merel",
+    "source": "https://en.wiktionary.org/w/index.php?title=Merel&oldid=82387512",
+    "meaning": "In Dutch, from Dutch merel, meaning “blackbird”."
+  },
+  {
     "name": "merlin",
     "source": "https://en.wiktionary.org/w/index.php?title=Merlin&oldid=92416806",
     "meaning": "In English, from elements meaning “sea” and “stronghold, rampart”."
@@ -1009,9 +3272,116 @@
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Margaret&oldid=95978606"
   },
   {
+    "name": "metha",
+    "source": "https://en.wiktionary.org/w/index.php?title=Metha&oldid=83831701",
+    "meaning": "In Danish, a variant of Meta. Meta: In German, a variant of Margarete. Margarete: The German form of Margaret, from Ancient Greek margarites, meaning “pearl”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Meta&oldid=96739656"
+  },
+  {
+    "name": "mica",
+    "source": "https://en.wiktionary.org/w/index.php?title=Mica&oldid=91359703",
+    "meaning": "In English, a variant of Micah. Micah: In English, from Hebrew מִיכַיְהוּ, meaning “who is like Yahweh”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Micah&oldid=96572483"
+  },
+  {
+    "name": "micah",
+    "source": "https://en.wiktionary.org/w/index.php?title=Micah&oldid=96572483",
+    "meaning": "In English, from Hebrew מִיכַיְהוּ, meaning “who is like Yahweh”."
+  },
+  {
+    "name": "michaël",
+    "source": "https://en.wiktionary.org/w/index.php?title=Micha%C3%ABl&oldid=92128743",
+    "meaning": "In French, a variant of Michel. Michel: In German, a variant of Michael. Michael: In Swedish, from Biblical Hebrew מיכאל, meaning “who is like God?”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Michel&oldid=96342270"
+  },
+  {
+    "name": "mikkel",
+    "source": "https://en.wiktionary.org/w/index.php?title=Mikkel&oldid=83830854",
+    "meaning": "In Danish, a variant of Michael. Michael: In Swedish, from Biblical Hebrew מיכאל, meaning “who is like God?”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Michael&oldid=96607595"
+  },
+  {
+    "name": "milagros",
+    "source": "https://en.wiktionary.org/w/index.php?title=Milagros&oldid=93487452",
+    "meaning": "In Spanish, from Spanish milagros, meaning “miracles”."
+  },
+  {
     "name": "milena",
     "source": "https://en.wiktionary.org/w/index.php?title=Milena&oldid=95516903",
     "meaning": "In English, from Proto-Slavic *mìlъ, meaning “dear, kind”."
+  },
+  {
+    "name": "milton",
+    "source": "https://en.wiktionary.org/w/index.php?title=Milton&oldid=93571227",
+    "meaning": "In English, from elements meaning “middle” and “settlement”."
+  },
+  {
+    "name": "mimmi",
+    "source": "https://en.wiktionary.org/w/index.php?title=Mimmi&oldid=92175074",
+    "meaning": "In Swedish, a pet form of Maria. Maria: The Latin form of Mary, from Greek and ultimately Hebrew Miryam.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Maria&oldid=96659081"
+  },
+  {
+    "name": "mirando",
+    "source": "https://en.wiktionary.org/w/index.php?title=Mirando&oldid=93952499",
+    "meaning": "In Italian, from Latin mirandus, meaning “admirable, wonderful, marvellous”."
+  },
+  {
+    "name": "missy",
+    "source": "https://en.wiktionary.org/w/index.php?title=Missy&oldid=83830190",
+    "meaning": "In English, a diminutive of Melissa. Melissa: In German, from Ancient Greek μέλισσα, meaning “bee”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Melissa&oldid=93632416"
+  },
+  {
+    "name": "mitzi",
+    "source": "https://en.wiktionary.org/w/index.php?title=Mitzi&oldid=83831830",
+    "meaning": "In German, a diminutive of Maria. Maria: The Latin form of Mary, from Greek and ultimately Hebrew Miryam.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Maria&oldid=96659081"
+  },
+  {
+    "name": "morton",
+    "source": "https://en.wiktionary.org/w/index.php?title=Morton&oldid=93356713",
+    "meaning": "In English, from elements meaning “moor, marsh” and “settlement”."
+  },
+  {
+    "name": "mubarak",
+    "source": "https://en.wiktionary.org/w/index.php?title=Mubarak&oldid=92054220",
+    "meaning": "In English, from Arabic مبارك, meaning “blessed”."
+  },
+  {
+    "name": "muiris",
+    "source": "https://en.wiktionary.org/w/index.php?title=Muiris&oldid=89220933",
+    "meaning": "In Irish, from Latin Maurus, meaning “Moor; dark, swarthy”."
+  },
+  {
+    "name": "murray",
+    "source": "https://en.wiktionary.org/w/index.php?title=Murray&oldid=94541814",
+    "meaning": "In English, from elements meaning “sea” and “settlement”."
+  },
+  {
+    "name": "mustafa",
+    "source": "https://en.wiktionary.org/w/index.php?title=Mustafa&oldid=95996490",
+    "meaning": "In English, from Arabic مُصْطَفَى, meaning “the chosen one”."
+  },
+  {
+    "name": "nabila",
+    "source": "https://en.wiktionary.org/w/index.php?title=Nabila&oldid=93760392",
+    "meaning": "In English, from Arabic نَبِيل, meaning “noble”."
+  },
+  {
+    "name": "nahum",
+    "source": "https://en.wiktionary.org/w/index.php?title=Nahum&oldid=95962782",
+    "meaning": "In English, from Hebrew נַחוּם, meaning “consolation”."
+  },
+  {
+    "name": "nandan",
+    "source": "https://en.wiktionary.org/w/index.php?title=Nandan&oldid=94541952",
+    "meaning": "In English, from Sanskrit नन्दन, meaning “son”."
+  },
+  {
+    "name": "nandini",
+    "source": "https://en.wiktionary.org/w/index.php?title=Nandini&oldid=91084677",
+    "meaning": "In English, from Sanskrit नन्दिनी, meaning “daughter, epithet of Durga”."
   },
   {
     "name": "nando",
@@ -1020,9 +3390,74 @@
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Fernando&oldid=95831973"
   },
   {
+    "name": "nargis",
+    "source": "https://en.wiktionary.org/w/index.php?title=Nargis&oldid=88798486",
+    "meaning": "In English, meaning “daffodil”."
+  },
+  {
+    "name": "natale",
+    "source": "https://en.wiktionary.org/w/index.php?title=Natale&oldid=96638157",
+    "meaning": "In Italian, from Latin nātālis [diēs Dominī], meaning “birthday of the Lord”."
+  },
+  {
+    "name": "natali",
+    "source": "https://en.wiktionary.org/w/index.php?title=Natali&oldid=87934665",
+    "meaning": "In German, a variant of Natalie. Natalie: In French, a variant of Natalia. Natalia: In English, from Latin natale, meaning “birthday (of the Lord)”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Natalie&oldid=95504353"
+  },
+  {
+    "name": "nataly",
+    "source": "https://en.wiktionary.org/w/index.php?title=Nataly&oldid=83833750",
+    "meaning": "In English, a variant of Natalie. Natalie: In French, a variant of Natalia. Natalia: In English, from Latin natale, meaning “birthday (of the Lord)”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Natalie&oldid=95504353"
+  },
+  {
+    "name": "nathaly",
+    "source": "https://en.wiktionary.org/w/index.php?title=Nathaly&oldid=89698914",
+    "meaning": "In English, a variant of Natalie. Natalie: In French, a variant of Natalia. Natalia: In English, from Latin natale, meaning “birthday (of the Lord)”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Natalie&oldid=95504353"
+  },
+  {
     "name": "nathan",
     "source": "https://en.wiktionary.org/w/index.php?title=Nathan&oldid=96576455",
     "meaning": "In English, from Hebrew נָתָן, meaning “gave”."
+  },
+  {
+    "name": "natividad",
+    "source": "https://en.wiktionary.org/w/index.php?title=Natividad&oldid=95995847",
+    "meaning": "In Spanish, from Spanish natividad, meaning “birthday”."
+  },
+  {
+    "name": "nehemiah",
+    "source": "https://en.wiktionary.org/w/index.php?title=Nehemiah&oldid=93542513",
+    "meaning": "In English, from Hebrew נְחֶמְיָה, meaning “consolation of Yahweh”."
+  },
+  {
+    "name": "nessie",
+    "source": "https://en.wiktionary.org/w/index.php?title=Nessie&oldid=93143453",
+    "meaning": "In English, a diminutive of Agnes. Agnes: In German, from Ancient Greek ἁγνός, meaning “pure, chaste”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Agnes&oldid=95985068"
+  },
+  {
+    "name": "nicandro",
+    "source": "https://en.wiktionary.org/w/index.php?title=Nicandro&oldid=87777693",
+    "meaning": "In Italian, from elements meaning “victory” and “man”."
+  },
+  {
+    "name": "nicolette",
+    "source": "https://en.wiktionary.org/w/index.php?title=Nicolette&oldid=71923216",
+    "meaning": "In French, a diminutive of Nicole. Nicole: In French, a feminine form of Nicolas. Nicolas: In English, a variant of Nicholas. Nicholas: In English, from elements meaning “victory” and “people”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Nicole&oldid=93750444"
+  },
+  {
+    "name": "nidal",
+    "source": "https://en.wiktionary.org/w/index.php?title=Nidal&oldid=95822858",
+    "meaning": "In English, from Arabic نِضال, meaning “warrior”."
+  },
+  {
+    "name": "nieves",
+    "source": "https://en.wiktionary.org/w/index.php?title=Nieves&oldid=95161807",
+    "meaning": "In Spanish, from Spanish nieves, meaning “snows”."
   },
   {
     "name": "niklaus",
@@ -1031,14 +3466,84 @@
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Nicholas&oldid=96593085"
   },
   {
+    "name": "nilay",
+    "source": "https://en.wiktionary.org/w/index.php?title=Nilay&oldid=94583829",
+    "meaning": "In English, from Sanskrit निलय, meaning “house, abode, residence”."
+  },
+  {
+    "name": "nilda",
+    "source": "https://en.wiktionary.org/w/index.php?title=Nilda&oldid=84506481",
+    "meaning": "In Spanish, from elements meaning “battle” and “battle”."
+  },
+  {
+    "name": "noor",
+    "source": "https://en.wiktionary.org/w/index.php?title=Noor&oldid=95452103",
+    "meaning": "In English, from Arabic نُور, meaning “light”."
+  },
+  {
     "name": "norbert",
     "source": "https://en.wiktionary.org/w/index.php?title=Norbert&oldid=95517588",
     "meaning": "In English, from elements meaning “north” and “bright”."
   },
   {
+    "name": "noris",
+    "source": "https://en.wiktionary.org/w/index.php?title=Noris&oldid=95910985",
+    "meaning": "In English, from Old French norreis, meaning “a northerner”."
+  },
+  {
+    "name": "nour",
+    "source": "https://en.wiktionary.org/w/index.php?title=Nour&oldid=77529982",
+    "meaning": "In French, from Arabic نُور, meaning “light”."
+  },
+  {
+    "name": "nova",
+    "source": "https://en.wiktionary.org/w/index.php?title=Nova&oldid=87730309",
+    "meaning": "In English, from Latin nova, meaning “new”."
+  },
+  {
+    "name": "novella",
+    "source": "https://en.wiktionary.org/w/index.php?title=Novella&oldid=89586773",
+    "meaning": "In Italian, from Italian novello, meaning “new, early”."
+  },
+  {
+    "name": "octavia",
+    "source": "https://en.wiktionary.org/w/index.php?title=Octavia&oldid=85227638",
+    "meaning": "In English, from Latin octavus, meaning “the eighth”."
+  },
+  {
+    "name": "ofer",
+    "source": "https://en.wiktionary.org/w/index.php?title=Ofer&oldid=83835813",
+    "meaning": "In English, from Hebrew עֹפֶר, meaning “fawn”."
+  },
+  {
+    "name": "oleg",
+    "source": "https://en.wiktionary.org/w/index.php?title=Oleg&oldid=95799435",
+    "meaning": "In English, from Old Norse Helgi, meaning “holy, sacred or blessed”."
+  },
+  {
+    "name": "olgun",
+    "source": "https://en.wiktionary.org/w/index.php?title=Olgun&oldid=88560120",
+    "meaning": "In Turkish, from Turkish olgun, meaning “mature”."
+  },
+  {
     "name": "olivia",
     "source": "https://en.wiktionary.org/w/index.php?title=Olivia&oldid=96589020",
     "meaning": "In English, from Latin olīva, meaning “olive; olive branch”."
+  },
+  {
+    "name": "ophélie",
+    "source": "https://en.wiktionary.org/w/index.php?title=Oph%C3%A9lie&oldid=87197504",
+    "meaning": "In French, from Ancient Greek ὠφέλειᾰ, meaning “help”, “aid”, “succour”."
+  },
+  {
+    "name": "orion",
+    "source": "https://en.wiktionary.org/w/index.php?title=Orion&oldid=96366318",
+    "meaning": "In English, from Akkadian 𒌋𒊒𒀭𒈾, meaning “heaven's light”."
+  },
+  {
+    "name": "orla",
+    "source": "https://en.wiktionary.org/w/index.php?title=Orla&oldid=83830433",
+    "meaning": "In English, from elements meaning “gold” and “princess”."
   },
   {
     "name": "osmund",
@@ -1062,9 +3567,55 @@
     "meaning": "In German, from elements meaning “wealth, riches” and “friend”."
   },
   {
+    "name": "oğul",
+    "source": "https://en.wiktionary.org/w/index.php?title=O%C4%9Ful&oldid=93001867",
+    "meaning": "In Turkish, from Turkish oğul, meaning “son”."
+  },
+  {
+    "name": "pallas",
+    "source": "https://en.wiktionary.org/w/index.php?title=Pallas&oldid=92177160",
+    "meaning": "In English, from Ancient Greek πάλλω, meaning “to poise, sway, or swing”."
+  },
+  {
+    "name": "pallavi",
+    "source": "https://en.wiktionary.org/w/index.php?title=Pallavi&oldid=96600404",
+    "meaning": "In English, from Sanskrit पल्लविन्, meaning “sprout, shoot, bud”."
+  },
+  {
+    "name": "paloma",
+    "source": "https://en.wiktionary.org/w/index.php?title=Paloma&oldid=83833746",
+    "meaning": "In Spanish, from Spanish paloma, meaning “dove”."
+  },
+  {
+    "name": "pankaj",
+    "source": "https://en.wiktionary.org/w/index.php?title=Pankaj&oldid=87684359",
+    "meaning": "In English, from elements meaning “mud” and “born”."
+  },
+  {
+    "name": "pansy",
+    "source": "https://en.wiktionary.org/w/index.php?title=Pansy&oldid=87219790",
+    "meaning": "In English, from English pansy, meaning “type of flower”."
+  },
+  {
+    "name": "parimal",
+    "source": "https://en.wiktionary.org/w/index.php?title=Parimal&oldid=91291296",
+    "meaning": "In English, from Sanskrit परिमल, meaning “aroma, fragrance”."
+  },
+  {
+    "name": "parthenia",
+    "source": "https://en.wiktionary.org/w/index.php?title=Parthenia&oldid=87335411",
+    "meaning": "In English, from Ancient Greek Παρθενια, meaning “virginity”."
+  },
+  {
     "name": "patricia",
     "source": "https://en.wiktionary.org/w/index.php?title=Patricia&oldid=96355895",
     "meaning": "In English, from Latin patricia, meaning “noble”."
+  },
+  {
+    "name": "pattie",
+    "source": "https://en.wiktionary.org/w/index.php?title=Pattie&oldid=83834806",
+    "meaning": "In English, a diminutive of Patricia. Patricia: In English, from Latin patricia, meaning “noble”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Patricia&oldid=96355895"
   },
   {
     "name": "paulina",
@@ -1078,10 +3629,123 @@
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Paulina&oldid=95518271"
   },
   {
+    "name": "paz",
+    "source": "https://en.wiktionary.org/w/index.php?title=Paz&oldid=92296532",
+    "meaning": "In Spanish, from Spanish paz, meaning “peace”."
+  },
+  {
+    "name": "peadar",
+    "source": "https://en.wiktionary.org/w/index.php?title=Peadar&oldid=93542871",
+    "meaning": "In Irish, from Ancient Greek πέτρος, meaning “stone, rock”."
+  },
+  {
+    "name": "peder",
+    "source": "https://en.wiktionary.org/w/index.php?title=Peder&oldid=83830610",
+    "meaning": "In Swedish, a variant of Peter. Peter: In English, from Ancient Greek πέτρος, meaning “stone, rock”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Peter&oldid=96572083"
+  },
+  {
+    "name": "pellegrino",
+    "source": "https://en.wiktionary.org/w/index.php?title=Pellegrino&oldid=87732542",
+    "meaning": "In Italian, from Italian pellegrino, meaning “pilgrim”."
+  },
+  {
+    "name": "pericles",
+    "source": "https://en.wiktionary.org/w/index.php?title=Pericles&oldid=96576521",
+    "meaning": "In English, from elements meaning “around” and “glory”."
+  },
+  {
+    "name": "perla",
+    "source": "https://en.wiktionary.org/w/index.php?title=Perla&oldid=91437622",
+    "meaning": "In Spanish, from Spanish perla, meaning “pearl”."
+  },
+  {
     "name": "petrus",
     "source": "https://en.wiktionary.org/w/index.php?title=Petrus&oldid=96405991",
     "meaning": "In German, a variant of Peter. Peter: In English, from Ancient Greek πέτρος, meaning “stone, rock”.",
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Peter&oldid=96572083"
+  },
+  {
+    "name": "petter",
+    "source": "https://en.wiktionary.org/w/index.php?title=Petter&oldid=94542543",
+    "meaning": "In Swedish, a variant of Peter. Peter: In English, from Ancient Greek πέτρος, meaning “stone, rock”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Peter&oldid=96572083"
+  },
+  {
+    "name": "philibert",
+    "source": "https://en.wiktionary.org/w/index.php?title=Philibert&oldid=87728374",
+    "meaning": "In French, from elements meaning “many” and “bright”."
+  },
+  {
+    "name": "philomela",
+    "source": "https://en.wiktionary.org/w/index.php?title=Philomela&oldid=90793753",
+    "meaning": "In English, from elements meaning “love” and “apple; fruit; sheep”."
+  },
+  {
+    "name": "pierluigi",
+    "source": "https://en.wiktionary.org/w/index.php?title=Pierluigi&oldid=92244076",
+    "meaning": "In Italian, from elements meaning “Peter” and “Louis”."
+  },
+  {
+    "name": "pili",
+    "source": "https://en.wiktionary.org/w/index.php?title=Pili&oldid=95817252",
+    "meaning": "In Spanish, a diminutive of Pilar. Pilar: In Spanish, from Spanish pilar, meaning “pillar”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Pilar&oldid=95986867"
+  },
+  {
+    "name": "pnina",
+    "source": "https://en.wiktionary.org/w/index.php?title=Pnina&oldid=93673126",
+    "meaning": "In English, from Hebrew פנינה, meaning “pearl”."
+  },
+  {
+    "name": "pomme",
+    "source": "https://en.wiktionary.org/w/index.php?title=Pomme&oldid=85032195",
+    "meaning": "In French, from French pomme, meaning “apple”."
+  },
+  {
+    "name": "poonam",
+    "source": "https://en.wiktionary.org/w/index.php?title=Poonam&oldid=87931264",
+    "meaning": "In English, from Hindi पूनम, meaning “full moon”."
+  },
+  {
+    "name": "portia",
+    "source": "https://en.wiktionary.org/w/index.php?title=Portia&oldid=90781582",
+    "meaning": "In English, from Latin porcus, meaning “pig”."
+  },
+  {
+    "name": "pradeep",
+    "source": "https://en.wiktionary.org/w/index.php?title=Pradeep&oldid=91775162",
+    "meaning": "In English, from Sanskrit प्रदीप, meaning “lamp”."
+  },
+  {
+    "name": "pragya",
+    "source": "https://en.wiktionary.org/w/index.php?title=Pragya&oldid=93466913",
+    "meaning": "In English, meaning “wisdom”."
+  },
+  {
+    "name": "pratibha",
+    "source": "https://en.wiktionary.org/w/index.php?title=Pratibha&oldid=91291068",
+    "meaning": "In English, from Sanskrit प्रतिभा, meaning “talent, skill”."
+  },
+  {
+    "name": "praveen",
+    "source": "https://en.wiktionary.org/w/index.php?title=Praveen&oldid=91461823",
+    "meaning": "In English, from Sanskrit प्रवीण, meaning “skillful, proficient, adept”."
+  },
+  {
+    "name": "preet",
+    "source": "https://en.wiktionary.org/w/index.php?title=Preet&oldid=91482298",
+    "meaning": "In English, from Sanskrit प्रीत, meaning “love, affection, fondness”."
+  },
+  {
+    "name": "preston",
+    "source": "https://en.wiktionary.org/w/index.php?title=Preston&oldid=95841162",
+    "meaning": "In English, from elements meaning “priests'” and “settlement”."
+  },
+  {
+    "name": "primo",
+    "source": "https://en.wiktionary.org/w/index.php?title=Primo&oldid=85829519",
+    "meaning": "In Italian, from Italian primo, meaning “firstborn”."
   },
   {
     "name": "prisca",
@@ -1089,9 +3753,57 @@
     "meaning": "In English, from Latin prīscus, meaning “former, ancient, old-fashioned”."
   },
   {
+    "name": "prometheus",
+    "source": "https://en.wiktionary.org/w/index.php?title=Prometheus&oldid=96366329",
+    "meaning": "In English, from elements meaning “before” and “to think”."
+  },
+  {
+    "name": "przemek",
+    "source": "https://en.wiktionary.org/w/index.php?title=Przemek&oldid=95519008",
+    "meaning": "In Polish, a diminutive of Przemysław. Przemysław: In Polish, from elements meaning “artful and crafty” and “famous from, praised because of”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Przemys%C5%82aw&oldid=95519013"
+  },
+  {
+    "name": "przemysław",
+    "source": "https://en.wiktionary.org/w/index.php?title=Przemys%C5%82aw&oldid=95519013",
+    "meaning": "In Polish, from elements meaning “artful and crafty” and “famous from, praised because of”."
+  },
+  {
+    "name": "purificación",
+    "source": "https://en.wiktionary.org/w/index.php?title=Purificaci%C3%B3n&oldid=95876844",
+    "meaning": "In Spanish, from Spanish purificación, meaning “purification”."
+  },
+  {
+    "name": "quinto",
+    "source": "https://en.wiktionary.org/w/index.php?title=Quinto&oldid=87690656",
+    "meaning": "In Italian, from Latin quīntus, meaning “fifth”."
+  },
+  {
     "name": "quintus",
     "source": "https://en.wiktionary.org/w/index.php?title=Quintus&oldid=93297380",
     "meaning": "In English, from Latin quīntus, meaning “fifth”."
+  },
+  {
+    "name": "quirico",
+    "source": "https://en.wiktionary.org/w/index.php?title=Quirico&oldid=92421227",
+    "meaning": "In Italian, a variant of Ciriaco. Ciriaco: In Italian, from Ancient Greek κυριακός, meaning “belonging to the Lord”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Ciriaco&oldid=93487051"
+  },
+  {
+    "name": "rae",
+    "source": "https://en.wiktionary.org/w/index.php?title=Rae&oldid=95669805",
+    "meaning": "In English, a diminutive of Rachel. Rachel: In English, from Biblical Hebrew רָחֵל, meaning “ewe”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Rachel&oldid=96342453"
+  },
+  {
+    "name": "raghda",
+    "source": "https://en.wiktionary.org/w/index.php?title=Raghda&oldid=65977896",
+    "meaning": "In English, from Arabic رَغْدَة, meaning “pleasant, happy life”."
+  },
+  {
+    "name": "rahman",
+    "source": "https://en.wiktionary.org/w/index.php?title=Rahman&oldid=93053423",
+    "meaning": "In Turkish, from Arabic رَحْمٰن, meaning “compassionate, merciful”."
   },
   {
     "name": "rainer",
@@ -1099,14 +3811,72 @@
     "meaning": "In German, from elements meaning “counsel by the gods” and “army”."
   },
   {
+    "name": "raineri",
+    "source": "https://en.wiktionary.org/w/index.php?title=Raineri&oldid=87721226",
+    "meaning": "In Italian, a variant of Raniero. Raniero: In Italian, from elements meaning “decision, advice, counsel” and “commander”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Raniero&oldid=83828705"
+  },
+  {
+    "name": "rainerio",
+    "source": "https://en.wiktionary.org/w/index.php?title=Rainerio&oldid=83836928",
+    "meaning": "In Italian, a variant of Raniero. Raniero: In Italian, from elements meaning “decision, advice, counsel” and “commander”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Raniero&oldid=83828705"
+  },
+  {
+    "name": "rajni",
+    "source": "https://en.wiktionary.org/w/index.php?title=Rajni&oldid=90751166",
+    "meaning": "In English, from Sanskrit रजनी, meaning “night”."
+  },
+  {
+    "name": "raleigh",
+    "source": "https://en.wiktionary.org/w/index.php?title=Raleigh&oldid=95847089",
+    "meaning": "In English, from elements meaning “roe deer” and “woodland, clearing”."
+  },
+  {
+    "name": "ramsey",
+    "source": "https://en.wiktionary.org/w/index.php?title=Ramsey&oldid=95185805",
+    "meaning": "In English, from elements meaning “wild garlic” and “island”."
+  },
+  {
+    "name": "ramón",
+    "source": "https://en.wiktionary.org/w/index.php?title=Ram%C3%B3n&oldid=94542875",
+    "meaning": "In Spanish, from elements meaning “advice” and “protection”."
+  },
+  {
     "name": "randolph",
     "source": "https://en.wiktionary.org/w/index.php?title=Randolph&oldid=95450209",
     "meaning": "In English, from elements meaning “shield” and “wolf”."
   },
   {
+    "name": "rani",
+    "source": "https://en.wiktionary.org/w/index.php?title=Rani&oldid=93673305",
+    "meaning": "In English, from Sanskrit राज्ञी, meaning “a queen, princess, the wife of a king”."
+  },
+  {
+    "name": "raniero",
+    "source": "https://en.wiktionary.org/w/index.php?title=Raniero&oldid=83828705",
+    "meaning": "In Italian, from elements meaning “decision, advice, counsel” and “commander”."
+  },
+  {
+    "name": "ratan",
+    "source": "https://en.wiktionary.org/w/index.php?title=Ratan&oldid=91775232",
+    "meaning": "In English, from Hindi रतन, meaning “gem, gemstone”."
+  },
+  {
     "name": "raymond",
     "source": "https://en.wiktionary.org/w/index.php?title=Raymond&oldid=95853306",
     "meaning": "In English, from elements meaning “advice” and “protection”."
+  },
+  {
+    "name": "rebekah",
+    "source": "https://en.wiktionary.org/w/index.php?title=Rebekah&oldid=95939005",
+    "meaning": "In English, from Hebrew רִבְקָה, meaning “enchantingly beautiful, captivating, snare”."
+  },
+  {
+    "name": "rebekka",
+    "source": "https://en.wiktionary.org/w/index.php?title=Rebekka&oldid=93542370",
+    "meaning": "In German, a variant of Rebecca. Rebecca: In Italian, from Hebrew רִבְקָה, meaning “enchantingly beautiful, captivating, snare”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Rebecca&oldid=96366335"
   },
   {
     "name": "regina",
@@ -1119,15 +3889,60 @@
     "meaning": "In English, from Latin rēgis, meaning “of the king”."
   },
   {
+    "name": "reina",
+    "source": "https://en.wiktionary.org/w/index.php?title=Reina&oldid=93594623",
+    "meaning": "In Spanish, from Spanish reina, meaning “queen”."
+  },
+  {
     "name": "reiner",
     "source": "https://en.wiktionary.org/w/index.php?title=Reiner&oldid=96184254",
     "meaning": "In German, from elements meaning “counsel by the gods” and “army”."
+  },
+  {
+    "name": "remedios",
+    "source": "https://en.wiktionary.org/w/index.php?title=Remedios&oldid=87846225",
+    "meaning": "In Spanish, from Spanish remedios, meaning “remedies”."
+  },
+  {
+    "name": "renat",
+    "source": "https://en.wiktionary.org/w/index.php?title=Renat&oldid=95827881",
+    "meaning": "In English, from Latin renatus, meaning “reborn”."
+  },
+  {
+    "name": "rhian",
+    "source": "https://en.wiktionary.org/w/index.php?title=Rhian&oldid=82043958",
+    "meaning": "In Welsh, from Welsh rhiain, meaning “maiden”."
   },
   {
     "name": "ria",
     "source": "https://en.wiktionary.org/w/index.php?title=Ria&oldid=91472326",
     "meaning": "In English, a diminutive of Maria. Maria: The Latin form of Mary, from Greek and ultimately Hebrew Miryam.",
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Maria&oldid=96659081"
+  },
+  {
+    "name": "ridley",
+    "source": "https://en.wiktionary.org/w/index.php?title=Ridley&oldid=92183866",
+    "meaning": "In English, from elements meaning “cleared land” and “wood, clearing”."
+  },
+  {
+    "name": "rigoberto",
+    "source": "https://en.wiktionary.org/w/index.php?title=Rigoberto&oldid=75763273",
+    "meaning": "In Spanish, from elements meaning “mighty, powerful” and “bright, shining”."
+  },
+  {
+    "name": "rikard",
+    "source": "https://en.wiktionary.org/w/index.php?title=Rikard&oldid=96669331",
+    "meaning": "In Swedish, from elements meaning “king, ruler” and “hard, brave”."
+  },
+  {
+    "name": "rizwan",
+    "source": "https://en.wiktionary.org/w/index.php?title=Rizwan&oldid=91788262",
+    "meaning": "In English, from Arabic رِضْوَان, meaning “angel of Paradise”."
+  },
+  {
+    "name": "rocca",
+    "source": "https://en.wiktionary.org/w/index.php?title=Rocca&oldid=89678248",
+    "meaning": "In Italian, from Italian rocca, meaning “fortress”."
   },
   {
     "name": "roger",
@@ -1147,6 +3962,11 @@
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Roland&oldid=95987142"
   },
   {
+    "name": "romualdo",
+    "source": "https://en.wiktionary.org/w/index.php?title=Romualdo&oldid=95832568",
+    "meaning": "In Italian, from elements meaning “glory” and “powerful”."
+  },
+  {
     "name": "ronald",
     "source": "https://en.wiktionary.org/w/index.php?title=Ronald&oldid=96366341",
     "meaning": "In English, from elements meaning “advice” and “power”."
@@ -1163,9 +3983,109 @@
     "meaning": "In English, from Latin rosa, meaning “rose”."
   },
   {
+    "name": "rosario",
+    "source": "https://en.wiktionary.org/w/index.php?title=Rosario&oldid=93487576",
+    "meaning": "In Spanish, from Spanish rosario, meaning “rosary”."
+  },
+  {
+    "name": "rowland",
+    "source": "https://en.wiktionary.org/w/index.php?title=Rowland&oldid=92184067",
+    "meaning": "In English, a variant of Roland. Roland: In German, from elements meaning “praise, fame” and “land”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Roland&oldid=95987142"
+  },
+  {
+    "name": "ryleigh",
+    "source": "https://en.wiktionary.org/w/index.php?title=Ryleigh&oldid=83833869",
+    "meaning": "In English, a variant of Riley. Riley: In English, from elements meaning “rye” and “clearing, meadow”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Riley&oldid=94542981"
+  },
+  {
+    "name": "sadhbh",
+    "source": "https://en.wiktionary.org/w/index.php?title=Sadhbh&oldid=93348269",
+    "meaning": "In Irish, from Proto-Celtic *swādus, meaning “sweet”."
+  },
+  {
+    "name": "sallie",
+    "source": "https://en.wiktionary.org/w/index.php?title=Sallie&oldid=83830608",
+    "meaning": "In English, a diminutive of Sarah. Sarah: In English, from Biblical Hebrew שָׂרָה, meaning “lady, princess”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Sarah&oldid=96607062"
+  },
+  {
     "name": "salome",
     "source": "https://en.wiktionary.org/w/index.php?title=Salome&oldid=93542539",
     "meaning": "In English, from Hebrew שָׁלוֹם, meaning “peace”."
+  },
+  {
+    "name": "salomón",
+    "source": "https://en.wiktionary.org/w/index.php?title=Salom%C3%B3n&oldid=83312463",
+    "meaning": "In Spanish, from Hebrew שָׁלוֹם, meaning “peace”."
+  },
+  {
+    "name": "sandeep",
+    "source": "https://en.wiktionary.org/w/index.php?title=Sandeep&oldid=92846697",
+    "meaning": "In English, from Hindi संदीप, meaning “enlightened”."
+  },
+  {
+    "name": "sandhya",
+    "source": "https://en.wiktionary.org/w/index.php?title=Sandhya&oldid=87976094",
+    "meaning": "In English, from Sanskrit संध्या, meaning “twilight”."
+  },
+  {
+    "name": "sanna",
+    "source": "https://en.wiktionary.org/w/index.php?title=Sanna&oldid=92185690",
+    "meaning": "In Swedish, a diminutive of Susanna. Susanna: In German, a variant of Susanne. Susanne: In German, from Hebrew שׁוֹשַׁנָּה, meaning “lily”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Susanna&oldid=96572558"
+  },
+  {
+    "name": "saro",
+    "source": "https://en.wiktionary.org/w/index.php?title=Saro&oldid=93413302",
+    "meaning": "In Italian, a diminutive of Rosario. Rosario: In Spanish, from Spanish rosario, meaning “rosary”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Rosario&oldid=93487576"
+  },
+  {
+    "name": "satılmış",
+    "source": "https://en.wiktionary.org/w/index.php?title=Sat%C4%B1lm%C4%B1%C5%9F&oldid=90543006",
+    "meaning": "In Turkish, from Turkish satılmış, meaning “sold”."
+  },
+  {
+    "name": "savita",
+    "source": "https://en.wiktionary.org/w/index.php?title=Savita&oldid=81111583",
+    "meaning": "In English, from Sanskrit सविता, meaning “sun, sun's light or energy”."
+  },
+  {
+    "name": "sayyid",
+    "source": "https://en.wiktionary.org/w/index.php?title=Sayyid&oldid=93887686",
+    "meaning": "In English, from Arabic سَيِّد, meaning “Master, Lord, the nobleman”."
+  },
+  {
+    "name": "scot",
+    "source": "https://en.wiktionary.org/w/index.php?title=Scot&oldid=95916727",
+    "meaning": "In English, from Old English Sċottas, meaning “people from Ireland, Irishmen”."
+  },
+  {
+    "name": "secundus",
+    "source": "https://en.wiktionary.org/w/index.php?title=Secundus&oldid=92260414",
+    "meaning": "In Latin, from Latin secundus, meaning “the second”."
+  },
+  {
+    "name": "segundo",
+    "source": "https://en.wiktionary.org/w/index.php?title=Segundo&oldid=93487608",
+    "meaning": "In Spanish, from Spanish segundo, meaning “2nd”."
+  },
+  {
+    "name": "selene",
+    "source": "https://en.wiktionary.org/w/index.php?title=Selene&oldid=93596965",
+    "meaning": "In English, from Ancient Greek σέλας, meaning “light”."
+  },
+  {
+    "name": "selwyn",
+    "source": "https://en.wiktionary.org/w/index.php?title=Selwyn&oldid=92278436",
+    "meaning": "In English, from elements meaning “hall” and “friend”."
+  },
+  {
+    "name": "sena",
+    "source": "https://en.wiktionary.org/w/index.php?title=Sena&oldid=90544578",
+    "meaning": "In Turkish, from Turkish sena, meaning “praise”."
   },
   {
     "name": "sepp",
@@ -1174,9 +4094,69 @@
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Joseph&oldid=96452300"
   },
   {
+    "name": "septimus",
+    "source": "https://en.wiktionary.org/w/index.php?title=Septimus&oldid=91918804",
+    "meaning": "In English, from Latin septimus, meaning “seventh”."
+  },
+  {
+    "name": "seren",
+    "source": "https://en.wiktionary.org/w/index.php?title=Seren&oldid=95967926",
+    "meaning": "In Welsh, from Welsh seren, meaning “star”."
+  },
+  {
     "name": "serena",
     "source": "https://en.wiktionary.org/w/index.php?title=Serena&oldid=94543402",
     "meaning": "In English, from Latin serena, meaning “serene”."
+  },
+  {
+    "name": "serse",
+    "source": "https://en.wiktionary.org/w/index.php?title=Serse&oldid=88019154",
+    "meaning": "In Italian, from Old Persian 𐎧𐏁𐎹𐎠𐎼𐏁𐎠, meaning “ruler among kings”."
+  },
+  {
+    "name": "shamil",
+    "source": "https://en.wiktionary.org/w/index.php?title=Shamil&oldid=86170873",
+    "meaning": "In English, from Arabic شَامِل, meaning “complete, comprehensive”."
+  },
+  {
+    "name": "sharad",
+    "source": "https://en.wiktionary.org/w/index.php?title=Sharad&oldid=91589155",
+    "meaning": "In English, from Sanskrit शरद, meaning “autumn”."
+  },
+  {
+    "name": "shazia",
+    "source": "https://en.wiktionary.org/w/index.php?title=Shazia&oldid=95808522",
+    "meaning": "In English, from Arabic شَاذِيَّة, meaning “rare, precious, unique”."
+  },
+  {
+    "name": "sheela",
+    "source": "https://en.wiktionary.org/w/index.php?title=Sheela&oldid=85588321",
+    "meaning": "In English, from Sanskrit शील, meaning “character, good conduct”."
+  },
+  {
+    "name": "shefali",
+    "source": "https://en.wiktionary.org/w/index.php?title=Shefali&oldid=92244046",
+    "meaning": "In English, from Sanskrit शेफाली, meaning “night jasmine”."
+  },
+  {
+    "name": "sheldon",
+    "source": "https://en.wiktionary.org/w/index.php?title=Sheldon&oldid=94543460",
+    "meaning": "In English, from elements meaning “shelf” and “hill”."
+  },
+  {
+    "name": "shelton",
+    "source": "https://en.wiktionary.org/w/index.php?title=Shelton&oldid=92289523",
+    "meaning": "In English, from elements meaning “deck, shelf” and “town”."
+  },
+  {
+    "name": "shirley",
+    "source": "https://en.wiktionary.org/w/index.php?title=Shirley&oldid=96366012",
+    "meaning": "In English, from elements meaning “county” and “meadow”."
+  },
+  {
+    "name": "sidney",
+    "source": "https://en.wiktionary.org/w/index.php?title=Sidney&oldid=95663210",
+    "meaning": "In English, from elements meaning “wide” and “island”."
   },
   {
     "name": "siegbert",
@@ -1239,6 +4219,21 @@
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Siegmund&oldid=96209182"
   },
   {
+    "name": "silvano",
+    "source": "https://en.wiktionary.org/w/index.php?title=Silvano&oldid=73874335",
+    "meaning": "In Italian, from Latin silva, meaning “wood”."
+  },
+  {
+    "name": "silvanus",
+    "source": "https://en.wiktionary.org/w/index.php?title=Silvanus&oldid=96572501",
+    "meaning": "In English, from Latin silva, meaning “forest”."
+  },
+  {
+    "name": "silvestro",
+    "source": "https://en.wiktionary.org/w/index.php?title=Silvestro&oldid=90649445",
+    "meaning": "In Italian, from Latin sylvester, meaning “woody, rural”."
+  },
+  {
     "name": "silvia",
     "source": "https://en.wiktionary.org/w/index.php?title=Silvia&oldid=95852604",
     "meaning": "In English, a feminine form of Silvius. Silvius: In English, from Latin silva, meaning “forest”.",
@@ -1261,9 +4256,36 @@
     "meaning": "In English, from Sanskrit सीता, meaning “furrow”."
   },
   {
+    "name": "sjaak",
+    "source": "https://en.wiktionary.org/w/index.php?title=Sjaak&oldid=85091122",
+    "meaning": "In Dutch, a variant of Jakob. Jakob: In Dutch, a variant of Jacob. Jacob: In English, from Hebrew עָקֵב, meaning “heel of the foot”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Jakob&oldid=95941129"
+  },
+  {
+    "name": "slimane",
+    "source": "https://en.wiktionary.org/w/index.php?title=Slimane&oldid=89634965",
+    "meaning": "In English, a variant of Solomon. Solomon: In English, from Hebrew שָׁלוֹם, meaning “peace”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Solomon&oldid=95938578"
+  },
+  {
+    "name": "solomon",
+    "source": "https://en.wiktionary.org/w/index.php?title=Solomon&oldid=95938578",
+    "meaning": "In English, from Hebrew שָׁלוֹם, meaning “peace”."
+  },
+  {
+    "name": "stanford",
+    "source": "https://en.wiktionary.org/w/index.php?title=Stanford&oldid=96596521",
+    "meaning": "In English, from elements meaning “stone” and “ford”."
+  },
+  {
     "name": "stanislaus",
     "source": "https://en.wiktionary.org/w/index.php?title=Stanislaus&oldid=91816218",
     "meaning": "In English, from elements meaning “to stand, become” and “glory”."
+  },
+  {
+    "name": "steen",
+    "source": "https://en.wiktionary.org/w/index.php?title=Steen&oldid=92364595",
+    "meaning": "In Danish, from Old Norse steinn, meaning “stone”."
   },
   {
     "name": "stella",
@@ -1271,10 +4293,26 @@
     "meaning": "In English, from Latin stēlla, meaning “star”."
   },
   {
+    "name": "sudha",
+    "source": "https://en.wiktionary.org/w/index.php?title=Sudha&oldid=92360787",
+    "meaning": "In English, from Sanskrit सुधा, meaning “nectar, ambrosia”."
+  },
+  {
+    "name": "sumarliði",
+    "source": "https://en.wiktionary.org/w/index.php?title=Sumarli%C3%B0i&oldid=83203267",
+    "meaning": "In Old Norse, from elements meaning “summer” and “slider, passer, walker”."
+  },
+  {
     "name": "susanna",
     "source": "https://en.wiktionary.org/w/index.php?title=Susanna&oldid=96572558",
     "meaning": "In German, a variant of Susanne. Susanne: In German, from Hebrew שׁוֹשַׁנָּה, meaning “lily”.",
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Susanne&oldid=92191217"
+  },
+  {
+    "name": "susannah",
+    "source": "https://en.wiktionary.org/w/index.php?title=Susannah&oldid=93673933",
+    "meaning": "In English, a variant of Susanna. Susanna: In German, a variant of Susanne. Susanne: In German, from Hebrew שׁוֹשַׁנָּה, meaning “lily”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Susanna&oldid=96572558"
   },
   {
     "name": "susanne",
@@ -1288,8 +4326,26 @@
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Susanne&oldid=92191217"
   },
   {
+    "name": "sussi",
+    "source": "https://en.wiktionary.org/w/index.php?title=Sussi&oldid=83830878",
+    "meaning": "In Danish, a diminutive of Susanne. Susanne: In German, from Hebrew שׁוֹשַׁנָּה, meaning “lily”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Susanne&oldid=92191217"
+  },
+  {
+    "name": "sussie",
+    "source": "https://en.wiktionary.org/w/index.php?title=Sussie&oldid=83830879",
+    "meaning": "In Danish, a diminutive of Susanne. Susanne: In German, from Hebrew שׁוֹשַׁנָּה, meaning “lily”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Susanne&oldid=92191217"
+  },
+  {
     "name": "suzanna",
     "source": "https://en.wiktionary.org/w/index.php?title=Suzanna&oldid=83835383",
+    "meaning": "In English, a variant of Susanna. Susanna: In German, a variant of Susanne. Susanne: In German, from Hebrew שׁוֹשַׁנָּה, meaning “lily”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Susanna&oldid=96572558"
+  },
+  {
+    "name": "suzannah",
+    "source": "https://en.wiktionary.org/w/index.php?title=Suzannah&oldid=83835382",
     "meaning": "In English, a variant of Susanna. Susanna: In German, a variant of Susanne. Susanne: In German, from Hebrew שׁוֹשַׁנָּה, meaning “lily”.",
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Susanna&oldid=96572558"
   },
@@ -1300,10 +4356,110 @@
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Silvia&oldid=95852604"
   },
   {
+    "name": "symeon",
+    "source": "https://en.wiktionary.org/w/index.php?title=Symeon&oldid=82285823",
+    "meaning": "In English, from Biblical Hebrew שִׁמְעוֹן, meaning “hearkening, listening”."
+  },
+  {
+    "name": "séamas",
+    "source": "https://en.wiktionary.org/w/index.php?title=S%C3%A9amas&oldid=93542872",
+    "meaning": "In Irish, from Hebrew עָקֵב, meaning “heel of the foot”."
+  },
+  {
+    "name": "søs",
+    "source": "https://en.wiktionary.org/w/index.php?title=S%C3%B8s&oldid=72888574",
+    "meaning": "In Danish, from Danish søs, meaning “sis”."
+  },
+  {
+    "name": "tabatha",
+    "source": "https://en.wiktionary.org/w/index.php?title=Tabatha&oldid=54941240",
+    "meaning": "In English, a variant of Tabitha. Tabitha: In English, from Aramaic טביתא, meaning “doe, roe, gazelle”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Tabitha&oldid=95938982"
+  },
+  {
+    "name": "talat",
+    "source": "https://en.wiktionary.org/w/index.php?title=Talat&oldid=93000551",
+    "meaning": "In Turkish, meaning “beauty”."
+  },
+  {
+    "name": "talbot",
+    "source": "https://en.wiktionary.org/w/index.php?title=Talbot&oldid=96130712",
+    "meaning": "In English, from elements meaning “valley, dale” and “bold, courageous”."
+  },
+  {
+    "name": "tancho",
+    "source": "https://en.wiktionary.org/w/index.php?title=Tancho&oldid=89822828",
+    "meaning": "In Spanish, a diminutive of Tránsito. Tránsito: In Spanish, from Spanish tránsito, meaning “transit”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Tr%C3%A1nsito&oldid=95876859"
+  },
+  {
+    "name": "tangi",
+    "source": "https://en.wiktionary.org/w/index.php?title=Tangi&oldid=85020580",
+    "meaning": "In Breton, from elements meaning “fire” and “dog”."
+  },
+  {
+    "name": "tanguy",
+    "source": "https://en.wiktionary.org/w/index.php?title=Tanguy&oldid=87728345",
+    "meaning": "In French, from elements meaning “fire” and “dog”."
+  },
+  {
+    "name": "tegwen",
+    "source": "https://en.wiktionary.org/w/index.php?title=Tegwen&oldid=93656730",
+    "meaning": "In Welsh, from elements meaning “fair” and “blessed”."
+  },
+  {
+    "name": "teodor",
+    "source": "https://en.wiktionary.org/w/index.php?title=Teodor&oldid=93953397",
+    "meaning": "In Swedish, from Ancient Greek Θεόδωρος, meaning “gift of god”."
+  },
+  {
+    "name": "terra",
+    "source": "https://en.wiktionary.org/w/index.php?title=Terra&oldid=96659286",
+    "meaning": "In English, from Latin Terra, meaning “goddess of the earth; the land itself”."
+  },
+  {
+    "name": "theodosius",
+    "source": "https://en.wiktionary.org/w/index.php?title=Theodosius&oldid=95369439",
+    "meaning": "In English, from elements meaning “God” and “gift”."
+  },
+  {
+    "name": "thijs",
+    "source": "https://en.wiktionary.org/w/index.php?title=Thijs&oldid=87763185",
+    "meaning": "In Dutch, a diminutive of Matthijs. Matthijs: In Dutch, from elements meaning “gift, reward” and “YHWH, God”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Matthijs&oldid=88506748"
+  },
+  {
+    "name": "thom",
+    "source": "https://en.wiktionary.org/w/index.php?title=Thom&oldid=96684943",
+    "meaning": "In English, a variant of Tom. Tom: In English, a diminutive of Thomas. Thomas: In English, from Aramaic תאמא, meaning “twin”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Tom&oldid=96659287"
+  },
+  {
     "name": "thorsten",
     "source": "https://en.wiktionary.org/w/index.php?title=Thorsten&oldid=87028036",
     "meaning": "In German, a variant of Torsten. Torsten: In German, from elements meaning “Thor” and “stone”.",
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Torsten&oldid=84772156"
+  },
+  {
+    "name": "tiernan",
+    "source": "https://en.wiktionary.org/w/index.php?title=Tiernan&oldid=87352699",
+    "meaning": "In English, from Irish Tiarna, meaning “lord”."
+  },
+  {
+    "name": "tila",
+    "source": "https://en.wiktionary.org/w/index.php?title=Tila&oldid=93404567",
+    "meaning": "In Old English, from Old English til, meaning “good”."
+  },
+  {
+    "name": "timaeus",
+    "source": "https://en.wiktionary.org/w/index.php?title=Timaeus&oldid=91186225",
+    "meaning": "In English, from Ancient Greek τῑμάω, meaning “honour”."
+  },
+  {
+    "name": "timmy",
+    "source": "https://en.wiktionary.org/w/index.php?title=Timmy&oldid=93480614",
+    "meaning": "In English, a diminutive of Timothy. Timothy: In English, from elements meaning “to honour” and “god”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Timothy&oldid=95938629"
   },
   {
     "name": "tom",
@@ -1312,15 +4468,69 @@
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Thomas&oldid=96656596"
   },
   {
+    "name": "tomás",
+    "source": "https://en.wiktionary.org/w/index.php?title=Tom%C3%A1s&oldid=96342707",
+    "meaning": "In Spanish, from Aramaic תאומא, meaning “twin”."
+  },
+  {
+    "name": "torquil",
+    "source": "https://en.wiktionary.org/w/index.php?title=Torquil&oldid=80667739",
+    "meaning": "In English, from elements meaning “Thor” and “(sacrificial) cauldron”."
+  },
+  {
     "name": "torsten",
     "source": "https://en.wiktionary.org/w/index.php?title=Torsten&oldid=84772156",
     "meaning": "In German, from elements meaning “Thor” and “stone”."
+  },
+  {
+    "name": "torvald",
+    "source": "https://en.wiktionary.org/w/index.php?title=Torvald&oldid=91815378",
+    "meaning": "In Swedish, from elements meaning “Thor” and “wielder, ruler”."
+  },
+  {
+    "name": "trefor",
+    "source": "https://en.wiktionary.org/w/index.php?title=Trefor&oldid=95865447",
+    "meaning": "In Welsh, from elements meaning “village” and “big, great”."
+  },
+  {
+    "name": "tricia",
+    "source": "https://en.wiktionary.org/w/index.php?title=Tricia&oldid=89676792",
+    "meaning": "In English, a diminutive of Patricia. Patricia: In English, from Latin patricia, meaning “noble”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Patricia&oldid=96355895"
+  },
+  {
+    "name": "trijntje",
+    "source": "https://en.wiktionary.org/w/index.php?title=Trijntje&oldid=85534535",
+    "meaning": "In Dutch, a diminutive of Katharina. Katharina: A form of Catherine, a name of Greek origin linked by folk etymology to the word for “pure”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Katherine&oldid=94540728"
+  },
+  {
+    "name": "trinidad",
+    "source": "https://en.wiktionary.org/w/index.php?title=Trinidad&oldid=96434407",
+    "meaning": "In Spanish, from Spanish trinidad, meaning “trinity”."
+  },
+  {
+    "name": "trish",
+    "source": "https://en.wiktionary.org/w/index.php?title=Trish&oldid=83831503",
+    "meaning": "In English, a diminutive of Patricia. Patricia: In English, from Latin patricia, meaning “noble”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Patricia&oldid=96355895"
   },
   {
     "name": "trude",
     "source": "https://en.wiktionary.org/w/index.php?title=Trude&oldid=92482152",
     "meaning": "In German, a diminutive of Gertrude. Gertrude: In German, from elements meaning “spear” and “strength”.",
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Gertrude&oldid=93671249"
+  },
+  {
+    "name": "truus",
+    "source": "https://en.wiktionary.org/w/index.php?title=Truus&oldid=83831180",
+    "meaning": "In Dutch, a diminutive of Geertruida. Geertruida: In Dutch, from elements meaning “spear” and “strength”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Geertruida&oldid=91144815"
+  },
+  {
+    "name": "tycho",
+    "source": "https://en.wiktionary.org/w/index.php?title=Tycho&oldid=90237252",
+    "meaning": "In Latin, from Ancient Greek τύχον, meaning “lucky”."
   },
   {
     "name": "urban",
@@ -1339,15 +4549,112 @@
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Ursula&oldid=96342733"
   },
   {
+    "name": "ursus",
+    "source": "https://en.wiktionary.org/w/index.php?title=Ursus&oldid=95639559",
+    "meaning": "In Latin, from Latin ursus, meaning “bear”."
+  },
+  {
+    "name": "urvi",
+    "source": "https://en.wiktionary.org/w/index.php?title=Urvi&oldid=91979362",
+    "meaning": "In English, from Sanskrit उर्वी, meaning “earth”."
+  },
+  {
     "name": "uschi",
     "source": "https://en.wiktionary.org/w/index.php?title=Uschi&oldid=94544390",
     "meaning": "In German, a diminutive of Ursula. Ursula: From Latin Ursula, a diminutive of ursa, meaning “she-bear”.",
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Ursula&oldid=96342733"
   },
   {
+    "name": "uzay",
+    "source": "https://en.wiktionary.org/w/index.php?title=Uzay&oldid=89389771",
+    "meaning": "In Turkish, from Turkish uzay, meaning “space”."
+  },
+  {
+    "name": "valborg",
+    "source": "https://en.wiktionary.org/w/index.php?title=Valborg&oldid=88028794",
+    "meaning": "In Danish, from elements meaning “to rule” and “fortress”."
+  },
+  {
+    "name": "valencia",
+    "source": "https://en.wiktionary.org/w/index.php?title=Valencia&oldid=96342742",
+    "meaning": "In English, from Latin valentia, meaning “power, vigour”."
+  },
+  {
+    "name": "valfrid",
+    "source": "https://en.wiktionary.org/w/index.php?title=Valfrid&oldid=79865986",
+    "meaning": "In Swedish, from elements meaning “rule” and “peace”."
+  },
+  {
+    "name": "vance",
+    "source": "https://en.wiktionary.org/w/index.php?title=Vance&oldid=94544443",
+    "meaning": "In English, from Old English fenn, meaning “marsh, bog”."
+  },
+  {
+    "name": "varsha",
+    "source": "https://en.wiktionary.org/w/index.php?title=Varsha&oldid=91174182",
+    "meaning": "In English, from Sanskrit वर्षा, meaning “rain”."
+  },
+  {
+    "name": "vasudha",
+    "source": "https://en.wiktionary.org/w/index.php?title=Vasudha&oldid=91979412",
+    "meaning": "In English, from Sanskrit वसुधा, meaning “earth”."
+  },
+  {
+    "name": "vasundhara",
+    "source": "https://en.wiktionary.org/w/index.php?title=Vasundhara&oldid=91979415",
+    "meaning": "In English, from Sanskrit वसुन्धरा, meaning “earth, land”."
+  },
+  {
+    "name": "vaughan",
+    "source": "https://en.wiktionary.org/w/index.php?title=Vaughan&oldid=96432113",
+    "meaning": "In English, from Welsh bach, meaning “little”."
+  },
+  {
+    "name": "vaughn",
+    "source": "https://en.wiktionary.org/w/index.php?title=Vaughn&oldid=92059247",
+    "meaning": "In English, a variant of Vaughan. Vaughan: In English, from Welsh bach, meaning “little”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Vaughan&oldid=96432113"
+  },
+  {
+    "name": "venancio",
+    "source": "https://en.wiktionary.org/w/index.php?title=Venancio&oldid=92957061",
+    "meaning": "In Spanish, from Spanish venator, meaning “hunter”."
+  },
+  {
+    "name": "vick",
+    "source": "https://en.wiktionary.org/w/index.php?title=Vick&oldid=83832166",
+    "meaning": "In English, a diminutive of Victor. Victor: In English, from Latin victor, meaning “conqueror”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Victor&oldid=95803950"
+  },
+  {
+    "name": "vidar",
+    "source": "https://en.wiktionary.org/w/index.php?title=Vidar&oldid=88011872",
+    "meaning": "In Swedish, from elements meaning “wide” and “army”."
+  },
+  {
+    "name": "vidya",
+    "source": "https://en.wiktionary.org/w/index.php?title=Vidya&oldid=88302540",
+    "meaning": "In English, from Sanskrit विद्या, meaning “knowledge”."
+  },
+  {
     "name": "viola",
     "source": "https://en.wiktionary.org/w/index.php?title=Viola&oldid=92193649",
     "meaning": "In English, from Latin viola, meaning “violet”."
+  },
+  {
+    "name": "violante",
+    "source": "https://en.wiktionary.org/w/index.php?title=Violante&oldid=92255134",
+    "meaning": "In Italian, from Latin viola, meaning “violet”."
+  },
+  {
+    "name": "vitalis",
+    "source": "https://en.wiktionary.org/w/index.php?title=Vitalis&oldid=85511601",
+    "meaning": "In Latin, from Latin vīta, meaning “life”."
+  },
+  {
+    "name": "vivenzio",
+    "source": "https://en.wiktionary.org/w/index.php?title=Vivenzio&oldid=87709247",
+    "meaning": "In Italian, from Latin vīvēns, meaning “alive; lively”."
   },
   {
     "name": "viviane",
@@ -1363,6 +4670,16 @@
     "name": "volkmar",
     "source": "https://en.wiktionary.org/w/index.php?title=Volkmar&oldid=92239345",
     "meaning": "In German, from elements meaning “people” and “famous”."
+  },
+  {
+    "name": "volkwin",
+    "source": "https://en.wiktionary.org/w/index.php?title=Volkwin&oldid=92234474",
+    "meaning": "In German, from elements meaning “people” and “friend”."
+  },
+  {
+    "name": "wade",
+    "source": "https://en.wiktionary.org/w/index.php?title=Wade&oldid=95814092",
+    "meaning": "In English, from Old English wæd, meaning “a ford”."
   },
   {
     "name": "walburg",
@@ -1394,6 +4711,12 @@
     "meaning": "In German, from elements meaning “rule, authority” and “castle”."
   },
   {
+    "name": "walt",
+    "source": "https://en.wiktionary.org/w/index.php?title=Walt&oldid=90287450",
+    "meaning": "In English, a diminutive of Walter. Walter: In English, from elements meaning “ruler” and “army, host”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Walter&oldid=96764101"
+  },
+  {
     "name": "walter",
     "source": "https://en.wiktionary.org/w/index.php?title=Walter&oldid=96764101",
     "meaning": "In English, from elements meaning “ruler” and “army, host”."
@@ -1403,6 +4726,11 @@
     "source": "https://en.wiktionary.org/w/index.php?title=Walther&oldid=89253949",
     "meaning": "In German, a variant of Walter. Walter: In English, from elements meaning “ruler” and “army, host”.",
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Walter&oldid=96764101"
+  },
+  {
+    "name": "walton",
+    "source": "https://en.wiktionary.org/w/index.php?title=Walton&oldid=94544584",
+    "meaning": "In English, from elements meaning “Celt, Welshman” and “settlement”."
   },
   {
     "name": "waltraud",
@@ -1416,9 +4744,29 @@
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Waltraud&oldid=88273773"
   },
   {
+    "name": "whitney",
+    "source": "https://en.wiktionary.org/w/index.php?title=Whitney&oldid=94544701",
+    "meaning": "In English, from elements meaning “white” and “island”."
+  },
+  {
+    "name": "wilfred",
+    "source": "https://en.wiktionary.org/w/index.php?title=Wilfred&oldid=95844321",
+    "meaning": "In English, from elements meaning “will” and “peace”."
+  },
+  {
     "name": "wilfrid",
     "source": "https://en.wiktionary.org/w/index.php?title=Wilfrid&oldid=95844316",
     "meaning": "In English, from elements meaning “will” and “peace”."
+  },
+  {
+    "name": "willard",
+    "source": "https://en.wiktionary.org/w/index.php?title=Willard&oldid=96562474",
+    "meaning": "In English, from elements meaning “will” and “brave, strong”."
+  },
+  {
+    "name": "winfred",
+    "source": "https://en.wiktionary.org/w/index.php?title=Winfred&oldid=84541041",
+    "meaning": "In English, from elements meaning “joy” and “peace”."
   },
   {
     "name": "wolf",
@@ -1438,14 +4786,93 @@
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Wolf&oldid=96576848"
   },
   {
+    "name": "wyatt",
+    "source": "https://en.wiktionary.org/w/index.php?title=Wyatt&oldid=96562460",
+    "meaning": "In English, from elements meaning “war” and “hard, brave”."
+  },
+  {
+    "name": "xanthe",
+    "source": "https://en.wiktionary.org/w/index.php?title=Xanthe&oldid=87396449",
+    "meaning": "In English, from Ancient Greek ξανθός, meaning “yellow”."
+  },
+  {
     "name": "xenia",
     "source": "https://en.wiktionary.org/w/index.php?title=Xenia&oldid=89243842",
     "meaning": "In English, from Ancient Greek ξενία, meaning “hospitable”."
   },
   {
+    "name": "yaacov",
+    "source": "https://en.wiktionary.org/w/index.php?title=Yaacov&oldid=88315450",
+    "meaning": "In English, a variant of Jacob. Jacob: In English, from Hebrew עָקֵב, meaning “heel of the foot”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Jacob&oldid=96206808"
+  },
+  {
+    "name": "yamini",
+    "source": "https://en.wiktionary.org/w/index.php?title=Yamini&oldid=91186753",
+    "meaning": "In English, from Sanskrit यामिनी, meaning “night”."
+  },
+  {
+    "name": "yağız",
+    "source": "https://en.wiktionary.org/w/index.php?title=Ya%C4%9F%C4%B1z&oldid=91747299",
+    "meaning": "In Turkish, from Turkish yağız, meaning “dark, reddish; brave, heroic”."
+  },
+  {
+    "name": "zachariah",
+    "source": "https://en.wiktionary.org/w/index.php?title=Zachariah&oldid=93542566",
+    "meaning": "In English, from Hebrew זְכַרְיָה, meaning “Yahweh has remembered”."
+  },
+  {
     "name": "zacharias",
     "source": "https://en.wiktionary.org/w/index.php?title=Zacharias&oldid=93622270",
     "meaning": "In English, from Hebrew זְכַרְיָה, meaning “Yahweh has remembered”."
+  },
+  {
+    "name": "zakariya",
+    "source": "https://en.wiktionary.org/w/index.php?title=Zakariya&oldid=93499278",
+    "meaning": "In English, from Hebrew זְכַרְיָה, meaning “Yahweh has remembered”."
+  },
+  {
+    "name": "zayn",
+    "source": "https://en.wiktionary.org/w/index.php?title=Zayn&oldid=92401446",
+    "meaning": "In English, from Arabic زَيْن, meaning “beauty”."
+  },
+  {
+    "name": "zechariah",
+    "source": "https://en.wiktionary.org/w/index.php?title=Zechariah&oldid=93628817",
+    "meaning": "In English, from Hebrew זְכַרְיָה, meaning “the Lord has remembered”."
+  },
+  {
+    "name": "zed",
+    "source": "https://en.wiktionary.org/w/index.php?title=Zed&oldid=93674640",
+    "meaning": "In English, a diminutive of Zedekiah. Zedekiah: In English, from Hebrew צדקיהו, meaning “God is righteous”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Zedekiah&oldid=96019029"
+  },
+  {
+    "name": "zeke",
+    "source": "https://en.wiktionary.org/w/index.php?title=Zeke&oldid=84042475",
+    "meaning": "In English, a diminutive of Ezekiel. Ezekiel: In English, from Biblical Hebrew יְחֶזְקֵאל, meaning “God strengthens”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Ezekiel&oldid=95938746"
+  },
+  {
+    "name": "zenia",
+    "source": "https://en.wiktionary.org/w/index.php?title=Zenia&oldid=83831916",
+    "meaning": "In Spanish, a variant of Xenia. Xenia: In English, from Ancient Greek ξενία, meaning “hospitable”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Xenia&oldid=89243842"
+  },
+  {
+    "name": "zev",
+    "source": "https://en.wiktionary.org/w/index.php?title=Zev&oldid=87895291",
+    "meaning": "In English, from Hebrew זאב, meaning “wolf”."
+  },
+  {
+    "name": "zeynel",
+    "source": "https://en.wiktionary.org/w/index.php?title=Zeynel&oldid=91962572",
+    "meaning": "In Turkish, from Arabic زَيْن الْعَابِدِين, meaning “Adornment of the Worshippers”."
+  },
+  {
+    "name": "zia",
+    "source": "https://en.wiktionary.org/w/index.php?title=Zia&oldid=93122115",
+    "meaning": "In English, from Arabic ضِيَاء, meaning “light”."
   },
   {
     "name": "zoe",
@@ -1457,5 +4884,40 @@
     "name": "zoë",
     "source": "https://en.wiktionary.org/w/index.php?title=Zo%C3%AB&oldid=95612024",
     "meaning": "In English, from Ancient Greek ζωή, meaning “life”."
+  },
+  {
+    "name": "ángeles",
+    "source": "https://en.wiktionary.org/w/index.php?title=%C3%81ngeles&oldid=85031152",
+    "meaning": "In Spanish, from Spanish ángeles, meaning “angels”."
+  },
+  {
+    "name": "óttarr",
+    "source": "https://en.wiktionary.org/w/index.php?title=%C3%93ttarr&oldid=82526009",
+    "meaning": "In Old Norse, from elements meaning “fear” and “army”."
+  },
+  {
+    "name": "östen",
+    "source": "https://en.wiktionary.org/w/index.php?title=%C3%96sten&oldid=79172014",
+    "meaning": "In Swedish, from elements meaning “luck” and “stone”."
+  },
+  {
+    "name": "şerife",
+    "source": "https://en.wiktionary.org/w/index.php?title=%C5%9Eerife&oldid=85779122",
+    "meaning": "In Turkish, from Arabic شَرِيفة, meaning “the highborn, noble, honourable”."
+  },
+  {
+    "name": "şule",
+    "source": "https://en.wiktionary.org/w/index.php?title=%C5%9Eule&oldid=88995979",
+    "meaning": "In Turkish, from Turkish şule, meaning “flame”."
+  },
+  {
+    "name": "şükran",
+    "source": "https://en.wiktionary.org/w/index.php?title=%C5%9E%C3%BCkran&oldid=88560209",
+    "meaning": "In Turkish, from Turkish şükran, meaning “gratitude”."
+  },
+  {
+    "name": "şükrü",
+    "source": "https://en.wiktionary.org/w/index.php?title=%C5%9E%C3%BCkr%C3%BC&oldid=95829519",
+    "meaning": "In Turkish, meaning “thankful”."
   }
 ]
