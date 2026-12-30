@@ -20,7 +20,9 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.assertTrue
@@ -52,7 +54,9 @@ class AboutScreenTest {
         val link = compose.onNodeWithText("https://github.com/mdecorde/BabyName", substring = true)
         link.assertIsDisplayed()
         val annotatedText = link.fetchSemanticsNode().config[SemanticsProperties.Text].single()
-        val urlAnnotation = annotatedText.getLinkAnnotations(0, annotatedText.length).single()
+        val urlAnnotation = annotatedText.getLinkAnnotations(0, annotatedText.length).single {
+            (it.item as LinkAnnotation.Url).url == "https://github.com/mdecorde/BabyName"
+        }
         val textLayouts = mutableListOf<TextLayoutResult>()
         link.fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action?.invoke(textLayouts)
         val linkBounds = textLayouts.single().getBoundingBox(urlAnnotation.start)
@@ -62,7 +66,7 @@ class AboutScreenTest {
         compose.runOnIdle {
             assertTrue(openedUris.contains("https://github.com/mdecorde/BabyName"))
         }
-        compose.onNodeWithText(context.getString(R.string.about_notes_title)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.about_notes_title)).performScrollTo().assertIsDisplayed()
         compose.onNodeWithContentDescription(context.getString(R.string.navigate_back)).performClick()
         compose.runOnIdle { assertTrue(wentBack) }
     }
