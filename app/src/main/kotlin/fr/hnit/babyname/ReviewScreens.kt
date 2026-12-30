@@ -74,6 +74,7 @@ import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.animation.core.Animatable
@@ -2049,10 +2050,17 @@ private fun ReviewSurface(
         containerColor = MaterialTheme.colorScheme.surface,
         contentWindowInsets = contentWindowInsets,
         topBar = {
+            // The default bar height cannot fit a two-line title above the subtitle.
+            val titleBlockHeight = with(LocalDensity.current) {
+                val typography = MaterialTheme.typography
+                (typography.titleLarge.lineHeight.toDp() * 2) +
+                    typography.bodySmall.lineHeight.toDp()
+            }
             TopAppBar(
+                expandedHeight = maxOf(TopAppBarDefaults.TopAppBarExpandedHeight, titleBlockHeight + 8.dp),
                 title = {
                     Column {
-                        AppBarTitle(title)
+                        AppBarTitle(title, maxLines = 2)
                         subtitle?.let {
                             Text(
                                 it,
