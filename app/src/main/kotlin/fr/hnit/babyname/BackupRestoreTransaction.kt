@@ -32,9 +32,10 @@ internal object BackupRestoreTransaction {
     private fun managed(name: String): Boolean =
         name == DATABASE || name == CUSTOM_NAMES || name == SETTINGS || name.endsWith(".baby")
 
-    fun requireSupportedFiles(files: File) {
+    fun requireSupportedFiles(files: File, untouched: Set<String> = emptySet()) {
         val unknown = files.listFiles()?.filter {
             when (it.name) {
+                in untouched -> false
                 WORK, FINISHED -> !it.isDirectory
                 "profileInstalled" -> !it.isFile
                 BackupRecoveryData.PENDING, BackupRecoveryData.HISTORY -> !it.isDirectory
@@ -273,14 +274,15 @@ internal object BackupRestoreTransaction {
         files: File,
         snapshot: BackupSnapshot,
         current: BackupSnapshot,
-        operations: RestoreFileOperations = AndroidFileOperations
+        operations: RestoreFileOperations = AndroidFileOperations,
+        untouched: Set<String> = emptySet()
     ) {
         (snapshot.projects + current.projects + snapshot.history.map { it.project } +
             current.history.map { it.project }).forEach { it.migrateLegacyRatings() }
         BackupArchive.validate(snapshot)
         BackupArchive.validate(current)
         recover(files, operations)
-        requireSupportedFiles(files)
+        requireSupportedFiles(files, untouched)
         val work = File(files, WORK)
         val original = File(work, "original")
         val replacement = File(work, "replacement")

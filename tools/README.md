@@ -14,6 +14,14 @@ Notes: Not in use by the Baby Name app (yet).
 
 Notes: Only the uncommon names (ancient, mythological, astronomy, ..) names are used in the Baby Name app.
 
+## Names from birth statistics
+
+`generate_birth_names.py path/to/downloads` writes `babynames_supplement.csv`: names missing from `babynames_original.csv` that were given at least 20 times in one of Berlin, Austria, Switzerland, England and Wales or France over three years. Downloads are cached in the given folder (if Python rejects a site's certificate, download the file there with `curl`). Languages of origin from English Wiktionary are cached in `birth_name_origins.json`; `--refresh-origins` queries them again.
+
+`birth_name_classification.txt` lists foreign names, which get only their origin instead of the countries they were born in. It is mostly AI judgement, not sourced; correct it by hand and rerun the script.
+
+The app appends the supplement to the built-in database, also on update of an existing install (saved runs are remapped by name). Databases replaced by the user are left alone. Installs that already have the supplement do not pick up later changes to it.
+
 ## Name meanings
 
 `generate_name_meanings.py` builds the compact offline assets used by Flip Review. It pins `bluzi/name-db` to commit `6ee263a5d561ec8e585f85e44a9e6ae409c2ab56` (MIT) for meanings and aliases, and uses only `forename` `variant` edges from the Onomaverse Name Equivalence Graph release `v2026.10` (CC BY 4.0). The complete upstream graph is reduced to unique direct links to a canonical name-db meaning record; ambiguous links, indirect alias links, and `similar` or `cultural_equivalent` relationships are omitted.
