@@ -26,6 +26,8 @@ The pinned name-db snapshot contains a few non-strict JSON records. The generato
 
 `variant_corrections.json` fixes links that would show one name another name's meaning (for example Salvador showing Xavier's). Names in `remove` lose their alias and variant links; `redirect` points a name at a better record. The app also ignores accents when the exact spelling is unknown (Cédric finds Cedric), so this needs no data.
 
+A "form of" meaning ends with the base name's meaning, which can itself build on another name. The generator drops middle links that only restate the relation, keeps ones that gloss or hedge it, and leaves the full chain in the source files.
+
 `curated_name_meanings.json` contains individually sourced name etymologies adapted from English Wiktionary contributors (CC BY-SA 4.0). It is editable source data; each record links to the relevant entry and its contributor history. The summaries identify the language they describe, are condensed, and may not apply to the same spelling in every language. New entries must be reviewed against their sources, preserve uncertainty, and must not replace an existing canonical record without resolving the conflict. They are not used to generate variant mappings.
 
 ### Wikipedia meanings

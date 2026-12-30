@@ -2,7 +2,7 @@ import unittest
 
 from generate_name_meanings import (
     add_curated_records, add_imported_records, apply_corrections, build_variant_mappings,
-    correct_links, redirect_variants,
+    correct_links, redirect_variants, shorten_chains,
 )
 from import_wiktionary_meanings import base_records, extract
 from wikipedia_name_meanings import excerpt, find_articles, merge_entries, merge_published, source_url
@@ -113,6 +113,27 @@ class CorrectionsTest(unittest.TestCase):
         for correction in ({"name": "gone", "remove": "x"}, {"name": "rita", "meaning": "pearl"}):
             with self.subTest(correction=correction), self.assertRaises(ValueError):
                 apply_corrections(records, [correction])
+
+
+class ShortenChainsTest(unittest.TestCase):
+    def shorten(self, meaning):
+        records = [{"name": "myriam", "meaning": meaning, "baseSource": "https://example.org"}]
+        shorten_chains(records)
+        return records[0]["meaning"]
+
+    def test_plain_middle_links_are_dropped(self):
+        self.assertEqual(
+            "A spelling of Miriam. Root name Maria: Latin form of Mary.",
+            self.shorten("A spelling of Miriam. Miriam: A variant of Mirjam. "
+                         "Mirjam: A spelling related to Maria. Maria: Latin form of Mary."),
+        )
+
+    def test_glosses_and_hedges_are_kept(self):
+        self.assertEqual(
+            "A spelling of Miriam. Miriam: Probably a form of Maria. Maria: Latin form of Mary.",
+            self.shorten("A spelling of Miriam. Miriam: Probably a form of Maria. "
+                         "Maria: Latin form of Mary."),
+        )
 
 
 class ImportedMeaningsTest(unittest.TestCase):

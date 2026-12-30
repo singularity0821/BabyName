@@ -4,6 +4,7 @@ import csv
 import io
 import json
 import pathlib
+import re
 import urllib.request
 import zipfile
 
@@ -147,6 +148,36 @@ def add_curated_records(records, curated):
     records.sort(key=lambda record: record["name"])
 
 
+# A "Base: " label that starts the next link of a composed meaning.
+CHAIN_LABEL = re.compile(r"(?<=[.!?”\"’] )([^\W\d_][\w'’-]*): ")
+# Links that gloss the name or hedge the relation say more than "X is a form of Y".
+INFORMATIVE_LINK = re.compile(
+    r"[\"“”‘]|\b(meaning|means|from|probably|possibly|possible|perhaps|may|might|unclear|uncertain)\b",
+    re.I,
+)
+
+
+def shorten_chains(records):
+    """Skip middle links such as "Miriam: A variant of Mirjam." between a name and its root."""
+    for record in records:
+        if "baseSource" not in record:
+            continue
+        meaning = record["meaning"]
+        links = list(CHAIN_LABEL.finditer(meaning))
+        if len(links) < 2:
+            continue
+        own = meaning[:links[0].start()]
+        parts = [meaning[a.start():b.start()] for a, b in zip(links, links[1:])]
+        kept = [part for part in parts if INFORMATIVE_LINK.search(part)]
+        if len(kept) == len(parts):
+            continue
+        root = meaning[links[-1].start():]
+        before = own + "".join(kept)
+        if not re.search(rf"\b{re.escape(links[-1][1])}\b", before):
+            root = f"Root name {root}"
+        record["meaning"] = before + root
+
+
 def add_imported_records(records, imported):
     """Add automatically imported records without overriding reviewed ones."""
     existing_names = {normalize(record["name"]) for record in records}
@@ -209,6 +240,7 @@ def main():
         add_imported_records(
             records, json.loads((ROOT / "tools" / imported_file).read_text(encoding="utf-8"))
         )
+    shorten_chains(records)
 
     license_text = download(
         f"https://raw.githubusercontent.com/bluzi/name-db/{NAME_DB_COMMIT}/LICENSE"
