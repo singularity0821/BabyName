@@ -14,7 +14,7 @@ If you're thinking about changing your name — for a transition or any other re
 
 ### Review names
 
-* Use **Flip review** to examine names one at a time, or **Scroll review** to browse the list. Both show available meanings, origin and gender details, and a speaker button using the device's text-to-speech settings. Flip review offers a Wiktionary search when no meaning is available.
+* Use **Flip review** to examine names one at a time, or **Scroll review** to browse the list. Both show available meanings, origin and gender details, and a speaker button using the device's text-to-speech settings. Flip review offers Wikipedia and Wiktionary searches when no meaning is available; Wikipedia follows the app language (English, German or French).
 * Choose **star ratings** from 0 to 7 in half-star steps by tapping or dragging, or use **Pass**, **Maybe**, and **Love** quick reactions. Switch rating styles in Settings without losing either set of judgments.
 * In Scroll review with quick reactions, swipe right for Love or left for Pass; swipe farther in either direction to remove a name. Removal can be undone or restored later from the review menu.
 * Enable **Next Name on Rating** to advance after a rating or reaction in either review mode.

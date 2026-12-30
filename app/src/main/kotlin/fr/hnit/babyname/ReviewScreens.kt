@@ -339,7 +339,8 @@ internal fun FlipReviewScreen(
     navigationDirection: Int = 1,
     autoAdvanceOnRating: Boolean = true,
     onReactionSwipe: ((Reaction, Int) -> Unit)? = null,
-    cardKey: Any? = name
+    cardKey: Any? = name,
+    onSearchWikipedia: (String) -> Unit = {}
 ) {
     var showDetails by rememberSaveable { mutableStateOf(false) }
     val detailsVisible = showDetails && details.isNotBlank()
@@ -513,8 +514,17 @@ internal fun FlipReviewScreen(
                                         }
                                         if (meaning == null) {
                                             TextButton(
-                                                onClick = { onSearchWiktionary(name) },
+                                                onClick = { onSearchWikipedia(name) },
                                                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                                            ) {
+                                                Text(
+                                                    stringResource(R.string.review_search_wikipedia),
+                                                    textAlign = TextAlign.Center
+                                                )
+                                            }
+                                            TextButton(
+                                                onClick = { onSearchWiktionary(name) },
+                                                modifier = Modifier.fillMaxWidth()
                                             ) {
                                                 Text(
                                                     stringResource(R.string.review_search_wiktionary),
@@ -873,7 +883,8 @@ internal fun ListReviewScreen(
     onViewModeChange: (NameReviewMode) -> Unit = {},
     onActiveNameChange: (Int?) -> Unit = {},
     initialActiveId: Int? = null,
-    onSearchWiktionary: (String) -> Unit = {}
+    onSearchWiktionary: (String) -> Unit = {},
+    onSearchWikipedia: (String) -> Unit = {}
 ) {
     val listState = rememberLazyListState(
         initialFirstVisibleItemIndex = items.indexOf(initialActiveId).coerceAtLeast(0)
@@ -897,7 +908,8 @@ internal fun ListReviewScreen(
             onSpeak = onSpeak,
             onRatingChange = { onRatingChange(item.id, it) },
             onReactionChange = { onReactionChange(item.id, it) },
-            onSearchWiktionary = onSearchWiktionary
+            onSearchWiktionary = onSearchWiktionary,
+            onSearchWikipedia = onSearchWikipedia
         )
     }
     ReviewSurface(
@@ -1085,7 +1097,8 @@ internal fun ReviewDetailOverlay(
     onRatingChange: (Float) -> Unit,
     onReactionChange: (Reaction) -> Unit,
     onSearchWiktionary: (String) -> Unit = {},
-    showJudgmentFooter: Boolean = true
+    showJudgmentFooter: Boolean = true,
+    onSearchWikipedia: (String) -> Unit = {}
 ) {
     var showDetails by rememberSaveable { mutableStateOf(false) }
     val detailsVisibilityState = remember { MutableTransitionState(false) }
@@ -1168,6 +1181,12 @@ internal fun ReviewDetailOverlay(
                             if (item.meaning != null) {
                                 MeaningText(item.meaning, Modifier.testTag("reviewDetailMeaning"))
                             } else {
+                                TextButton(
+                                    onClick = { onSearchWikipedia(item.name) },
+                                    modifier = Modifier.testTag("reviewDetailWikipediaButton")
+                                ) {
+                                    Text(stringResource(R.string.review_search_wikipedia))
+                                }
                                 TextButton(
                                     onClick = { onSearchWiktionary(item.name) },
                                     modifier = Modifier.testTag("reviewDetailWiktionaryButton")
@@ -1511,7 +1530,7 @@ private fun MeaningText(match: NameMeaningMatch, modifier: Modifier = Modifier) 
 private fun meaningText(match: NameMeaningMatch): String = if (match.matchType == NameMeaningMatchType.VARIANT) {
     stringResource(R.string.review_name_meaning_variant, match.sourceName.replaceFirstChar { it.titlecase() }, match.meaning)
 } else {
-    stringResource(R.string.review_name_meaning, match.meaning)
+    match.meaning
 }
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

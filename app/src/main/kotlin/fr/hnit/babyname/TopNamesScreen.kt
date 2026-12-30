@@ -64,7 +64,8 @@ internal fun TopNamesScreen(
     onBack: () -> Unit,
     onCopy: () -> Unit,
     onSpeak: (String) -> Unit,
-    onSearchWiktionary: (String) -> Unit
+    onSearchWiktionary: (String) -> Unit,
+    onSearchWikipedia: (String) -> Unit = {}
 ) {
     var selectedItem by remember { mutableStateOf<ReviewListItem?>(null) }
     selectedItem?.let { item ->
@@ -76,6 +77,7 @@ internal fun TopNamesScreen(
             onRatingChange = {},
             onReactionChange = {},
             onSearchWiktionary = onSearchWiktionary,
+            onSearchWikipedia = onSearchWikipedia,
             showJudgmentFooter = false
         )
     }
