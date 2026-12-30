@@ -41,6 +41,14 @@ class BackupArchiveTest {
 
     @Test
     fun roundTripPreservesDatabaseSettingsAndRun() {
+        val manifest = SharedRunManifest.create(
+            "Shared favorites",
+            "Parent 1",
+            listOf(BabyName(0, "Ava", emptyArray()))
+        )
+        val sharedRun = SharedRunSession.create(manifest)
+            .rate(manifest.candidates.single().id, 7f, Reaction.LOVE)
+            .markFinished()
         val project = BabyNameProject().apply {
             iD = "legacy-id"
             title = "Favorites"
@@ -57,7 +65,9 @@ class BackupArchiveTest {
             "Alice;France:F;\nBob;France:M;\n".toByteArray(),
             true,
             "2.0.4",
-            listOf(project)
+            listOf(project),
+            sharedRuns = listOf(sharedRun),
+            defaultSort = ReviewSort.RATING_DESCENDING
         )
         val output = ByteArrayOutputStream()
         BackupArchive.write(snapshot, output)
@@ -65,6 +75,7 @@ class BackupArchiveTest {
         assertTrue(restored.database.contentEquals(snapshot.database))
         assertTrue(restored.nextOnRating)
         assertEquals("2.0.4", restored.settingsVersion)
+        assertEquals(snapshot.defaultSort, restored.defaultSort)
         val run = restored.projects.single()
         assertEquals(project.iD, run.iD)
         assertEquals(project.title, run.title)
@@ -77,6 +88,7 @@ class BackupArchiveTest {
         assertEquals(project.nexts, run.nexts)
         assertEquals(project.nextsIndex, run.nextsIndex)
         assertEquals(project.scores, run.scores)
+        assertEquals(listOf(sharedRun), restored.sharedRuns)
     }
 
     @Test
@@ -196,7 +208,11 @@ class BackupArchiveTest {
                 projects.getJSONObject(0).remove("namePatternFilters")
             }.toString()
         }
-        val versionSix = rewrite(withoutFilterMetadata, "manifest.json") {
+        val versionSix = rewrite(
+            withoutFilterMetadata,
+            "manifest.json",
+            setOf("shared-runs.json")
+        ) {
             org.json.JSONObject(it).put("format", 6).toString()
         }.let { archive ->
             rewrite(archive, "settings.json") {
@@ -208,6 +224,67 @@ class BackupArchiveTest {
 
         assertNull(restored.projects.single().namePatternFilters)
         assertEquals("A.*", restored.projects.single().pattern.toString())
+    }
+
+    @Test
+    fun readsUpstreamFormatSevenWithoutSharedRuns() {
+        val project = BabyNameProject().apply {
+            namePatternFilters = NamePatternFilters(startsWith = "A")
+        }
+        val output = ByteArrayOutputStream()
+        BackupArchive.write(
+            BackupSnapshot("Alice;France:F;\n".toByteArray(), false, "test", listOf(project)),
+            output
+        )
+        val withoutGroupedConditions = rewrite(output.toByteArray(), "projects.json") {
+            org.json.JSONArray(it).also { projects ->
+                projects.getJSONObject(0).getJSONObject("namePatternFilters").apply {
+                    remove("conditions")
+                    remove("logic")
+                }
+            }.toString()
+        }
+        val withoutDefaultSort = rewrite(withoutGroupedConditions, "settings.json") {
+            org.json.JSONObject(it).also { settings -> settings.remove("defaultSort") }.toString()
+        }
+        val formatSeven = rewrite(
+            withoutDefaultSort,
+            "manifest.json",
+            setOf("shared-runs.json")
+        ) { it.replace("\"format\":10", "\"format\":7") }
+
+        val restored = BackupArchive.read(ByteArrayInputStream(formatSeven))
+
+        assertEquals(project.namePatternFilters, restored.projects.single().namePatternFilters)
+        assertTrue(restored.sharedRuns.isEmpty())
+    }
+
+    @Test
+    fun readsBranchFormatSevenWithSharedRunsWithoutPatternFilters() {
+        val project = BabyNameProject().apply {
+            namePatternFilters = NamePatternFilters(startsWith = "A")
+        }
+        val output = ByteArrayOutputStream()
+        BackupArchive.write(
+            BackupSnapshot("Alice;France:F;\n".toByteArray(), false, "test", listOf(project)),
+            output
+        )
+        val withoutPatternFilters = rewrite(output.toByteArray(), "projects.json") {
+            org.json.JSONArray(it).also {
+                it.getJSONObject(0).remove("namePatternFilters")
+            }.toString()
+        }
+        val withoutDefaultSort = rewrite(withoutPatternFilters, "settings.json") {
+            org.json.JSONObject(it).also { settings -> settings.remove("defaultSort") }.toString()
+        }
+        val formatSeven = rewrite(withoutDefaultSort, "manifest.json") {
+            it.replace("\"format\":10", "\"format\":7")
+        }
+
+        val restored = BackupArchive.read(ByteArrayInputStream(formatSeven))
+
+        assertNull(restored.projects.single().namePatternFilters)
+        assertTrue(restored.sharedRuns.isEmpty())
     }
 
     @Test
@@ -313,7 +390,7 @@ class BackupArchiveTest {
                 while (true) {
                     val entry = input.nextEntry ?: break
                     val content = input.readBytes().toString(Charsets.UTF_8)
-                    if (entry.name == "custom_names.json" || entry.name == "recovery.json") continue
+                    if (entry.name in setOf("custom_names.json", "recovery.json", "shared-runs.json")) continue
                     val text = when (entry.name) {
                         "manifest.json" -> org.json.JSONObject(content).put("format", 1).toString()
                         "projects.json" -> org.json.JSONArray(content).also {
@@ -342,6 +419,7 @@ class BackupArchiveTest {
         assertTrue(restored.projects.single().reactions.isEmpty())
         assertEquals(ReviewJudgmentMode.STARS, restored.judgmentMode)
         assertEquals(mapOf(0 to 4f), restored.projects.single().scores)
+        assertTrue(restored.sharedRuns.isEmpty())
     }
 
     @Test
@@ -361,7 +439,7 @@ class BackupArchiveTest {
                 while (true) {
                     val entry = input.nextEntry ?: break
                     val content = input.readBytes().toString(Charsets.UTF_8)
-                    if (entry.name == "recovery.json") continue
+                    if (entry.name in setOf("recovery.json", "shared-runs.json")) continue
                     val text = when (entry.name) {
                         "manifest.json" -> org.json.JSONObject(content).put("format", 2).toString()
                         "projects.json" -> org.json.JSONArray(content).also {
@@ -415,7 +493,7 @@ class BackupArchiveTest {
                 while (true) {
                     val entry = input.nextEntry ?: break
                     val content = input.readBytes().toString(Charsets.UTF_8)
-                    if (entry.name == "recovery.json") continue
+                    if (entry.name in setOf("recovery.json", "shared-runs.json")) continue
                     val text = when (entry.name) {
                         "manifest.json" -> org.json.JSONObject(content).put("format", 3).toString()
                         "projects.json" -> org.json.JSONArray(content).also {
@@ -482,7 +560,7 @@ class BackupArchiveTest {
                 }
             }
         }
-        assertEquals(9, archiveVersion)
+        assertEquals(10, archiveVersion)
         val savedProject = projects!!.getJSONObject(0)
         assertFalse(savedProject.has("reactions"))
         assertFalse(savedProject.has("removed"))
@@ -495,6 +573,7 @@ class BackupArchiveTest {
                 while (true) {
                     val entry = input.nextEntry ?: break
                     val content = input.readBytes().toString(Charsets.UTF_8)
+                    if (entry.name == "shared-runs.json") continue
                     val text = when (entry.name) {
                         "manifest.json" -> org.json.JSONObject(content).put("format", 4).toString()
                         "projects.json" -> org.json.JSONArray(content).also {
@@ -702,7 +781,7 @@ class BackupArchiveTest {
             output
         )
         val modified = rewrite(output.toByteArray(), "manifest.json") {
-            it.replace("\"format\":9", "\"format\":10")
+            it.replace("\"format\":10", "\"format\":11")
         }
         BackupArchive.read(ByteArrayInputStream(modified))
     }
@@ -719,13 +798,22 @@ class BackupArchiveTest {
         )
     }
 
-    private fun rewrite(bytes: ByteArray, target: String, edit: (String) -> String): ByteArray {
+    private fun rewrite(bytes: ByteArray, target: String, edit: (String) -> String): ByteArray =
+        rewrite(bytes, target, emptySet(), edit)
+
+    private fun rewrite(
+        bytes: ByteArray,
+        target: String,
+        removeEntries: Set<String>,
+        edit: (String) -> String
+    ): ByteArray {
         val result = ByteArrayOutputStream()
         ZipInputStream(ByteArrayInputStream(bytes)).use { input ->
             ZipOutputStream(result).use { output ->
                 while (true) {
                     val entry = input.nextEntry ?: break
                     val data = input.readBytes()
+                    if (entry.name in removeEntries) continue
                     output.putNextEntry(ZipEntry(entry.name))
                     output.write(if (entry.name == target) edit(data.toString(Charsets.UTF_8)).toByteArray() else data)
                     output.closeEntry()

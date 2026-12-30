@@ -48,7 +48,7 @@ class TopNamesActivity : AppCompatActivity() {
                             details = project.getLongOriginsString(applicationContext, babyName),
                             score = score,
                             matchRanges = emptyList(),
-                            reaction = ratingReaction(score),
+                            reaction = nearestRatingReaction(score),
                             meaning = NameMeaningDatabase.shared?.find(babyName.name),
                             genderIcon = reviewGenderIcon(babyName)
                         )

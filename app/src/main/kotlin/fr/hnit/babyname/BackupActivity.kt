@@ -64,6 +64,7 @@ internal class BackupViewModel(application: Application) : AndroidViewModel(appl
     private val operationScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
     private fun captureSnapshot(): BackupSnapshot = synchronized(MainActivity.database) {
+        SharedRunStore.applyPendingRestore(context)
         check(MainActivity.projects_isLoaded && MainActivity.database.isLoaded && MainActivity.settings.isLoaded) {
             "App data is still loading"
         }
@@ -89,7 +90,7 @@ internal class BackupViewModel(application: Application) : AndroidViewModel(appl
             val settings = JSONObject(text)
             check(settings.keys().asSequence().all {
                 it == "version" || it == "next_on_rating" || it == "judgment_mode" ||
-                    it == "hide_below_rating"
+                    it == "hide_below_rating" || it == "default_sort"
             } &&
                 (!settings.has("version") || settings.get("version") is String) &&
                 (!settings.has("next_on_rating") || settings.get("next_on_rating") is Boolean) &&
@@ -115,6 +116,7 @@ internal class BackupViewModel(application: Application) : AndroidViewModel(appl
             pending,
             history,
             MainActivity.settings.hideBelowRating,
+            SharedRunStore.loadAll(context),
             MainActivity.settings.defaultSort
         )
         BackupArchive.validate(snapshot)
@@ -174,6 +176,7 @@ internal class BackupViewModel(application: Application) : AndroidViewModel(appl
                     synchronized(MainActivity.database) {
                         BackupRestoreTransaction.restore(context.filesDir, incoming, current)
                     }
+                    SharedRunStore.applyPendingRestore(context)
                 }
                 MainActivity.restoreNeedsReload.value = true
                 MainActivity.reloadData(context)
@@ -254,9 +257,17 @@ class BackupActivity : AppCompatActivity() {
                     DestructiveConfirmationDialog(
                         onDismissRequest = model::dismissPreview,
                         title = stringResource(R.string.backup_confirm_title),
-                        message = pluralStringResource(
-                            R.plurals.backup_confirm_message, preview.projects.size, preview.projects.size
-                        ),
+                        message = buildString {
+                            append(pluralStringResource(
+                                R.plurals.backup_confirm_message, preview.projects.size, preview.projects.size
+                            ))
+                            append("\n\n")
+                            append(pluralStringResource(
+                                R.plurals.backup_shared_run_count,
+                                preview.sharedRuns.size,
+                                preview.sharedRuns.size
+                            ))
+                        },
                         confirmLabel = stringResource(R.string.backup_restore),
                         cancelLabel = stringResource(android.R.string.cancel),
                         onConfirm = model::restore

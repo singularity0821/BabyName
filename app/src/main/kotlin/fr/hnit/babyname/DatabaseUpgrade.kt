@@ -66,9 +66,17 @@ internal object DatabaseUpgrade {
                 .map { BackupRecoveryData.readLocalProject(File(context.filesDir, it)) }
             val (pending, history) = BackupRecoveryData.read(context.filesDir)
             val current = BackupSnapshot(
-                database, settings.nextOnRating, settings.version, projects,
-                BabyNameDatabase.readCustomNames(context), settings.judgmentMode, pending, history,
-                settings.hideBelowRating, settings.defaultSort
+                database = database,
+                nextOnRating = settings.nextOnRating,
+                settingsVersion = settings.version,
+                projects = projects,
+                customNames = BabyNameDatabase.readCustomNames(context),
+                judgmentMode = settings.judgmentMode,
+                pending = pending,
+                history = history,
+                hideBelowRating = settings.hideBelowRating,
+                sharedRuns = SharedRunStore.loadAll(context),
+                defaultSort = settings.defaultSort
             )
             // Shared runs from other builds store names rather than IDs, so they can stay as they are.
             BackupRestoreTransaction.restore(

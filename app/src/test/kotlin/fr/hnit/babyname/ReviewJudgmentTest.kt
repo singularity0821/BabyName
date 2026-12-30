@@ -24,6 +24,17 @@ class ReviewJudgmentTest {
     }
 
     @Test
+    fun starRatingsMapToNearestReactionWithTiesMappedToMaybe() {
+        assertEquals(Reaction.PASS, nearestRatingReaction(0f))
+        assertEquals(Reaction.PASS, nearestRatingReaction(2f))
+        assertEquals(Reaction.MAYBE, nearestRatingReaction(2.5f))
+        assertEquals(Reaction.MAYBE, nearestRatingReaction(5f))
+        assertEquals(Reaction.MAYBE, nearestRatingReaction(5.5f))
+        assertEquals(Reaction.LOVE, nearestRatingReaction(6f))
+        assertEquals(Reaction.LOVE, nearestRatingReaction(7f))
+    }
+
+    @Test
     fun legacyReactionsMigrateToRatingsWithStarsTakingPrecedence() {
         val project = BabyNameProject().apply {
             scores[1] = 3.5f
