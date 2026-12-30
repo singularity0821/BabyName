@@ -26,9 +26,9 @@ The pinned name-db snapshot contains a few non-strict JSON records. The generato
 
 `curated_name_meanings.json` contains individually sourced name etymologies adapted from English Wiktionary contributors (CC BY-SA 4.0). It is editable source data; each record links to the relevant entry and its contributor history. The summaries identify the language they describe, are condensed, and may not apply to the same spelling in every language. New entries must be reviewed against their sources, preserve uncertainty, and must not replace an existing canonical record without resolving the conflict. They are not used to generate variant mappings.
 
-### German Wikipedia meanings
+### Wikipedia meanings
 
-Wikipedia explains names in free German prose, so these entries are written by a person or AI and checked by a script:
+Wikipedia explains names in free prose (German or English), so these entries are written by a person or AI and checked by a script:
 
 ```sh
 python tools/wikipedia_name_meanings.py fetch path/to/workdir
@@ -38,6 +38,8 @@ python tools/generate_name_meanings.py
 ```
 
 `fetch` covers the German-speaking countries by default; pass `--countries all` for every name in the database. It sends requests one at a time, at least a second apart, and backs off when Wikipedia asks it to.
+
+Pass `--language en` to use English Wikipedia instead (its review file is `wikipedia_en_review.json`), and `--limit 100` to fetch only 100 random names that have an article, for a trial.
 
 An entry is `{"name", "meaning", "quote"}`, optionally with `"formOf"` (the base name whose meaning is appended), or `{"name", "skip"}`. Add `"baseOnly": true` to describe a base name that others build on without publishing it. Base names are never taken from the uncited `bluzi/name-db` meanings. Only the article excerpt may be used as a source. `merge` publishes to `wikipedia_name_meanings.json` if the quote appears in the article, and queues everything else in `wikipedia_review.json`; it cannot check the English translation or Wikipedia's accuracy, so spot-check the diff. `fetch` skips names already in the review file.
 
