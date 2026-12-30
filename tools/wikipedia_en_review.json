@@ -35,6 +35,11 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Achille&oldid=1363565487"
   },
   {
+    "name": "ad",
+    "reason": "The excerpt lists several possible short-form bases and gives no meaning.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Ad_(name)&oldid=1354466356"
+  },
+  {
     "name": "ada",
     "reason": "Excerpt gives no applicable meaning.",
     "source": "https://en.wikipedia.org/w/index.php?title=Ada_(name)&oldid=1393130634"
@@ -384,6 +389,10 @@
     "name": "ambrosia",
     "reason": "Excerpt gives no applicable meaning.",
     "source": "https://en.wikipedia.org/w/index.php?title=Ambrosia_(given_name)&oldid=1384036200"
+  },
+  {
+    "name": "anabel",
+    "reason": "base name without meaning: annabel"
   },
   {
     "name": "anabella",
@@ -973,6 +982,11 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Barthold&oldid=1381558852"
   },
   {
+    "name": "bashar",
+    "reason": "No meaning or origin is stated.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Bashar&oldid=1330614636"
+  },
+  {
     "name": "basilia",
     "reason": "Excerpt gives no applicable meaning.",
     "source": "https://en.wikipedia.org/w/index.php?title=Basilia_(name)&oldid=1289151410"
@@ -1255,6 +1269,11 @@
     "name": "borka",
     "reason": "The excerpt gives only an origin, not a meaning.",
     "source": "https://en.wikipedia.org/w/index.php?title=Borka_(given_name)&oldid=1212044786"
+  },
+  {
+    "name": "boy",
+    "reason": "No meaning or origin is stated.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Boy_(name)&oldid=1379534635"
   },
   {
     "name": "boyd",
@@ -5700,6 +5719,11 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Joice_(name)&oldid=1298612845"
   },
   {
+    "name": "jojo",
+    "reason": "No meaning or origin is stated.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Jojo&oldid=1393555844"
+  },
+  {
     "name": "joline",
     "reason": "No meaning is given; only a given-name and people listing.",
     "source": "https://en.wikipedia.org/w/index.php?title=Joline&oldid=1392728537"
@@ -8063,6 +8087,11 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Minnie&oldid=1366784475"
   },
   {
+    "name": "mino",
+    "reason": "No meaning or origin is stated.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Mino_(given_name)&oldid=1159993442"
+  },
+  {
     "name": "mireille",
     "reason": "Excerpt gives no usable name meaning",
     "source": "https://en.wikipedia.org/w/index.php?title=Mireille&oldid=1270006278"
@@ -8715,6 +8744,11 @@
     "source": "https://en.wikipedia.org/w/index.php?title=OMA&oldid=1354771146"
   },
   {
+    "name": "omar",
+    "reason": "The excerpt gives name variants and language but no meaning or origin.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Omar_(name)&oldid=1393330998"
+  },
+  {
     "name": "ona",
     "reason": "Excerpt gives no usable name meaning",
     "source": "https://en.wikipedia.org/w/index.php?title=Ona&oldid=1381585964"
@@ -9048,6 +9082,11 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Raik_(name)&oldid=1231292771"
   },
   {
+    "name": "rajan",
+    "reason": "No meaning or origin is stated.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Rajan_(name)&oldid=1309944410"
+  },
+  {
     "name": "ramil",
     "reason": "No meaning or origin is given.",
     "source": "https://en.wikipedia.org/w/index.php?title=Ramil&oldid=996196727"
@@ -9341,6 +9380,11 @@
     "name": "ricki",
     "reason": "No name meaning given",
     "source": "https://en.wikipedia.org/w/index.php?title=Ricki&oldid=1259265049"
+  },
+  {
+    "name": "rickie",
+    "reason": "No meaning or origin is stated.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Rickie&oldid=1367843179"
   },
   {
     "name": "ricky",
@@ -9652,6 +9696,11 @@
     "name": "ruaraidh",
     "reason": "quote not found in article",
     "source": "https://en.wikipedia.org/w/index.php?title=Rory&oldid=1384784015"
+  },
+  {
+    "name": "rubel",
+    "reason": "No given-name meaning or origin is stated.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Rubel&oldid=1381458345"
   },
   {
     "name": "ruben",
@@ -10292,6 +10341,11 @@
     "source": "https://en.wikipedia.org/w/index.php?title=St%C3%A9phanie&oldid=1379087452"
   },
   {
+    "name": "sunny",
+    "reason": "The excerpt lists nickname sources but gives no meaning or origin.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Sunny_(name)&oldid=1393582204"
+  },
+  {
     "name": "suryo",
     "reason": "No meaning or origin is given.",
     "source": "https://en.wikipedia.org/w/index.php?title=Suryo&oldid=1375274501"
@@ -10408,6 +10462,10 @@
     "name": "takaya",
     "reason": "No meaning or origin is given.",
     "source": "https://en.wikipedia.org/w/index.php?title=Takaya_(name)&oldid=1267682961"
+  },
+  {
+    "name": "tam",
+    "reason": "base name without meaning: thomas"
   },
   {
     "name": "tameka",
@@ -10949,6 +11007,11 @@
   {
     "name": "ulysses",
     "reason": "base name without meaning: odysseus"
+  },
+  {
+    "name": "umair",
+    "reason": "No meaning or origin is stated.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Umair&oldid=1351939301"
   },
   {
     "name": "una",

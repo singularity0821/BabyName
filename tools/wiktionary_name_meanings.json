@@ -70,6 +70,12 @@
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Albert&oldid=96594332"
   },
   {
+    "name": "adi",
+    "source": "https://en.wiktionary.org/w/index.php?title=Adi&oldid=96656338",
+    "meaning": "In German, a diminutive of Adolf. Adolf: In German, from elements meaning “noble” and “wolf”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Adolf&oldid=96020300"
+  },
+  {
     "name": "adolf",
     "source": "https://en.wiktionary.org/w/index.php?title=Adolf&oldid=96020300",
     "meaning": "In German, from elements meaning “noble” and “wolf”."
@@ -283,6 +289,11 @@
     "meaning": "In English, from elements meaning “love” and “god”."
   },
   {
+    "name": "amal",
+    "source": "https://en.wiktionary.org/w/index.php?title=Amal&oldid=89929494",
+    "meaning": "In English, from Arabic أَمَل, meaning “hope”."
+  },
+  {
     "name": "amand",
     "source": "https://en.wiktionary.org/w/index.php?title=Amand&oldid=93950644",
     "meaning": "In French, from Latin amandus, meaning “lovable”."
@@ -301,6 +312,11 @@
     "name": "ambrogio",
     "source": "https://en.wiktionary.org/w/index.php?title=Ambrogio&oldid=92424628",
     "meaning": "In Italian, from Ancient Greek ᾰ̓μβρόσῐος, meaning “immortal”."
+  },
+  {
+    "name": "amir",
+    "source": "https://en.wiktionary.org/w/index.php?title=Amir&oldid=93499243",
+    "meaning": "In English, from Arabic أَمِير, meaning “commander, prince”."
   },
   {
     "name": "amory",
@@ -418,6 +434,11 @@
     "name": "arianwen",
     "source": "https://en.wiktionary.org/w/index.php?title=Arianwen&oldid=93649800",
     "meaning": "In Welsh, from elements meaning “silver” and “blessed”."
+  },
+  {
+    "name": "arie",
+    "source": "https://en.wiktionary.org/w/index.php?title=Arie&oldid=95186223",
+    "meaning": "In English, from Hebrew אַרְיֵה, meaning “lion”."
   },
   {
     "name": "armağan",
@@ -1175,6 +1196,11 @@
     "source": "https://en.wiktionary.org/w/index.php?title=Cesco&oldid=83834388",
     "meaning": "In Italian, a diminutive of Francesco. Francesco: In Italian, from Proto-Germanic *frankô, meaning “javelin”.",
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Francesco&oldid=91965224"
+  },
+  {
+    "name": "chandra",
+    "source": "https://en.wiktionary.org/w/index.php?title=Chandra&oldid=88222547",
+    "meaning": "In English, from Sanskrit चन्द्र, meaning “moon”."
   },
   {
     "name": "charlot",
@@ -2259,6 +2285,12 @@
     "meaning": "In German, from Old High German Franko, meaning “a Frank”."
   },
   {
+    "name": "freddie",
+    "source": "https://en.wiktionary.org/w/index.php?title=Freddie&oldid=93143418",
+    "meaning": "In English, a diminutive of Frederick. Frederick: In English, from Germanic elements meaning peace and ruler.",
+    "baseSource": "https://en.wiktionary.org/wiki/Frederick#English"
+  },
+  {
     "name": "freddy",
     "source": "https://en.wiktionary.org/w/index.php?title=Freddy&oldid=96454998",
     "meaning": "In English, a diminutive of Frederick. Frederick: In English, from Germanic elements meaning peace and ruler.",
@@ -2777,6 +2809,11 @@
     "name": "harm",
     "source": "https://en.wiktionary.org/w/index.php?title=Harm&oldid=86884791",
     "meaning": "In Dutch, meaning “army man”."
+  },
+  {
+    "name": "harold",
+    "source": "https://en.wiktionary.org/w/index.php?title=Harold&oldid=95668406",
+    "meaning": "In English, from elements meaning “army” and “ruler, authority”."
   },
   {
     "name": "hartmut",
@@ -3808,6 +3845,12 @@
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Louis&oldid=95836586"
   },
   {
+    "name": "lu",
+    "source": "https://en.wiktionary.org/w/index.php?title=Lu&oldid=96024713",
+    "meaning": "In English, a diminutive of Lucy. Lucy: In English, from Latin lux, meaning “light”.",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Lucy&oldid=96386561"
+  },
+  {
     "name": "ludger",
     "source": "https://en.wiktionary.org/w/index.php?title=Ludger&oldid=89594890",
     "meaning": "In German, from elements meaning “men, people” and “spear”."
@@ -4116,6 +4159,16 @@
     "source": "https://en.wiktionary.org/w/index.php?title=Maury&oldid=87357071",
     "meaning": "In English, a diminutive of Maurice. Maurice: In English, from Latin Maurus, meaning “Moor; dark, swarthy”.",
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Maurice&oldid=96194669"
+  },
+  {
+    "name": "maxwell",
+    "source": "https://en.wiktionary.org/w/index.php?title=Maxwell&oldid=94755405",
+    "meaning": "In English, from Old English welle, meaning “well”."
+  },
+  {
+    "name": "may",
+    "source": "https://en.wiktionary.org/w/index.php?title=May&oldid=96312454",
+    "meaning": "In English, from Latin Maius, meaning “Maia's month”."
   },
   {
     "name": "maya",

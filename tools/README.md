@@ -24,6 +24,8 @@ The pinned name-db snapshot contains a few non-strict JSON records. The generato
 
 `bluzi_corrections.json` overrides wrong name-db records. Each entry names a record and either replaces its `meaning` with a sourced one (`source`, plus the German `quote` for Wikipedia), deletes it (`remove`, with the reason), and/or drops wrong aliases (`dropAliases`). The generator fails if a corrected name no longer exists upstream. Meanings it does not list are still unverified.
 
+`variant_corrections.json` fixes links that would show one name another name's meaning (for example Salvador showing Xavier's). Names in `remove` lose their alias and variant links; `redirect` points a name at a better record.
+
 `curated_name_meanings.json` contains individually sourced name etymologies adapted from English Wiktionary contributors (CC BY-SA 4.0). It is editable source data; each record links to the relevant entry and its contributor history. The summaries identify the language they describe, are condensed, and may not apply to the same spelling in every language. New entries must be reviewed against their sources, preserve uncertainty, and must not replace an existing canonical record without resolving the conflict. They are not used to generate variant mappings.
 
 ### Wikipedia meanings
