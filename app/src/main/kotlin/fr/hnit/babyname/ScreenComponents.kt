@@ -30,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 
@@ -143,8 +144,13 @@ internal fun DestructiveConfirmationDialog(
 }
 
 @Composable
-internal fun AppBarTitle(title: String) {
-    Text(title, style = MaterialTheme.typography.titleLarge)
+internal fun AppBarTitle(title: String, maxLines: Int = Int.MAX_VALUE) {
+    Text(
+        title,
+        style = MaterialTheme.typography.titleLarge,
+        maxLines = maxLines,
+        overflow = TextOverflow.Ellipsis
+    )
 }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
