@@ -406,6 +406,11 @@
     "reason": "base name without meaning: amalia"
   },
   {
+    "name": "ammar",
+    "reason": "No meaning or origin is stated.",
+    "source": "https://de.wikipedia.org/w/index.php?title=Ammar&oldid=259848796"
+  },
+  {
     "name": "amon",
     "reason": "The excerpt is truncated while describing another origin.",
     "source": "https://de.wikipedia.org/w/index.php?title=Amon_(Vorname)&oldid=263793378"
@@ -1474,6 +1479,11 @@
     "name": "celestino",
     "reason": "Excerpt does not mention this spelling.",
     "source": "https://de.wikipedia.org/w/index.php?title=Coelestin&oldid=262731365"
+  },
+  {
+    "name": "celia",
+    "reason": "The excerpt gives several competing etymologies.",
+    "source": "https://de.wikipedia.org/w/index.php?title=Celia&oldid=270864410"
   },
   {
     "name": "cem",
@@ -4049,6 +4059,11 @@
     "source": "https://de.wikipedia.org/w/index.php?title=Harumi&oldid=270117860"
   },
   {
+    "name": "haruna",
+    "reason": "No meaning or origin is stated.",
+    "source": "https://de.wikipedia.org/w/index.php?title=Haruna_(Name)&oldid=271403988"
+  },
+  {
     "name": "harvey",
     "reason": "The excerpt gives no sufficiently clear name meaning or origin.",
     "source": "https://de.wikipedia.org/w/index.php?title=Harvey&oldid=273424716"
@@ -5189,6 +5204,10 @@
     "source": "https://de.wikipedia.org/w/index.php?title=Jaber&oldid=263823108"
   },
   {
+    "name": "jacek",
+    "reason": "base name without meaning: hyakinthos"
+  },
+  {
     "name": "jacopo",
     "reason": "base name without meaning: jakob"
   },
@@ -5312,6 +5331,11 @@
     "name": "jirina",
     "reason": "The excerpt does not mention this spelling.",
     "source": "https://de.wikipedia.org/w/index.php?title=Ji%C5%99ina&oldid=245981443"
+  },
+  {
+    "name": "jo",
+    "reason": "The excerpt lists short forms of several names but gives no single origin or meaning.",
+    "source": "https://de.wikipedia.org/w/index.php?title=Jo_(Vorname)&oldid=271684480"
   },
   {
     "name": "joachim",
@@ -5747,6 +5771,11 @@
     "name": "kilian",
     "reason": "Several possible origins are given without certainty.",
     "source": "https://de.wikipedia.org/w/index.php?title=Kilian_(Name)&oldid=271941174"
+  },
+  {
+    "name": "kimmo",
+    "reason": "The excerpt says its exact origin and meaning are unknown.",
+    "source": "https://de.wikipedia.org/w/index.php?title=Kimmo&oldid=233794268"
   },
   {
     "name": "kip",
@@ -6635,6 +6664,11 @@
     "source": "https://de.wikipedia.org/w/index.php?title=Margarete&oldid=271618816"
   },
   {
+    "name": "mari",
+    "reason": "The excerpt states that several origins exist but does not give them.",
+    "source": "https://de.wikipedia.org/w/index.php?title=Mari_(Vorname)&oldid=264851024"
+  },
+  {
     "name": "maria de fátima",
     "reason": "The excerpt gives no clear name meaning or origin.",
     "source": "https://de.wikipedia.org/w/index.php?title=Maria_de_F%C3%A1tima&oldid=210738669"
@@ -7376,6 +7410,10 @@
     "reason": "base name without meaning: ioanna"
   },
   {
+    "name": "nancy",
+    "reason": "base name without meaning: anna"
+  },
+  {
     "name": "nanni",
     "reason": "Different masculine and feminine base names.",
     "source": "https://de.wikipedia.org/w/index.php?title=Nanni&oldid=265144420"
@@ -7588,6 +7626,11 @@
     "name": "nijolė",
     "reason": "Excerpt gives no usable meaning for this name.",
     "source": "https://de.wikipedia.org/w/index.php?title=Nijol%C4%97&oldid=169177398"
+  },
+  {
+    "name": "nikki",
+    "reason": "No meaning or origin is stated.",
+    "source": "https://de.wikipedia.org/w/index.php?title=Nikki_(Vorname)&oldid=263008393"
   },
   {
     "name": "nina",
@@ -8330,6 +8373,11 @@
     "name": "ricky",
     "reason": "The excerpt does not provide a clear name meaning or origin.",
     "source": "https://de.wikipedia.org/w/index.php?title=Ricky&oldid=260799632"
+  },
+  {
+    "name": "rico",
+    "reason": "The excerpt lists forms of multiple names without giving a name meaning.",
+    "source": "https://de.wikipedia.org/w/index.php?title=Rico&oldid=263292691"
   },
   {
     "name": "rihards",

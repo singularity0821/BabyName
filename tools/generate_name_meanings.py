@@ -94,6 +94,21 @@ def redirect_variants(variants, redirects):
     ]
 
 
+def correct_links(records, variants, corrections):
+    """Drop links between unrelated names, from both aliases and variants, and repoint others."""
+    redirect = corrections["redirect"]
+    unwanted = set(corrections["remove"])
+    for record in records:
+        record["aliases"] = [
+            alias for alias in record["aliases"] if alias not in unwanted and alias not in redirect
+        ]
+    return [
+        {**item, "variantOf": redirect.get(item["name"], item["variantOf"])}
+        for item in variants
+        if item["name"] not in unwanted
+    ]
+
+
 def apply_corrections(records, corrections):
     """Replace, remove or trim upstream records that are wrong."""
     by_name = {record["name"]: record for record in records}
@@ -185,6 +200,8 @@ def main():
     )
     graph = csv.DictReader(io.StringIO(download(graph_url).decode("utf-8")))
     variants = redirect_variants(build_variant_mappings(records, graph), {"andrea": "andreas"})
+    links = json.loads((ROOT / "tools" / "variant_corrections.json").read_text(encoding="utf-8"))
+    variants = correct_links(records, variants, links)
 
     curated = json.loads((ROOT / "tools" / "curated_name_meanings.json").read_text(encoding="utf-8"))
     add_curated_records(records, curated)

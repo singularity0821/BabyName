@@ -2,7 +2,7 @@ import unittest
 
 from generate_name_meanings import (
     add_curated_records, add_imported_records, apply_corrections, build_variant_mappings,
-    redirect_variants,
+    correct_links, redirect_variants,
 )
 from import_wiktionary_meanings import base_records, extract
 from wikipedia_name_meanings import find_articles, merge_entries, merge_published, source_url
@@ -77,6 +77,20 @@ class CuratedMeaningsTest(unittest.TestCase):
 
 
 class CorrectionsTest(unittest.TestCase):
+    def test_wrong_links_are_removed_from_aliases_and_variants(self):
+        records = [{"name": "mahmud", "aliases": ["mahmood", "muhammad"]}]
+        variants = [
+            {"name": "salvador", "variantOf": "xavier"},
+            {"name": "greta", "variantOf": "rita"},
+        ]
+
+        result = correct_links(records, variants, {
+            "remove": ["muhammad", "salvador"], "redirect": {"greta": "margaret"},
+        })
+
+        self.assertEqual(["mahmood"], records[0]["aliases"])
+        self.assertEqual([{"name": "greta", "variantOf": "margaret"}], result)
+
     def test_replaces_removes_and_trims_upstream_records(self):
         records = [
             {"name": "hop", "meaning": "jump", "aliases": [], "source": "https://example.org/hop"},

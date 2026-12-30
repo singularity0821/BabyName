@@ -32,6 +32,13 @@
     "source": "https://de.wikipedia.org/w/index.php?title=Aaliyah_(Vorname)&oldid=269929710"
   },
   {
+    "name": "aamir",
+    "meaning": "A variant spelling of Amer. Amer: A modification of Amir, meaning ‘one who lives a rich and prosperous life’ in Arabic.",
+    "quote": "'''Aamir''' ({{langx|ur|{{uninastaliq|عامر}}}}, {{IPA|hns|ˈaːmɪr|pron}}) is a given name, a variant spelling of the Arabic name [[Amer (name)|Amer]], common to the cultures of the [[Indian subcontinent]].",
+    "source": "https://en.wikipedia.org/w/index.php?title=Aamir_(given_name)&oldid=1271199971",
+    "baseSource": "https://en.wikipedia.org/w/index.php?title=Amer_(name)&oldid=1384766470"
+  },
+  {
     "name": "aart",
     "meaning": "The Dutch form of Arnold. Arnold: In English, from elements meaning “eagle” and “power”.",
     "quote": "niederländische Form von [[Arnold]]",
@@ -55,6 +62,12 @@
     "meaning": "An Arabic name meaning servant of Allah.",
     "quote": "bedeutet „Diener Allahs“ oder „Knecht Allahs“",
     "source": "https://de.wikipedia.org/w/index.php?title=Abdallah&oldid=272944619"
+  },
+  {
+    "name": "abdelali",
+    "meaning": "A name built from ʻabd and al-ʻAlī, meaning ‘servant of the Most High’.",
+    "quote": "It is built from the Arabic words ''[[Abd (Arabic)|ʻabd]]'' and ''al-ʻAlī'', one of the [[names of God in the Qur'an]], which give rise to the [[List of Arabic theophoric names|Muslim theophoric names]]. It means \"servant of the most High\".",
+    "source": "https://en.wikipedia.org/w/index.php?title=Abd_al-Ali&oldid=1393116673"
   },
   {
     "name": "abdi",
@@ -192,6 +205,12 @@
     "source": "https://de.wikipedia.org/w/index.php?title=Adalbert&oldid=272805267"
   },
   {
+    "name": "adalberto",
+    "meaning": "A Romance form ultimately from Germanic Adalbert, from elements meaning ‘noble’ and ‘bright’.",
+    "quote": "It derives from the Old German ''[[Athala]]'' (meaning noble) and ''Berth'' (meaning bright).",
+    "source": "https://en.wikipedia.org/w/index.php?title=Adalberto&oldid=1358057002"
+  },
+  {
     "name": "addi",
     "meaning": "A masculine pet form of names with Germanic adal, noble, among other proposed derivations.",
     "quote": "männliche [[Koseform]] von Namen, die das Element ''adal'' „edel“",
@@ -209,6 +228,12 @@
     "meaning": "An English name meaning son of Adam.",
     "quote": "bedeutet „Sohn des Adam“",
     "source": "https://de.wikipedia.org/w/index.php?title=Addison_(Vorname)&oldid=229587024"
+  },
+  {
+    "name": "adela",
+    "meaning": "A short form of names formed with Old High German adal, meaning ‘noble’ or ‘distinguished’, especially Adelheid.",
+    "quote": "Adela ist seit dem [[Mittelalter]] geläufige Kurzform verschiedener Namen, die mit dem [[Althochdeutsche Sprache|althochdeutschen]] Element ''adal'' „edel“, „vornehm“ gebildet sind, insbesondere von [[Adelheid]].",
+    "source": "https://de.wikipedia.org/w/index.php?title=Adela&oldid=270935183"
   },
   {
     "name": "adelaida",
@@ -1077,6 +1102,13 @@
     "source": "https://de.wikipedia.org/w/index.php?title=Allegra&oldid=265163029"
   },
   {
+    "name": "allie",
+    "meaning": "A diminutive of Alison. Alison: A Norman diminutive of Aalis, a form of Alice. Alice: In English, from an Old High German name proposed to derive from elements meaning noble and character.",
+    "quote": "'''Allie''' ist unter anderem als [[Diminutiv|Verkleinerungsform]] von [[Alison (Name)|Alison]] ein überwiegend weiblicher [[Englische Sprache|englischer]] [[Vorname]], der insbesondere in den USA vorkommt.",
+    "source": "https://de.wikipedia.org/w/index.php?title=Allie&oldid=251493448",
+    "baseSource": "https://de.wikipedia.org/w/index.php?title=Alison_(Name)&oldid=272689504"
+  },
+  {
     "name": "allison",
     "meaning": "A variant of Alison. Alison: A Norman diminutive of Aalis, a form of Alice. Alice: In English, from an Old High German name proposed to derive from elements meaning noble and character.",
     "quote": "als Variante des Frauennamens [[Alison (Name)|Alison]] verwendet",
@@ -1385,6 +1417,12 @@
     "meaning": "An ancient Greek nickname meaning carefree or negligent.",
     "quote": "''amelḗs'' „sorglos“, „nachlässig“",
     "source": "https://de.wikipedia.org/w/index.php?title=Amelius&oldid=268547078"
+  },
+  {
+    "name": "amer",
+    "meaning": "A modification of Amir, meaning ‘one who lives a rich and prosperous life’ in Arabic.",
+    "quote": "The name is a modification to the name [[Amir (name)|Amir]] (عامر), which means \"one who lives a rich and prosperous life\" in [[Arabic]].",
+    "source": "https://en.wikipedia.org/w/index.php?title=Amer_(name)&oldid=1384766470"
   },
   {
     "name": "america",
@@ -2309,6 +2347,12 @@
     "source": "https://de.wikipedia.org/w/index.php?title=Arieh&oldid=251192207"
   },
   {
+    "name": "ariel",
+    "meaning": "A Hebrew name most likely meaning ‘hearth of God’.",
+    "quote": "Am wahrscheinlichsten ist die Bedeutung „Herd Gottes“.",
+    "source": "https://de.wikipedia.org/w/index.php?title=Ariel_(Vorname)&oldid=272799237"
+  },
+  {
     "name": "arif",
     "meaning": "An Arabic name meaning the knowledgeable or experienced one.",
     "quote": "mit der Bedeutung „Der Wissende“, „Der Erfahrene“",
@@ -2388,6 +2432,19 @@
     "meaning": "Arlo was first used by Edmund Spenser, who apparently invented it as the name of a hill in The Faerie Queene.",
     "quote": "'''Arlo''' (pronounced /ˈɑːɹ.loʊ/) is a unisex given name. It was first used by [[Edmund Spenser]], who \"evidently invented\" it, as the name of a hill where the gods debate in his poem ''[[The Faerie Queene]]'' (1590 and 1596).",
     "source": "https://en.wikipedia.org/w/index.php?title=Arlo&oldid=1384626740"
+  },
+  {
+    "name": "arman",
+    "meaning": "Persian Arman means ‘wish’ or ‘hope’; the excerpt also gives Armenian ‘will’ or ‘purpose’, Turkish ‘examination’ or ‘wish’, and German ‘man in the army’ origins.",
+    "quote": "'''Arman''' ([[Persian language|Persian]]: آرمان, Ārmān), from Middle Persian 𐭠𐭫𐭬𐭭𐭩 (Armin) from Armenian language Արման,from Russian language  Арман, from Old Persian 𐎠𐎼𐎷𐎡𐎴 is a masculine Persian given name meaning “wish” and “hope.” \n\nThis name also has roots in Armenian \"will\", “purpose,” Turkish \"examination, wish”, German “man in the army”.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Arman_(given_name)&oldid=1384287826"
+  },
+  {
+    "name": "armand",
+    "meaning": "A French form derived from Hermann. Hermann: It may derive from Old High German heri ‘army’ and man ‘man’, or from Old Norse herr ‘army’ and mundr ‘protection’ or ‘dowry’.",
+    "quote": "Er stammt aus dem [[Germanische Sprachen|Germanischen]] und leitet sich von [[Hermann]] ab.",
+    "source": "https://de.wikipedia.org/w/index.php?title=Armand&oldid=272812145",
+    "baseSource": "https://de.wikipedia.org/w/index.php?title=Hermann&oldid=273354935"
   },
   {
     "name": "armando",
@@ -3675,6 +3732,12 @@
     "meaning": "From Old High German elements meaning “bear” and “wolf”.",
     "quote": "''bern-'' ([[Bären|Bär]]) und ''-wulf'' ([[Wolf]])",
     "source": "https://de.wikipedia.org/w/index.php?title=Bernulf&oldid=169530437"
+  },
+  {
+    "name": "bert",
+    "meaning": "From Old High German berath, meaning ‘bright’ or ‘famous’.",
+    "quote": "[[althochdeutsch]] ''berath'': glänzend, berühmt",
+    "source": "https://de.wikipedia.org/w/index.php?title=Bert_(Name)&oldid=268997532"
   },
   {
     "name": "bertalan",
@@ -7633,6 +7696,12 @@
     "source": "https://de.wikipedia.org/w/index.php?title=Elfriede&oldid=272062587"
   },
   {
+    "name": "eli",
+    "meaning": "The Hebrew male name derives from a root meaning ‘the highest [is God]’.",
+    "quote": "Der männliche Name Eli, {{heS|עֵלִי&lrm;|ʿēlî}}, ist eine eigenständige Kurzform von der Wurzel {{he|עלה&lrm;|ʿlh}} mit ausgefallenem [[Theophorer Name|theophoren]] Element: „der Höchste [ist Gott]“.",
+    "source": "https://de.wikipedia.org/w/index.php?title=Eli_(Vorname)&oldid=269985925"
+  },
+  {
     "name": "elian",
     "meaning": "In French, from Aelianus, probably derived from Greek hēlios, ‘sun.’",
     "quote": "vermutlich von [[Altgriechische Sprache|altgriechisch]] {{lang|grc|ἥλιος|hēlios}} „Sonne“ abgeleitet wird",
@@ -8509,6 +8578,12 @@
     "quote": "''[[Ewald]]''",
     "source": "https://de.wikipedia.org/w/index.php?title=Evaldas&oldid=153600054",
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Ewald&oldid=89931361"
+  },
+  {
+    "name": "evandro",
+    "meaning": "From Latin Evander, from Ancient Greek Eúandros, literally ‘good man’.",
+    "quote": "It originates from the Latin ''Evander'', from Ancient Greek Εὔανδρος (''Eúandros'', literally “good man”).",
+    "source": "https://en.wikipedia.org/w/index.php?title=Evandro&oldid=1288469564"
   },
   {
     "name": "evangelia",
@@ -10857,6 +10932,13 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Gruffudd&oldid=1365951180"
   },
   {
+    "name": "grzegorz",
+    "meaning": "A Polish form of Gregor. Gregor: From Greek meaning “I watch” or “I am on guard”; as a noun, “watchman”, “guardian” or “shepherd”.",
+    "quote": "'''Grzegorz''' ist eine [[polnische Sprache|polnische]] Form des männlichen Vornamens [[Gregor]].",
+    "source": "https://de.wikipedia.org/w/index.php?title=Grzegorz&oldid=268501079",
+    "baseSource": "https://de.wikipedia.org/w/index.php?title=Gregor&oldid=271844078"
+  },
+  {
     "name": "gráinne",
     "meaning": "Gráinne origin is uncertain, but it is likely related to Irish grá, meaning “love.”",
     "quote": "likely to be related to the word 'grá', which means 'love'",
@@ -11279,6 +11361,12 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Haven_(given_name)&oldid=1389496385"
   },
   {
+    "name": "hazal",
+    "meaning": "A Turkish female name meaning ‘dried tree leaves’ and ‘autumn flower’.",
+    "quote": "'''Hazal''' is a Turkish female given name that means dried tree leaves and autumn flower.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Hazal_(name)&oldid=1384787701"
+  },
+  {
     "name": "heather",
     "meaning": "Heather is named from Middle English hather, referring to a shrub with pink or white flowers.",
     "quote": "small shrubs]] with pink or white flowers",
@@ -11477,6 +11565,12 @@
     "meaning": "From Old High German elements meaning “army” and “gentle”, “soft” or “mild”.",
     "quote": "''heri'' „Kriegsschar, Heer“ und ''lind'' „sanft, weich, milde“",
     "source": "https://de.wikipedia.org/w/index.php?title=Herlinde&oldid=272457749"
+  },
+  {
+    "name": "hermann",
+    "meaning": "It may derive from Old High German heri ‘army’ and man ‘man’, or from Old Norse herr ‘army’ and mundr ‘protection’ or ‘dowry’.",
+    "quote": "* eine jüngere Form des [[Althochdeutsche Sprache|althochdeutschen]] Namens ''Heriman'', der sich aus den Elementen ''heri'' „[[Armee]]“ und ''man'' „[[Mann]]“ zusammensetzt\n* eine Variante des [[Altnordische Sprache|altnordischen]] Namens ''Hermundr'', der sich aus den Elementen ''herr'' „[[Armee]]“ und ''mundr'' „[[Schutz]]“, „[[Mitgift]]“ zusammensetzt",
+    "source": "https://de.wikipedia.org/w/index.php?title=Hermann&oldid=273354935"
   },
   {
     "name": "hermanus",
@@ -12292,10 +12386,10 @@
   },
   {
     "name": "iveta",
-    "meaning": "A Baltic and Slavic feminine form of Ivo. Ivo: The Slavic form of John (Johannes).",
-    "quote": "weibliche Form zum Vornamen [[Ivo]]",
+    "meaning": "A Baltic and Slavic feminine form of Ivo. Ivo: The name derives from Germanic *(e)iwa-, meaning ‘yew’ or ‘bow’.",
+    "quote": "Iveta ist eine baltische und slawische weibliche Form zum Vornamen [[Ivo]].",
     "source": "https://de.wikipedia.org/w/index.php?title=Iveta&oldid=264274637",
-    "baseSource": "https://de.wikipedia.org/w/index.php?title=Iwan_(Name)&oldid=272009307"
+    "baseSource": "https://de.wikipedia.org/w/index.php?title=Ivo&oldid=269526945"
   },
   {
     "name": "ivette",
@@ -12312,11 +12406,17 @@
     "baseSource": "https://de.wikipedia.org/w/index.php?title=Iwan_(Name)&oldid=272009307"
   },
   {
+    "name": "ivo",
+    "meaning": "The name derives from Germanic *(e)iwa-, meaning ‘yew’ or ‘bow’.",
+    "quote": "Die Bedeutung leitet sich aus dem germanischen Wort ''[[Ihwa|*(e)iwa-]]'' „[[Europäische Eibe|Eibe]], [[Bogen (Waffe)|Bogen]]“ ab.",
+    "source": "https://de.wikipedia.org/w/index.php?title=Ivo&oldid=269526945"
+  },
+  {
     "name": "ivona",
-    "meaning": "A Slavic feminine form of Ivo, derived from Yvonne. Ivo: The Slavic form of John (Johannes).",
-    "quote": "weibliche Form von [[Ivo]] und stammt vom Namen [[Yvonne]] ab",
+    "meaning": "A Slavic feminine form of Ivo. Ivo: The name derives from Germanic *(e)iwa-, meaning ‘yew’ or ‘bow’.",
+    "quote": "Es ist die weibliche Form von [[Ivo]] und stammt vom Namen [[Yvonne]] ab.",
     "source": "https://de.wikipedia.org/w/index.php?title=Ivona&oldid=271731696",
-    "baseSource": "https://de.wikipedia.org/w/index.php?title=Iwan_(Name)&oldid=272009307"
+    "baseSource": "https://de.wikipedia.org/w/index.php?title=Ivo&oldid=269526945"
   },
   {
     "name": "ivory",
@@ -12903,6 +13003,12 @@
     "meaning": "An Arabic name meaning “goodness” or “excellence.”",
     "quote": "bedeutet ''Güte, Exzellenz''",
     "source": "https://de.wikipedia.org/w/index.php?title=Jawdat_(Vorname)&oldid=251437905"
+  },
+  {
+    "name": "jay",
+    "meaning": "In English, Jay can be a short form of Jason or Jakob, or derive from the word for the jay bird; as an Indian name it derives from Sanskrit jaya, meaning ‘victory’.",
+    "quote": "Jay kann die englische Kurz- und Koseform von [[Jason (Vorname)|Jason]] sein oder sich eigenständig von dem englischen Wort ''jay'' (Name des [[Eichelhäher]]s) herleiten.\nAußerdem ist ''Jay'' auch die englische Kurzform von [[Jakob]]; zu dessen Herkunft und Bedeutung siehe [[Jakob|hier]].\n\nAls indischer Vorname leitet ''Jay'' sich von dem [[Sanskrit]]-Wort जय ''(jaya)'' mit der Bedeutung „Sieg“ her.",
+    "source": "https://de.wikipedia.org/w/index.php?title=Jay_(Vorname)&oldid=271947795"
   },
   {
     "name": "jayden",
@@ -14591,6 +14697,12 @@
     "source": "https://de.wikipedia.org/w/index.php?title=Kieran&oldid=273064606"
   },
   {
+    "name": "kim",
+    "meaning": "In English it is a short form of Kimberly or Kimball; in Russian and Scandinavian usage, a short form of Joachim or Joakim. It is also Chinese-origin, written 金, meaning ‘gold’ or ‘metal’.",
+    "quote": "* englische Kurzform von [[Kimberly (Vorname)|Kimberly]] bzw. [[Kimball]]\n* russische und skandinavische Kurzform für [[Joachim (Vorname)|Joachim]] beziehungsweise Joakim\n* Name chinesischen Ursprungs 金 (Mandarin: Jin (sprich: „Dschin“), Kantonesisch: Kam (sprich: „Gam“), Koreanisch: Kim (sprich: „Gihm“), Japanisch: Kin) = Gold, Metall",
+    "source": "https://de.wikipedia.org/w/index.php?title=Kim_(Vorname)&oldid=266111886"
+  },
+  {
     "name": "kimberlee",
     "meaning": "Kimberlee is an Old English-origin variant spelling of Kimberley; its second element leah means ‘meadow’ or ‘clearing in a woodland’.",
     "quote": "''leah'' or ''leigh'' \"meadow, clearing in a woodland\"",
@@ -14607,13 +14719,6 @@
     "meaning": "A Japanese name that can mean “noble child” or “imperial child.”",
     "quote": "Übersetzt heißt der Name etwa ''nobles Kind''/''kaiserliches Kind''",
     "source": "https://de.wikipedia.org/w/index.php?title=Kimiko&oldid=270229905"
-  },
-  {
-    "name": "kimmo",
-    "meaning": "Possibly a form of Kim. Kim: From the South African town of Kimberley, named after Lord Kimberley; the English place name means “land belonging to Cyneburg”.",
-    "quote": "eine Form des Namens [[Kim (Vorname)|Kim]] handelt",
-    "source": "https://de.wikipedia.org/w/index.php?title=Kimmo&oldid=233794268",
-    "baseSource": "https://de.wikipedia.org/w/index.php?title=Kimberly_(Vorname)&oldid=269414751"
   },
   {
     "name": "kinga",
@@ -15691,6 +15796,12 @@
     "source": "https://de.wikipedia.org/w/index.php?title=Limor&oldid=250244353"
   },
   {
+    "name": "lin",
+    "meaning": "A Chinese name written 林, meaning ‘forest’.",
+    "quote": "Der Name ist chinesisch (chin. Zeichen: 林) und heißt übersetzt ''Wald''.",
+    "source": "https://de.wikipedia.org/w/index.php?title=Lin&oldid=269216048"
+  },
+  {
     "name": "linas",
     "meaning": "The Lithuanian form of Linus; in Lithuanian, the word also means “flax.”",
     "quote": "litauische Vokabel für [[Gemeiner Lein|Flachs]]",
@@ -16126,6 +16237,13 @@
     "meaning": "An Albanian name meaning “flower” and “life.”",
     "quote": "Ursprungs und bedeutet [[Blume]] und [[Leben]]",
     "source": "https://de.wikipedia.org/w/index.php?title=Luljeta&oldid=270543526"
+  },
+  {
+    "name": "lulu",
+    "meaning": "Originally a German diminutive of Louise. Louise: In German, a variant of Luise. Luise: A feminine form of Louis, from Frankish elements meaning “loud, famous” and “battle”.",
+    "quote": "Originally a diminutive of the name [[Louise (given name)|Luise]] in German, it is now also used as a given name in its own right.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Lulu_(name)&oldid=1393302186",
+    "baseSource": "https://en.wiktionary.org/w/index.php?title=Louise&oldid=96567979"
   },
   {
     "name": "luna",
@@ -18079,6 +18197,12 @@
     "baseSource": "https://de.wikipedia.org/w/index.php?title=Murad&oldid=259192900"
   },
   {
+    "name": "muhammad",
+    "meaning": "An Arabic name meaning ‘praiseworthy’, from the passive participle of a verb meaning ‘to praise’.",
+    "quote": "'''Muhammad''' ({{Langx|ar|مُحَمَّد|translit=Muḥammad}}) is an Arabic given male name meaning \"praiseworthy\". The name comes from the passive participle of the Arabic verb {{Transliteration|ar|ḥammada}} (حَمَّدَ), meaning \"to praise",
+    "source": "https://en.wikipedia.org/w/index.php?title=Muhammad_(name)&oldid=1392455514"
+  },
+  {
     "name": "muhittin",
     "meaning": "Means “the one who strengthens the religion.”",
     "quote": "mit der Bedeutung „der, der die Religion stärker macht“",
@@ -18286,6 +18410,12 @@
     "meaning": "Means “valuable object” or “gemstone.”",
     "quote": "{{arS| نفيسة |d=Nafīsa}} „Wertgegenstand, Edelstein“",
     "source": "https://de.wikipedia.org/w/index.php?title=Nafisa&oldid=253414547"
+  },
+  {
+    "name": "nahman",
+    "meaning": "A Hebrew name perhaps meaning ‘consoler’.",
+    "quote": "perhaps ''consoler''",
+    "source": "https://en.wikipedia.org/w/index.php?title=Nachman&oldid=1362057361"
   },
   {
     "name": "naim",
@@ -18837,6 +18967,12 @@
     "meaning": "A Turkish name meaning “temperament” or “character.”",
     "quote": "mit der Bedeutung „Temperament“, „Charakter“.",
     "source": "https://de.wikipedia.org/w/index.php?title=Nihat&oldid=261693231"
+  },
+  {
+    "name": "nika",
+    "meaning": "Many forms relate to Ancient Greek nike, ‘victory’; the Persian name Nika means ‘good’, ‘virtuous’, ‘kind’ or ‘lovable’.",
+    "quote": "Beim Namen Nika handelt es sich um verschiedene Namen, die sich meist auf das [[Altgriechische Sprache|altgriechische]] Element {{lang|grc|νίκη|níkē}} „Sieg“ beziehen:\n\n* [[Russische Sprache|russisch]] {{lang|ru|Ника|Nika}}: geschlechtsneutral, Diminutiv von [[Veronika]] oder [[Nikita (Name)|Nikita]]\n* [[Slowenische Sprache|slowenisch]] und [[Kroatische Sprache|kroatisch]]: weibliche Variante von [[Nikola]]\n* [[Georgische Sprache|georgisch]] {{lang|ka|ნიკა|Nika}}: männlich, Diminutiv von {{lang|ka|ნიკოლოზ|Nikoloz}}, einer Variante von [[Nikolaus]]\n* [[Persische Sprache|persisch]] {{fa|نیکا&lrm;|nīkā}}: weiblich, „gut“, „tugendhaft“, „freundlich“, „liebenswürdig“",
+    "source": "https://de.wikipedia.org/w/index.php?title=Nika_(Vorname)&oldid=265885949"
   },
   {
     "name": "nike",
@@ -19409,6 +19545,12 @@
     "meaning": "A Hebrew name meaning “sheaf of wheat” or “heap of ears of grain.”",
     "quote": "bedeutet „[[Weizen]]garbe“, „[[Ähre]]nhaufen“.",
     "source": "https://de.wikipedia.org/w/index.php?title=Omer_(Vorname)&oldid=250731928"
+  },
+  {
+    "name": "omri",
+    "meaning": "Its origin is uncertain; it may mean ‘life’ or ‘servant’.",
+    "quote": "'''Omri''' ({{heS|עָמְרִי}}) ist ein hebräischer männlicher [[Vorname]] ungeklärter Herkunft, möglicherweise mit der Bedeutung „Leben“ oder „Diener“.",
+    "source": "https://de.wikipedia.org/w/index.php?title=Omri_(Vorname)&oldid=214299942"
   },
   {
     "name": "ondřej",
@@ -20533,6 +20675,12 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Raffaella&oldid=1384636073"
   },
   {
+    "name": "rafik",
+    "meaning": "An Arabic name meaning ‘friend’, ‘companion’, ‘comrade’ or ‘noble’.",
+    "quote": "'''Rafik''', auch '''Rafiq''' (beide Formen {{arS|رفيق|d=Rafīq}}), ist ein arabischer männlicher [[Vorname]] mit der Bedeutung „Freund“, „Gefährte“, „Kamerad“; „vornehm“",
+    "source": "https://de.wikipedia.org/w/index.php?title=Rafik&oldid=260677064"
+  },
+  {
     "name": "rafiq",
     "meaning": "An Arabic name meaning “friend,” “companion,” or “comrade.”",
     "quote": "mit der Bedeutung „Freund“, „Gefährte“, „Kamerad“; „vornehm“.",
@@ -20651,6 +20799,30 @@
     "quote": "als eine Kurzform von [[Raimond]]",
     "source": "https://de.wikipedia.org/w/index.php?title=Raivo&oldid=256182125",
     "baseSource": "https://de.wikipedia.org/w/index.php?title=Raimond&oldid=260616995"
+  },
+  {
+    "name": "raj",
+    "meaning": "In Hindi-derived usage, Raj means ‘rule’, ‘king’ or ‘ruler’; in Slavic languages, raj means ‘paradise’.",
+    "quote": "'''Raj''' (von {{hiS|राज}}, je nach Kontext „Herrschaft“, „König“, „Herrscher“) ist ein männlicher [[Vorname]] bzw. ein [[Familienname]] indischen Ursprungs. In [[Slawische Sprachen|slawischen Sprachen]] bedeutet ''raj'' [[Paradies]].",
+    "source": "https://de.wikipedia.org/w/index.php?title=Raj_(Name)&oldid=273023869"
+  },
+  {
+    "name": "raja",
+    "meaning": "Derived from Sanskrit rajan, meaning ‘king’ or ‘ruler’.",
+    "quote": "'''Raja''' is a common given name and a surname, derived from Sanskrit राजन् (rajan), meaning \"king\", \"ruler\".",
+    "source": "https://en.wikipedia.org/w/index.php?title=Raja_(name)&oldid=1388523343"
+  },
+  {
+    "name": "rajeev",
+    "meaning": "From Sanskrit, it means ‘striped’; in newer Indo-Aryan languages other than Kannada, it means ‘lotus’.",
+    "quote": "Das Wort stammt aus dem [[Sanskrit]] und bedeutet „gestreift“. Es wird im Zusammenhang mit den Augen von\n[[Rama (Mythologie)|Rama]] im Ramayana verwendet – dieser wird dort als „Rajiv Lochan“ bezeichnet, also als derjenige, welcher Augen so schön wie ein Lotus besitzt.\nIn den jüngeren indoarischen Sprachen (mit Ausnahme des Kannadas) steht er für die „[[Indische Lotosblume|Lotusblume]]“.",
+    "source": "https://de.wikipedia.org/w/index.php?title=Rajiv&oldid=254875631"
+  },
+  {
+    "name": "rajendra",
+    "meaning": "A compound of Raja, ‘king’, and Indra, ‘god’, interpreted as ‘king of the gods’.",
+    "quote": "Der Name setzt sich aus den Wörtern \"''Raja''\" (König) und \"''Indra''\" (Gott) zusammen. So kann die Bedeutung unterschiedlich interpretiert werden u.&nbsp;a. als \"König der Götter\".",
+    "source": "https://de.wikipedia.org/w/index.php?title=Rajendra&oldid=207154933"
   },
   {
     "name": "rajiv",
@@ -20792,6 +20964,12 @@
     "source": "https://de.wikipedia.org/w/index.php?title=Rauf&oldid=241456468"
   },
   {
+    "name": "raul",
+    "meaning": "A form of Radolf or Radulf, meaning ‘counsel’ and ‘wolf’.",
+    "quote": "''Raul'' ist die sehr verschliffene Form von ''[[Ralf|Radolf]]'' bzw. ''Radulf'' in der Bedeutung ‚Rat‘ und ‚Wolf‘",
+    "source": "https://de.wikipedia.org/w/index.php?title=Raul_(Vorname)&oldid=267634825"
+  },
+  {
     "name": "rauno",
     "meaning": "An Estonian and Finnish form of Rainer. Rainer: In German, from elements meaning “counsel by the gods” and “army”.",
     "quote": "eine [[Estnische Sprache|estnische]] und [[Finnische Sprache|finnische]] Form des männlichen [[Vorname]]ns [[Rainer]]",
@@ -20816,6 +20994,12 @@
     "quote": "vom Vornamen [[Raimund|Raymond]] ableiten",
     "source": "https://de.wikipedia.org/w/index.php?title=Ray_(Vorname)&oldid=270851289",
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Raymond&oldid=95853306"
+  },
+  {
+    "name": "rayan",
+    "meaning": "In Arabic it means ‘luxuriant’, ‘well-watered’ or ‘satiated’; in Persian it means ‘smart’, ‘wise’ or ‘thinker’.",
+    "quote": "'''Rayan''' ({{langx|fa|رایان |translit=rāyān}}; {{langx|ar|ريّان or ريان|translit=rayyān}}), also spelt '''Rayyan''', '''Rayyaan''', '''Rayaan''', '''Raian''', '''Rayen''', or '''Ryan''' is generally a male given name of Persian origin (and later) a male and female given name of Islamic/Arabic origin, meaning \"luxuriant,\" \"well-watered\" or \"satiated\" in Arabic, while meaning \"smart\", \"wise\" or \"thinker\" in the Persian language.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Rayan&oldid=1388480258"
   },
   {
     "name": "raymund",
@@ -21212,6 +21396,12 @@
     "meaning": "A Welsh name meaning “enthusiasm” or “zeal.”",
     "quote": "„Begeisterung“, „Eifer“",
     "source": "https://de.wikipedia.org/w/index.php?title=Rhys&oldid=266293171"
+  },
+  {
+    "name": "riaan",
+    "meaning": "The name can mean ‘little king’.",
+    "quote": "The name can mean \"little king\".",
+    "source": "https://en.wikipedia.org/w/index.php?title=Riaan&oldid=1353178300"
   },
   {
     "name": "ricarda",
@@ -22105,6 +22295,12 @@
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Salome&oldid=93542539"
   },
   {
+    "name": "salvador",
+    "meaning": "The Spanish form of Salvator, from Latin meaning ‘healer’, ‘savior’ or ‘redeemer’.",
+    "quote": "Salvador ist die spanische Form des Vornamens [[Salvator (Vorname)|Salvator]], der aus dem [[Lateinische Sprache|Lateinischen]] stammt und ''Heiler, Retter, Erlöser'' bedeutet.",
+    "source": "https://de.wikipedia.org/w/index.php?title=Salvador_(Vorname)&oldid=262292542"
+  },
+  {
     "name": "salvatore",
     "meaning": "An Italian form of Salvator, from Latin for “savior” or “healer”.",
     "quote": "von [[latein]]isch ''salvator'' ‚Retter, Heiler‘",
@@ -22121,6 +22317,24 @@
     "meaning": "An Arabic name meaning “the exalted one”; in Turkish, “high, noble, exalted.”",
     "quote": "Bedeutung „der Erhabene“",
     "source": "https://de.wikipedia.org/w/index.php?title=Sami_(Name)&oldid=270446735"
+  },
+  {
+    "name": "samia",
+    "meaning": "In Arabic, the name derives from sami, meaning ‘elevated’, ‘exalted’ or ‘noble’, and also means ‘princess’.",
+    "quote": "Der arabische Ursprung „sami“ bedeutet ''erhöht'', ''erhaben'', ''edel''. Der Name bedeutet im Arabischen auch ''Prinzessin''.",
+    "source": "https://de.wikipedia.org/w/index.php?title=Samia_(Name)&oldid=251430337"
+  },
+  {
+    "name": "samir",
+    "meaning": "A companion in an evening conversation.",
+    "quote": "Begleiter bei abendlichem Gespräch (''Samara'', „plaudern am Abend“).",
+    "source": "https://de.wikipedia.org/w/index.php?title=Samir&oldid=266596713"
+  },
+  {
+    "name": "samson",
+    "meaning": "From Hebrew elements meaning ‘sun’ and a diminutive ending, hence ‘little sun’.",
+    "quote": "Somit bedeutet der Name „Kleine Sonne“, „Sönnchen“.",
+    "source": "https://de.wikipedia.org/w/index.php?title=Samson_(Vorname)&oldid=271624439"
   },
   {
     "name": "samy",
@@ -22256,6 +22470,12 @@
     "meaning": "The Lithuanian name means “sun.”",
     "quote": "Vorname bedeutet [[Sonne]]",
     "source": "https://de.wikipedia.org/w/index.php?title=Saul%C4%97&oldid=262909627"
+  },
+  {
+    "name": "savannah",
+    "meaning": "The name comes from the English word for savannah or grassland and has Taíno origins.",
+    "quote": "Er geht zurück auf das englische Wort für ''Savanne'' oder ''Grasland'' und hat seinen Ursprung im karibischen Volk der [[Taíno]].",
+    "source": "https://de.wikipedia.org/w/index.php?title=Savannah_(Vorname)&oldid=272902798"
   },
   {
     "name": "savaş",
@@ -22484,6 +22704,12 @@
     "quote": "eine Variante des lateinischen Namens ''[[Serena (Vorname)|Serena]]''",
     "source": "https://de.wikipedia.org/w/index.php?title=Seraina&oldid=266395683",
     "baseSource": "https://en.wiktionary.org/w/index.php?title=Serena&oldid=94543402"
+  },
+  {
+    "name": "serdal",
+    "meaning": "A Turkish and Persian-origin name meaning ‘the leader’ or ‘the important one’.",
+    "quote": "'''Serdal''' ist ein [[Türkische Sprache|türkischer]] männlicher [[Vorname]] persischen und türkischen Ursprungs mit der Bedeutung „der Anführer“, „der Wichtige“.",
+    "source": "https://de.wikipedia.org/w/index.php?title=Serdal&oldid=251330849"
   },
   {
     "name": "serenity",
@@ -22810,6 +23036,12 @@
     "meaning": "Shelby comes from a northern English surname whose meaning is uncertain.",
     "quote": "a transferred use of the northern English surname. Its meaning is uncertain.",
     "source": "https://en.wikipedia.org/w/index.php?title=Shelby_(given_name)&oldid=1390057302"
+  },
+  {
+    "name": "shelley",
+    "meaning": "An Old English name listed as meaning ‘meadow’s edge’ or ‘clearing on a bank’.",
+    "quote": "In many baby name books, ''Shelley'' is listed as meaning 'meadow's edge' or 'clearing on a bank'. It is Old English in origin.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Shelley_(name)&oldid=1388527053"
   },
   {
     "name": "shelly",
@@ -23702,6 +23934,12 @@
     "meaning": "A Persian-origin name meaning “warrior.”",
     "quote": "Der Name bedeutet soviel wie ''Krieger''",
     "source": "https://de.wikipedia.org/w/index.php?title=Suren_(Vorname)&oldid=268583888"
+  },
+  {
+    "name": "suresh",
+    "meaning": "From Sanskrit sureśa, a compound meaning ‘ruler of gods’.",
+    "quote": "Its meaning is \"Ruler of Gods",
+    "source": "https://en.wikipedia.org/w/index.php?title=Suresh&oldid=1374899572"
   },
   {
     "name": "susan",
@@ -25983,6 +26221,12 @@
     "source": "https://de.wikipedia.org/w/index.php?title=Virgilio&oldid=262656597"
   },
   {
+    "name": "vita",
+    "meaning": "From Latin vita, meaning ‘life’; the name is associated with vitality.",
+    "quote": "Der Vorname Vita stammt aus dem Lateinischen und bedeutet „Leben“. Er ist vom lateinischen ''vita'' („Leben“) abgeleitet. Der Name steht für Lebenskraft oder Vitalität.",
+    "source": "https://de.wikipedia.org/w/index.php?title=Vita_(Vorname)&oldid=264524510"
+  },
+  {
     "name": "vitale",
     "meaning": "The Italian form of the Late Latin name Vitalis. Vitalis: In Latin, from Latin vīta, meaning “life”.",
     "quote": "die [[Italienische Sprache|italienische]] Form des spät-[[latein]]ischen Namen ''Vitalis''",
@@ -26044,6 +26288,12 @@
     "meaning": "A short form of Slavic names beginning with volod-, meaning “rule.”",
     "quote": "alte Kurzform [[Slawische Sprachen|slawischer Namen]], die mit dem Element ''volod'' mit der Bedeutung „Herrschaft“ beginnen",
     "source": "https://de.wikipedia.org/w/index.php?title=Vlad&oldid=263387777"
+  },
+  {
+    "name": "vladimir",
+    "meaning": "Composed of Slavic elements meaning ‘to rule’ and ‘great’ or ‘famous’.",
+    "quote": "According to [[Max Vasmer]], the name is composed of Slavic владь ''vladĭ'' \"to rule\" and ''*mēri'' \"great\", \"famous\"",
+    "source": "https://en.wikipedia.org/w/index.php?title=Vladimir&oldid=1384625879"
   },
   {
     "name": "vladimiras",
