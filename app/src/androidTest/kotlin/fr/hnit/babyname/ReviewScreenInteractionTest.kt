@@ -253,6 +253,51 @@ class ReviewScreenInteractionTest {
     }
 
     @Test
+    fun searchingShortlistOpensOverlayForFilteredOutNameAndAllowsRating() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val filters = mutableStateOf(ReviewFilters())
+        var ratedName: Pair<Int, Float>? = null
+        compose.setContent {
+            MaterialTheme {
+                ListReviewScreen(
+                    title = "Review",
+                    filters = filters.value,
+                    origins = emptyList(),
+                    matchCount = 0,
+                    total = 2,
+                    sortRevision = 0,
+                    items = listOf(1),
+                    itemForId = {
+                        ReviewListItem(it, if (it == 1) "Alex" else "Bea", "", 0f, emptyList())
+                    },
+                    judgmentMode = ReviewJudgmentMode.STARS,
+                    candidates = listOf(1 to "Alex", 2 to "Bea"),
+                    scrollTarget = null,
+                    onSelectCandidate = {},
+                    onAddCandidate = { false },
+                    onBack = {},
+                    onFiltersChange = { filters.value = it },
+                    onRatingChange = { id, rating -> ratedName = id to rating },
+                    onReactionChange = { _, _ -> },
+                    onSpeak = {},
+                    onMenuAction = {}
+                )
+            }
+        }
+
+        compose.onNodeWithTag("reviewSearchAction").performClick()
+        compose.onNodeWithTag("reviewSearchInput").performClick().performTextInput("Bea")
+        compose.onNodeWithTag("reviewSearchCandidate-2").performClick()
+        compose.onNodeWithTag("reviewListItemCard-2").assertDoesNotExist()
+        compose.onNodeWithTag("reviewDetailOverlayCard").assertIsDisplayed()
+        compose.onNodeWithTag("reviewDetailName").assert(hasText("Bea"))
+        compose.onNodeWithContentDescription(
+            context.getString(R.string.review_rating_accessibility, "Bea")
+        ).performSemanticsAction(SemanticsActions.SetProgress) { setProgress -> setProgress(5f) }
+        compose.runOnIdle { assertEquals(2 to 5f, ratedName) }
+    }
+
+    @Test
     fun listRowsKeepMeaningAndGenderIconButHideOriginDetails() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val saved = mutableListOf<Float>()
