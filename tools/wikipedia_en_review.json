@@ -179,23 +179,9 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Aja_(name)&oldid=1349387733"
   },
   {
-    "name": "akeem",
-    "reason": "Excerpt gives no applicable meaning.",
-    "source": "https://en.wikipedia.org/w/index.php?title=Akeem&oldid=1392438106"
-  },
-  {
     "name": "alaina",
     "reason": "Excerpt gives no applicable meaning.",
     "source": "https://en.wikipedia.org/w/index.php?title=Alaina&oldid=1347712714"
-  },
-  {
-    "name": "alasdair",
-    "reason": "base name without meaning: alexander"
-  },
-  {
-    "name": "alastair",
-    "reason": "Excerpt gives no applicable meaning.",
-    "source": "https://en.wikipedia.org/w/index.php?title=Alistair&oldid=1384625831"
   },
   {
     "name": "albano",
@@ -266,11 +252,6 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Alfio&oldid=1337783726"
   },
   {
-    "name": "alick",
-    "reason": "Excerpt gives no applicable meaning.",
-    "source": "https://en.wikipedia.org/w/index.php?title=Alick&oldid=1352820810"
-  },
-  {
     "name": "aliette",
     "reason": "Excerpt gives no applicable meaning.",
     "source": "https://en.wikipedia.org/w/index.php?title=Aliette&oldid=1230613053"
@@ -287,11 +268,6 @@
   },
   {
     "name": "alisdair",
-    "reason": "Excerpt gives no applicable meaning.",
-    "source": "https://en.wikipedia.org/w/index.php?title=Alistair&oldid=1384625831"
-  },
-  {
-    "name": "alister",
     "reason": "Excerpt gives no applicable meaning.",
     "source": "https://en.wikipedia.org/w/index.php?title=Alistair&oldid=1384625831"
   },
@@ -346,11 +322,6 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Alta_(given_name)&oldid=1307367215"
   },
   {
-    "name": "alvaro",
-    "reason": "Excerpt gives no applicable meaning.",
-    "source": "https://en.wikipedia.org/w/index.php?title=%C3%81lvaro&oldid=1389414765"
-  },
-  {
     "name": "alvira",
     "reason": "Excerpt gives no applicable meaning.",
     "source": "https://en.wikipedia.org/w/index.php?title=Alvira&oldid=1347737259"
@@ -389,10 +360,6 @@
     "name": "ambrosia",
     "reason": "Excerpt gives no applicable meaning.",
     "source": "https://en.wikipedia.org/w/index.php?title=Ambrosia_(given_name)&oldid=1384036200"
-  },
-  {
-    "name": "anabel",
-    "reason": "base name without meaning: annabel"
   },
   {
     "name": "anabella",
@@ -460,11 +427,6 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Anko&oldid=1379348960"
   },
   {
-    "name": "annabel",
-    "reason": "Excerpt gives no applicable meaning.",
-    "source": "https://en.wikipedia.org/w/index.php?title=Annabelle_(given_name)&oldid=1384786365"
-  },
-  {
     "name": "annabella",
     "reason": "Excerpt gives no applicable meaning.",
     "source": "https://en.wikipedia.org/w/index.php?title=Annabella&oldid=1384632602"
@@ -530,10 +492,6 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Annely&oldid=1343766603"
   },
   {
-    "name": "annetta",
-    "reason": "base name without meaning: anna"
-  },
-  {
     "name": "annita",
     "reason": "Excerpt gives no applicable meaning.",
     "source": "https://en.wikipedia.org/w/index.php?title=Annita&oldid=1356512697"
@@ -547,10 +505,6 @@
     "name": "anouchka",
     "reason": "Excerpt gives no applicable meaning.",
     "source": "https://en.wikipedia.org/w/index.php?title=Anouchka&oldid=898877154"
-  },
-  {
-    "name": "anouk",
-    "reason": "base name without meaning: anna"
   },
   {
     "name": "anson",
@@ -647,10 +601,6 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Aric&oldid=1263434403"
   },
   {
-    "name": "arielle",
-    "reason": "base name without meaning: ariel"
-  },
-  {
     "name": "arland",
     "reason": "Excerpt gives no applicable meaning.",
     "source": "https://en.wikipedia.org/w/index.php?title=Arland_(name)&oldid=1356804357"
@@ -734,6 +684,11 @@
     "name": "arron",
     "reason": "Excerpt gives no applicable meaning.",
     "source": "https://en.wikipedia.org/w/index.php?title=Arron&oldid=1384381815"
+  },
+  {
+    "name": "arsenius",
+    "reason": "base name without meaning: arsenios",
+    "source": "https://en.wikipedia.org/w/index.php?title=Arsenius&oldid=1384627753"
   },
   {
     "name": "arthur",
@@ -914,10 +869,6 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Aileen&oldid=1384760749"
   },
   {
-    "name": "aymer",
-    "reason": "base name without meaning: ademar"
-  },
-  {
     "name": "baird",
     "reason": "Excerpt gives no applicable meaning.",
     "source": "https://en.wikipedia.org/w/index.php?title=Baird_(given_name)&oldid=986782949"
@@ -931,6 +882,11 @@
     "name": "baldo",
     "reason": "Excerpt gives no applicable meaning.",
     "source": "https://en.wikipedia.org/w/index.php?title=Baldo_(name)&oldid=1331592695"
+  },
+  {
+    "name": "baldus",
+    "reason": "No name meaning or etymology.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Baldus&oldid=1307456674"
   },
   {
     "name": "barbi",
@@ -1017,6 +973,11 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Beau_(name)&oldid=1393352061"
   },
   {
+    "name": "bedri",
+    "reason": "No name meaning or etymology.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Bedri&oldid=1287088677"
+  },
+  {
     "name": "bedwyr",
     "reason": "The excerpt gives Bedivere as a Welsh equivalent but no origin or meaning of Bedwyr itself.",
     "source": "https://en.wikipedia.org/w/index.php?title=Bedwyr_(given_name)&oldid=1343563613"
@@ -1030,10 +991,6 @@
     "name": "belinda",
     "reason": "Excerpt gives no applicable meaning.",
     "source": "https://en.wikipedia.org/w/index.php?title=Belinda&oldid=1392050906"
-  },
-  {
-    "name": "beniamino",
-    "reason": "base name without meaning: benjamin"
   },
   {
     "name": "benn",
@@ -1371,10 +1328,6 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Bria_(name)&oldid=1219498756"
   },
   {
-    "name": "brielle",
-    "reason": "base name without meaning: gabrielle"
-  },
-  {
     "name": "brien",
     "reason": "No meaning is given.",
     "source": "https://en.wikipedia.org/w/index.php?title=Brien&oldid=1258974383"
@@ -1535,6 +1488,11 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Cadell&oldid=1343563623"
   },
   {
+    "name": "caesar",
+    "reason": "No name meaning or etymology.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Caesar_(given_name)&oldid=1384776837"
+  },
+  {
     "name": "cai",
     "reason": "The excerpt gives only an origin, not a meaning.",
     "source": "https://en.wikipedia.org/w/index.php?title=Kai_(name)&oldid=1391909691"
@@ -1548,10 +1506,6 @@
     "name": "caitlin",
     "reason": "No meaning is given in the excerpt.",
     "source": "https://en.wikipedia.org/w/index.php?title=Caitlin&oldid=1389270193"
-  },
-  {
-    "name": "caitlyn",
-    "reason": "base name without meaning: caitlin"
   },
   {
     "name": "cal",
@@ -1817,10 +1771,6 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Cassie&oldid=1391751395"
   },
   {
-    "name": "cate",
-    "reason": "base name without meaning: kate"
-  },
-  {
     "name": "cath",
     "reason": "The excerpt only says “may refer to” and gives no name meaning.",
     "source": "https://en.wikipedia.org/w/index.php?title=Cath&oldid=1175430059"
@@ -1844,10 +1794,6 @@
     "name": "cathrine",
     "reason": "The excerpt discusses Katherine and other variations but does not identify this spelling.",
     "source": "https://en.wikipedia.org/w/index.php?title=Katherine&oldid=1389493982"
-  },
-  {
-    "name": "cathryn",
-    "reason": "base name without meaning: katherine"
   },
   {
     "name": "cavan",
@@ -1913,11 +1859,6 @@
     "name": "charlize",
     "reason": "No meaning is given in the excerpt.",
     "source": "https://en.wikipedia.org/w/index.php?title=Charlize&oldid=1328807018"
-  },
-  {
-    "name": "charlotte",
-    "reason": "The excerpt gives unrelated possible meanings, “free man” and “petite.”",
-    "source": "https://en.wikipedia.org/w/index.php?title=Charlotte_(given_name)&oldid=1392336004"
   },
   {
     "name": "charmaine",
@@ -2021,10 +1962,6 @@
     "name": "christl",
     "reason": "No meaning is given in the excerpt.",
     "source": "https://en.wikipedia.org/w/index.php?title=Christl&oldid=1330817426"
-  },
-  {
-    "name": "christof",
-    "reason": "base name without meaning: christopher"
   },
   {
     "name": "christoff",
@@ -2166,10 +2103,6 @@
     "reason": "base name without meaning: jacobus"
   },
   {
-    "name": "coby",
-    "reason": "base name without meaning: jacob"
-  },
-  {
     "name": "codey",
     "reason": "No meaning is given; the excerpt only identifies it as a given name and surname.",
     "source": "https://en.wikipedia.org/w/index.php?title=Codey&oldid=1332424000"
@@ -2193,11 +2126,6 @@
     "name": "colette",
     "reason": "No meaning is given in the excerpt.",
     "source": "https://en.wikipedia.org/w/index.php?title=Colette_(given_name)&oldid=1376506989"
-  },
-  {
-    "name": "colin",
-    "reason": "The excerpt gives competing possible origins or meanings.",
-    "source": "https://en.wikipedia.org/w/index.php?title=Colin_(given_name)&oldid=1389492833"
   },
   {
     "name": "collette",
@@ -2318,10 +2246,6 @@
     "name": "corliss",
     "reason": "No meaning is given; the excerpt is only a list of people or identifies a given name.",
     "source": "https://en.wikipedia.org/w/index.php?title=Corliss&oldid=1323358029"
-  },
-  {
-    "name": "cornel",
-    "reason": "base name without meaning: corneliu"
   },
   {
     "name": "cornell",
@@ -2485,16 +2409,6 @@
     "name": "dalton",
     "reason": "The excerpt only lists notable people.",
     "source": "https://en.wikipedia.org/w/index.php?title=Dalton_(given_name)&oldid=1386662701"
-  },
-  {
-    "name": "damiano",
-    "reason": "The excerpt only lists notable people.",
-    "source": "https://en.wikipedia.org/w/index.php?title=Damiano_(given_name)&oldid=1361648907"
-  },
-  {
-    "name": "damion",
-    "reason": "The excerpt only lists notable people.",
-    "source": "https://en.wikipedia.org/w/index.php?title=Damion&oldid=1307562690"
   },
   {
     "name": "damond",
@@ -2746,11 +2660,6 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Delilah_(given_name)&oldid=1391099771"
   },
   {
-    "name": "della",
-    "reason": "The excerpt gives two different possible bases, Delia and Adela.",
-    "source": "https://en.wikipedia.org/w/index.php?title=Della_(name)&oldid=1391581755"
-  },
-  {
     "name": "delma",
     "reason": "The excerpt only says “may refer to” and gives no meaning.",
     "source": "https://en.wikipedia.org/w/index.php?title=Delma_(given_name)&oldid=1383578705"
@@ -2851,10 +2760,6 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Darold&oldid=1253569349"
   },
   {
-    "name": "derick",
-    "reason": "base name without meaning: derrick"
-  },
-  {
     "name": "deron",
     "reason": "The excerpt only lists notable people.",
     "source": "https://en.wikipedia.org/w/index.php?title=Deron&oldid=1388987180"
@@ -2863,10 +2768,6 @@
     "name": "derrell",
     "reason": "The excerpt only lists notable people.",
     "source": "https://en.wikipedia.org/w/index.php?title=Derrell&oldid=1380237337"
-  },
-  {
-    "name": "derrick",
-    "reason": "base name without meaning: theodoric"
   },
   {
     "name": "derry",
@@ -3452,6 +3353,11 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Elida_(given_name)&oldid=1254301604"
   },
   {
+    "name": "eligius",
+    "reason": "No name meaning or etymology.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Eligius&oldid=1325266329"
+  },
+  {
     "name": "eline",
     "reason": "The excerpt only lists notable people.",
     "source": "https://en.wikipedia.org/w/index.php?title=Eline&oldid=1308590339"
@@ -3671,10 +3577,6 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Enar&oldid=1159997419"
   },
   {
-    "name": "enn",
-    "reason": "base name without meaning: henry"
-  },
-  {
     "name": "enza",
     "reason": "The excerpt only lists notable people.",
     "source": "https://en.wikipedia.org/w/index.php?title=Enza_(given_name)&oldid=1044849282"
@@ -3849,16 +3751,6 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Eyck&oldid=985412240"
   },
   {
-    "name": "fabien",
-    "reason": "No meaning is given; the excerpt lists people with the name.",
-    "source": "https://en.wikipedia.org/w/index.php?title=Fabien&oldid=1377195818"
-  },
-  {
-    "name": "fabienne",
-    "reason": "No meaning is given; only people are listed.",
-    "source": "https://en.wikipedia.org/w/index.php?title=Fabienne&oldid=1385745751"
-  },
-  {
     "name": "fabiola",
     "reason": "The excerpt gives several possible base names and no own meaning.",
     "source": "https://en.wikipedia.org/w/index.php?title=Fabiola&oldid=1373937819"
@@ -3912,6 +3804,11 @@
     "name": "fearne",
     "reason": "No meaning is given; only people are listed.",
     "source": "https://en.wikipedia.org/w/index.php?title=Fearne&oldid=1335480496"
+  },
+  {
+    "name": "fedelm",
+    "reason": "No name meaning or etymology.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Fedelm_(given_name)&oldid=1379116495"
   },
   {
     "name": "federica",
@@ -4072,10 +3969,6 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Francie&oldid=1388709753"
   },
   {
-    "name": "franciska",
-    "reason": "base name without meaning: franciscus"
-  },
-  {
     "name": "franke",
     "reason": "No meaning is given.",
     "source": "https://en.wikipedia.org/w/index.php?title=Franke&oldid=1325349752"
@@ -4166,6 +4059,11 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Fulvio&oldid=1373872868"
   },
   {
+    "name": "féilim",
+    "reason": "base name without meaning: feidhlimidh",
+    "source": "https://en.wikipedia.org/w/index.php?title=F%C3%A9ilim&oldid=1250797000"
+  },
+  {
     "name": "félicien",
     "reason": "No meaning is given; only people are listed.",
     "source": "https://en.wikipedia.org/w/index.php?title=F%C3%A9licien&oldid=1252951317"
@@ -4174,11 +4072,6 @@
     "name": "gabriella",
     "reason": "The excerpt gives its relation to Gabriel but no meaning.",
     "source": "https://en.wikipedia.org/w/index.php?title=Gabriella_(given_name)&oldid=1393308042"
-  },
-  {
-    "name": "gabrijela",
-    "reason": "The excerpt gives no origin or meaning beyond Croatian usage and lists people.",
-    "source": "https://en.wikipedia.org/w/index.php?title=Gabrijela&oldid=1176336325"
   },
   {
     "name": "gael",
@@ -4288,6 +4181,11 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Geno_(given_name)&oldid=1390077621"
   },
   {
+    "name": "genoveva",
+    "reason": "No name meaning or etymology.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Genoveva_(given_name)&oldid=1364495934"
+  },
+  {
     "name": "geordie",
     "reason": "The excerpt describes a regional demonym and dialect, not a given name.",
     "source": "https://en.wikipedia.org/w/index.php?title=Geordie&oldid=1391352170"
@@ -4331,10 +4229,6 @@
     "name": "gerhold",
     "reason": "No meaning is given; only people are listed.",
     "source": "https://en.wikipedia.org/w/index.php?title=Gerhold&oldid=1215912983"
-  },
-  {
-    "name": "germain",
-    "reason": "base name without meaning: germanus"
   },
   {
     "name": "germana",
@@ -4404,11 +4298,6 @@
     "name": "gill",
     "reason": "The excerpt says it derives from several unrelated sources.",
     "source": "https://en.wikipedia.org/w/index.php?title=Gill_(name)&oldid=1385137789"
-  },
-  {
-    "name": "gillian",
-    "reason": "The excerpt only says “may refer to” and gives no meaning.",
-    "source": "https://en.wikipedia.org/w/index.php?title=Gillian&oldid=1378731977"
   },
   {
     "name": "ginette",
@@ -4656,6 +4545,11 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Hal_(given_name)&oldid=1380929342"
   },
   {
+    "name": "halldór",
+    "reason": "No name meaning or etymology.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Halld%C3%B3r&oldid=1379438463"
+  },
+  {
     "name": "halldóra",
     "reason": "base name without meaning: halldór"
   },
@@ -4765,6 +4659,11 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Harvey_(name)&oldid=1384762472"
   },
   {
+    "name": "hashim",
+    "reason": "No name meaning or etymology.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Hashim&oldid=1384625545"
+  },
+  {
     "name": "haskell",
     "reason": "The excerpt only lists people and gives no meaning.",
     "source": "https://en.wikipedia.org/w/index.php?title=Haskell_(given_name)&oldid=1310080637"
@@ -4854,6 +4753,11 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Heino_(given_name)&oldid=1365861797"
   },
   {
+    "name": "held",
+    "reason": "No name meaning or etymology.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Held&oldid=1370834686"
+  },
+  {
     "name": "helen",
     "reason": "The excerpt states the origin is uncertain and gives only a truncated possible meaning.",
     "source": "https://en.wikipedia.org/w/index.php?title=Helen_(given_name)&oldid=1389496819"
@@ -4907,14 +4811,6 @@
     "name": "henderson",
     "reason": "The excerpt describes a surname, not a given name.",
     "source": "https://en.wikipedia.org/w/index.php?title=Henderson_(surname)&oldid=1389363556"
-  },
-  {
-    "name": "hendrick",
-    "reason": "base name without meaning: hendrik"
-  },
-  {
-    "name": "hendrika",
-    "reason": "base name without meaning: hendrik"
   },
   {
     "name": "henna",
@@ -5020,6 +4916,11 @@
     "name": "hilton",
     "reason": "No meaning is given; only a given-name and people listing.",
     "source": "https://en.wikipedia.org/w/index.php?title=Hilton_(given_name)&oldid=1384759970"
+  },
+  {
+    "name": "hippolytos",
+    "reason": "Excerpt does not give a name meaning or etymology.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Hippolytus&oldid=1392959013"
   },
   {
     "name": "hippolytus",
@@ -5198,10 +5099,6 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Isabel&oldid=1384626880"
   },
   {
-    "name": "isobel",
-    "reason": "base name without meaning: isabel"
-  },
-  {
     "name": "isolde",
     "reason": "The excerpt gives two competing and unrelated etymologies.",
     "source": "https://en.wikipedia.org/w/index.php?title=Isolde_(given_name)&oldid=1384800154"
@@ -5239,10 +5136,6 @@
     "name": "ivor",
     "reason": "The excerpt gives competing possible origins and etymologies.",
     "source": "https://en.wikipedia.org/w/index.php?title=Ivor&oldid=1332291470"
-  },
-  {
-    "name": "jace",
-    "reason": "base name without meaning: jason"
   },
   {
     "name": "jacki",
@@ -5288,11 +5181,6 @@
     "name": "jaelyn",
     "reason": "No meaning is given; the excerpt only groups it among given-name spellings.",
     "source": "https://en.wikipedia.org/w/index.php?title=Jaylin&oldid=1317465417"
-  },
-  {
-    "name": "jaime",
-    "reason": "The excerpt gives multiple possible short-form bases, James and Jacobus, without a meaning.",
-    "source": "https://en.wikipedia.org/w/index.php?title=Jaime&oldid=1384629041"
   },
   {
     "name": "jairo",
@@ -5413,14 +5301,6 @@
     "name": "jaxon",
     "reason": "No meaning is given; only a given-name and surname listing.",
     "source": "https://en.wikipedia.org/w/index.php?title=Jaxon_(name)&oldid=1385657569"
-  },
-  {
-    "name": "jaxson",
-    "reason": "base name without meaning: jackson"
-  },
-  {
-    "name": "jayce",
-    "reason": "base name without meaning: jason"
   },
   {
     "name": "jaycee",
@@ -5598,10 +5478,6 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Jerry_(given_name)&oldid=1390147357"
   },
   {
-    "name": "jessika",
-    "reason": "base name without meaning: jessica"
-  },
-  {
     "name": "jessye",
     "reason": "No meaning is given; only a given-name and surname listing.",
     "source": "https://en.wikipedia.org/w/index.php?title=Jessye&oldid=1360437163"
@@ -5610,11 +5486,6 @@
     "name": "jevon",
     "reason": "No meaning is given; only a given-name and surname listing.",
     "source": "https://en.wikipedia.org/w/index.php?title=Jevon&oldid=1145569959"
-  },
-  {
-    "name": "jillian",
-    "reason": "The excerpt gives several different related name forms and origins.",
-    "source": "https://en.wikipedia.org/w/index.php?title=Jillian&oldid=1375785340"
   },
   {
     "name": "jilly",
@@ -5647,18 +5518,9 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Jobst&oldid=1363607750"
   },
   {
-    "name": "jocelyne",
-    "reason": "No meaning is given; only a feminine given-name and people listing.",
-    "source": "https://en.wikipedia.org/w/index.php?title=Jocelyne&oldid=1323795878"
-  },
-  {
     "name": "jochen",
     "reason": "No meaning is given; only a German masculine given-name and people listing.",
     "source": "https://en.wikipedia.org/w/index.php?title=Jochen&oldid=1363196960"
-  },
-  {
-    "name": "jock",
-    "reason": "base name without meaning: john"
   },
   {
     "name": "jocko",
@@ -5691,17 +5553,9 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Johnathan&oldid=1385003942"
   },
   {
-    "name": "johnathon",
-    "reason": "base name without meaning: jonathan"
-  },
-  {
     "name": "johnie",
     "reason": "No meaning is given; only a masculine given-name and people listing.",
     "source": "https://en.wikipedia.org/w/index.php?title=Johnie&oldid=1054839634"
-  },
-  {
-    "name": "johnnie",
-    "reason": "base name without meaning: john"
   },
   {
     "name": "johny",
@@ -5729,10 +5583,6 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Jon&oldid=1388428899"
   },
   {
-    "name": "jonathon",
-    "reason": "base name without meaning: jonathan"
-  },
-  {
     "name": "jonell",
     "reason": "No meaning is given; only a feminine given-name and surname listing.",
     "source": "https://en.wikipedia.org/w/index.php?title=Jonell_(name)&oldid=1361088175"
@@ -5757,10 +5607,6 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Jordon&oldid=1363772478"
   },
   {
-    "name": "joris",
-    "reason": "base name without meaning: george"
-  },
-  {
     "name": "joscha",
     "reason": "No meaning is given; only a unisex given-name and people listing.",
     "source": "https://en.wikipedia.org/w/index.php?title=Joscha&oldid=1238764400"
@@ -5771,21 +5617,9 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Joschka&oldid=1373617079"
   },
   {
-    "name": "josefina",
-    "reason": "base name without meaning: joseph"
-  },
-  {
     "name": "josefine",
     "reason": "No meaning is given; only a feminine given-name and people listing.",
     "source": "https://en.wikipedia.org/w/index.php?title=Josefine&oldid=1339409990"
-  },
-  {
-    "name": "josepha",
-    "reason": "base name without meaning: joseph"
-  },
-  {
-    "name": "josephina",
-    "reason": "base name without meaning: joseph"
   },
   {
     "name": "josette",
@@ -5811,6 +5645,11 @@
     "name": "josée",
     "reason": "No meaning is given beyond its French origin and use as a female given name.",
     "source": "https://en.wikipedia.org/w/index.php?title=Jos%C3%A9e&oldid=1332150921"
+  },
+  {
+    "name": "jovana",
+    "reason": "No name meaning or etymology.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Jovana&oldid=1382081077"
   },
   {
     "name": "joyce",
@@ -5925,18 +5764,6 @@
     "name": "kailee",
     "reason": "The Kaylee excerpt mentions various spellings but does not identify Kailee specifically.",
     "source": "https://en.wikipedia.org/w/index.php?title=Kaylee&oldid=1391171418"
-  },
-  {
-    "name": "kaitlin",
-    "reason": "base name without meaning: caitlin"
-  },
-  {
-    "name": "kaitlyn",
-    "reason": "base name without meaning: caitlin"
-  },
-  {
-    "name": "kaitlynn",
-    "reason": "base name without meaning: caitlin"
   },
   {
     "name": "kaj",
@@ -6112,14 +5939,6 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Caitlin&oldid=1389270193"
   },
   {
-    "name": "katelyn",
-    "reason": "base name without meaning: caitlin"
-  },
-  {
-    "name": "katelynn",
-    "reason": "base name without meaning: caitlin"
-  },
-  {
     "name": "katerina",
     "reason": "No meaning is given; only variants are listed.",
     "source": "https://en.wikipedia.org/w/index.php?title=Katerina&oldid=1384630191"
@@ -6133,10 +5952,6 @@
     "name": "kath",
     "reason": "Only short forms of multiple names are mentioned.",
     "source": "https://en.wikipedia.org/w/index.php?title=Kath_(name)&oldid=1159991037"
-  },
-  {
-    "name": "katheryn",
-    "reason": "base name without meaning: katherine"
   },
   {
     "name": "katheryne",
@@ -6164,33 +5979,9 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Katherine&oldid=1389493982"
   },
   {
-    "name": "katia",
-    "reason": "base name without meaning: katya"
-  },
-  {
-    "name": "katina",
-    "reason": "base name without meaning: katherine"
-  },
-  {
-    "name": "katja",
-    "reason": "base name without meaning: katherine"
-  },
-  {
-    "name": "katlyn",
-    "reason": "base name without meaning: caitlin"
-  },
-  {
-    "name": "katrine",
-    "reason": "base name without meaning: katherine"
-  },
-  {
     "name": "katty",
     "reason": "No origin or meaning is provided.",
     "source": "https://en.wikipedia.org/w/index.php?title=Katty&oldid=1367480251"
-  },
-  {
-    "name": "katya",
-    "reason": "base name without meaning: yekaterina"
   },
   {
     "name": "kay",
@@ -6241,10 +6032,6 @@
     "name": "keely",
     "reason": "No origin or meaning is provided.",
     "source": "https://en.wikipedia.org/w/index.php?title=Keely&oldid=1384631036"
-  },
-  {
-    "name": "keir",
-    "reason": "base name without meaning: keiron"
   },
   {
     "name": "keiran",
@@ -6367,27 +6154,9 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Keshia&oldid=1311400933"
   },
   {
-    "name": "kester",
-    "reason": "The excerpt gives competing possible derivations, including a place name.",
-    "source": "https://en.wikipedia.org/w/index.php?title=Kester_(name)&oldid=1339374384"
-  },
-  {
-    "name": "kevan",
-    "reason": "base name without meaning: kevin"
-  },
-  {
-    "name": "keven",
-    "reason": "The excerpt describes Kevin and does not connect it to the spelling Keven.",
-    "source": "https://en.wikipedia.org/w/index.php?title=Kevin&oldid=1389473960"
-  },
-  {
     "name": "kevon",
     "reason": "Only an origin is given, without a meaning.",
     "source": "https://en.wikipedia.org/w/index.php?title=Kevon&oldid=1298755280"
-  },
-  {
-    "name": "kevyn",
-    "reason": "base name without meaning: kevin"
   },
   {
     "name": "key",
@@ -6433,11 +6202,6 @@
     "name": "kiernan",
     "reason": "No meaning is given for this surname and unisex given name.",
     "source": "https://en.wikipedia.org/w/index.php?title=Kiernan&oldid=1390111765"
-  },
-  {
-    "name": "kieron",
-    "reason": "The excerpt describes Ciarán and does not connect it to the spelling Kieron.",
-    "source": "https://en.wikipedia.org/w/index.php?title=Ciar%C3%A1n&oldid=1393279090"
   },
   {
     "name": "kierra",
@@ -6508,10 +6272,6 @@
     "reason": "base name without meaning: jacobus"
   },
   {
-    "name": "koby",
-    "reason": "base name without meaning: jacob"
-  },
-  {
     "name": "kody",
     "reason": "The excerpt gives competing unrelated origins or meanings.",
     "source": "https://en.wikipedia.org/w/index.php?title=Cody_(given_name)&oldid=1384786519"
@@ -6557,27 +6317,14 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Kory_(given_name)&oldid=1334514991"
   },
   {
-    "name": "krischan",
-    "reason": "base name without meaning: christian"
-  },
-  {
     "name": "krissy",
     "reason": "Only a list of people is provided.",
     "source": "https://en.wikipedia.org/w/index.php?title=Krissy&oldid=1087082239"
   },
   {
-    "name": "krista",
-    "reason": "base name without meaning: kristina"
-  },
-  {
     "name": "kristal",
     "reason": "Only a list of people is provided.",
     "source": "https://en.wikipedia.org/w/index.php?title=Kristal_(name)&oldid=1014763895"
-  },
-  {
-    "name": "kristan",
-    "reason": "Only a list of people is provided.",
-    "source": "https://en.wikipedia.org/w/index.php?title=Kristan_(given_name)&oldid=1314291427"
   },
   {
     "name": "kristiana",
@@ -6592,10 +6339,6 @@
   {
     "name": "kristine",
     "reason": "base name without meaning: christine"
-  },
-  {
-    "name": "kristofer",
-    "reason": "base name without meaning: christopher"
   },
   {
     "name": "kristopher",
@@ -6767,11 +6510,6 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Laureen&oldid=1208055629"
   },
   {
-    "name": "lauren",
-    "reason": "The excerpt gives competing unrelated origins or multiple base names.",
-    "source": "https://en.wikipedia.org/w/index.php?title=Lauren&oldid=1391297514"
-  },
-  {
     "name": "laurenz",
     "reason": "Only a list of people or names is provided.",
     "source": "https://en.wikipedia.org/w/index.php?title=Laurenz&oldid=1389061134"
@@ -6820,10 +6558,6 @@
     "name": "lavonne",
     "reason": "No meaning or qualifying variant is provided.",
     "source": "https://en.wikipedia.org/w/index.php?title=LaVonne&oldid=1200714240"
-  },
-  {
-    "name": "lawrie",
-    "reason": "base name without meaning: lawrence"
   },
   {
     "name": "lawson",
@@ -7273,11 +7007,6 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Lorrie&oldid=976809553"
   },
   {
-    "name": "lotta",
-    "reason": "No meaning or qualifying variant is provided.",
-    "source": "https://en.wikipedia.org/w/index.php?title=Lotta_(name)&oldid=1381929007"
-  },
-  {
     "name": "lotte",
     "reason": "No meaning or qualifying variant is provided.",
     "source": "https://en.wikipedia.org/w/index.php?title=Lotte_(name)&oldid=1390578140"
@@ -7306,10 +7035,6 @@
     "name": "louella",
     "reason": "Only a list of people or names is provided.",
     "source": "https://en.wikipedia.org/w/index.php?title=Louella&oldid=1385668158"
-  },
-  {
-    "name": "louie",
-    "reason": "base name without meaning: louis"
   },
   {
     "name": "lovie",
@@ -7346,8 +7071,14 @@
     "reason": "base name without meaning: lucius"
   },
   {
-    "name": "lucio",
-    "reason": "base name without meaning: lucius"
+    "name": "lucianus",
+    "reason": "Excerpt is about a person and gives no name etymology.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Lucian_(disambiguation)&oldid=1379261287"
+  },
+  {
+    "name": "lucie",
+    "reason": "base name without meaning: lucia",
+    "source": "https://en.wikipedia.org/w/index.php?title=Lucie&oldid=1384630357"
   },
   {
     "name": "lucious",
@@ -7527,11 +7258,6 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Mairi&oldid=1343100062"
   },
   {
-    "name": "maisie",
-    "reason": "Excerpt gives no usable name meaning",
-    "source": "https://en.wikipedia.org/w/index.php?title=Maisie_(given_name)&oldid=1384604352"
-  },
-  {
     "name": "maisy",
     "reason": "Excerpt gives no usable name meaning",
     "source": "https://en.wikipedia.org/w/index.php?title=Maisie_(given_name)&oldid=1384604352"
@@ -7562,10 +7288,6 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Malik_(name)&oldid=1384766883"
   },
   {
-    "name": "mamie",
-    "reason": "base name without meaning: mary"
-  },
-  {
     "name": "manny",
     "reason": "Excerpt gives no usable name meaning",
     "source": "https://en.wikipedia.org/w/index.php?title=Manny&oldid=1393889543"
@@ -7579,6 +7301,11 @@
     "name": "manole",
     "reason": "No meaning or origin is given beyond its Romanian usage.",
     "source": "https://en.wikipedia.org/w/index.php?title=Manole&oldid=1159997107"
+  },
+  {
+    "name": "mantas",
+    "reason": "No name meaning or etymology.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Mantas&oldid=1261431818"
   },
   {
     "name": "manuele",
@@ -7638,10 +7365,6 @@
     "name": "maricela",
     "reason": "Excerpt gives no usable name meaning",
     "source": "https://en.wikipedia.org/w/index.php?title=Marisela_(name)&oldid=1389088028"
-  },
-  {
-    "name": "mariel",
-    "reason": "base name without meaning: mary"
   },
   {
     "name": "marilu",
@@ -7812,6 +7535,11 @@
     "reason": "base name without meaning: matthias"
   },
   {
+    "name": "matilda",
+    "reason": "base name without meaning: mahthildis",
+    "source": "https://en.wikipedia.org/w/index.php?title=Matilda_(given_name)&oldid=1384634018"
+  },
+  {
     "name": "matilde",
     "reason": "base name without meaning: matilda"
   },
@@ -7881,6 +7609,11 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Meg&oldid=1380696301"
   },
   {
+    "name": "meggie",
+    "reason": "No name meaning or etymology.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Meggie&oldid=1246973995"
+  },
+  {
     "name": "meindert",
     "reason": "Excerpt gives no usable name meaning",
     "source": "https://en.wikipedia.org/w/index.php?title=Meindert&oldid=1357449012"
@@ -7941,10 +7674,6 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Menna_(disambiguation)&oldid=1241271999"
   },
   {
-    "name": "meredydd",
-    "reason": "base name without meaning: maredudd"
-  },
-  {
     "name": "merilyn",
     "reason": "Excerpt gives no usable name meaning",
     "source": "https://en.wikipedia.org/w/index.php?title=Merilyn&oldid=984085292"
@@ -7990,10 +7719,6 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Meurig&oldid=1255548915"
   },
   {
-    "name": "mhairi",
-    "reason": "base name without meaning: mary"
-  },
-  {
     "name": "michaele",
     "reason": "Excerpt gives no usable name meaning",
     "source": "https://en.wikipedia.org/w/index.php?title=Michaele&oldid=1194843237"
@@ -8017,14 +7742,6 @@
     "name": "mickey",
     "reason": "Excerpt gives no usable name meaning",
     "source": "https://en.wikipedia.org/w/index.php?title=Mickey&oldid=1392763461"
-  },
-  {
-    "name": "mickie",
-    "reason": "base name without meaning: michael"
-  },
-  {
-    "name": "micky",
-    "reason": "base name without meaning: michael"
   },
   {
     "name": "migdalia",
@@ -8102,6 +7819,11 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Miro_(given_name)&oldid=1386338362"
   },
   {
+    "name": "mirsad",
+    "reason": "Competing Arabic and Bosnian interpretations without a preferred origin.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Mirsad&oldid=1384765049"
+  },
+  {
     "name": "mirta",
     "reason": "Excerpt gives no usable name meaning",
     "source": "https://en.wikipedia.org/w/index.php?title=Mirta&oldid=1354330631"
@@ -8112,22 +7834,9 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Mirtha&oldid=1041765089"
   },
   {
-    "name": "misael",
-    "reason": "base name without meaning: mishael"
-  },
-  {
     "name": "mischel",
     "reason": "Excerpt gives no usable name meaning",
     "source": "https://en.wikipedia.org/w/index.php?title=Mischel&oldid=1297182754"
-  },
-  {
-    "name": "mitchel",
-    "reason": "base name without meaning: mitchell"
-  },
-  {
-    "name": "mitchell",
-    "reason": "The excerpt gives only a surname derivation and broad language origin, not a useful meaning.",
-    "source": "https://en.wikipedia.org/w/index.php?title=Mitchell_(given_name)&oldid=1385847068"
   },
   {
     "name": "mitsutoshi",
@@ -8151,11 +7860,6 @@
   },
   {
     "name": "mollie",
-    "reason": "Excerpt gives no usable name meaning",
-    "source": "https://en.wikipedia.org/w/index.php?title=Molly_(name)&oldid=1393143700"
-  },
-  {
-    "name": "molly",
     "reason": "Excerpt gives no usable name meaning",
     "source": "https://en.wikipedia.org/w/index.php?title=Molly_(name)&oldid=1393143700"
   },
@@ -8295,31 +7999,13 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Myra_(given_name)&oldid=1384633013"
   },
   {
-    "name": "myriam",
-    "reason": "base name without meaning: miriam"
-  },
-  {
     "name": "myrna",
     "reason": "base name without meaning: muirne"
-  },
-  {
-    "name": "máire",
-    "reason": "Excerpt gives no usable name meaning",
-    "source": "https://en.wikipedia.org/w/index.php?title=M%C3%A1ire&oldid=1366787202"
-  },
-  {
-    "name": "máirín",
-    "reason": "base name without meaning: máire"
   },
   {
     "name": "mélanie",
     "reason": "Excerpt gives no usable name meaning",
     "source": "https://en.wikipedia.org/w/index.php?title=Melanie&oldid=1393434675"
-  },
-  {
-    "name": "mícheál",
-    "reason": "Excerpt gives no usable name meaning",
-    "source": "https://en.wikipedia.org/w/index.php?title=Micheal&oldid=1388742044"
   },
   {
     "name": "nadin",
@@ -8335,11 +8021,6 @@
     "name": "nakia",
     "reason": "Excerpt gives no usable name meaning",
     "source": "https://en.wikipedia.org/w/index.php?title=Nakia_(name)&oldid=1334026547"
-  },
-  {
-    "name": "nana",
-    "reason": "Excerpt gives no usable name meaning",
-    "source": "https://en.wikipedia.org/w/index.php?title=Nana_(given_name)&oldid=1384762383"
   },
   {
     "name": "nanci",
@@ -8365,10 +8046,6 @@
     "name": "nat",
     "reason": "Excerpt gives no usable name meaning",
     "source": "https://en.wikipedia.org/w/index.php?title=Nat_(name)&oldid=1392134802"
-  },
-  {
-    "name": "natalee",
-    "reason": "base name without meaning: natalie"
   },
   {
     "name": "natalina",
@@ -8484,10 +8161,6 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Nichole&oldid=1372870201"
   },
   {
-    "name": "nickolas",
-    "reason": "base name without meaning: nicholas"
-  },
-  {
     "name": "nicky",
     "reason": "Excerpt gives no usable name meaning",
     "source": "https://en.wikipedia.org/w/index.php?title=Nicky&oldid=1384626599"
@@ -8526,10 +8199,6 @@
     "name": "niko",
     "reason": "Excerpt gives no usable name meaning",
     "source": "https://en.wikipedia.org/w/index.php?title=Niko&oldid=1353221871"
-  },
-  {
-    "name": "nikodem",
-    "reason": "base name without meaning: nicodemus"
   },
   {
     "name": "nikol",
@@ -8716,11 +8385,6 @@
     "source": "https://en.wikipedia.org/w/index.php?title=OMA&oldid=1354771146"
   },
   {
-    "name": "ona",
-    "reason": "Excerpt gives no usable name meaning",
-    "source": "https://en.wikipedia.org/w/index.php?title=Ona&oldid=1381585964"
-  },
-  {
     "name": "ora",
     "reason": "No name meaning given",
     "source": "https://en.wikipedia.org/w/index.php?title=Ora_(given_name)&oldid=1340605701"
@@ -8767,10 +8431,6 @@
     "name": "oskar",
     "reason": "Unrelated competing origins",
     "source": "https://en.wikipedia.org/w/index.php?title=Oscar_(given_name)&oldid=1392614663"
-  },
-  {
-    "name": "oskari",
-    "reason": "base name without meaning: oscar"
   },
   {
     "name": "ossie",
@@ -8857,6 +8517,11 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Patti_(given_name)&oldid=1384762961"
   },
   {
+    "name": "patty",
+    "reason": "Diminutive of multiple names without a single preferred base.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Patty_(given_name)&oldid=1384783157"
+  },
+  {
     "name": "paule",
     "reason": "No name meaning given",
     "source": "https://en.wikipedia.org/w/index.php?title=Paule_(name)&oldid=1312789234"
@@ -8922,11 +8587,6 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Phillis&oldid=1199712705"
   },
   {
-    "name": "pierce",
-    "reason": "No name meaning given",
-    "source": "https://en.wikipedia.org/w/index.php?title=Pierce_(given_name)&oldid=1367882702"
-  },
-  {
     "name": "piergiorgio",
     "reason": "No name meaning given",
     "source": "https://en.wikipedia.org/w/index.php?title=Piergiorgio&oldid=1315962435"
@@ -8946,14 +8606,14 @@
     "reason": "base name without meaning: pliny"
   },
   {
+    "name": "pliny",
+    "reason": "No name meaning or etymology.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Pliny&oldid=1356300951"
+  },
+  {
     "name": "poldi",
     "reason": "No name meaning given",
     "source": "https://en.wikipedia.org/w/index.php?title=Poldi&oldid=1158330487"
-  },
-  {
-    "name": "polly",
-    "reason": "Multiple possible base names",
-    "source": "https://en.wikipedia.org/w/index.php?title=Polly&oldid=1386427216"
   },
   {
     "name": "polo",
@@ -9016,10 +8676,6 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Rachel_(given_name)&oldid=1393105134"
   },
   {
-    "name": "racquel",
-    "reason": "base name without meaning: rachel"
-  },
-  {
     "name": "raegan",
     "reason": "No name meaning given",
     "source": "https://en.wikipedia.org/w/index.php?title=Raegan_(given_name)&oldid=1373230395"
@@ -9037,6 +8693,11 @@
   {
     "name": "raffaello",
     "reason": "base name without meaning: raphael"
+  },
+  {
+    "name": "raginwald",
+    "reason": "Excerpt does not identify Raginwald.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Reginald&oldid=1393758062"
   },
   {
     "name": "rahmi",
@@ -9099,10 +8760,6 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Randle&oldid=1386600320"
   },
   {
-    "name": "raniera",
-    "reason": "base name without meaning: daniel"
-  },
-  {
     "name": "raoul",
     "reason": "Multiple possible base names",
     "source": "https://en.wikipedia.org/w/index.php?title=Raoul&oldid=1352833813"
@@ -9156,10 +8813,6 @@
     "name": "reba",
     "reason": "No name meaning given",
     "source": "https://en.wikipedia.org/w/index.php?title=Reba&oldid=1385134054"
-  },
-  {
-    "name": "rebecka",
-    "reason": "base name without meaning: rebecca"
   },
   {
     "name": "red",
@@ -9256,6 +8909,11 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Remington_(given_name)&oldid=1326534893"
   },
   {
+    "name": "remus",
+    "reason": "Excerpt is only about a mythological figure.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Remus_(given_name)&oldid=1307625800"
+  },
+  {
     "name": "rena",
     "reason": "No name meaning given",
     "source": "https://en.wikipedia.org/w/index.php?title=Rena_(given_name)&oldid=1375317820"
@@ -9318,10 +8976,6 @@
     "name": "rhianna",
     "reason": "No name meaning given",
     "source": "https://en.wikipedia.org/w/index.php?title=Rhianna&oldid=1367332000"
-  },
-  {
-    "name": "rhisiart",
-    "reason": "base name without meaning: richard"
   },
   {
     "name": "riccarda",
@@ -9398,21 +9052,9 @@
     "reason": "base name without meaning: riocárd"
   },
   {
-    "name": "ritchie",
-    "reason": "base name without meaning: richard"
-  },
-  {
     "name": "robb",
     "reason": "Multiple possible base names",
     "source": "https://en.wikipedia.org/w/index.php?title=Robb_(given_name)&oldid=1229247433"
-  },
-  {
-    "name": "robertina",
-    "reason": "base name without meaning: robert"
-  },
-  {
-    "name": "robertine",
-    "reason": "base name without meaning: robert"
   },
   {
     "name": "robertson",
@@ -9933,6 +9575,11 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Shamar_(given_name)&oldid=1289940265"
   },
   {
+    "name": "shameeka",
+    "reason": "No name meaning or etymology.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Shameeka&oldid=1280631974"
+  },
+  {
     "name": "shameka",
     "reason": "base name without meaning: shameeka"
   },
@@ -9959,10 +9606,6 @@
     "name": "shannon",
     "reason": "Competing origins",
     "source": "https://en.wikipedia.org/w/index.php?title=Shannon_(given_name)&oldid=1389495386"
-  },
-  {
-    "name": "shaquille",
-    "reason": "base name without meaning: shakil"
   },
   {
     "name": "shara",
@@ -10278,11 +9921,6 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Stina&oldid=1367619035"
   },
   {
-    "name": "stine",
-    "reason": "No name meaning or specific origin",
-    "source": "https://en.wikipedia.org/w/index.php?title=Stine&oldid=1379757898"
-  },
-  {
     "name": "stirling",
     "reason": "No name meaning or specific origin in excerpt",
     "source": "https://en.wikipedia.org/w/index.php?title=Stirling_(given_name)&oldid=1294174492"
@@ -10353,15 +9991,6 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Sibylla&oldid=1386932967"
   },
   {
-    "name": "syd",
-    "reason": "base name without meaning: sydney"
-  },
-  {
-    "name": "sydney",
-    "reason": "No name meaning or specific origin",
-    "source": "https://en.wikipedia.org/w/index.php?title=Sydney_(name)&oldid=1376374078"
-  },
-  {
     "name": "sylviane",
     "reason": "No given-name explanation",
     "source": "https://en.wikipedia.org/w/index.php?title=Sylviane&oldid=1297493425"
@@ -10422,17 +10051,9 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Tadhg&oldid=1387788746"
   },
   {
-    "name": "tahnee",
-    "reason": "base name without meaning: tawny"
-  },
-  {
     "name": "takaya",
     "reason": "No meaning or origin is given.",
     "source": "https://en.wikipedia.org/w/index.php?title=Takaya_(name)&oldid=1267682961"
-  },
-  {
-    "name": "tam",
-    "reason": "base name without meaning: thomas"
   },
   {
     "name": "tameka",
@@ -10463,11 +10084,6 @@
     "name": "tarah",
     "reason": "No name meaning or specific origin",
     "source": "https://en.wikipedia.org/w/index.php?title=Tarah&oldid=1303207206"
-  },
-  {
-    "name": "taryn",
-    "reason": "No name meaning or specific origin",
-    "source": "https://en.wikipedia.org/w/index.php?title=Taryn&oldid=1384637690"
   },
   {
     "name": "taurean",
@@ -10544,11 +10160,6 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Terrie&oldid=1373036823"
   },
   {
-    "name": "terry",
-    "reason": "Several possible base names",
-    "source": "https://en.wikipedia.org/w/index.php?title=Terry&oldid=1391717063"
-  },
-  {
     "name": "tess",
     "reason": "Several possible base names",
     "source": "https://en.wikipedia.org/w/index.php?title=Tess_(given_name)&oldid=1384763577"
@@ -10613,6 +10224,11 @@
     "name": "thies",
     "reason": "This spelling is not explained in the excerpt.",
     "source": "https://en.wikipedia.org/w/index.php?title=Thies&oldid=1313557042"
+  },
+  {
+    "name": "thor",
+    "reason": "No name meaning or etymology.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Thor_(given_name)&oldid=1381788889"
   },
   {
     "name": "thurman",
@@ -10717,10 +10333,6 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Tippy&oldid=1158331309"
   },
   {
-    "name": "tisha",
-    "reason": "base name without meaning: tikhon"
-  },
-  {
     "name": "tiziana",
     "reason": "No name meaning or specific derivation given.",
     "source": "https://en.wikipedia.org/w/index.php?title=Tiziana&oldid=1269523901"
@@ -10749,10 +10361,6 @@
     "name": "tod",
     "reason": "No name meaning or specific derivation given.",
     "source": "https://en.wikipedia.org/w/index.php?title=Tod_(given_name)&oldid=1366088989"
-  },
-  {
-    "name": "tommie",
-    "reason": "base name without meaning: thomas"
   },
   {
     "name": "tomohito",
@@ -10893,10 +10501,6 @@
     "name": "tudor",
     "reason": "Competing origins or base names.",
     "source": "https://en.wikipedia.org/w/index.php?title=Tudor_(name)&oldid=1391928794"
-  },
-  {
-    "name": "tudur",
-    "reason": "base name without meaning: theodoric"
   },
   {
     "name": "tully",
@@ -11071,6 +10675,11 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Velma&oldid=1371905341"
   },
   {
+    "name": "vendela",
+    "reason": "No name meaning or etymology.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Vendela&oldid=1391906524"
+  },
+  {
     "name": "venus",
     "reason": "No derivation for this given-name spelling.",
     "source": "https://en.wikipedia.org/w/index.php?title=Venus_(given_name)&oldid=1366357209"
@@ -11119,6 +10728,11 @@
     "name": "viki",
     "reason": "No name meaning or specific derivation given.",
     "source": "https://en.wikipedia.org/w/index.php?title=Viki&oldid=1289237821"
+  },
+  {
+    "name": "vilhelm",
+    "reason": "base name without meaning: wilhelm",
+    "source": "https://en.wikipedia.org/w/index.php?title=Vilhelm&oldid=1375317802"
   },
   {
     "name": "vilma",
@@ -11334,11 +10948,6 @@
     "source": "https://en.wikipedia.org/w/index.php?title=Wolff&oldid=1386084093"
   },
   {
-    "name": "woody",
-    "reason": "Competing origins or base names.",
-    "source": "https://en.wikipedia.org/w/index.php?title=Woody_(name)&oldid=1392678225"
-  },
-  {
     "name": "wyndham",
     "reason": "No name meaning or specific derivation given.",
     "source": "https://en.wikipedia.org/w/index.php?title=Wyndham_(name)&oldid=1298439547"
@@ -11347,6 +10956,11 @@
     "name": "xhelal",
     "reason": "No meaning or origin is given.",
     "source": "https://en.wikipedia.org/w/index.php?title=Xhelal&oldid=1384789631"
+  },
+  {
+    "name": "ximeno",
+    "reason": "Excerpt does not identify Ximeno and discusses competing origins.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Semen_(name)&oldid=1384632475"
   },
   {
     "name": "yadira",
@@ -11377,6 +10991,11 @@
     "name": "yasukazu",
     "reason": "No meaning or origin is given.",
     "source": "https://en.wikipedia.org/w/index.php?title=Yasukazu&oldid=1384770138"
+  },
+  {
+    "name": "yekaterina",
+    "reason": "Excerpt gives no meaning or origin for Yekaterina itself.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Ekaterina&oldid=1391390050"
   },
   {
     "name": "yetta",
@@ -11442,6 +11061,11 @@
     "reason": "base name without meaning: zenon"
   },
   {
+    "name": "zenon",
+    "reason": "No name meaning or etymology.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Zenon_(given_name)&oldid=1382808029"
+  },
+  {
     "name": "zina",
     "reason": "base name without meaning: zinaida"
   },
@@ -11479,5 +11103,15 @@
     "name": "éibhear",
     "reason": "No name meaning or specific derivation given.",
     "source": "https://en.wikipedia.org/w/index.php?title=%C3%89ibhear&oldid=1188358685"
+  },
+  {
+    "name": "éilís",
+    "reason": "No name meaning or etymology.",
+    "source": "https://en.wikipedia.org/w/index.php?title=Eilish&oldid=1360887761"
+  },
+  {
+    "name": "þórdís",
+    "reason": "No name meaning or etymology.",
+    "source": "https://en.wikipedia.org/w/index.php?title=%C3%9E%C3%B3rd%C3%ADs&oldid=1160000186"
   }
 ]
