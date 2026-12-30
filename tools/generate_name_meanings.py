@@ -260,6 +260,14 @@ Further name etymologies are adapted from German and English Wikipedia contribut
 
 Some bluzi/name-db entries were wrong. tools/bluzi_corrections.json removes them or replaces them with AI-assisted summaries of German Wikipedia or English Wiktionary (CC BY-SA 4.0), linked per entry. Other bluzi/name-db meanings cite no sources.
 
+Names missing from the Jörg MICHAEL database (babynames_supplement.csv) come from official birth statistics, filtered to names given at least 20 times in one country over three years and converted to the app's frequency scale:
+- Germany (Berlin only), 2021-2023: BerlinOnline GmbH, based on data of the Berliner Landesamt für Bürger- und Ordnungsangelegenheiten (LABO), CC BY 3.0 DE (https://creativecommons.org/licenses/by/3.0/de/), https://github.com/berlin/haeufige-vornamen-berlin
+- Austria, 2023-2025: Statistik Austria, CC BY 4.0, https://data.statistik.gv.at
+- Switzerland, 2023-2025: Bundesamt für Statistik (BFS), https://www.bfs.admin.ch
+- England and Wales, 2023-2025: Office for National Statistics, contains public sector information licensed under the Open Government Licence v3.0, https://www.ons.gov.uk
+- France, 2023-2025: Insee, Fichier des prénoms, Licence Ouverte 2.0, https://www.insee.fr
+Their languages of origin come from English Wiktionary contributors (CC BY-SA 4.0; pages linked in tools/birth_name_origins.json). Which of these names are of foreign origin, and from where, was mostly judged by AI without a source (tools/birth_name_classification.txt) and may contain errors.
+
 Only forename-to-forename edges labeled "variant" are used. A variant match is displayed as the linked name's meaning, not asserted as the meaning of the requested spelling. Similar and cultural-equivalent edges are excluded.
 """
     ASSETS.mkdir(parents=True, exist_ok=True)

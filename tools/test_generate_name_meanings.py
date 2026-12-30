@@ -330,6 +330,15 @@ class WikipediaMergeTest(unittest.TestCase):
         self.assertEqual(["ada"], list(pages))
         self.assertTrue(source_url(pages["ada"]).startswith("https://en.wikipedia.org/"))
 
+    def test_meanings_about_the_excerpt_are_not_published(self):
+        records, review = merge_entries(
+            [{"name": "Julie", "meaning": "The excerpt gives no etymology.", "quote": "Form von"}],
+            self.PAGES,
+            {},
+        )
+        self.assertEqual([], records)
+        self.assertEqual(["julie"], [item["name"] for item in review])
+
     def test_unknown_base_goes_to_review(self):
         records, review = merge_entries(
             [{"name": "Julie", "meaning": "A form of Julia.", "quote": "Form von", "formOf": "Julia"}],
