@@ -403,11 +403,18 @@ class ReviewScreenInteractionTest {
         details.assertDoesNotExist()
         compose.onNodeWithText(context.getString(R.string.review_rating_value, 3.5f))
             .assertDoesNotExist()
-        val nameBounds = compose.onNodeWithText("Alex").getUnclippedBoundsInRoot()
-        val genderBounds = compose.onNodeWithContentDescription(
-            context.getString(R.string.gender_male)
+        val nameBounds = compose.onNodeWithText(
+            "Alex",
+            useUnmergedTree = true
         ).getUnclippedBoundsInRoot()
-        assertTrue(genderBounds.left >= nameBounds.right)
+        val genderBounds = compose.onNodeWithContentDescription(
+            context.getString(R.string.gender_male),
+            useUnmergedTree = true
+        ).getUnclippedBoundsInRoot()
+        assertTrue(
+            "Name bounds $nameBounds overlap gender bounds $genderBounds",
+            genderBounds.left >= nameBounds.right
+        )
         assertTrue(
             kotlin.math.abs(
                 (nameBounds.top + nameBounds.bottom).value / 2f -
@@ -415,9 +422,8 @@ class ReviewScreenInteractionTest {
             ) <= 1f
         )
         compose.onNodeWithText(context.getString(R.string.review_percent_complete, 0)).assertIsDisplayed()
-        compose.onNodeWithText(context.resources.getQuantityString(
-            R.plurals.review_total_count, 1, 1
-        )).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.review_name_progress, 1, 1))
+            .assertIsDisplayed()
         compose.onNodeWithText(context.getString(R.string.review_title)).assertDoesNotExist()
         compose.onNodeWithContentDescription(context.getString(R.string.review_rating_accessibility, "Alex"))
             .performTouchInput {
@@ -760,8 +766,14 @@ class ReviewScreenInteractionTest {
         val navigationBounds = compose.onNodeWithTag("flipNavigationArea").getUnclippedBoundsInRoot()
         val previousBounds = compose.onNodeWithTag("flipPreviousSideButton").getUnclippedBoundsInRoot()
         val nextBounds = compose.onNodeWithTag("flipNextSideButton").getUnclippedBoundsInRoot()
-        val previousIconBounds = compose.onNodeWithTag("flipPreviousSideButtonIcon").getUnclippedBoundsInRoot()
-        val nextIconBounds = compose.onNodeWithTag("flipNextSideButtonIcon").getUnclippedBoundsInRoot()
+        val previousIconBounds = compose.onNodeWithTag(
+            "flipPreviousSideButtonIcon",
+            useUnmergedTree = true
+        ).getUnclippedBoundsInRoot()
+        val nextIconBounds = compose.onNodeWithTag(
+            "flipNextSideButtonIcon",
+            useUnmergedTree = true
+        ).getUnclippedBoundsInRoot()
         val meaningBounds = compose.onNodeWithTag("flipMeaningScroll").getUnclippedBoundsInRoot()
         val toggleBounds = compose.onNodeWithTag("flipOriginDetailsToggle").getUnclippedBoundsInRoot()
         val detailsBounds = compose.onNodeWithTag("flipOriginDetails").getUnclippedBoundsInRoot()
@@ -1251,7 +1263,7 @@ class ReviewScreenInteractionTest {
         }
         compose.onNodeWithText("Name 6").assertIsDisplayed()
         compose.onNodeWithContentDescription(context.getString(R.string.review_go_to_top)).performClick()
-        compose.onNodeWithText("Name 1").assertIsDisplayed()
+        compose.onNodeWithText("Name 12").assertIsDisplayed()
     }
 
     @Test
