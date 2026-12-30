@@ -49,7 +49,7 @@ python tools/wikipedia_name_meanings.py merge path/to/workdir
 python tools/generate_name_meanings.py
 ```
 
-`fetch` covers the German-speaking countries by default; pass `--countries all` for every name in the database. It sends requests one at a time, at least a second apart, and backs off when Wikipedia asks it to.
+`fetch` covers the German-speaking countries by default; pass `--countries all` for every name in the database. Both lookup tools read the original and the birth-statistics supplement databases; use `--databases` to choose others. It sends requests one at a time, at least a second apart, and backs off when Wikipedia asks it to.
 
 Pass `--language en` to use English Wikipedia instead (its review file is `wikipedia_en_review.json`), and `--limit 100` to fetch only 100 random names that have an article, for a trial.
 

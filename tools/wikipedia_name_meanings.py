@@ -17,7 +17,8 @@ import urllib.parse
 import urllib.request
 
 from import_wiktionary_meanings import (
-    ASSETS, ROOT, USER_AGENT, covered_names, names_for_countries, read_json, write_json,
+    ASSETS, DATABASES, ROOT, USER_AGENT, covered_names, names_for_countries, read_json,
+    write_json,
 )
 
 
@@ -207,6 +208,8 @@ def merge_entries(entries, pages, known):
             reject(name, "quote not found in article")
         elif not entry.get("meaning", "").strip():
             reject(name, "empty meaning")
+        elif "excerpt" in entry["meaning"].lower():
+            reject(name, "meaning talks about the excerpt instead of the name")
         else:
             record = {
                 "name": name.lower(), "meaning": entry["meaning"].strip(),
@@ -282,11 +285,11 @@ def current_meanings():
     return records, known
 
 
-def fetch_command(directory, countries, batch_size, language, limit):
+def fetch_command(directory, countries, batch_size, language, limit, databases=DATABASES):
     records, _ = current_meanings()
     covered = covered_names(records, read_json(ASSETS / "name_meaning_variants.json"))
     reviewed = {item["name"] for item in read_json(WIKIS[language]["review"])}
-    names = names_for_countries(ASSETS / "babynames_original.csv", countries)
+    names = names_for_countries(databases, countries)
     targets = [n for n in names if n.lower() not in covered | reviewed]
     if "all" in countries and language == "de":
         # Looking up every title would take hours, so narrow by category first.
@@ -348,11 +351,13 @@ def main():
     parser.add_argument("--batch-size", type=int, default=120)
     parser.add_argument("--language", choices=sorted(WIKIS), default="de")
     parser.add_argument("--limit", type=int, help="stop after this many random names with articles")
+    parser.add_argument("--databases", nargs="+", type=pathlib.Path, default=DATABASES,
+                        help="name databases to take the names from")
     args = parser.parse_args()
     if args.command == "fetch":
         fetch_command(
             args.directory, set(args.countries.split(",")), args.batch_size,
-            args.language, args.limit,
+            args.language, args.limit, args.databases,
         )
     else:
         merge_command(args.directory)

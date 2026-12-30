@@ -20,7 +20,10 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "app" / "src" / "main" / "assets"
 IMPORTED = ROOT / "tools" / "wiktionary_name_meanings.json"
 REVIEW = ROOT / "tools" / "wiktionary_review.json"
+DATABASES = [ASSETS / "babynames_original.csv", ASSETS / "babynames_supplement.csv"]
 API = "https://en.wiktionary.org/w/api.php"
+# The page explains a different name spelled the same way (e.g. Arabic Isra as Spanish "Israel").
+WRONG_MATCHES = {"isra", "lum", "zayne"}
 USER_AGENT = "BabyNameCompass-DataImport/1.0 (https://github.com/singularity0821/BabyName)"
 
 LANGUAGES = {
@@ -422,15 +425,16 @@ def extract(titles, known, languages, fetch=download_pages, max_depth=3):
     return records, review
 
 
-def names_for_countries(path, countries):
+def names_for_countries(paths, countries):
     names = []
-    with open(path, encoding="utf-8") as file:
-        for row in csv.reader((line for line in file if not line.startswith("#")), delimiter=";"):
-            if len(row) < 2 or "+" in row[0]:
-                continue
-            tagged = {entry.split(":")[0] for entry in row[1].split(",")}
-            if "all" in countries or tagged & countries:
-                names.append(row[0].strip())
+    for path in paths:
+        with open(path, encoding="utf-8") as file:
+            for row in csv.reader((line for line in file if not line.startswith("#")), delimiter=";"):
+                if len(row) < 2 or "+" in row[0]:
+                    continue
+                tagged = {entry.split(":")[0] for entry in row[1].split(",")}
+                if "all" in countries or tagged & countries:
+                    names.append(row[0].strip())
     return sorted(set(names))
 
 
@@ -472,7 +476,9 @@ def write_json(path, items):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--countries", default="Germany,Austria,Swiss",
-                        help="comma-separated country labels from babynames_original.csv")
+                        help="comma-separated country labels from the name databases")
+    parser.add_argument("--databases", nargs="+", type=pathlib.Path, default=DATABASES,
+                        help="name databases to take the names from")
     parser.add_argument("--languages", default="de,en",
                         help="Wiktionary language codes, in order of preference")
     parser.add_argument("--sample", type=int, default=25,
@@ -493,8 +499,8 @@ def main():
     known = base_records(existing, curated)
     covered = covered_names(existing, read_json(ASSETS / "name_meaning_variants.json"))
     covered |= {item["name"].lower() for item in curated}
-    names = names_for_countries(ASSETS / "babynames_original.csv", set(args.countries.split(",")))
-    targets = [name for name in names if name.lower() not in covered]
+    names = names_for_countries(args.databases, set(args.countries.split(",")))
+    targets = [name for name in names if name.lower() not in covered | WRONG_MATCHES]
     if not targets:
         parser.error("no names without a meaning match these countries")
 
