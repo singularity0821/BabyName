@@ -52,6 +52,6 @@ python tools/generate_name_meanings.py
 
 By default it covers names tagged `Germany`, `Austria` or `Swiss`, preferring the German section of a page and falling back to the English one. Use `--countries` and `--languages` for other regions, for example `--countries France --languages fr,en`, or `--countries all` for every name (more than 30,000 names, so expect a long run).
 
-The importer sends at most one request per second, backs off when Wikimedia asks it to, and saves its results after every 1,000 names.
+The importer sends at most one request per second, backs off when Wikimedia asks it to, and saves its results after every 1,000 names. A variant or short form builds on the base name's sourced meaning from any of these pipelines, never on an unsourced `bluzi/name-db` one.
 
 Only clear patterns are published to `wiktionary_name_meanings.json`: glossed name elements, a single glossed source word, or a diminutive, variant or short form of a name with such a meaning. Uncertain, conflicting or unparsable entries go to `wiktionary_review.json`, as do spellings with several origins unless all of them are explained. Published entries are spot-checked, not reviewed one by one, so read the printed sample (`--sample`) and the diff before committing. To correct an entry, add it to `curated_name_meanings.json`, which takes precedence. Each record links to the Wiktionary revision it came from (`baseSource` is the base name's page).
