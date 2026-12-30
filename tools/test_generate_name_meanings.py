@@ -5,7 +5,7 @@ from generate_name_meanings import (
     redirect_variants,
 )
 from import_wiktionary_meanings import base_records, extract
-from wikipedia_name_meanings import merge_entries
+from wikipedia_name_meanings import find_articles, merge_entries, source_url
 
 
 def edge(left, right, relation="variant", target_type="fn"):
@@ -253,6 +253,27 @@ class WikipediaMergeTest(unittest.TestCase):
         self.assertEqual(["juliette"], [record["name"] for record in records])
         self.assertEqual("A form of Yulia. Yulia: Youthful.", records[0]["meaning"])
         self.assertEqual(["julie"], [item["name"] for item in review])
+
+    def test_link_markup_around_a_base_name_is_ignored(self):
+        records, _ = merge_entries(
+            [{"name": "Julie", "meaning": "A form of Julia.", "quote": "Form von",
+              "formOf": "Julia]]|Julia"}],
+            self.PAGES,
+            {"julia": {"meaning": "Youthful.", "source": "https://example.org/julia"}},
+        )
+        self.assertEqual("A form of Julia. Julia: Youthful.", records[0]["meaning"])
+
+    def test_english_search_keeps_name_articles_and_links_english_wikipedia(self):
+        texts = {
+            "Ada": "[[Category:English feminine given names]]",
+            "Bee": "[[Category:English-language surnames]]",
+        }
+        pages = find_articles(
+            ["ada", "bee"], language="en",
+            fetch=lambda titles, language: ({t: (1, texts[t]) for t in titles if t in texts}, {}),
+        )
+        self.assertEqual(["ada"], list(pages))
+        self.assertTrue(source_url(pages["ada"]).startswith("https://en.wikipedia.org/"))
 
     def test_unknown_base_goes_to_review(self):
         records, review = merge_entries(

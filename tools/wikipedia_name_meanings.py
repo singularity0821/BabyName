@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Add name meanings condensed from German Wikipedia name articles.
+"""Add name meanings condensed from German or English Wikipedia name articles.
 
 `fetch DIR` writes batches of article excerpts for names that still lack a meaning.
 An editor (person or AI) answers each batch with `entries_*.json` in the same folder,
-and `merge DIR` publishes the entries whose German quote really is in the article.
+and `merge DIR` publishes the entries whose quote really is in the article.
 """
 
 import argparse
 import json
 import pathlib
+import random
 import re
 import time
 import urllib.error
@@ -21,14 +22,29 @@ from import_wiktionary_meanings import (
 
 
 PUBLISHED = ROOT / "tools" / "wikipedia_name_meanings.json"
-REVIEW = ROOT / "tools" / "wikipedia_review.json"
-API = "https://de.wikipedia.org/w/api.php"
-SUFFIXES = ("", " (Vorname)", " (Name)")
-NAME_CATEGORY = re.compile(r"\[\[Kategorie:[^\]]*(Vorname|Personenname)")
-ORIGIN_HEADING = re.compile(r"^==+[^=\n]*(?:Herkunft|Bedeutung|Etymologie)[^\n]*\n", re.M)
+WIKIS = {
+    "de": {
+        "review": ROOT / "tools" / "wikipedia_review.json",
+        "suffixes": ("", " (Vorname)", " (Name)"),
+        "name_article": re.compile(r"\[\[Kategorie:[^\]]*(Vorname|Personenname)"),
+        "origin_heading": re.compile(
+            r"^==+[^=\n]*(?:Herkunft|Bedeutung|Etymologie)[^\n]*\n", re.M
+        ),
+    },
+    "en": {
+        "review": ROOT / "tools" / "wikipedia_en_review.json",
+        "suffixes": ("", " (given name)", " (name)"),
+        "name_article": re.compile(
+            r"\[\[Category:[^\]|]*(given names|nicknames)|\{\{(infobox )?given name\s*[|}\n]", re.I
+        ),
+        "origin_heading": re.compile(
+            r"^==+[^=\n]*(?:Etymology|Origin|Meaning|History)[^\n]*\n", re.M | re.I
+        ),
+    },
+}
 
 
-def api_results(parameters):
+def api_results(parameters, language="de"):
     """Yield every page of an API query, one request per second at most.
 
     Follows Wikimedia's etiquette: `maxlag` backs off while their servers are busy,
@@ -39,7 +55,10 @@ def api_results(parameters):
     }
     more = {}
     while True:
-        url = f"{API}?{urllib.parse.urlencode({**parameters, **more})}"
+        url = (
+            f"https://{language}.wikipedia.org/w/api.php?"
+            f"{urllib.parse.urlencode({**parameters, **more})}"
+        )
         for attempt in range(5):
             headers = None
             try:
@@ -81,12 +100,12 @@ def first_name_titles():
     return titles
 
 
-def query(titles):
+def query(titles, language="de"):
     pages, moves = {}, {}
     for result in api_results({
         "redirects": "1", "prop": "revisions", "rvprop": "content|ids", "rvslots": "main",
         "titles": "|".join(titles),
-    }):
+    }, language):
         for kind in ("normalized", "redirects"):
             moves.update({move["from"]: move["to"] for move in result["query"].get(kind, [])})
         for page in result["query"]["pages"]:
@@ -96,23 +115,26 @@ def query(titles):
     return pages, moves
 
 
-def find_articles(names, fetch=query):
-    """Return {name: page} for names that have a German Wikipedia name article."""
+def find_articles(names, fetch=query, language="de"):
+    """Return {name: page} for names that have a Wikipedia name article."""
+    wiki = WIKIS[language]
     found = {}
-    for suffix in SUFFIXES:
+    for suffix in wiki["suffixes"]:
         todo = [name for name in names if name not in found]
         for start in range(0, len(todo), 20):
             batch = todo[start:start + 20]
             titles = [name[:1].upper() + name[1:] + suffix for name in batch]
-            pages, moves = fetch(titles)
+            pages, moves = fetch(titles) if language == "de" else fetch(titles, language)
             for name, title in zip(batch, titles):
                 seen = set()
                 while title in moves and title not in seen:
                     seen.add(title)
                     title = moves[title]
-                if title in pages and NAME_CATEGORY.search(pages[title][1]):
+                if title in pages and wiki["name_article"].search(pages[title][1]):
                     revision, text = pages[title]
-                    found[name] = {"title": title, "revision": revision, "text": text}
+                    found[name] = {
+                        "title": title, "revision": revision, "text": text, "language": language,
+                    }
     return found
 
 
@@ -120,20 +142,28 @@ def strip_notes(text):
     return re.sub(r"<ref[^>]*/>|<ref.*?</ref>|<!--.*?-->", "", text, flags=re.S)
 
 
-def excerpt(text, limit=1200):
+def strip_boxes(text):
+    """Remove infoboxes and other templates that start on their own line."""
+    return re.sub(r"^\{\{(?:[^{}]|\{\{(?:[^{}]|\{\{[^{}]*\}\})*\}\})*\}\}\s*", "", text, flags=re.M)
+
+
+def excerpt(text, limit=1200, language="de"):
     """The introduction plus any origin or meaning sections."""
     text = strip_notes(text)
-    parts = [re.split(r"^==", text, maxsplit=1, flags=re.M)[0][-500:]]
+    intro = re.split(r"^==", text, maxsplit=1, flags=re.M)[0]
+    # German introductions end with the definition, English ones start with it.
+    parts = [intro[-500:] if language == "de" else strip_boxes(intro).strip()[:700]]
     parts += [
         re.split(r"^==", section, maxsplit=1, flags=re.M)[0]
-        for section in ORIGIN_HEADING.split(text)[1:]
+        for section in WIKIS[language]["origin_heading"].split(text)[1:]
     ]
     return "\n".join(part.strip() for part in parts)[:limit]
 
 
 def source_url(page):
     title = urllib.parse.quote(page["title"].replace(" ", "_"), safe="()")
-    return f"https://de.wikipedia.org/w/index.php?title={title}&oldid={page['revision']}"
+    host = f"{page.get('language', 'de')}.wikipedia.org"
+    return f"https://{host}/w/index.php?title={title}&oldid={page['revision']}"
 
 
 def merge_entries(entries, pages, known):
@@ -172,7 +202,9 @@ def merge_entries(entries, pages, known):
             if entry.get("baseOnly"):
                 record["baseOnly"] = True
             if entry.get("formOf"):
-                linked.append((record, entry["formOf"].lower()))
+                # Editors sometimes copy wiki link markup such as "Adam]]|Adam".
+                parts = [p.strip(" []") for p in entry["formOf"].split("|") if p.strip(" []")]
+                linked.append((record, parts[-1].lower() if parts else entry["formOf"]))
             else:
                 records.append(record)
 
@@ -225,17 +257,27 @@ def current_meanings():
     return records, known
 
 
-def fetch_command(directory, countries, batch_size):
+def fetch_command(directory, countries, batch_size, language, limit):
     records, _ = current_meanings()
     covered = covered_names(records, read_json(ASSETS / "name_meaning_variants.json"))
-    reviewed = {item["name"] for item in read_json(REVIEW)}
+    reviewed = {item["name"] for item in read_json(WIKIS[language]["review"])}
     names = names_for_countries(ASSETS / "babynames_original.csv", countries)
     targets = [n for n in names if n.lower() not in covered | reviewed]
-    if "all" in countries:
+    if "all" in countries and language == "de":
         # Looking up every title would take hours, so narrow by category first.
         titled = first_name_titles()
         targets = [n for n in targets if n.lower() in titled]
-    pages = find_articles(targets)
+    if limit:
+        # A random trial: look names up until enough of them have an article.
+        random.Random(0).shuffle(targets)
+        pages, checked = {}, 0
+        while len(pages) < limit and checked < len(targets):
+            pages.update(find_articles(targets[checked:checked + 100], language=language))
+            checked += 100
+        pages = dict(list(pages.items())[:limit])
+        targets = targets[:checked]
+    else:
+        pages = find_articles(targets, language=language)
     directory.mkdir(parents=True, exist_ok=True)
     write = lambda name, data: (directory / name).write_text(
         json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8"
@@ -244,7 +286,10 @@ def fetch_command(directory, countries, batch_size):
     ordered = sorted(pages)
     for index, start in enumerate(range(0, len(ordered), batch_size), 1):
         write(f"batch_{index:02}.json", [
-            {"name": n, "title": pages[n]["title"], "text": excerpt(pages[n]["text"])}
+            {
+                "name": n, "title": pages[n]["title"],
+                "text": excerpt(pages[n]["text"], language=language),
+            }
             for n in ordered[start:start + batch_size]
         ])
     print(f"{len(targets)} names without a meaning, {len(pages)} with an article.")
@@ -260,7 +305,8 @@ def merge_command(directory):
     _, known = current_meanings()
     records, review = merge_entries(entries, pages, known)
     names = {entry["name"].lower() for entry in entries}
-    for path, new_items in ((PUBLISHED, records), (REVIEW, review)):
+    language = next(iter(pages.values()), {}).get("language", "de")
+    for path, new_items in ((PUBLISHED, records), (WIKIS[language]["review"], review)):
         kept = [item for item in read_json(path) if item["name"] not in names]
         write_json(path, kept + list({item["name"]: item for item in new_items}.values()))
     missing = sorted(set(pages) - {entry["name"] for entry in entries})
@@ -274,9 +320,14 @@ def main():
     parser.add_argument("directory", type=pathlib.Path)
     parser.add_argument("--countries", default="Germany,Austria,Swiss")
     parser.add_argument("--batch-size", type=int, default=120)
+    parser.add_argument("--language", choices=sorted(WIKIS), default="de")
+    parser.add_argument("--limit", type=int, help="stop after this many random names with articles")
     args = parser.parse_args()
     if args.command == "fetch":
-        fetch_command(args.directory, set(args.countries.split(",")), args.batch_size)
+        fetch_command(
+            args.directory, set(args.countries.split(",")), args.batch_size,
+            args.language, args.limit,
+        )
     else:
         merge_command(args.directory)
 
