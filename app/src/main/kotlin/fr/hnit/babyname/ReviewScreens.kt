@@ -883,6 +883,23 @@ internal fun ListReviewScreen(
     } else {
         listState.firstVisibleItemIndex.coerceIn(0, items.lastIndex) + 1
     }
+    var detailId by remember { mutableStateOf<Int?>(null) }
+    var searchDetailId by remember { mutableStateOf<Int?>(null) }
+    detailId?.takeIf { it in items || it == searchDetailId }?.let { nameId ->
+        val item = itemForId(nameId)
+        ReviewDetailOverlay(
+            item = item,
+            judgmentMode = judgmentMode,
+            onDismiss = {
+                detailId = null
+                searchDetailId = null
+            },
+            onSpeak = onSpeak,
+            onRatingChange = { onRatingChange(item.id, it) },
+            onReactionChange = { onReactionChange(item.id, it) },
+            onSearchWiktionary = onSearchWiktionary
+        )
+    }
     ReviewSurface(
         title = title,
         subtitle = reviewCountSubtitle(items.size, total),
@@ -900,23 +917,18 @@ internal fun ListReviewScreen(
         origins = origins,
         onFiltersChange = onFiltersChange,
         candidates = candidates,
-        onSelectCandidate = onSelectCandidate,
+        onSelectCandidate = { id ->
+            if (id in items) {
+                searchDetailId = null
+                onSelectCandidate(id)
+            } else {
+                detailId = id
+                searchDetailId = id
+            }
+        },
         onAddCandidate = onAddCandidate
     ) {
         val scope = rememberCoroutineScope()
-        var detailId by remember { mutableStateOf<Int?>(null) }
-        items.firstOrNull { it == detailId }?.let { nameId ->
-            val item = itemForId(nameId)
-            ReviewDetailOverlay(
-                item = item,
-                judgmentMode = judgmentMode,
-                onDismiss = { detailId = null },
-                onSpeak = onSpeak,
-                onRatingChange = { onRatingChange(item.id, it) },
-                onReactionChange = { onReactionChange(item.id, it) },
-                onSearchWiktionary = onSearchWiktionary
-            )
-        }
         var handledSortRevision by remember { mutableIntStateOf(sortRevision) }
         LaunchedEffect(sortRevision) {
             if (handledSortRevision != sortRevision) {
