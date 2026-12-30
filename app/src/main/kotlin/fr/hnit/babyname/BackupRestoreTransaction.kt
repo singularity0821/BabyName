@@ -28,9 +28,14 @@ internal object BackupRestoreTransaction {
     private const val CUSTOM_NAMES = "custom_names.json"
     private const val SETTINGS = "settings.json"
     private const val INVENTORY = "inventory.json"
+    private const val SHARED_RUN_DIRECTORY = "shared-runs"
 
     private fun managed(name: String): Boolean =
-        name == DATABASE || name == CUSTOM_NAMES || name == SETTINGS || name.endsWith(".baby")
+        name == DATABASE || name == CUSTOM_NAMES || name == SETTINGS ||
+            name == SharedRunStore.BACKUP_STATE_FILE || name.endsWith(".baby")
+
+    private fun isSharedRunManifest(name: String): Boolean =
+        name.endsWith(".manifest.json") && isUuid(name.removeSuffix(".manifest.json"))
 
     fun requireSupportedFiles(files: File) {
         val unknown = files.listFiles()?.filter {
@@ -38,6 +43,9 @@ internal object BackupRestoreTransaction {
                 WORK, FINISHED -> !it.isDirectory
                 "profileInstalled" -> !it.isFile
                 BackupRecoveryData.PENDING, BackupRecoveryData.HISTORY -> !it.isDirectory
+                SHARED_RUN_DIRECTORY -> !it.isDirectory || it.listFiles()?.any {
+                    !it.isFile || !isSharedRunManifest(it.name)
+                } != false
                 else -> !it.isFile || !managed(it.name)
             }
         }
@@ -94,6 +102,13 @@ internal object BackupRestoreTransaction {
                     }
                     result["${entry.name}/${file.name}"] = file
                 }
+            } else if (entry.name == SHARED_RUN_DIRECTORY) {
+                check(entry.isDirectory) { "Invalid shared-run storage" }
+                val children = entry.listFiles() ?: error("Cannot list shared-run storage")
+                for (file in children) {
+                    check(file.isFile && isSharedRunManifest(file.name)) { "Unsupported shared-run data" }
+                    result["$SHARED_RUN_DIRECTORY/${file.name}"] = file
+                }
             }
         }
         return result
@@ -106,7 +121,12 @@ internal object BackupRestoreTransaction {
     }
 
     private fun removeTemporaryFiles(root: File, operations: RestoreFileOperations) {
-        for (directory in listOf(root, File(root, BackupRecoveryData.PENDING), File(root, BackupRecoveryData.HISTORY))) {
+        for (directory in listOf(
+            root,
+            File(root, BackupRecoveryData.PENDING),
+            File(root, BackupRecoveryData.HISTORY),
+            File(root, SHARED_RUN_DIRECTORY)
+        )) {
             val temporary = File(directory, ".backup-restore-tmp")
             if (temporary.exists()) {
                 check(temporary.delete()) { "Cannot remove restore temporary file" }
@@ -116,7 +136,7 @@ internal object BackupRestoreTransaction {
     }
 
     private fun removeEmptyRecoveryDirectories(root: File, operations: RestoreFileOperations) {
-        for (name in listOf(BackupRecoveryData.PENDING, BackupRecoveryData.HISTORY)) {
+        for (name in listOf(BackupRecoveryData.PENDING, BackupRecoveryData.HISTORY, SHARED_RUN_DIRECTORY)) {
             val dir = File(root, name)
             if (dir.isDirectory && dir.listFiles()?.isEmpty() == true) {
                 check(dir.delete()) { "Cannot remove empty recovery directory" }
@@ -185,6 +205,18 @@ internal object BackupRestoreTransaction {
                 objects.flush()
             }
         }
+        writeFile(File(directory, SharedRunStore.BACKUP_STATE_FILE)) {
+            it.write(SharedRunCodec.encodeSessions(snapshot.sharedRuns))
+        }
+        if (snapshot.sharedRuns.isNotEmpty()) {
+            val sharedRunsDirectory = File(directory, SHARED_RUN_DIRECTORY)
+            check(sharedRunsDirectory.mkdir()) { "Cannot prepare shared-run backup data" }
+            snapshot.sharedRuns.forEach { session ->
+                writeFile(File(sharedRunsDirectory, "${session.id}.manifest.json")) {
+                    it.write(SharedRunCodec.encodeManifest(session.manifest))
+                }
+            }
+        }
         BackupRecoveryData.write(directory, snapshot) { file, bytes -> writeFile(file) { it.write(bytes) } }
         val inventory = org.json.JSONObject()
         managedFiles(directory).forEach { (name, file) -> inventory.put(name, digest(file)) }
@@ -226,14 +258,31 @@ internal object BackupRestoreTransaction {
             check(file.name == "${project.iD}.baby") { "Invalid staged project" }
             project
         }
+        val sharedRunsFile = File(directory, SharedRunStore.BACKUP_STATE_FILE)
+        val sharedRuns = if (sharedRunsFile.isFile) {
+            SharedRunCodec.decodeSessions(sharedRunsFile.readBytes())
+        } else {
+            emptyList()
+        }
+        val expectedManifestNames = sharedRuns.map { "$SHARED_RUN_DIRECTORY/${it.id}.manifest.json" }.toSet()
+        check(files.keys.filter { it.startsWith("$SHARED_RUN_DIRECTORY/") }.toSet() == expectedManifestNames) {
+            "Shared-run manifests do not match backup state"
+        }
+        sharedRuns.forEach { session ->
+            val manifestFile = files.getValue("$SHARED_RUN_DIRECTORY/${session.id}.manifest.json")
+            check(SharedRunCodec.decodeManifest(manifestFile.readBytes()) == session.manifest) {
+                "Shared-run manifest does not match backup state"
+            }
+        }
         val (pending, history) = BackupRecoveryData.read(directory)
         return BackupSnapshot(
             File(directory, DATABASE).readBytes(), settings.getBoolean("next_on_rating"),
             settings.getString("version"), projects, customNames,
             ReviewJudgmentMode.valueOf(settings.getString("judgment_mode")), pending, history,
             settings.optDouble("hide_below_rating", DEFAULT_HIDE_BELOW_RATING.toDouble()).toFloat(),
-            if (settings.has("default_sort")) ReviewSort.valueOf(settings.getString("default_sort"))
-            else ReviewSort.RANDOM
+            sharedRuns,
+            ReviewSort.entries.firstOrNull { it.name == settings.optString("default_sort") }
+                ?: ReviewSort.RANDOM
         ).also(BackupArchive::validate)
     }
 
@@ -242,8 +291,8 @@ internal object BackupRestoreTransaction {
         check(actual.database.contentEquals(expected.database) &&
             actual.nextOnRating == expected.nextOnRating && actual.settingsVersion == expected.settingsVersion &&
             actual.customNames == expected.customNames && actual.judgmentMode == expected.judgmentMode &&
-            actual.hideBelowRating == expected.hideBelowRating && actual.defaultSort == expected.defaultSort &&
-            actual.pending == expected.pending) {
+            actual.hideBelowRating == expected.hideBelowRating && actual.pending == expected.pending &&
+            actual.sharedRuns == expected.sharedRuns && actual.defaultSort == expected.defaultSort) {
             "Staged data verification failed"
         }
         val byId = expected.projects.associateBy { it.iD }
@@ -299,7 +348,11 @@ internal object BackupRestoreTransaction {
             operations.syncDirectory(original)
             operations.syncDirectory(replacement)
             for (root in listOf(original, replacement)) {
-                for (name in listOf(BackupRecoveryData.PENDING, BackupRecoveryData.HISTORY)) {
+                for (name in listOf(
+                    BackupRecoveryData.PENDING,
+                    BackupRecoveryData.HISTORY,
+                    SHARED_RUN_DIRECTORY
+                )) {
                     val directory = File(root, name)
                     if (directory.exists()) operations.syncDirectory(directory)
                 }

@@ -43,16 +43,19 @@ private data class PendingDestructiveConfirmation(
 
 class MainActivity : UpdateViewListener, AppCompatActivity() {
     private val projectRevision = mutableIntStateOf(0)
+    private val sharedRuns = mutableStateOf<List<SharedRunSession>>(emptyList())
     private val destructiveConfirmation = mutableStateOf<PendingDestructiveConfirmation?>(null)
     private val messageDialog = mutableStateOf<MessageDialogRequest?>(null)
     private val recoveryLayoutChoice = mutableStateOf<NameIdRecoveryLayoutChoice?>(null)
     private val recoveryConfirmation = mutableStateOf<NameIdRecoveryConfirmation?>(null)
+    private var sharedRunLoadVersion = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (!restoreInProgress.value) {
             try {
                 BackupRestoreTransaction.recover(filesDir)
+                SharedRunStore.applyPendingRestore(applicationContext)
             } catch (e: Exception) {
                 restoreNeedsReload.value = true
                 enableEdgeToEdge()
@@ -99,6 +102,7 @@ class MainActivity : UpdateViewListener, AppCompatActivity() {
                         projects = projects,
                         projectRevision = projectRevision.intValue,
                         projectsLoaded = projects_isLoaded,
+                        sharedRuns = sharedRuns.value,
                         onReviewNames = { project ->
                             if (settingsReady()) {
                                 doReviewNames(project)
@@ -108,7 +112,32 @@ class MainActivity : UpdateViewListener, AppCompatActivity() {
                         onClone = { project -> doCloneProject(project) },
                         onResetScores = { project -> if (settingsReady()) doResetScores(project) },
                         onDelete = { project -> doDeleteProject(project) },
-                        onShowTopNames = { project -> if (settingsReady()) doShowTop10(project) },
+                        onShowTopNames = { project, sharedSession ->
+                            if (settingsReady()) {
+                                if (sharedSession != null) {
+                                    startActivity(
+                                        SharedRunActivity.topNamesIntent(this, sharedSession.id)
+                                    )
+                                } else {
+                                    doShowTop10(project)
+                                }
+                            }
+                        },
+                        onCompareTogether = { project ->
+                            val position = projects.indexOf(project)
+                            if (position >= 0) {
+                                startActivity(SharedRunActivity.createIntent(this, position))
+                            }
+                        },
+                        onReviewSharedRun = { session ->
+                            startActivity(SharedRunActivity.reviewIntent(this, session.id))
+                        },
+                        onSharedRuns = {
+                            startActivity(SharedRunActivity.listIntent(this))
+                        },
+                        onOpenSharedRun = { session ->
+                            startActivity(SharedRunActivity.openIntent(this, session.id))
+                        },
                         onNewRun = { if (settingsReady()) doNewBaby() },
                         onSettings = {
                             startActivity(Intent(applicationContext, SettingsHubActivity::class.java))
@@ -215,8 +244,76 @@ class MainActivity : UpdateViewListener, AppCompatActivity() {
 
     override fun onResume() {
         updateView()
-        if (!restoreInProgress.value && !restoreNeedsReload.value) storeProjects(this)
+        if (!restoreInProgress.value && !restoreNeedsReload.value) {
+            storeProjects(this)
+            reloadSharedRuns()
+        }
         super.onResume()
+    }
+
+    private fun reloadSharedRuns() {
+        if (!projects_isLoaded) return
+        val loadVersion = ++sharedRunLoadVersion
+        val projectSnapshot = projects.toList()
+        thread(name = "shared-run-home-load") {
+            try {
+                val loaded = linkLegacySharedRunSources(
+                    SharedRunStore.loadAll(applicationContext),
+                    projectSnapshot
+                )
+                runOnUiThread {
+                    if (loadVersion == sharedRunLoadVersion && !isFinishing && !isDestroyed) {
+                        sharedRuns.value = loaded
+                    }
+                }
+            } catch (e: Exception) {
+                runOnUiThread {
+                    if (loadVersion == sharedRunLoadVersion && !isFinishing && !isDestroyed) {
+                        messageDialog.value = MessageDialogRequest(
+                            title = getString(R.string.shared_runs_load_error_title),
+                            message = getString(
+                                R.string.shared_runs_load_error_message,
+                                e.localizedMessage ?: e.javaClass.simpleName
+                            ),
+                            confirmLabel = getString(android.R.string.ok),
+                            onConfirm = { messageDialog.value = null },
+                            onDismissRequest = { messageDialog.value = null }
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    private fun linkLegacySharedRunSources(
+        sessions: List<SharedRunSession>,
+        availableProjects: List<BabyNameProject>
+    ): List<SharedRunSession> = sessions.map { session ->
+        if (session.sourceProjectId != null ||
+            session.localParticipantId != session.manifest.owner.id
+        ) {
+            return@map session
+        }
+        val matches = availableProjects.filter { project ->
+            projectMatchesSharedManifest(project, session.manifest)
+        }
+        val sourceProject = matches.singleOrNull() ?: return@map session
+        session.copy(sourceProjectId = sourceProject.iD).also {
+            SharedRunStore.saveMetadata(applicationContext, it)
+        }
+    }
+
+    private fun projectMatchesSharedManifest(
+        project: BabyNameProject,
+        manifest: SharedRunManifest
+    ): Boolean {
+        if (project.getDisplayTitle(this) != manifest.title) return false
+        val names = project.nexts.distinct().map { database.getName(it) }
+        return names.size == manifest.candidates.size &&
+            names.zip(manifest.candidates).all { (name, candidate) ->
+                name.name == candidate.name &&
+                    name.origins.map { SharedRunOrigin(it.name, it.gender) } == candidate.origins
+            }
     }
 
     private fun reloadRestoredData() {
@@ -290,6 +387,7 @@ class MainActivity : UpdateViewListener, AppCompatActivity() {
                     projects.addAll(loaded)
                     projects_isLoaded = true
                     updateView()
+                    reloadSharedRuns()
                     return
                 }
                 val (filename, project, snapshot) = pending[index]
@@ -393,6 +491,7 @@ class MainActivity : UpdateViewListener, AppCompatActivity() {
 
         fun reloadData(context: Context) {
             BackupRestoreTransaction.recover(context.filesDir)
+            SharedRunStore.applyPendingRestore(context)
             projects_isLoaded = false
             projects.clear()
             database.loadDatabase(context)

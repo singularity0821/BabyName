@@ -21,11 +21,17 @@ If you're thinking about changing your name — for a transition or any other re
 * Find an existing candidate or add a custom name to the current run. Scroll review also offers gender and origin filters, name matching, and sorting by relevance, name, or rating.
 * Shuffle or jump through Flip review; drop unrated names or the lowest-rated 20%, restore removed names, and view or copy a run's top names.
 
+### Find a name together
+
+* Start a shared run from a saved run and pair nearby phones with a QR invite or NFC tap. Existing ratings are copied into the owner's private shared-run ratings; the saved shortlist itself is left unchanged. Each parent rates offline in the standard review screen, and matches appear only after both finish and sync. Either parent can revisit ratings or delete their local copy.
+* QR and NFC exchange the invite; secure Bluetooth Classic RFCOMM carries session packets directly between phones, with the invite secret authenticating each connection. Both phones must use a compatible app version, and hosting requires a user-approved 2-minute discoverability window. No cloud account or server is used.
+
 ### Manage data
 
 * Add to or replace the name database from a text file, export it as CSV, or reset it to the bundled collection.
 * Back up and restore saved runs, custom names, the current database, settings, and recovery data through the Android document picker. See [Backup and restore](#backup-and-restore) for limitations.
 * The app follows the device's light or dark theme and includes English, French, and German translations.
+* Back up and restore shared runs, custom names, the current database, settings, and recovery data through the Android document picker. See [Backup and restore](#backup-and-restore) for limitations.
 
 ## Getting started
 
@@ -37,9 +43,9 @@ To build locally, install JDK 17, Android SDK 37.2, and Gradle 9.9.4 or newer, t
 
 Open **Settings → Backup and restore** to save a ZIP file with the Android document picker. The backup is not encrypted and may contain private choices and ratings; store it somewhere private. Database CSV export remains a separate feature.
 
-Restore validates the selected backup and asks for confirmation before replacing all current runs, the database, and settings. It does not merge data. The versioned backup format is separate from the app's existing `.baby` files; older app versions may not be able to read newer backups. If an app version adds data that this backup format does not yet support, backup and restore are blocked rather than silently dropping it.
+Restore validates the selected backup and asks for confirmation before replacing all current saved and shared runs, the database, and settings. It does not merge data. Backups made before shared runs were supported restore with no shared runs, replacing any currently stored shared runs. The versioned backup format is separate from the app's existing `.baby` files; older app versions may not be able to read newer backups. If an app version adds data that this backup format does not yet support, backup and restore are blocked rather than silently dropping it.
 
-Backup format version 9 is a ZIP containing `manifest.json` (format and app version), `babynames.csv`, `custom_names.json`, `settings.json`, `projects.json`, and `recovery.json`. Runs include their IDs, filters, candidate order, position, independent ratings and reactions, removed-name history, and name ID layout version; settings include the rating style, rating cutoff, and default sort. Deferred name-ID recovery snapshots and recovery history are included. Recovery originals are preserved as validated project data and regenerated when restored, so their serialized bytes need not be identical. Earlier supported formats can also be restored using their legacy name ordering; versions 1 and 2 have no reactions and default to stars. Unknown formats and unexpected entries are rejected. The archive and total expanded contents are each limited to 64 MiB, with a 32 MiB limit per entry.
+Backup format version 10 is a ZIP containing `manifest.json` (format and app version), `babynames.csv`, `custom_names.json`, `settings.json`, `projects.json`, `recovery.json`, and `shared-runs.json`. Shared-run backups include candidate snapshots, participant states, ratings, and pairing secrets; the archive is not encrypted, so protect it as private data. Saved runs include their IDs, filters, candidate order, position, independent ratings and reactions, removed-name history, and name ID layout version; settings include the rating style, rating cutoff, and default sort. Deferred name-ID recovery snapshots and recovery history are included. Recovery originals are preserved as validated project data and regenerated when restored, so their serialized bytes need not be identical. Earlier supported formats can also be restored; versions 1 and 2 have no reactions and default to stars, and older formats do not contain shared runs. Unknown formats and unexpected entries are rejected. The archive and total expanded contents are each limited to 64 MiB, with a 32 MiB limit per entry.
 
 Names created in review are stored separately from the imported name database, without origin
 or gender information. Database export and reset affect the imported collection, not these names.

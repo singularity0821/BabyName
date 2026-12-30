@@ -32,6 +32,7 @@ internal data class BackupSnapshot(
     val pending: List<BackupPendingRecovery> = emptyList(),
     val history: List<BackupRecoveryHistory> = emptyList(),
     val hideBelowRating: Float = DEFAULT_HIDE_BELOW_RATING,
+    val sharedRuns: List<SharedRunSession> = emptyList(),
     val defaultSort: ReviewSort = ReviewSort.RANDOM
 )
 
@@ -39,12 +40,13 @@ internal data class BackupPendingRecovery(val projectId: String, val before: Lis
 internal data class BackupRecoveryHistory(val filename: String, val project: BabyNameProject, val metadata: String)
 
 internal object BackupArchive {
-    private const val CURRENT_FORMAT = 9
+    private const val CURRENT_FORMAT = 10
     private const val MAX_ARCHIVE_BYTES = 64 * 1024 * 1024
     private const val MAX_ENTRY_BYTES = 32 * 1024 * 1024
     private val legacyEntries = setOf("manifest.json", "babynames.csv", "projects.json", "settings.json")
     private val oldEntries = legacyEntries + "custom_names.json"
     private val entries = oldEntries + "recovery.json"
+    private val currentEntries = entries + "shared-runs.json"
     internal val validId = Regex("[A-Za-z0-9_-]{1,128}")
 
     private fun JSONObject.requireFields(vararg names: String) {
@@ -108,6 +110,7 @@ internal object BackupArchive {
             history.put(JSONObject().put("filename", it.filename)
                 .put("project", encodeProject(it.project)).put("metadata", JSONObject(it.metadata)))
         }
+        val sharedRuns = SharedRunCodec.encodeSessions(snapshot.sharedRuns)
         val contents = linkedMapOf(
             "manifest.json" to JSONObject().put("format", CURRENT_FORMAT)
                 .put("producer", BuildConfig.VERSION_NAME).toString().toByteArray(Charsets.UTF_8),
@@ -121,7 +124,8 @@ internal object BackupArchive {
                 .put("judgmentMode", snapshot.judgmentMode.name)
                 .put("hideBelowRating", snapshot.hideBelowRating)
                 .put("defaultSort", snapshot.defaultSort.name)
-                .toString().toByteArray(Charsets.UTF_8)
+                .toString().toByteArray(Charsets.UTF_8),
+            "shared-runs.json" to sharedRuns
         )
         writeContents(contents, output)
     }
@@ -213,7 +217,7 @@ internal object BackupArchive {
         ZipInputStream(ByteArrayInputStream(bytes)).use { zip ->
             while (true) {
                 val entry = zip.nextEntry ?: break
-                require(!entry.isDirectory && entry.name in entries && entry.name !in contents) {
+                require(!entry.isDirectory && entry.name in currentEntries && entry.name !in contents) {
                     "Invalid backup entry"
                 }
                 val buffer = ByteArray(8192)
@@ -234,7 +238,9 @@ internal object BackupArchive {
                     entry.crc == metadata.crc && entry.method == metadata.method) { "Invalid backup entry metadata" }
             }
         }
-        require(contents.keys in setOf(entries, oldEntries, legacyEntries)) { "Backup is incomplete" }
+        require(contents.keys in setOf(currentEntries, entries, oldEntries, legacyEntries)) {
+            "Backup is incomplete"
+        }
         fun text(name: String): String = Charsets.UTF_8.newDecoder()
             .onMalformedInput(CodingErrorAction.REPORT)
             .onUnmappableCharacter(CodingErrorAction.REPORT)
@@ -244,7 +250,9 @@ internal object BackupArchive {
         val format = integer(manifest.get("format"))
         require((format == 1 && contents.keys == legacyEntries) ||
             (format in 2..3 && contents.keys == oldEntries) ||
-            (format in 4..CURRENT_FORMAT && contents.keys == entries)) {
+            (format in 4..9 && contents.keys == entries) ||
+            (format in 7..8 && contents.keys == currentEntries) ||
+            (format == CURRENT_FORMAT && contents.keys == currentEntries)) {
             "Unsupported backup format"
         }
         manifest.string("producer")
@@ -261,8 +269,11 @@ internal object BackupArchive {
         fun decodeProject(json: JSONObject, format: Int): BabyNameProject {
             val projectFields = arrayOf("id", "title", "gender", "includeNeutral", "origins", "originsLogic",
                 "pattern", "patternFlags", "scores", "nexts", "nextsIndex")
+            val hasNamePatternFilters = format >= 8 || json.has("namePatternFilters")
             json.requireFields(*(when {
-                format >= 7 -> projectFields + arrayOf("nameIdLayoutVersion", "needSaving", "namePatternFilters")
+                format >= 8 || hasNamePatternFilters ->
+                    projectFields + arrayOf("nameIdLayoutVersion", "needSaving", "namePatternFilters")
+                format == 7 -> projectFields + arrayOf("nameIdLayoutVersion", "needSaving")
                 format == 6 -> projectFields + arrayOf("nameIdLayoutVersion", "needSaving")
                 format == 5 -> projectFields + arrayOf("removed", "nameIdLayoutVersion", "needSaving")
                 format == 4 -> projectFields + arrayOf("removed", "reactions", "nameIdLayoutVersion", "needSaving")
@@ -285,7 +296,7 @@ internal object BackupArchive {
             })
             project.originsSelectionLogic = BabyNameProject.OriginsLogic.valueOf(json.string("originsLogic"))
             project.pattern = Pattern.compile(json.string("pattern"), integer(json.get("patternFlags")))
-            if (format >= 7) {
+            if (hasNamePatternFilters) {
                 val rawFilters = json.get("namePatternFilters")
                 project.namePatternFilters = if (rawFilters == JSONObject.NULL) {
                     null
@@ -299,12 +310,17 @@ internal object BackupArchive {
                         "maximumLetters",
                         "ignoreCase"
                     )
-                    rawFilters.requireFields(*if (format >= 8) {
+                    val hasConditions = rawFilters.has("conditions")
+                    val hasLogic = rawFilters.has("logic")
+                    require(hasConditions == hasLogic && (!hasConditions || format >= 8)) {
+                        "Invalid name pattern filter fields"
+                    }
+                    rawFilters.requireFields(*if (hasConditions) {
                         filterFields + arrayOf("conditions", "logic")
                     } else {
                         filterFields
                     })
-                    val conditions = if (format < 8 || rawFilters.isNull("conditions")) {
+                    val conditions = if (!hasConditions || rawFilters.isNull("conditions")) {
                         null
                     } else {
                         val array = rawFilters.get("conditions")
@@ -320,7 +336,7 @@ internal object BackupArchive {
                             )
                         }
                     }
-                    val logic = if (format < 8 || rawFilters.isNull("logic")) {
+                    val logic = if (!hasLogic || rawFilters.isNull("logic")) {
                         null
                     } else {
                         NamePatternConditionLogic.valueOf(rawFilters.string("logic"))
@@ -438,10 +454,16 @@ internal object BackupArchive {
                 isValidRatingCutoff(floatValue)) { "Invalid rating cutoff" }
             floatValue
         } else DEFAULT_HIDE_BELOW_RATING
+        val defaultSort = if (settings.has("defaultSort")) {
+            ReviewSort.valueOf(settings.string("defaultSort"))
+        } else ReviewSort.RANDOM
         val snapshot = BackupSnapshot(contents.getValue("babynames.csv"), settings.boolean("nextOnRating"),
             settings.string("version"), projects, customNames,
             if (format >= 3) ReviewJudgmentMode.valueOf(settings.string("judgmentMode"))
             else ReviewJudgmentMode.STARS, pending, history, hideBelowRating,
+            if ("shared-runs.json" in contents) {
+                SharedRunCodec.decodeSessions(contents.getValue("shared-runs.json"))
+            } else emptyList(),
             if (format >= 8) ReviewSort.valueOf(settings.string("defaultSort")) else ReviewSort.RANDOM)
         val restored = if (format < 4) {
             val legacy = BabyNameDatabase().buildLegacyNames(
@@ -465,7 +487,8 @@ internal object BackupArchive {
         require(u32(end) == 0x06054b50L && u16(end + 20) == 0) { "Invalid backup directory" }
         val count = u16(end + 10)
         require(u16(end + 4) == 0 && u16(end + 6) == 0 &&
-            u16(end + 8) == count && count in setOf(legacyEntries.size, oldEntries.size, entries.size)) {
+            u16(end + 8) == count &&
+            count in setOf(legacyEntries.size, oldEntries.size, entries.size, currentEntries.size)) {
             "Invalid backup directory"
         }
         val offset = u32(end + 16)
@@ -496,11 +519,11 @@ internal object BackupArchive {
                 u16(position + 10) == u16(local + 8) && u16(position + 34) == 0 &&
                 localOffsets.add(localOffset)) { "Invalid backup entry header" }
             val metadata = EntryMetadata(u32(position + 24), u32(position + 20), u32(position + 16), u16(position + 10))
-            require(name in entries && metadata.size <= MAX_ENTRY_BYTES && metadata.method in setOf(0, 8) &&
+            require(name in currentEntries && metadata.size <= MAX_ENTRY_BYTES && metadata.method in setOf(0, 8) &&
                 records.put(name, metadata) == null) { "Invalid backup entry" }
             position = next.toInt()
         }
-        require(position == end && records.keys in setOf(entries, oldEntries, legacyEntries) &&
+        require(position == end && records.keys in setOf(currentEntries, entries, oldEntries, legacyEntries) &&
             0L in localOffsets) { "Invalid backup directory" }
         return records
     }
@@ -509,6 +532,9 @@ internal object BackupArchive {
         require(isValidRatingCutoff(snapshot.hideBelowRating)) { "Invalid rating cutoff" }
         (snapshot.projects + snapshot.history.map { it.project }).forEach { it.migrateLegacyRatings() }
         require(snapshot.database.size <= MAX_ENTRY_BYTES) { "Database is too large" }
+        require(SharedRunCodec.encodeSessions(snapshot.sharedRuns).size <= MAX_ENTRY_BYTES) {
+            "Shared-run backup data is too large"
+        }
         val csv = Charsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT)
             .onUnmappableCharacter(CodingErrorAction.REPORT)
             .decode(ByteBuffer.wrap(snapshot.database)).toString()

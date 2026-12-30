@@ -19,6 +19,7 @@ import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithTag
@@ -112,6 +113,63 @@ class ReviewScreenInteractionTest {
             .assertIsDisplayed()
         compose.onNodeWithText(context.getString(R.string.review_visible_count, 20, 25))
             .assertIsDisplayed()
+    }
+
+    @Test
+    fun fixedManifestReviewKeepsStandardViewSwitchAndShowsOneFinishAction() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        var finished = false
+        val viewMode = mutableStateOf(NameReviewMode.SCROLL)
+        compose.setContent {
+            MaterialTheme {
+                ListReviewScreen(
+                    title = "Shared run",
+                    filters = ReviewFilters(),
+                    origins = emptyList(),
+                    matchCount = 2,
+                    total = 2,
+                    ratedCount = 0,
+                    sortRevision = 0,
+                    items = listOf(1, 2),
+                    itemForId = { ReviewListItem(it, "Name$it", "", 0f, emptyList()) },
+                    judgmentMode = ReviewJudgmentMode.STARS,
+                    candidates = listOf(1 to "Name1", 2 to "Name2"),
+                    scrollTarget = null,
+                    onSelectCandidate = {},
+                    onAddCandidate = { false },
+                    onBack = {},
+                    onFiltersChange = {},
+                    onRatingChange = { _, _ -> },
+                    onReactionChange = { _, _ -> },
+                    onSpeak = {},
+                    onMenuAction = {},
+                    viewMode = viewMode.value,
+                    onViewModeChange = { viewMode.value = it },
+                    menuActions = emptyList(),
+                    allowAddingCandidates = false,
+                    onFinish = { finished = true }
+                )
+            }
+        }
+
+        compose.onNodeWithText(context.getString(R.string.review_view_list)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.review_view_flip)).performClick()
+        compose.runOnIdle { assertEquals(NameReviewMode.FLIP, viewMode.value) }
+        compose.onNodeWithText(context.getString(R.string.review_view_list)).performClick()
+        compose.onNodeWithText(context.getString(R.string.shared_run_finish)).assertIsDisplayed()
+        assertEquals(
+            1,
+            compose.onAllNodesWithText(context.getString(R.string.shared_run_finish))
+                .fetchSemanticsNodes().size
+        )
+        compose.onNodeWithContentDescription(
+            context.getString(R.string.review_search_action)
+        ).performClick()
+        compose.onNodeWithText(context.getString(R.string.review_add_name)).assertDoesNotExist()
+        compose.onNodeWithText(context.getString(R.string.cancel)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.cancel)).performClick()
+        compose.onNodeWithText(context.getString(R.string.shared_run_finish)).performClick()
+        compose.runOnIdle { assertTrue(finished) }
     }
 
     @Test

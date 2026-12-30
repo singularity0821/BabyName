@@ -45,6 +45,17 @@ internal fun ratingReaction(rating: Float): Reaction? = when (rating) {
     else -> null
 }
 
+internal fun nearestRatingReaction(rating: Float): Reaction {
+    require(isValidRatingCutoff(rating)) { "Invalid rating" }
+    val passMaybeMidpoint = (Reaction.PASS.toRating() + Reaction.MAYBE.toRating()) / 2f
+    val maybeLoveMidpoint = (Reaction.MAYBE.toRating() + Reaction.LOVE.toRating()) / 2f
+    return when {
+        rating < passMaybeMidpoint -> Reaction.PASS
+        rating <= maybeLoveMidpoint -> Reaction.MAYBE
+        else -> Reaction.LOVE
+    }
+}
+
 internal fun initialJudgmentMode(hasExistingData: Boolean): ReviewJudgmentMode =
     if (hasExistingData) ReviewJudgmentMode.STARS else ReviewJudgmentMode.REACTIONS
 
