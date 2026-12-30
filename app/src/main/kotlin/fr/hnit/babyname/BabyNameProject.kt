@@ -6,11 +6,13 @@
 package fr.hnit.babyname
 
 import android.content.Context
+import android.text.format.DateFormat
 import android.util.AtomicFile
 import java.io.File
 import java.io.ObjectInputStream
 import java.io.ObjectOutputStream
 import java.io.Serializable
+import java.util.Date
 import java.util.UUID
 import java.util.regex.Pattern
 import kotlin.math.min
@@ -330,7 +332,7 @@ class BabyNameProject() : Serializable {
         val activeIds = nexts.toHashSet()
         val names = activeScores.keys.filter {
             it in activeIds && (mode != ReviewJudgmentMode.REACTIONS ||
-                ratingReaction(activeScores[it] ?: 0f) in setOf(Reaction.MAYBE, Reaction.LOVE))
+                nearestRatingReaction(activeScores[it] ?: 0f) in setOf(Reaction.MAYBE, Reaction.LOVE))
         }.toMutableList()
 
         //Log.d("names before sort: "+names+" scores: "+scores);
@@ -427,6 +429,49 @@ class BabyNameProject() : Serializable {
                     if (it.hasRules()) buildNamePatternSummary(context, it) else ""
                 }
             )
+        }
+
+        internal fun buildAutomaticRunTitle(
+            context: Context,
+            genderSelection: GenderSelection,
+            includeNeutralNames: Boolean,
+            existingTitles: Collection<String>,
+            dateMillis: Long = System.currentTimeMillis()
+        ): String {
+            val date = DateFormat.getDateFormat(context).format(Date(dateMillis))
+            val gender = when (genderSelection) {
+                GenderSelection.ALL -> context.getString(R.string.run_title_all_genders)
+                GenderSelection.MALE -> context.getString(R.string.gender_male)
+                GenderSelection.FEMALE -> context.getString(R.string.gender_female)
+                GenderSelection.NEUTRAL -> context.getString(R.string.gender_neutral)
+            }
+            val genderLabel = if (
+                includeNeutralNames &&
+                (genderSelection == GenderSelection.MALE || genderSelection == GenderSelection.FEMALE)
+            ) {
+                context.getString(
+                    R.string.run_title_gender_and_neutral,
+                    gender,
+                    context.getString(R.string.run_title_neutral_names)
+                )
+            } else {
+                gender
+            }
+            val baseTitle = context.getString(R.string.run_title_date_gender, date, genderLabel)
+            return uniqueAutomaticRunTitle(baseTitle, existingTitles)
+        }
+
+        internal fun uniqueAutomaticRunTitle(
+            baseTitle: String,
+            existingTitles: Collection<String>
+        ): String {
+            if (baseTitle !in existingTitles) return baseTitle
+            var suffix = 2
+            while (true) {
+                val candidate = "$baseTitle ($suffix)"
+                if (candidate !in existingTitles) return candidate
+                suffix++
+            }
         }
 
         internal fun formatRunTitle(

@@ -43,6 +43,72 @@ android {
     namespace 'fr.hnit.babyname'
 }
 
+tasks.configureEach { task ->
+    if (task.name ==~ /connected.*AndroidTest/) {
+        task.doFirst {
+            def adbName = System.getProperty('os.name').toLowerCase().contains('windows') ? 'adb.exe' : 'adb'
+            def sdkPath = System.getenv('ANDROID_HOME') ?: System.getenv('ANDROID_SDK_ROOT')
+            if (!sdkPath) {
+                def localPropertiesFile = rootProject.file('local.properties')
+                if (localPropertiesFile.isFile()) {
+                    def localProperties = new Properties()
+                    localPropertiesFile.withInputStream { localProperties.load(it) }
+                    sdkPath = localProperties.getProperty('sdk.dir')
+                }
+            }
+            if (!sdkPath) {
+                throw new GradleException('Cannot verify Android test devices: Android SDK path is not configured.')
+            }
+
+            def adb = new File(new File(sdkPath), "platform-tools/${adbName}")
+            if (!adb.isFile()) {
+                throw new GradleException("Cannot verify Android test devices: adb was not found at ${adb}.")
+            }
+
+            def process = new ProcessBuilder(adb.absolutePath, 'devices')
+                .redirectErrorStream(true)
+                .start()
+            def output = process.inputStream.getText('UTF-8')
+            def exitCode = process.waitFor()
+            if (exitCode != 0) {
+                throw new GradleException("Cannot verify Android test devices: adb devices exited with ${exitCode}.\n${output}")
+            }
+
+            def onlineSerials = output.readLines().drop(1).collect { line ->
+                def columns = line.trim().split(/\s+/)
+                columns.length >= 2 && columns[1] == 'device' ? columns[0] : null
+            }.findAll { it != null }
+            def emulatorSerials = []
+            def physicalSerials = []
+            onlineSerials.each { serial ->
+                def identityProcess = new ProcessBuilder(
+                    adb.absolutePath, '-s', serial, 'shell', 'getprop', 'ro.kernel.qemu'
+                ).redirectErrorStream(true).start()
+                def isQemu = identityProcess.inputStream.getText('UTF-8').trim()
+                def identityExitCode = identityProcess.waitFor()
+                if (identityExitCode != 0) {
+                    throw new GradleException("Cannot verify whether ${serial} is an emulator; refusing to run tests.")
+                }
+                if (isQemu == '1') {
+                    emulatorSerials << serial
+                } else {
+                    physicalSerials << serial
+                }
+            }
+            if (!physicalSerials.isEmpty()) {
+                throw new GradleException(
+                    "Refusing to run ${task.path}: non-emulator ADB devices are online (${physicalSerials.join(', ')}). " +
+                        'Connected Android test tasks target every online device and may erase app data. ' +
+                        'Disconnect physical devices, leaving an emulator attached, then retry.'
+                )
+            }
+            if (emulatorSerials.isEmpty()) {
+                throw new GradleException("Refusing to run ${task.path}: no online Android emulator is attached.")
+            }
+        }
+    }
+}
+
 kotlin {
     compilerOptions {
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
@@ -59,6 +125,7 @@ dependencies {
     implementation 'androidx.compose.ui:ui-tooling-preview'
     implementation 'androidx.compose.material:material-icons-core'
     implementation 'com.google.android.material:material:1.14.0'
+    implementation 'com.journeyapps:zxing-android-embedded:4.3.0'
 
     debugImplementation 'androidx.compose.ui:ui-tooling'
     debugImplementation 'androidx.compose.ui:ui-test-manifest'

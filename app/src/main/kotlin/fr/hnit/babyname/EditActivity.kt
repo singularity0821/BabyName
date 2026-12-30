@@ -42,6 +42,9 @@ class EditActivity : AppCompatActivity() {
                     project = project,
                     isNewProject = isNewProject,
                     origins = origins,
+                    existingTitles = MainActivity.projects
+                        .filterNot { it.iD == project.iD }
+                        .map { it.getDisplayTitle(this) },
                     existingNexts = existingNexts,
                     onCancel = ::finish,
                     onSave = ::saveProject
@@ -102,11 +105,23 @@ class EditActivity : AppCompatActivity() {
         val isNewProject = MainActivity.projects.indexOf(project) == -1
         if (isNewProject) {
             MainActivity.projects.add(project)
-            startActivity(
+            val projectPosition = MainActivity.projects.lastIndex
+            val nextActivity = if (intent.getBooleanExtra(EXTRA_CREATE_SHARED_RUN, false)) {
+                SharedRunActivity.createIntent(this, projectPosition)
+            } else {
                 Intent(this, ReviewActivity::class.java)
-                    .putExtra(MainActivity.PROJECT_EXTRA, MainActivity.projects.lastIndex)
-            )
+                    .putExtra(MainActivity.PROJECT_EXTRA, projectPosition)
+            }
+            startActivity(nextActivity)
         }
         finish()
+    }
+
+    companion object {
+        private const val EXTRA_CREATE_SHARED_RUN = "create_shared_run_after_save"
+
+        fun createSharedRunIntent(context: android.content.Context): Intent =
+            Intent(context, EditActivity::class.java)
+                .putExtra(EXTRA_CREATE_SHARED_RUN, true)
     }
 }

@@ -29,7 +29,12 @@ class BackupRestoreTransactionTest {
         }
     }
 
-    private fun snapshot(id: String, name: String, rating: Boolean): BackupSnapshot {
+    private fun snapshot(
+        id: String,
+        name: String,
+        rating: Boolean,
+        sharedRuns: List<SharedRunSession> = emptyList()
+    ): BackupSnapshot {
         val project = BabyNameProject().apply {
             iD = id
             title = name
@@ -38,8 +43,18 @@ class BackupRestoreTransactionTest {
         }
         return BackupSnapshot(
             "$name;France:F;\n".toByteArray(), rating, "test", listOf(project), hideBelowRating = 2.5f,
+            sharedRuns = sharedRuns,
             defaultSort = if (rating) ReviewSort.RELEVANCE else ReviewSort.NAME_ASCENDING
         )
+    }
+
+    private fun sharedRun(name: String): SharedRunSession {
+        val manifest = SharedRunManifest.create(
+            name,
+            "Parent 1",
+            listOf(BabyName(0, "Ava", emptyArray()))
+        )
+        return SharedRunSession.create(manifest)
     }
 
     private fun readProject(name: String): BabyNameProject =
@@ -50,7 +65,8 @@ class BackupRestoreTransactionTest {
     @Test
     fun replaceRemovesOldProjectsAndWritesAllIncludedData() {
         val old = snapshot("old", "Alice", false)
-        val incoming = snapshot("new", "Bella", true)
+        val session = sharedRun("Shared favorites")
+        val incoming = snapshot("new", "Bella", true, listOf(session))
         File(folder.root, "old.baby").writeText("old")
         BackupRestoreTransaction.restore(folder.root, incoming, old, LocalOperations())
         assertFalse(File(folder.root, "old.baby").exists())
@@ -59,6 +75,16 @@ class BackupRestoreTransactionTest {
         assertTrue(File(folder.root, "settings.json").readText().contains("\"hide_below_rating\":2.5"))
         assertTrue(File(folder.root, "settings.json").readText().contains("\"default_sort\":\"RELEVANCE\""))
         assertTrue(File(folder.root, "babynames.csv").readBytes().contentEquals(incoming.database))
+        assertEquals(
+            incoming.sharedRuns,
+            SharedRunCodec.decodeSessions(File(folder.root, SharedRunStore.BACKUP_STATE_FILE).readBytes())
+        )
+        assertEquals(
+            session.manifest,
+            SharedRunCodec.decodeManifest(
+                File(File(folder.root, "shared-runs"), "${session.id}.manifest.json").readBytes()
+            )
+        )
         assertFalse(File(folder.root, ".backup-restore").exists())
         assertFalse(File(folder.root, "inventory.json").exists())
         BackupRestoreTransaction.requireSupportedFiles(folder.root)
@@ -82,9 +108,10 @@ class BackupRestoreTransactionTest {
 
     @Test
     fun interruptedReplacementRecoversDirtyInMemoryState() {
-        val old = snapshot("old", "Alice", false).copy(judgmentMode = ReviewJudgmentMode.REACTIONS)
+        val old = snapshot("old", "Alice", false, listOf(sharedRun("Old shared run")))
+            .copy(judgmentMode = ReviewJudgmentMode.REACTIONS)
         old.projects.single().reactions[0] = Reaction.LOVE
-        val incoming = snapshot("new", "Bella", true)
+        val incoming = snapshot("new", "Bella", true, listOf(sharedRun("New shared run")))
         File(folder.root, "old.baby").writeText("stale")
         val crash = object : LocalOperations() {
             var renames = 0
@@ -105,13 +132,17 @@ class BackupRestoreTransactionTest {
         assertTrue(File(folder.root, "settings.json").readText().contains("\"judgment_mode\":\"REACTIONS\""))
         assertFalse(File(folder.root, "new.baby").exists())
         assertTrue(File(folder.root, "babynames.csv").readBytes().contentEquals(old.database))
+        assertEquals(
+            old.sharedRuns,
+            SharedRunCodec.decodeSessions(File(folder.root, SharedRunStore.BACKUP_STATE_FILE).readBytes())
+        )
         assertFalse(File(folder.root, ".backup-restore").exists())
     }
 
     @Test
     fun interruptedCleanupKeepsCommittedReplacement() {
-        val old = snapshot("old", "Alice", false)
-        val incoming = snapshot("new", "Bella", true)
+        val old = snapshot("old", "Alice", false, listOf(sharedRun("Old shared run")))
+        val incoming = snapshot("new", "Bella", true, listOf(sharedRun("New shared run")))
         val crash = object : LocalOperations() {
             override fun rename(source: File, destination: File) {
                 super.rename(source, destination)
@@ -125,6 +156,10 @@ class BackupRestoreTransactionTest {
         }
         BackupRestoreTransaction.recover(folder.root, LocalOperations())
         assertEquals("Bella", readProject("new").title)
+        assertEquals(
+            incoming.sharedRuns,
+            SharedRunCodec.decodeSessions(File(folder.root, SharedRunStore.BACKUP_STATE_FILE).readBytes())
+        )
         assertFalse(File(folder.root, ".backup-restore-finished").exists())
     }
 

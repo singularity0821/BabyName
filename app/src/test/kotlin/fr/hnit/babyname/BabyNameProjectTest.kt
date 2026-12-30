@@ -265,6 +265,20 @@ class BabyNameProjectTest {
     }
 
     @Test
+    fun automaticRunTitleAddsAnIncrementWhenTheDateAndGenderAlreadyExist() {
+        val base = "12/29/26 · Female"
+
+        assertEquals(
+            "$base (3)",
+            BabyNameProject.uniqueAutomaticRunTitle(
+                base,
+                listOf(base, "$base (2)")
+            )
+        )
+        assertEquals(base, BabyNameProject.uniqueAutomaticRunTitle(base, emptyList()))
+    }
+
+    @Test
     fun clonedProjectKeepsItsFriendlyTitle() {
         val project = BabyNameProject()
         project.title = "French favorites"
@@ -386,14 +400,14 @@ class BabyNameProjectTest {
     }
 
     @Test
-    fun reactionRankingUsesUnifiedRatingsAndResetClearsThem() {
+    fun reactionRankingRoundsStarScoresAndResetClearsThem() {
         val project = BabyNameProject()
         project.nexts = listOf(1, 2, 3)
         project.scores.putAll(mapOf(1 to 5f, 2 to 3f))
         project.reactions.putAll(mapOf(1 to Reaction.PASS, 2 to Reaction.MAYBE, 3 to Reaction.LOVE))
 
         project.migrateLegacyRatings()
-        assertEquals(listOf(3), project.getTop10(ReviewJudgmentMode.REACTIONS))
+        assertEquals(listOf(3, 1, 2), project.getTop10(ReviewJudgmentMode.REACTIONS))
         assertEquals(listOf(3, 1, 2), project.getTop10(ReviewJudgmentMode.STARS))
         project.resetReactions()
         assertTrue(project.scores.isEmpty())

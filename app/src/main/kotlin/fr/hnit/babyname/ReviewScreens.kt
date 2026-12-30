@@ -32,6 +32,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.offset
@@ -336,10 +337,16 @@ internal fun FlipReviewScreen(
     onMenuAction: (ReviewMenuAction) -> Unit,
     viewMode: NameReviewMode = NameReviewMode.FLIP,
     onViewModeChange: (NameReviewMode) -> Unit = {},
+    menuActions: List<ReviewMenuAction> = reviewMenuActions(NameReviewMode.FLIP),
+    allowAddingCandidates: Boolean = true,
+    onFinish: (() -> Unit)? = null,
+    finishEnabled: Boolean = true,
+    headerContent: (@Composable () -> Unit)? = null,
     genderIcon: ReviewGenderIcon? = null,
     navigationDirection: Int = 1,
     autoAdvanceOnRating: Boolean = true,
     onReactionSwipe: ((Reaction, Int) -> Unit)? = null,
+    footerContent: (@Composable () -> Unit)? = null,
     cardKey: Any? = name,
     onSearchWikipedia: (String) -> Unit = {}
 ) {
@@ -366,7 +373,7 @@ internal fun FlipReviewScreen(
         title = title,
         subtitle = reviewCountSubtitle(total, candidateCount),
         onBack = onBack,
-        menuActions = reviewMenuActions(NameReviewMode.FLIP),
+        menuActions = menuActions,
         onMenuAction = onMenuAction,
         viewMode = viewMode,
         onViewModeChange = onViewModeChange,
@@ -380,7 +387,11 @@ internal fun FlipReviewScreen(
         onFiltersChange = onFiltersChange,
         candidates = candidates,
         onSelectCandidate = onSelectCandidate,
-        onAddCandidate = onAddCandidate
+        onAddCandidate = onAddCandidate,
+        allowAddingCandidates = allowAddingCandidates,
+        footerContent = footerContent ?: onFinish?.let { finish ->
+            { ReviewFinishButton(finish, finishEnabled) }
+        }
     ) {
         Column(
             modifier = Modifier
@@ -388,6 +399,7 @@ internal fun FlipReviewScreen(
                 .padding(horizontal = 18.dp, vertical = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+                headerContent?.invoke()
                 val previousDescription = stringResource(R.string.review_previous_name)
                 val nextDescription = stringResource(R.string.review_next_name)
                 val reactionSwipeEnabled =
@@ -885,6 +897,13 @@ internal fun ListReviewScreen(
     onActiveNameChange: (Int?) -> Unit = {},
     initialActiveId: Int? = null,
     onSearchWiktionary: (String) -> Unit = {},
+    menuActions: List<ReviewMenuAction> = reviewMenuActions(NameReviewMode.SCROLL),
+    allowAddingCandidates: Boolean = true,
+    showViewModeSwitcher: Boolean = true,
+    onFinish: (() -> Unit)? = null,
+    finishEnabled: Boolean = true,
+    modifier: Modifier = Modifier,
+    headerContent: (@Composable () -> Unit)? = null,
     onSearchWikipedia: (String) -> Unit = {}
 ) {
     val listState = rememberLazyListState(
@@ -917,7 +936,7 @@ internal fun ListReviewScreen(
         title = title,
         subtitle = reviewCountSubtitle(items.size, total),
         onBack = onBack,
-        menuActions = reviewMenuActions(NameReviewMode.SCROLL),
+        menuActions = menuActions,
         onMenuAction = onMenuAction,
         viewMode = viewMode,
         onViewModeChange = onViewModeChange,
@@ -939,7 +958,13 @@ internal fun ListReviewScreen(
                 searchDetailId = id
             }
         },
-        onAddCandidate = onAddCandidate
+        onAddCandidate = onAddCandidate,
+        allowAddingCandidates = allowAddingCandidates,
+        showViewModeSwitcher = showViewModeSwitcher,
+        modifier = modifier,
+        footerContent = onFinish?.let { finish ->
+            { ReviewFinishButton(finish, finishEnabled) }
+        }
     ) {
         val scope = rememberCoroutineScope()
         var handledSortRevision by remember { mutableIntStateOf(sortRevision) }
@@ -968,6 +993,7 @@ internal fun ListReviewScreen(
                 .padding(horizontal = 18.dp)
                 .padding(top = 16.dp)
         ) {
+            headerContent?.invoke()
             if (total == 0) {
                 Text(
                     text = stringResource(R.string.review_no_visible_names),
@@ -1087,6 +1113,23 @@ internal fun ListReviewScreen(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun ReviewFinishButton(
+    onFinish: () -> Unit,
+    enabled: Boolean
+) {
+    Button(
+        onClick = onFinish,
+        enabled = enabled,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 18.dp, vertical = 8.dp)
+            .heightIn(min = 50.dp)
+    ) {
+        Text(stringResource(R.string.shared_run_finish))
     }
 }
 
@@ -2024,6 +2067,10 @@ private fun ReviewSurface(
     candidates: List<Pair<Int, String>>,
     onSelectCandidate: (Int) -> Unit,
     onAddCandidate: (String) -> Boolean,
+    allowAddingCandidates: Boolean = true,
+    showViewModeSwitcher: Boolean = true,
+    modifier: Modifier = Modifier,
+    footerContent: (@Composable () -> Unit)? = null,
     content: @Composable () -> Unit
 ) {
     var menuExpanded by remember { mutableStateOf(false) }
@@ -2047,7 +2094,7 @@ private fun ReviewSurface(
         ScaffoldDefaults.contentWindowInsets
     }
     Scaffold(
-        modifier = Modifier.imePadding(),
+        modifier = modifier.imePadding(),
         containerColor = MaterialTheme.colorScheme.surface,
         contentWindowInsets = contentWindowInsets,
         topBar = {
@@ -2086,32 +2133,34 @@ private fun ReviewSurface(
                             )
                         }
                     }
-                    Box {
-                        IconButton(
-                            onClick = { menuExpanded = true },
-                            modifier = Modifier.semantics {
-                                contentDescription = menuDescription
-                            }
-                        ) {
-                            Icon(Icons.Filled.MoreVert, contentDescription = null)
-                        }
-                        DropdownMenu(
-                            expanded = menuExpanded,
-                            onDismissRequest = { menuExpanded = false }
-                        ) {
-                            menuActions.forEach { action ->
-                                if (action == ReviewMenuAction.SHUFFLE ||
-                                    action == ReviewMenuAction.SETTINGS
-                                ) {
-                                    HorizontalDivider()
+                    if (menuActions.isNotEmpty()) {
+                        Box {
+                            IconButton(
+                                onClick = { menuExpanded = true },
+                                modifier = Modifier.semantics {
+                                    contentDescription = menuDescription
                                 }
-                                DropdownMenuItem(
-                                    text = { Text(reviewActionLabel(action)) },
-                                    onClick = {
-                                        menuExpanded = false
-                                        onMenuAction(action)
+                            ) {
+                                Icon(Icons.Filled.MoreVert, contentDescription = null)
+                            }
+                            DropdownMenu(
+                                expanded = menuExpanded,
+                                onDismissRequest = { menuExpanded = false }
+                            ) {
+                                menuActions.forEach { action ->
+                                    if (action == ReviewMenuAction.SHUFFLE ||
+                                        action == ReviewMenuAction.SETTINGS
+                                    ) {
+                                        HorizontalDivider()
                                     }
-                                )
+                                    DropdownMenuItem(
+                                        text = { Text(reviewActionLabel(action)) },
+                                        onClick = {
+                                            menuExpanded = false
+                                            onMenuAction(action)
+                                        }
+                                    )
+                                }
                             }
                         }
                     }
@@ -2124,30 +2173,32 @@ private fun ReviewSurface(
                 .fillMaxSize()
                 .padding(padding)
         ) {
-            val reviewModes = listOf(NameReviewMode.SCROLL, NameReviewMode.FLIP)
-            SingleChoiceSegmentedButtonRow(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 18.dp, vertical = 6.dp),
-            ) {
-                reviewModes.forEachIndexed { index, mode ->
-                    SegmentedButton(
-                        selected = viewMode == mode,
-                        onClick = { onViewModeChange(mode) },
-                        shape = SegmentedButtonDefaults.itemShape(
-                            index = index,
-                            count = reviewModes.size
-                        ),
-                        label = {
-                            Text(stringResource(
-                                if (mode == NameReviewMode.SCROLL) {
-                                    R.string.review_view_list
-                                } else {
-                                    R.string.review_view_flip
-                                }
-                            ))
-                        }
-                    )
+            if (showViewModeSwitcher) {
+                val reviewModes = listOf(NameReviewMode.SCROLL, NameReviewMode.FLIP)
+                SingleChoiceSegmentedButtonRow(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 18.dp, vertical = 6.dp),
+                ) {
+                    reviewModes.forEachIndexed { index, mode ->
+                        SegmentedButton(
+                            selected = viewMode == mode,
+                            onClick = { onViewModeChange(mode) },
+                            shape = SegmentedButtonDefaults.itemShape(
+                                index = index,
+                                count = reviewModes.size
+                            ),
+                            label = {
+                                Text(stringResource(
+                                    if (mode == NameReviewMode.SCROLL) {
+                                        R.string.review_view_list
+                                    } else {
+                                        R.string.review_view_flip
+                                    }
+                                ))
+                            }
+                        )
+                    }
                 }
             }
             Column(
@@ -2216,6 +2267,21 @@ private fun ReviewSurface(
                     .weight(1f)
             ) {
                 content()
+            }
+            footerContent?.let { footer ->
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .then(
+                            if (viewMode == NameReviewMode.SCROLL) {
+                                Modifier.navigationBarsPadding()
+                            } else {
+                                Modifier
+                            }
+                        )
+                ) {
+                    footer()
+                }
             }
         }
     }

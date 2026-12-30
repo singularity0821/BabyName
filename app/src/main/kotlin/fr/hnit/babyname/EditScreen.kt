@@ -85,12 +85,28 @@ internal fun EditScreen(
     project: BabyNameProject,
     isNewProject: Boolean,
     origins: List<String>,
+    existingTitles: List<String>,
     existingNexts: List<Int>,
     onCancel: () -> Unit,
     onSave: (EditFormState) -> Unit
 ) {
     val context = LocalContext.current
-    var title by remember(project.iD) { mutableStateOf(project.getDisplayTitle(context)) }
+    val titleDateMillis = remember(project.iD) { System.currentTimeMillis() }
+    var title by remember(project.iD) {
+        mutableStateOf(
+            if (isNewProject) {
+                BabyNameProject.buildAutomaticRunTitle(
+                    context,
+                    project.genderSelection,
+                    project.includeNeutralNames,
+                    existingTitles,
+                    titleDateMillis
+                )
+            } else {
+                project.getDisplayTitle(context)
+            }
+        )
+    }
     var hasCustomTitle by remember(project.iD) { mutableStateOf(!project.title.isNullOrBlank()) }
     var genderSelection by remember(project.iD) { mutableStateOf(project.genderSelection) }
     var includeNeutralNames by remember(project.iD) { mutableStateOf(project.includeNeutralNames) }
@@ -105,19 +121,14 @@ internal fun EditScreen(
     var patternValid by remember(project.iD) { mutableStateOf(true) }
     var keepExistingNames by remember(project.iD) { mutableStateOf(true) }
 
-    fun refreshGeneratedTitle(
-        pattern: String = patternText,
-        filters: NamePatternFilters? = namePatternFilters
-    ) {
+    fun refreshGeneratedTitle() {
         if (!hasCustomTitle) {
-            title = BabyNameProject.buildRunTitle(
+            title = BabyNameProject.buildAutomaticRunTitle(
                 context,
                 genderSelection,
-                selectedOrigins.toList(),
-                originsLogic,
-                pattern.trim(),
                 includeNeutralNames,
-                filters
+                existingTitles,
+                titleDateMillis
             )
         }
     }
@@ -351,7 +362,7 @@ internal fun EditScreen(
                     patternText = pattern
                     namePatternFilters = filters
                     patternValid = valid
-                    if (valid) refreshGeneratedTitle(pattern, filters)
+                    if (valid) refreshGeneratedTitle()
                 }
             )
 
