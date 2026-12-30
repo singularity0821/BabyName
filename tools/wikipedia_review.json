@@ -161,14 +161,6 @@
     "reason": "base name without meaning: de=hochgelobt|"
   },
   {
-    "name": "ahmed",
-    "reason": "base name without meaning: ahmad"
-  },
-  {
-    "name": "ahmet",
-    "reason": "base name without meaning: ahmad"
-  },
-  {
     "name": "aida",
     "reason": "Different pronunciations have distinct origins.",
     "source": "https://de.wikipedia.org/w/index.php?title=Aida_(Vorname)&oldid=267162352"
@@ -191,10 +183,6 @@
     "name": "aiman",
     "reason": "Excerpt does not give a clear meaning or relevant origin.",
     "source": "https://de.wikipedia.org/w/index.php?title=Aiman&oldid=241214362"
-  },
-  {
-    "name": "aimery",
-    "reason": "base name without meaning: aymeric"
   },
   {
     "name": "aimie",
@@ -1364,25 +1352,9 @@
     "source": "https://de.wikipedia.org/w/index.php?title=Broder&oldid=271201316"
   },
   {
-    "name": "bronis",
-    "reason": "base name without meaning: bronislovas"
-  },
-  {
-    "name": "bronislavas",
-    "reason": "base name without meaning: bronisław"
-  },
-  {
-    "name": "bronislovas",
-    "reason": "base name without meaning: bronisław"
-  },
-  {
     "name": "bronisław",
     "reason": "The excerpt gives no name meaning or origin.",
     "source": "https://de.wikipedia.org/w/index.php?title=Bronis%C5%82aw&oldid=241689379"
-  },
-  {
-    "name": "bronius",
-    "reason": "base name without meaning: bronislovas"
   },
   {
     "name": "brooke",
@@ -1701,10 +1673,6 @@
     "source": "https://de.wikipedia.org/w/index.php?title=Claudiu&oldid=247766186"
   },
   {
-    "name": "clem",
-    "reason": "base name without meaning: clement"
-  },
-  {
     "name": "clement",
     "reason": "The excerpt does not establish a clear meaning or name origin.",
     "source": "https://de.wikipedia.org/w/index.php?title=Clement_(Vorname)&oldid=249992551"
@@ -1727,10 +1695,6 @@
     "name": "concetta",
     "reason": "Excerpt is truncated and does not explain the name.",
     "source": "https://de.wikipedia.org/w/index.php?title=Concetta_(Vorname)&oldid=257988111"
-  },
-  {
-    "name": "conchita",
-    "reason": "base name without meaning: concepción"
   },
   {
     "name": "cor",
@@ -1845,10 +1809,6 @@
     "source": "https://de.wikipedia.org/w/index.php?title=C%C3%A9sar_(Vorname)&oldid=262846440"
   },
   {
-    "name": "dag",
-    "reason": "base name without meaning: dag"
-  },
-  {
     "name": "dagmar",
     "reason": "Conflicting and uncertain origins in a truncated excerpt.",
     "source": "https://de.wikipedia.org/w/index.php?title=Dagmar&oldid=269791016"
@@ -1936,10 +1896,6 @@
     "name": "daria",
     "reason": "Several competing meanings and origins.",
     "source": "https://de.wikipedia.org/w/index.php?title=Daria&oldid=271185269"
-  },
-  {
-    "name": "darija",
-    "reason": "base name without meaning: daria"
   },
   {
     "name": "darja",
@@ -2503,10 +2459,6 @@
     "source": "https://de.wikipedia.org/w/index.php?title=Elton_(Vorname)&oldid=267231146"
   },
   {
-    "name": "elvin",
-    "reason": "base name without meaning: alvin"
-  },
-  {
     "name": "elvir",
     "reason": "base name without meaning: elvira"
   },
@@ -2522,10 +2474,6 @@
   {
     "name": "elvyra",
     "reason": "base name without meaning: elvira"
-  },
-  {
-    "name": "elwyn",
-    "reason": "base name without meaning: alvin"
   },
   {
     "name": "elçin",
@@ -2799,10 +2747,6 @@
   {
     "name": "eve",
     "reason": "base name without meaning: eva"
-  },
-  {
-    "name": "eveliina",
-    "reason": "base name without meaning: evelina"
   },
   {
     "name": "evelin",
@@ -5353,10 +5297,6 @@
     "source": "https://de.wikipedia.org/w/index.php?title=Jacqueline&oldid=272455040"
   },
   {
-    "name": "jari",
-    "reason": "base name without meaning: hjalmar"
-  },
-  {
     "name": "jarvis",
     "reason": "The excerpt does not provide a clear meaning or origin for this name.",
     "source": "https://de.wikipedia.org/w/index.php?title=Jarvis_(Name)&oldid=267882191"
@@ -5522,14 +5462,6 @@
     "source": "https://de.wikipedia.org/w/index.php?title=Jon&oldid=264981707"
   },
   {
-    "name": "jona",
-    "reason": "base name without meaning: jonah"
-  },
-  {
-    "name": "jonah",
-    "reason": "base name without meaning: jonah"
-  },
-  {
     "name": "jordana",
     "reason": "The excerpt does not provide a clear meaning or origin for this name.",
     "source": "https://de.wikipedia.org/w/index.php?title=Jordana&oldid=273318516"
@@ -5663,10 +5595,6 @@
     "source": "https://de.wikipedia.org/w/index.php?title=Kais&oldid=261458946"
   },
   {
-    "name": "kajsa",
-    "reason": "base name without meaning: karin"
-  },
-  {
     "name": "kamel",
     "reason": "The excerpt does not provide a clear meaning or origin for this name.",
     "source": "https://de.wikipedia.org/w/index.php?title=Kamel_(Name)&oldid=263961986"
@@ -5720,10 +5648,6 @@
     "name": "karolina",
     "reason": "base name without meaning: carola",
     "source": "https://de.wikipedia.org/w/index.php?title=Karolina&oldid=272699962"
-  },
-  {
-    "name": "karyne",
-    "reason": "base name without meaning: karen"
   },
   {
     "name": "kasimir",
@@ -7191,10 +7115,6 @@
     "reason": "base name without meaning: michael"
   },
   {
-    "name": "mikkeline",
-    "reason": "base name without meaning: mikkel"
-  },
-  {
     "name": "mikko",
     "reason": "base name without meaning: michael"
   },
@@ -8241,10 +8161,6 @@
     "source": "https://de.wikipedia.org/w/index.php?title=Prokop&oldid=269661800"
   },
   {
-    "name": "przemek",
-    "reason": "base name without meaning: przemysław"
-  },
-  {
     "name": "przemysław",
     "reason": "base name without meaning: přemysl"
   },
@@ -9142,10 +9058,6 @@
     "source": "https://de.wikipedia.org/w/index.php?title=Snorri&oldid=262122403"
   },
   {
-    "name": "solomon",
-    "reason": "base name without meaning: solomon"
-  },
-  {
     "name": "sondra",
     "reason": "The excerpt does not provide a clear name meaning or origin.",
     "source": "https://de.wikipedia.org/w/index.php?title=Sondra&oldid=201588277"
@@ -9400,10 +9312,6 @@
     "name": "taras",
     "reason": "The excerpt gives no clear name meaning or supported etymology.",
     "source": "https://de.wikipedia.org/w/index.php?title=Taras_(Vorname)&oldid=229024680"
-  },
-  {
-    "name": "tarja",
-    "reason": "base name without meaning: daria"
   },
   {
     "name": "tarkan",
@@ -10142,10 +10050,6 @@
     "source": "https://de.wikipedia.org/w/index.php?title=Visvaldas&oldid=174534149"
   },
   {
-    "name": "vitale",
-    "reason": "base name without meaning: vitalis"
-  },
-  {
     "name": "vitalija",
     "reason": "base name without meaning: vitalij"
   },
@@ -10161,10 +10065,6 @@
   {
     "name": "vittorino",
     "reason": "base name without meaning: victorinus"
-  },
-  {
-    "name": "vitālijs",
-    "reason": "base name without meaning: vitalis"
   },
   {
     "name": "viveca",

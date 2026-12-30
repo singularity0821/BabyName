@@ -4,7 +4,7 @@ from generate_name_meanings import (
     add_curated_records, add_imported_records, apply_corrections, build_variant_mappings,
     redirect_variants,
 )
-from import_wiktionary_meanings import extract
+from import_wiktionary_meanings import base_records, extract
 from wikipedia_name_meanings import merge_entries
 
 
@@ -164,6 +164,26 @@ class WiktionaryImportTest(unittest.TestCase):
             ["Rosa"], {}, ["de", "en"], fetch=lambda titles: {"Rosa": (1, page)}
         )
         self.assertEqual("In English, from Latin rosa, meaning “rose”.", records[0]["meaning"])
+
+    def test_sourced_meanings_serve_as_bases_but_unsourced_ones_do_not(self):
+        known = base_records(
+            [
+                {"name": "peter", "meaning": "Rock.", "source": "https://de.wikipedia.org/x"},
+                {"name": "anna", "meaning": "Wrong.", "source": "https://github.com/bluzi/name-db"},
+            ],
+            [],
+        )
+        pages = {
+            name: (1, f"==German==\n===Proper noun===\n# {{{{given name|de|male|varof={base}}}}}")
+            for name, base in (("Petr", "Peter"), ("Anni", "Anna"))
+        }
+        records, review = extract(
+            ["Petr", "Anni"], known, ["de"],
+            fetch=lambda titles: {title: pages[title] for title in titles if title in pages},
+        )
+        self.assertEqual(["petr"], [record["name"] for record in records])
+        self.assertEqual("https://de.wikipedia.org/x", records[0]["baseSource"])
+        self.assertEqual(["anni"], [item["name"] for item in review])
 
     def test_circular_links_end_in_review(self):
         records, review = self.run_import({

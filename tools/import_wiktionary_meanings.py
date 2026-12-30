@@ -446,6 +446,18 @@ def covered_names(records, variants):
     return direct | unique | ({item["name"] for item in variants} - ambiguous)
 
 
+def base_records(records, curated):
+    """Return {lowercase name: record} usable as the base of a linked name.
+
+    Unsourced bluzi/name-db meanings are excluded because some are wrong.
+    """
+    return {
+        item["name"].lower(): item
+        for item in [*records, *curated]
+        if "bluzi/name-db" not in item.get("source", "")
+    }
+
+
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
 
@@ -477,10 +489,10 @@ def main():
         record for record in read_json(ASSETS / "name_meanings.json")
         if record["name"] not in imported_names
     ]
-    # Only hand-curated or Wiktionary-extracted meanings serve as bases for linked names.
     curated = read_json(ROOT / "tools" / "curated_name_meanings.json")
-    known = {item["name"].lower(): item for item in curated}
-    covered = covered_names(existing, read_json(ASSETS / "name_meaning_variants.json")) | known.keys()
+    known = base_records(existing, curated)
+    covered = covered_names(existing, read_json(ASSETS / "name_meaning_variants.json"))
+    covered |= {item["name"].lower() for item in curated}
     names = names_for_countries(ASSETS / "babynames_original.csv", set(args.countries.split(",")))
     targets = [name for name in names if name.lower() not in covered]
     if not targets:
