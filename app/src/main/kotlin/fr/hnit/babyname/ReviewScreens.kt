@@ -1057,7 +1057,8 @@ internal fun ListReviewScreen(
                                             onRatingChange(item.id, it)
                                         }
                                     } else {
-                                        Spacer(Modifier.height(8.dp))
+                                        // 4dp more than the gap above to offset the name's descender space.
+                                        Spacer(Modifier.height(14.dp))
                                         ReactionControl(item.name, item.reaction, true) {
                                             onReactionChange(item.id, it)
                                         }
@@ -1503,9 +1504,9 @@ internal fun ReviewListMeaningText(match: NameMeaningMatch?, nameId: Int) {
     val text = match?.let { meaningText(it) }.orEmpty()
     Text(
         text = text,
+        // No top padding: the 48dp speak button already leaves about 10dp below the name.
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = 8.dp)
             .testTag("reviewListMeaning-$nameId"),
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
