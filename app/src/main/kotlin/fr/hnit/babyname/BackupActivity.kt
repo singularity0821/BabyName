@@ -226,13 +226,13 @@ class BackupActivity : AppCompatActivity() {
                 BackHandler(enabled = model.busy) { }
                 ManagementPageScaffold(
                     title = stringResource(R.string.backup_title),
-                    subtitle = stringResource(R.string.backup_description),
                     onBack = { finish() },
                     backEnabled = !model.busy
                 ) { padding ->
                     Column(
                         modifier = Modifier.fillMaxSize().padding(padding)
-                            .verticalScroll(rememberScrollState()).padding(18.dp),
+                            .verticalScroll(rememberScrollState())
+                            .padding(horizontal = 18.dp, vertical = 16.dp),
                         verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
                         if (model.busy) {
@@ -243,6 +243,11 @@ class BackupActivity : AppCompatActivity() {
                                 AppLoadingIndicator()
                             }
                         }
+                        Text(
+                            text = stringResource(R.string.backup_description),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                         Button(
                             enabled = !model.busy,
                             onClick = { createBackup.launch("baby-name-backup.zip") }

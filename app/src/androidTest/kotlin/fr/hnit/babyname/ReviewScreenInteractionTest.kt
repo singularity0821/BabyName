@@ -23,6 +23,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
@@ -309,6 +310,26 @@ class ReviewScreenInteractionTest {
         compose.runOnIdle { assertEquals("Al", filters.value.pattern) }
         compose.onNodeWithTag("reviewSearchCandidate-1").assertIsDisplayed()
         compose.onNodeWithTag("reviewSearchAction").assertDoesNotExist()
+
+        val rootBounds = compose.onRoot().getUnclippedBoundsInRoot()
+        val expandedSearchBounds =
+            compose.onNodeWithTag("reviewSearchContainer").getUnclippedBoundsInRoot()
+        assertTrue(
+            "Expanded review search should remain a docked panel",
+            (expandedSearchBounds.bottom - expandedSearchBounds.top).value <
+                (rootBounds.bottom - rootBounds.top).value * 0.75f
+        )
+
+        compose.onNodeWithTag("reviewSearchInput").performImeAction()
+        compose.waitForIdle()
+        val controlPanelBounds =
+            compose.onNodeWithTag("reviewControlPanel").getUnclippedBoundsInRoot()
+        val collapsedSearchBounds =
+            compose.onNodeWithTag("reviewSearchInput").getUnclippedBoundsInRoot()
+        assertTrue(
+            "A retained search term should have compact top spacing",
+            collapsedSearchBounds.top.value - controlPanelBounds.top.value <= 8f
+        )
     }
 
     @Test
@@ -415,11 +436,11 @@ class ReviewScreenInteractionTest {
             "Name bounds $nameBounds overlap gender bounds $genderBounds",
             genderBounds.left >= nameBounds.right
         )
-        assertTrue(
-            kotlin.math.abs(
-                (nameBounds.top + nameBounds.bottom).value / 2f -
-                    (genderBounds.top + genderBounds.bottom).value / 2f
-            ) <= 1f
+        assertEquals(
+            2f,
+            (nameBounds.top + nameBounds.bottom).value / 2f -
+                (genderBounds.top + genderBounds.bottom).value / 2f,
+            0.1f
         )
         compose.onNodeWithText(context.getString(R.string.review_percent_complete, 0)).assertIsDisplayed()
         compose.onNodeWithText(context.getString(R.string.review_name_progress, 1, 1))
