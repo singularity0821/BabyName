@@ -290,7 +290,6 @@
     <string name="menu_new_baby">Neue Namensliste</string>
     <string name="menu_settings">Einstellungen</string>
     <string name="saved_runs_title">Finde den passenden Namen</string>
-    <string name="saved_runs_subtitle">Erstelle eine Auswahlliste und entdecke Namen in deinem Tempo.</string>
     <string name="saved_runs_search">Auswahllisten durchsuchen</string>
     <string name="saved_runs_filter_all">Alle</string>
     <string name="saved_runs_filter_in_progress">Noch in Arbeit</string>
@@ -327,7 +326,7 @@
     <string name="saved_runs_all_rated">Alle Namen bewertet</string>
     <string name="saved_runs_best_match">Beste Übereinstimmung: %1$s</string>
     <string name="saved_runs_empty">Noch keine Auswahllisten</string>
-    <string name="saved_runs_empty_description">Erstelle eine Auswahlliste, um Namen zu entdecken und Favoriten zu speichern.</string>
+    <string name="saved_runs_empty_description">Erstelle eine Auswahlliste und entdecke Namen in deinem Tempo.</string>
     <string name="saved_runs_no_match">Keine Auswahllisten entsprechen diesen Filtern.</string>
     <plurals name="saved_runs_run_count">
         <item quantity="one">%d Auswahlliste</item>

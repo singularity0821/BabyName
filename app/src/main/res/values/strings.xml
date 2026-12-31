@@ -296,7 +296,6 @@
     <string name="menu_new_baby">New Baby</string>
     <string name="menu_settings">Settings</string>
     <string name="saved_runs_title">Find a name that feels right</string>
-    <string name="saved_runs_subtitle">Build a shortlist, then explore names at your own pace.</string>
     <string name="saved_runs_search">Search your shortlists</string>
     <string name="saved_runs_filter_all">All</string>
     <string name="saved_runs_filter_in_progress">Still exploring</string>
@@ -327,7 +326,7 @@
     <string name="saved_runs_all_rated">All names rated</string>
     <string name="saved_runs_best_match">Best match: %1$s</string>
     <string name="saved_runs_empty">No shortlists yet</string>
-    <string name="saved_runs_empty_description">Create a shortlist to explore names and save your favorites.</string>
+    <string name="saved_runs_empty_description">Build a shortlist, then explore names at your own pace.</string>
     <string name="saved_runs_no_match">No shortlists match these filters.</string>
     <plurals name="saved_runs_run_count">
         <item quantity="one">%d shortlist</item>

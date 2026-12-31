@@ -5,6 +5,7 @@
 
 package io.github.singularity0821.babynamecompass
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -46,6 +47,7 @@ import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -59,6 +61,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -183,15 +186,31 @@ internal fun SavedRunsScreen(
             topBar = {
                 TopAppBar(
                     title = {
-                        Column {
-                            AppBarTitle(stringResource(R.string.saved_runs_title))
-                            Text(
-                                text = stringResource(R.string.saved_runs_subtitle),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis
-                            )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Surface(
+                                modifier = Modifier.size(40.dp),
+                                shape = RoundedCornerShape(12.dp),
+                                color = colorResource(R.color.launcher_icon_background)
+                            ) {
+                                Image(
+                                    painter = painterResource(R.drawable.ic_launcher_foreground),
+                                    contentDescription = null,
+                                    modifier = Modifier.fillMaxSize().testTag("homeAppIcon")
+                                )
+                            }
+                            Column {
+                                AppBarTitle(stringResource(R.string.app_name), maxLines = 1)
+                                Text(
+                                    text = stringResource(R.string.saved_runs_title),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
                         }
                     },
                     actions = {
@@ -242,7 +261,7 @@ internal fun SavedRunsScreen(
             },
             floatingActionButtonPosition = FabPosition.End,
             floatingActionButton = {
-                if (projectsLoaded) {
+                if (projectsLoaded && homeRuns.isNotEmpty()) {
                     HomeActionToolbar(
                         onNewRun = onNewRun,
                         onSharedRuns = onSharedRuns
@@ -502,11 +521,30 @@ internal fun SavedRunsScreen(
                         }
 
                         homeRuns.isEmpty() -> item(key = "home-local-empty") {
-                            EmptyRunsMessage(
-                                message = stringResource(R.string.saved_runs_empty),
-                                description = stringResource(R.string.saved_runs_empty_description),
-                                modifier = Modifier.fillMaxWidth().heightIn(min = 180.dp)
-                            )
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                EmptyRunsMessage(
+                                    message = stringResource(R.string.saved_runs_empty),
+                                    description = stringResource(R.string.saved_runs_empty_description),
+                                    modifier = Modifier.fillMaxWidth().heightIn(min = 180.dp)
+                                )
+                                Column(
+                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Button(
+                                        onClick = onNewRun,
+                                        modifier = Modifier.fillMaxWidth().testTag("emptyActionNewRun")
+                                    ) {
+                                        Text(stringResource(R.string.saved_runs_new_run))
+                                    }
+                                    FilledTonalButton(
+                                        onClick = onSharedRuns,
+                                        modifier = Modifier.fillMaxWidth().testTag("emptyActionSharedRuns")
+                                    ) {
+                                        Text(stringResource(R.string.shared_run_compare))
+                                    }
+                                }
+                            }
                         }
 
                         visibleRuns.isEmpty() -> item(key = "home-local-no-match") {

@@ -32,6 +32,17 @@ class SavedRunsScreenTest {
     @get:Rule val compose = createComposeRule()
 
     @Test
+    fun homeAppBarShowsAppIconAndScreenTitle() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        showScreen(emptyList(), onNewRun = {})
+
+        compose.onNodeWithTag("homeAppIcon").assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.app_name)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.saved_runs_title))
+            .assertIsDisplayed()
+    }
+
+    @Test
     fun emptyStateExplainsHowToStartAndUsesItsOwnAction() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         var started = false
@@ -39,10 +50,12 @@ class SavedRunsScreenTest {
 
         compose.onNodeWithText(context.getString(R.string.saved_runs_empty)).assertIsDisplayed()
         compose.onNodeWithText(context.getString(R.string.saved_runs_empty_description)).assertIsDisplayed()
-        val action = context.getString(R.string.saved_runs_new_run)
-        compose.onNodeWithContentDescription(action).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.saved_runs_new_run)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.shared_run_compare)).assertIsDisplayed()
+        compose.onNodeWithTag("homeActionNewRun").assertDoesNotExist()
+        compose.onNodeWithTag("homeActionSharedRuns").assertDoesNotExist()
 
-        compose.onNodeWithContentDescription(action).performClick()
+        compose.onNodeWithTag("emptyActionNewRun").performClick()
         compose.runOnIdle { assertTrue(started) }
     }
 
@@ -55,6 +68,8 @@ class SavedRunsScreenTest {
         compose.onNodeWithContentDescription(context.getString(R.string.saved_runs_new_run))
             .assertIsDisplayed()
         compose.onNodeWithText(context.getString(R.string.saved_runs_empty_description)).assertDoesNotExist()
+        compose.onNodeWithTag("emptyActionNewRun").assertDoesNotExist()
+        compose.onNodeWithTag("emptyActionSharedRuns").assertDoesNotExist()
         compose.onNodeWithContentDescription(context.getString(R.string.saved_runs_app_menu)).performClick()
         compose.onNodeWithContentDescription(context.getString(R.string.saved_runs_new_run))
             .assertIsDisplayed()
@@ -120,7 +135,7 @@ class SavedRunsScreenTest {
     }
 
     @Test
-    fun homeToolbarKeepsSharedRunsAvailableWithoutShortlists() {
+    fun emptyStateKeepsSharedRunsAvailableWithoutShortlists() {
         var openedSharedRuns = false
         showScreen(
             emptyList(),
@@ -128,7 +143,7 @@ class SavedRunsScreenTest {
             onSharedRuns = { openedSharedRuns = true }
         )
 
-        compose.onNodeWithTag("homeActionSharedRuns")
+        compose.onNodeWithTag("emptyActionSharedRuns")
             .assertIsDisplayed()
             .performClick()
         compose.runOnIdle { assertTrue(openedSharedRuns) }
@@ -361,6 +376,9 @@ class SavedRunsScreenTest {
 
         compose.onNodeWithContentDescription(context.getString(R.string.loading)).assertIsDisplayed()
         compose.onNodeWithText(context.getString(R.string.loading)).assertDoesNotExist()
+        compose.onNodeWithTag("homeActionNewRun").assertDoesNotExist()
+        compose.onNodeWithTag("emptyActionNewRun").assertDoesNotExist()
+        compose.onNodeWithTag("emptyActionSharedRuns").assertDoesNotExist()
     }
 
     @Test
