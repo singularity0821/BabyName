@@ -244,7 +244,7 @@
     <string name="review_filter_origin">Origin</string>
     <string name="run_name">Run name</string>
     <string name="create_run_title">Create a name run</string>
-    <string name="edit_run_title">Edit filters</string>
+    <string name="edit_run_title">Edit shortlist</string>
     <string name="create_run_intro">Choose the criteria for a new saved run.</string>
     <string name="edit_run_intro">Change the criteria for this run.</string>
     <string name="run_title_all_genders">All genders</string>

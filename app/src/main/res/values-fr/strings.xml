@@ -228,7 +228,7 @@
     <string name="edit_title">Réglages</string>
     <string name="run_name">Nom de la recherche</string>
     <string name="create_run_title">Créer une recherche de prénoms</string>
-    <string name="edit_run_title">Modifier les filtres</string>
+    <string name="edit_run_title">Modifier la liste</string>
     <string name="create_run_intro">Choisissez les critères de cette nouvelle recherche.</string>
     <string name="edit_run_intro">Modifiez les critères de cette recherche.</string>
     <string name="run_title_all_genders">Tous les genres</string>
