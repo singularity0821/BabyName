@@ -415,11 +415,11 @@ class ReviewScreenInteractionTest {
             "Name bounds $nameBounds overlap gender bounds $genderBounds",
             genderBounds.left >= nameBounds.right
         )
-        assertTrue(
-            kotlin.math.abs(
-                (nameBounds.top + nameBounds.bottom).value / 2f -
-                    (genderBounds.top + genderBounds.bottom).value / 2f
-            ) <= 1f
+        assertEquals(
+            2f,
+            (nameBounds.top + nameBounds.bottom).value / 2f -
+                (genderBounds.top + genderBounds.bottom).value / 2f,
+            0.1f
         )
         compose.onNodeWithText(context.getString(R.string.review_percent_complete, 0)).assertIsDisplayed()
         compose.onNodeWithText(context.getString(R.string.review_name_progress, 1, 1))
