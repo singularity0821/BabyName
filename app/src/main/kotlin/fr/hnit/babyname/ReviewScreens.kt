@@ -1073,7 +1073,15 @@ internal fun ListReviewScreen(
                                                 )
                                                 GenderIndicator(
                                                     item.genderIcon,
-                                                    Modifier.padding(start = 8.dp)
+                                                    Modifier
+                                                        .padding(start = 8.dp)
+                                                        .offset(
+                                                            y = if (item.genderIcon == ReviewGenderIcon.MALE) {
+                                                                (-2).dp
+                                                            } else {
+                                                                0.dp
+                                                            }
+                                                        )
                                                 )
                                             }
                                         }
