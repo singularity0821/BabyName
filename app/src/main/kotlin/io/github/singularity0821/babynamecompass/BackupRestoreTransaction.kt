@@ -42,7 +42,7 @@ internal object BackupRestoreTransaction {
             when (it.name) {
                 in untouched -> false
                 WORK, FINISHED -> !it.isDirectory
-                "profileInstalled" -> !it.isFile
+                "profileInstalled", "profileinstaller_profileWrittenFor_lastUpdateTime.dat" -> !it.isFile
                 BackupRecoveryData.PENDING, BackupRecoveryData.HISTORY -> !it.isDirectory
                 SHARED_RUN_DIRECTORY -> !it.isDirectory || it.listFiles()?.any {
                     !it.isFile || !isSharedRunManifest(it.name)
@@ -51,7 +51,9 @@ internal object BackupRestoreTransaction {
             }
         }
             ?: error("Cannot list app data")
-        require(unknown.isEmpty()) { "Backup does not support all app data" }
+        require(unknown.isEmpty()) {
+            "Backup does not support all app data: ${unknown.map { it.name }.sorted().joinToString()}"
+        }
     }
 
     private object AndroidFileOperations : RestoreFileOperations {

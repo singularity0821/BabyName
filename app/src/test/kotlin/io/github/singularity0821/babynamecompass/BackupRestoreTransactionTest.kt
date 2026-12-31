@@ -406,18 +406,38 @@ class BackupRestoreTransactionTest {
         }
     }
 
-    @Test(expected = IllegalArgumentException::class)
+    @Test
     fun unknownAppDataBlocksReplacement() {
         File(folder.root, "custom-names.json").writeText("{}")
-        BackupRestoreTransaction.restore(
-            folder.root, snapshot("new", "Bella", true), snapshot("old", "Alice", false), LocalOperations()
-        )
+        val error = assertThrows(IllegalArgumentException::class.java) {
+            BackupRestoreTransaction.restore(
+                folder.root, snapshot("new", "Bella", true), snapshot("old", "Alice", false), LocalOperations()
+            )
+        }
+        assertTrue(error.message!!.contains("custom-names.json"))
+        assertEquals("{}", File(folder.root, "custom-names.json").readText())
     }
 
     @Test
-    fun profileInstallerMarkerDoesNotBlockBackup() {
-        File(folder.root, "profileInstalled").writeText("framework marker")
+    fun profileInstallerMarkersSurviveRestore() {
+        val markers = listOf("profileInstalled", "profileinstaller_profileWrittenFor_lastUpdateTime.dat")
+        markers.forEach { File(folder.root, it).writeText("framework marker") }
         BackupRestoreTransaction.requireSupportedFiles(folder.root)
+        BackupRestoreTransaction.restore(
+            folder.root, snapshot("new", "Bella", true), snapshot("old", "Alice", false), LocalOperations()
+        )
+        markers.forEach { assertEquals("framework marker", File(folder.root, it).readText()) }
+        assertEquals("Bella", readProject("new").title)
+    }
+
+    @Test
+    fun profileInstallerMarkerDirectoryBlocksRestore() {
+        File(folder.root, "profileinstaller_profileWrittenFor_lastUpdateTime.dat").mkdir()
+        assertThrows(IllegalArgumentException::class.java) {
+            BackupRestoreTransaction.restore(
+                folder.root, snapshot("new", "Bella", true), snapshot("old", "Alice", false), LocalOperations()
+            )
+        }
     }
 
     private class SimulatedCrash : Error()
