@@ -1,1 +1,0 @@
-* prevent "undo" message boxes from being hidden behind the navigation bar

@@ -2,7 +2,7 @@
 <resources>
     <string name="shared_run_parent_one">Parent 1</string>
     <string name="shared_run_parent_two">Parent 2</string>
-    <string name="shared_run_hce_description">Association des téléphones Baby Name</string>
+    <string name="shared_run_hce_description">Association des téléphones Baby Name Compass</string>
     <string name="shared_run_title">Trouver un prénom ensemble</string>
     <string name="shared_run_results_title">Tes résultats communs</string>
     <string name="shared_run_view_results">Voir tes prénoms communs</string>
@@ -17,7 +17,7 @@
     <string name="shared_runs_home_invite_partner">Inviter l’autre parent</string>
     <string name="shared_runs_home_invite_partner_compact">Inviter</string>
     <string name="shared_runs_home_sync_partner">Synchroniser avec l’autre parent</string>
-    <string name="shared_runs_home_sync_partner_compact">Sync</string>
+    <string name="shared_runs_home_sync_partner_compact">Synchro</string>
     <string name="shared_runs_home_waiting_partner">En attente de l’autre parent</string>
     <string name="shared_runs_home_partner_finished">L’autre parent a terminé ; termine tes évaluations</string>
     <string name="shared_runs_home_continue_rating">Continuer les évaluations</string>
@@ -167,8 +167,13 @@
     </plurals>
     <string name="backup_error_title">Échec de la sauvegarde ou de la restauration</string>
     <string name="backup_success_title">Opération terminée</string>
-    <string name="about_app_title">Baby Name %1$s</string>
-    <string name="about_app">Cette application te permet de trouver le prénom préféré pour ton bébé parmi plus de 40 000 prénoms.\n\nCette application est entièrement open source (GPL 3.0 ou version ultérieure). Toute suggestion, aide ou question est la bienvenue. Consulte https://github.com/mdecorde/BabyName pour plus d\'informations.\n\nBase de données sous copyright 2007–2008 par Jörg MICHAEL, GFDL 1.2 ou version ultérieure.\n\nElle contient aussi des prénoms de lexique.org, d’après les données de Mike Campbell et Boris New, GFDL 1.2 ou version ultérieure : http://www.lexique.org/public/prenoms.php\nLicence : https://www.gnu.org/licenses/old-licenses/fdl-1.2.html</string>
+    <string name="about_app_title">Baby Name Compass</string>
+    <string name="about_app_version">Version %1$s</string>
+    <string name="about_app_icon_description">Icône de l\'application Baby Name Compass</string>
+    <string name="about_app_summary">Cette application vous permet de trouver le prénom préféré pour votre bébé parmi plus de 40 000 prénoms.</string>
+    <string name="about_project_section_title">Projet et licence</string>
+    <string name="about_sources_section_title">Sources des prénoms</string>
+    <string name="about_app">Cette application est entièrement open source (GPL 3.0 ou version ultérieure). Texte de la licence : https://www.gnu.org/licenses/gpl-3.0.html. Toute suggestion, aide ou question est la bienvenue. Consultez https://github.com/singularity0821/BabyName pour plus d\'informations.\n\nBaby Name Compass poursuit le projet BabyName original de mdecorde : https://github.com/mdecorde/BABYNAME.\n\nBase de données sous copyright 2007–2008 par Jörg MICHAEL, GFDL 1.2 ou version ultérieure.\n\nElle contient aussi des prénoms de lexique.org, d’après les données de Mike Campbell et Boris New, GFDL 1.2 ou version ultérieure : http://www.lexique.org/public/prenoms.php\nLicence : https://www.gnu.org/licenses/old-licenses/fdl-1.2.html</string>
     <string name="about_button">À propos</string>
     <string name="about_compound_names">Un signe plus (« + ») à l’intérieur d’un prénom représente un tiret, un espace ou une chaîne vide. Cela concerne souvent les prénoms arabes, chinois et coréens. Ainsi, « Jun+Wei » représente « Jun-Wei », « Jun Wei » et « Junwei ».</string>
     <string name="about_genders_title">Légende</string>
@@ -181,7 +186,7 @@
     <string name="action_settings">Réglages</string>
     <string name="action_top_baby">Top 10 !</string>
     <string name="all_names_reviewed">Tous les noms ont été passé en revue</string>
-    <string name="app_name">Baby Name</string>
+    <string name="app_name">Baby Name Compass</string>
     <string name="boy">Garçon</string>
     <string name="boy_name">Un garçon dont le nom</string>
     <string name="boy_or_girl_name">Un garçon ou une fille dont le nom</string>
@@ -524,8 +529,8 @@
     <string name="review_rating_save">Enregistrer la note</string>
     <string name="speak_name">Écouter</string>
     <string name="speak_name_accessibility">Écouter %1$s</string>
-    <string name="speech_unavailable">La synthèse vocale est indisponible. Vérifie les paramètres de synthèse vocale de ton appareil, puis réessaie.</string>
-    <string name="name_meaning_sources">Significations et alias issus de bluzi/name-db (licence MIT ; copyright 2017 Eliran Pe\'er) : https://github.com/bluzi/name-db. Relations de variante issues des jeux de données Onomaverse v2026.10 (CC BY 4.0). Names data from Onomaverse (https://onomaverse.com/datasets), licensed CC BY 4.0. Certaines étymologies de prénoms sont adaptées des contributeurs du Wiktionary anglais et des Wikipédia allemande et anglaise (CC BY-SA 4.0) : https://creativecommons.org/licenses/by-sa/4.0/. Les textes de Wikipédia ont été condensés, et ceux en allemand traduits, avec l’aide d’une IA. Sources individuelles : https://github.com/singularity0821/BabyName/blob/master/app/src/main/assets/name_meanings.json\n\nPrénoms supplémentaires issus des statistiques de naissance :\n• BerlinOnline GmbH, d’après les données du LABO de Berlin (CC BY 3.0 DE, https://creativecommons.org/licenses/by/3.0/de/) : https://github.com/berlin/haeufige-vornamen-berlin\n• Statistik Austria (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/) : https://data.statistik.gv.at\n• Office fédéral de la statistique (OFS), Suisse : https://www.bfs.admin.ch\n• Office for National Statistics : https://www.ons.gov.uk – contains public sector information licensed under the Open Government Licence v3.0 : https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/\n• Insee (Licence Ouverte 2.0, https://www.etalab.gouv.fr/licence-ouverte-open-licence/) : https://www.insee.fr\nLes données ont été filtrées et converties. Les langues d’origine de ces prénoms proviennent des contributeurs du Wiktionary anglais (CC BY-SA 4.0). L’origine des prénoms étrangers a été principalement estimée par une IA et peut être erronée.</string>
+    <string name="speech_unavailable">La synthèse vocale est indisponible. Vérifiez les paramètres de synthèse vocale de votre appareil, puis réessayez.</string>
+    <string name="name_meaning_sources">Significations et alias issus de bluzi/name-db (licence MIT ; copyright 2017 Eliran Pe\'er) : https://github.com/bluzi/name-db. Relations de variante issues des jeux de données Onomaverse v2026.10 (CC BY 4.0). Names data from Onomaverse (https://onomaverse.com/datasets), licensed CC BY 4.0. Certaines étymologies de prénoms sont adaptées des contributeurs du Wiktionary anglais et des Wikipédia allemande et anglaise (CC BY-SA 4.0) : https://creativecommons.org/licenses/by-sa/4.0/. Les textes de Wikipédia ont été condensés, et ceux en allemand traduits, avec l’aide d’une IA. Sources individuelles : https://github.com/singularity0821/BabyName/blob/main/app/src/main/assets/name_meanings.json\n\nPrénoms supplémentaires issus des statistiques de naissance :\n• BerlinOnline GmbH, d’après les données du LABO de Berlin (CC BY 3.0 DE, https://creativecommons.org/licenses/by/3.0/de/) : https://github.com/berlin/haeufige-vornamen-berlin\n• Statistik Austria (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/) : https://data.statistik.gv.at\n• Office fédéral de la statistique (OFS), Suisse : https://www.bfs.admin.ch\n• Office for National Statistics : https://www.ons.gov.uk – contains public sector information licensed under the Open Government Licence v3.0 : https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/\n• Insee (Licence Ouverte 2.0, https://www.etalab.gouv.fr/licence-ouverte-open-licence/) : https://www.insee.fr\nLes données ont été filtrées et converties. Les langues d’origine de ces prénoms proviennent des contributeurs du Wiktionary anglais (CC BY-SA 4.0). L’origine des prénoms étrangers a été principalement estimée par une IA et peut être erronée.</string>
     <string name="review_match_count">%1$d prénoms correspondants sur %2$d</string>
     <string name="review_filters">Filtres</string>
     <string name="review_filters_active">Filtres · actifs</string>

@@ -3,4 +3,10 @@
     <color name="colorPrimary">#3F51B5</color>
     <color name="colorPrimaryDark">#303F9F</color>
     <color name="colorAccent">#FF4081</color>
+    <color name="launcher_icon_background">#FFF7ED</color>
+    <color name="launcher_icon_ink">#2E779D</color>
+    <color name="launcher_icon_coral">#FF635E</color>
+    <color name="launcher_icon_footprint_blue">#4C9EC3</color>
+    <color name="launcher_icon_footprint_coral">#F77A8D</color>
+    <color name="launcher_icon_needle_light">#FFF7ED</color>
 </resources>

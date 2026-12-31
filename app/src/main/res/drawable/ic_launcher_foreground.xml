@@ -1,0 +1,68 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+    <group android:pivotX="512" android:pivotY="512" android:scaleX="0.74" android:scaleY="0.74">
+        <group android:translateX="7.406747" android:translateY="16.625616">
+            <path android:fillColor="@android:color/transparent" android:strokeColor="@color/launcher_icon_ink" android:strokeWidth="66" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M821.647,552.407C824.796,542.59 827.593,527.558 827.593,495.009C827.593,317.816 681.786,172.009 504.593,172.009C327.401,172.009 181.593,317.816 181.593,495.009C181.593,653.959 288.377,788.24 438.27,814.204C455.473,817.184 445.15,815.112 449.739,816.022" />
+        </group>
+        <group android:translateX="1">
+            <path android:fillColor="@color/launcher_icon_ink" android:pathData="M482.272,219.52L510.33,311.238L539.592,220.452L482.272,219.52ZM220.201,483.755L310.871,512.086L220.201,539.755L220.201,483.755ZM802.688,483.048L706.58,512.115L802.688,540.675L802.688,483.048Z" />
+        </group>
+        <group android:rotation="45.0058340479" android:scaleX="1.00000031463" android:scaleY="0.845563950198" android:translateX="592.556557" android:translateY="-19.632405">
+            <path android:fillColor="@color/launcher_icon_coral" android:pathData="M317.7,176.243L370.362,474.97L265.039,474.97L317.7,176.243Z" />
+        </group>
+        <group android:rotation="-179.920726519" android:scaleX="0.926579886877" android:scaleY="0.926579886877" android:translateX="985.543845" android:translateY="982.885842">
+            <group android:rotation="45.0058340479" android:scaleX="1.00000031463" android:scaleY="0.845563950198" android:translateX="592.556557" android:translateY="-19.632405">
+                <path android:fillColor="@color/launcher_icon_ink" android:pathData="M317.7,176.243L370.362,474.97L265.039,474.97L317.7,176.243Z" />
+            </group>
+        </group>
+        <group android:translateX="6" android:translateY="21">
+            <path android:fillColor="@color/launcher_icon_coral" android:pathData="M430,491 A76,76 0 1,1 582,491 A76,76 0 1,1 430,491 Z" />
+        </group>
+        <group android:translateX="6" android:translateY="13.14014">
+            <path android:fillColor="@color/launcher_icon_needle_light" android:pathData="M506,543C487,528 460,507 460,487C460,461 490,457 506,479C522,457 552,461 552,487C552,507 525,528 506,543Z" />
+        </group>
+        <group android:translateX="-1.520471" android:translateY="63.603786">
+            <group android:translateX="45.147018" android:translateY="10.922666">
+                <path android:fillColor="@color/launcher_icon_footprint_blue" android:pathData="M559,623 A25,25 0 1,1 609,623 A25,25 0 1,1 559,623 Z" />
+            </group>
+            <group android:translateX="43.545026" android:translateY="-2.038897">
+                <path android:fillColor="@color/launcher_icon_footprint_blue" android:pathData="M517,626 A21,21 0 1,1 559,626 A21,21 0 1,1 517,626 Z" />
+            </group>
+            <group android:translateX="40.341044" android:translateY="-11.505207">
+                <path android:fillColor="@color/launcher_icon_footprint_blue" android:pathData="M480,644 A19,19 0 1,1 518,644 A19,19 0 1,1 480,644 Z" />
+            </group>
+            <group android:translateX="42.379941" android:translateY="-11.796477">
+                <path android:fillColor="@color/launcher_icon_footprint_blue" android:pathData="M449,669 A17,17 0 1,1 483,669 A17,17 0 1,1 449,669 Z" />
+            </group>
+            <group android:translateX="47.914092" android:translateY="-9.320672">
+                <path android:fillColor="@color/launcher_icon_footprint_blue" android:pathData="M430,699 A16,16 0 1,1 462,699 A16,16 0 1,1 430,699 Z" />
+            </group>
+            <group android:scaleX="-1" android:translateX="1262.612894" android:translateY="12.379021">
+                <path android:fillColor="@color/launcher_icon_footprint_blue" android:pathData="M688,635C654,633 628,655 627,690C626,712 639,732 632,753C624,778 608,797 620,820C631,843 656,846 678,833C709,816 734,784 748,746C760,715 756,677 735,652C724,640 706,635 688,635Z" />
+            </group>
+        </group>
+        <group android:rotation="-3.74115019233" android:scaleX="0.999999986581" android:scaleY="0.999999986581" android:translateX="-63.000523" android:translateY="35.634486">
+            <group android:translateX="55.341505" android:translateY="8.009955">
+                <path android:fillColor="@color/launcher_icon_footprint_coral" android:pathData="M688,635C654,633 628,655 627,690C626,712 639,732 632,753C624,778 608,797 620,820C631,843 656,846 678,833C709,816 734,784 748,746C760,715 756,677 735,652C724,640 706,635 688,635Z" />
+            </group>
+            <group android:translateX="2.912711" android:translateY="34.95253">
+                <path android:fillColor="@color/launcher_icon_footprint_coral" android:pathData="M651,602 A25,25 0 1,1 701,602 A25,25 0 1,1 651,602 Z" />
+            </group>
+            <group android:translateX="2.912711" android:translateY="14.563554">
+                <path android:fillColor="@color/launcher_icon_footprint_coral" android:pathData="M702,606 A21,21 0 1,1 744,606 A21,21 0 1,1 702,606 Z" />
+            </group>
+            <group android:translateX="6.844871" android:translateY="3.640889">
+                <path android:fillColor="@color/launcher_icon_footprint_coral" android:pathData="M743,620 A19,19 0 1,1 781,620 A19,19 0 1,1 743,620 Z" />
+            </group>
+            <group android:translateX="8.155593" android:translateY="2.184535">
+                <path android:fillColor="@color/launcher_icon_footprint_coral" android:pathData="M777,642 A17,17 0 1,1 811,642 A17,17 0 1,1 777,642 Z" />
+            </group>
+            <group android:translateX="6.407965" android:translateY="-0.14563">
+                <path android:fillColor="@color/launcher_icon_footprint_coral" android:pathData="M798,674 A16,16 0 1,1 830,674 A16,16 0 1,1 798,674 Z" />
+            </group>
+        </group>
+    </group>
+</vector>

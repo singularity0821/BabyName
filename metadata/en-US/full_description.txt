@@ -1,1 +1,9 @@
-Search a database of +40000 names organized by origin and frequency to help you evaluate which name you prefer.
+Explore more than 40,000 names and build a shortlist of favorites. Filter names by gender, origin, and flexible name patterns, then review them one at a time or in a list. Compare meanings, origins, gender details, and frequency, and hear names with your device's text-to-speech.
+
+Rate names with half-star scores or quick Pass, Maybe, and Love reactions. Search and sort your shortlist, add custom names, restore removed names, and see your top names.
+
+Share a shortlist with another person using QR codes or NFC, then rate independently over nearby Bluetooth. Results sync when both people finish, with no cloud account or server.
+
+Import or replace the name database, export it as CSV, or restore the bundled collection. Back up and restore shortlists, shared runs, custom names, the database, and settings. Backups are not encrypted, and restoring replaces current data rather than merging it.
+
+Available in English, French, and German. Requires Android 7.0 or later.
