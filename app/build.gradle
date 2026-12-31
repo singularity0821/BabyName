@@ -3,9 +3,27 @@ plugins {
     id 'org.jetbrains.kotlin.plugin.compose'
 }
 
+def releaseSigning = [
+    System.getenv('ANDROID_KEYSTORE_PATH'),
+    System.getenv('ANDROID_KEYSTORE_PASSWORD'),
+    System.getenv('ANDROID_KEY_ALIAS'),
+    System.getenv('ANDROID_KEY_PASSWORD')
+]
+
 android {
     compileSdk 37
     compileSdkMinor 2
+
+    signingConfigs {
+        if (releaseSigning.every { it }) {
+            release {
+                storeFile file(releaseSigning[0])
+                storePassword releaseSigning[1]
+                keyAlias releaseSigning[2]
+                keyPassword releaseSigning[3]
+            }
+        }
+    }
 
     defaultConfig {
         applicationId "fr.hnit.babyname"
@@ -18,6 +36,9 @@ android {
 
     buildTypes {
         release {
+            if (releaseSigning.every { it }) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
