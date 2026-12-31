@@ -38,4 +38,4 @@ jobs:
           gradle-version: '9.9.4'
 
       - name: Build app and run local unit tests
-        run: gradle assembleDebug testDebugUnitTest --no-daemon
+        run: gradle assembleDebug testDebugUnitTest --no-daemon --max-workers=2 "-Dorg.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8"
