@@ -147,7 +147,7 @@
     <string name="review_filter_origin">Herkunft</string>
     <string name="run_name">Name des Durchlaufs</string>
     <string name="create_run_title">Namensliste erstellen</string>
-    <string name="edit_run_title">Filter bearbeiten</string>
+    <string name="edit_run_title">Namensliste bearbeiten</string>
     <string name="create_run_intro">Wählen Sie Kriterien für eine neue gespeicherte Namensliste.</string>
     <string name="edit_run_intro">Ändern Sie die Kriterien für diese Namensliste.</string>
     <string name="run_title_all_genders">Alle Geschlechter</string>
