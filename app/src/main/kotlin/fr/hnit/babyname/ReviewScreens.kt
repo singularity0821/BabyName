@@ -64,7 +64,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.SearchBar
+import androidx.compose.material3.DockedSearchBar
 import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -1876,7 +1876,7 @@ private fun ReviewSearchBar(
     val exactMatch = matches.any { it.second.equals(trimmed, ignoreCase = true) }
     val clearSearchDescription = stringResource(R.string.review_search_clear)
 
-    SearchBar(
+    DockedSearchBar(
         inputField = {
             SearchBarDefaults.InputField(
                 query = pattern,
@@ -1908,7 +1908,9 @@ private fun ReviewSearchBar(
         },
         expanded = expanded,
         onExpandedChange = onExpandedChange,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("reviewSearchContainer"),
         tonalElevation = 0.dp,
         shadowElevation = 0.dp
     ) {
@@ -2214,7 +2216,11 @@ private fun ReviewSurface(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 18.dp, vertical = 12.dp)
+                    .testTag("reviewControlPanel")
+                    .padding(
+                        horizontal = 18.dp,
+                        vertical = if (filters.pattern.isNotBlank() && !searchExpanded) 6.dp else 12.dp
+                    )
             ) {
                 if (searchExpanded || filters.pattern.isNotBlank()) {
                     ReviewSearchBar(
@@ -2229,7 +2235,11 @@ private fun ReviewSurface(
                         },
                         onAddCandidate = onAddCandidate
                     )
-                    Spacer(Modifier.height(8.dp))
+                    Spacer(
+                        Modifier.height(
+                            if (filters.pattern.isNotBlank() && !searchExpanded) 4.dp else 8.dp
+                        )
+                    )
                 }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
