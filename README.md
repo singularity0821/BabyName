@@ -39,6 +39,19 @@ Install the app on Android 7.0 or later, then create a run from **New name run**
 
 To build locally, install JDK 17, Android SDK 37.2, and Gradle 9.9.4 or newer, then run `gradle :app:assembleDebug` from the repository root. The debug APK is written to `app/build/outputs/apk/debug/`.
 
+## GitHub releases
+
+Pushing a tag beginning with `v` (for example, `v3.0.0`) runs the local unit tests, builds a signed release APK, and publishes it as a GitHub Release asset. Update `versionCode` and `versionName` in `app/build.gradle` before tagging. The release workflow does not publish to Google Play.
+
+Before creating a release tag, add these repository secrets under **Settings → Secrets and variables → Actions**:
+
+* `ANDROID_KEYSTORE_BASE64`: the release keystore file encoded as a single-line Base64 string. In PowerShell, generate the value with `[Convert]::ToBase64String([IO.File]::ReadAllBytes("release-key.jks"))`.
+* `ANDROID_KEYSTORE_PASSWORD`: the keystore password.
+* `ANDROID_KEY_ALIAS`: the signing key alias.
+* `ANDROID_KEY_PASSWORD`: the signing key password.
+
+Keep the keystore and passwords private; do not commit the keystore to the repository. The workflow fails before building if any required secret is missing.
+
 ## Backup and restore
 
 Open **Settings → Backup and restore** to save a ZIP file with the Android document picker. The backup is not encrypted and may contain private choices and ratings; store it somewhere private. Database CSV export remains a separate feature.
