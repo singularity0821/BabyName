@@ -322,7 +322,6 @@
     <string name="menu_new_baby">Nouveau bébé</string>
     <string name="menu_settings">Réglages</string>
     <string name="saved_runs_title">Trouver un prénom qui te correspond</string>
-    <string name="saved_runs_subtitle">Crée une sélection, puis découvre des prénoms à ton rythme.</string>
     <string name="saved_runs_search">Rechercher dans tes sélections</string>
     <string name="saved_runs_filter_all">Toutes</string>
     <string name="saved_runs_filter_in_progress">À découvrir</string>
@@ -353,7 +352,7 @@
     <string name="saved_runs_all_rated">Tous les prénoms sont notés</string>
     <string name="saved_runs_best_match">Meilleur choix : %1$s</string>
     <string name="saved_runs_empty">Aucune sélection pour le moment</string>
-    <string name="saved_runs_empty_description">Crée une sélection pour découvrir des prénoms et garder tes favoris.</string>
+    <string name="saved_runs_empty_description">Crée une sélection, puis découvre des prénoms à ton rythme.</string>
     <string name="saved_runs_no_match">Aucune sélection ne correspond à ces filtres.</string>
     <plurals name="saved_runs_run_count">
         <item quantity="one">%d sélection</item>
