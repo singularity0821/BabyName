@@ -26,7 +26,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "fr.hnit.babyname"
+        applicationId "io.github.singularity0821.babynamecompass"
         minSdkVersion 24
         targetSdk 35
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -61,7 +61,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    namespace 'fr.hnit.babyname'
+    namespace 'io.github.singularity0821.babynamecompass'
 }
 
 tasks.configureEach { task ->
