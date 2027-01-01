@@ -456,6 +456,8 @@ class MainActivity : UpdateViewListener, AppCompatActivity() {
         ) {
             projects.remove(project)
             AtomicFile(File(filesDir, project.iD + ".baby")).delete()
+            ShortlistSortPreference.remove(this, project.iD)
+            ShortlistFilterPreference.remove(this, project.iD)
             updateView()
         }
     }

@@ -130,11 +130,16 @@ class ReviewActivity : AppCompatActivity() {
         nexts = ArrayList(project.nexts)
         scores = HashMap(project.scores)
         needSaving = project.needSaving
-        filters = reviewFiltersFrom(
-            savedInstanceState,
-            MainActivity.settings.hideBelowRating,
-            MainActivity.settings.defaultSort
-        )
+        val defaultSort = ShortlistSortPreference.get(this, project.iD, MainActivity.settings.defaultSort)
+        filters = if (savedInstanceState != null) {
+            reviewFiltersFrom(savedInstanceState, MainActivity.settings.hideBelowRating, defaultSort)
+        } else {
+            ShortlistFilterPreference.get(
+                this,
+                project.iD,
+                ReviewFilters(hideBelowRating = MainActivity.settings.hideBelowRating, sort = defaultSort)
+            )
+        }
         viewMode = NameReviewMode.entries.firstOrNull {
             it.name == savedInstanceState?.getString("reviewViewMode")
         } ?: ReviewModePreference.get(this)
@@ -303,6 +308,10 @@ class ReviewActivity : AppCompatActivity() {
         val previous = filters
         filters = updated
         val sortChanged = updated.sort != previous.sort
+        if (sortChanged) ShortlistSortPreference.set(this, project.iD, updated.sort)
+        if (updated.copy(sort = previous.sort) != previous) {
+            ShortlistFilterPreference.set(this, project.iD, updated)
+        }
         val reshuffle = updated.sort == ReviewSort.RANDOM
         if (reshuffle) randomSeed = System.nanoTime()
         if (sortChanged || reshuffle || updated.pattern != previous.pattern) {
@@ -410,6 +419,7 @@ class ReviewActivity : AppCompatActivity() {
         )
         if (updated != filters) {
             filters = updated
+            ShortlistFilterPreference.set(this, project.iD, filters)
             Toast.makeText(this, R.string.review_search_filters_cleared, Toast.LENGTH_LONG).show()
         }
         val currentIndex = activeReviewNameId?.let(nexts::indexOf) ?: -1

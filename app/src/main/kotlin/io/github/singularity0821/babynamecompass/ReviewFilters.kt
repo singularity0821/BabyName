@@ -7,6 +7,8 @@ package io.github.singularity0821.babynamecompass
 
 import android.content.Context
 import android.os.Bundle
+import org.json.JSONArray
+import org.json.JSONObject
 
 internal enum class ReviewSort {
     RANDOM, RELEVANCE, NAME_ASCENDING, NAME_DESCENDING, RATING_DESCENDING, RATING_ASCENDING
@@ -30,6 +32,46 @@ internal object ReviewModePreference {
             .edit()
             .putString(LAST_MODE_KEY, mode.name)
             .apply()
+    }
+}
+
+internal object ShortlistSortPreference {
+    private const val PREFERENCES_NAME = "shortlist_sort_preferences"
+
+    fun get(context: Context, projectId: String, defaultSort: ReviewSort): ReviewSort {
+        val saved = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
+            .getString(projectId, null)
+        return ReviewSort.entries.firstOrNull { it.name == saved } ?: defaultSort
+    }
+
+    fun set(context: Context, projectId: String, sort: ReviewSort) {
+        context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
+            .edit().putString(projectId, sort.name).apply()
+    }
+
+    fun remove(context: Context, projectId: String) {
+        context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
+            .edit().remove(projectId).apply()
+    }
+}
+
+internal object ShortlistFilterPreference {
+    private const val PREFERENCES_NAME = "shortlist_filter_preferences"
+
+    fun get(context: Context, projectId: String, defaults: ReviewFilters): ReviewFilters {
+        val saved = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
+            .getString(projectId, null)
+        return if (saved == null) defaults else reviewFiltersFromJson(saved, defaults.sort)
+    }
+
+    fun set(context: Context, projectId: String, filters: ReviewFilters) {
+        context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
+            .edit().putString(projectId, filters.toFilterJson()).apply()
+    }
+
+    fun remove(context: Context, projectId: String) {
+        context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
+            .edit().remove(projectId).apply()
     }
 }
 
@@ -98,6 +140,34 @@ internal fun ReviewFilters.revealing(
         ratingLevels = if (ratingVisible) ratingLevels else emptySet(),
         includeUnrated = if (ratingVisible) includeUnrated else false,
         hideBelowRating = if (ratingVisible) hideBelowRating else 0f
+    )
+}
+
+internal fun ReviewFilters.toFilterJson(): String = JSONObject()
+    .put("pattern", pattern)
+    .put("gender", gender.name)
+    .put("includeNeutral", includeNeutral)
+    .put("origins", JSONArray(origins.toList()))
+    .put("originsLogic", originsLogic.name)
+    .put("ratingLevels", JSONArray(ratingLevels.toList()))
+    .put("includeUnrated", includeUnrated)
+    .put("hideBelowRating", hideBelowRating.toDouble())
+    .toString()
+
+internal fun reviewFiltersFromJson(json: String, sort: ReviewSort): ReviewFilters {
+    val data = JSONObject(json)
+    val origins = data.getJSONArray("origins")
+    val ratingLevels = data.getJSONArray("ratingLevels")
+    return ReviewFilters(
+        pattern = data.getString("pattern"),
+        gender = BabyNameProject.GenderSelection.valueOf(data.getString("gender")),
+        includeNeutral = data.getBoolean("includeNeutral"),
+        origins = (0 until origins.length()).map { origins.getString(it) }.toSet(),
+        originsLogic = BabyNameProject.OriginsLogic.valueOf(data.getString("originsLogic")),
+        ratingLevels = (0 until ratingLevels.length()).map { ratingLevels.getDouble(it).toFloat() }.toSet(),
+        includeUnrated = data.getBoolean("includeUnrated"),
+        hideBelowRating = data.getDouble("hideBelowRating").toFloat(),
+        sort = sort
     )
 }
 

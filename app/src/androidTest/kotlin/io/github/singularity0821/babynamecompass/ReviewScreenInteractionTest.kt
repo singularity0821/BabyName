@@ -206,6 +206,16 @@ class ReviewScreenInteractionTest {
             }
         }
 
+        compose.onNodeWithText(context.getString(
+                R.string.review_sort_button,
+                context.getString(R.string.review_sort_random)
+        )).performClick()
+        compose.onNodeWithText(context.getString(R.string.review_sort_name_ascending)).performClick()
+        compose.onNodeWithText(context.getString(
+                R.string.review_sort_button,
+                context.getString(R.string.review_sort_name_ascending)
+        )).assertIsDisplayed()
+
         compose.onNodeWithText(context.getString(R.string.review_filters_active)).performClick()
         compose.onNodeWithText(context.getString(R.string.review_filter_hide_below_title))
             .assertExists()
@@ -222,16 +232,62 @@ class ReviewScreenInteractionTest {
         compose.onNodeWithTag("reviewHideBelowCutoffButton").performClick()
         compose.onNodeWithTag("reviewHideBelowCutoffOption-4.0").performClick()
         compose.runOnIdle { assertEquals(4f, filters.value.hideBelowRating) }
-        compose.onNodeWithText(context.getString(R.string.ok)).performClick()
-        compose.onNodeWithText(context.getString(
-                R.string.review_sort_button,
-                context.getString(R.string.review_sort_random)
-        )).performClick()
-        compose.onNodeWithText(context.getString(R.string.review_sort_name_ascending)).performClick()
-        compose.onNodeWithText(context.getString(
-                R.string.review_sort_button,
-                context.getString(R.string.review_sort_name_ascending)
-        )).assertIsDisplayed()
+        assertTrue(
+            compose.onAllNodesWithText(context.getString(R.string.ok))
+                .fetchSemanticsNodes().isEmpty()
+        )
+    }
+
+    @Test
+    fun reactionFiltersShowIndividuallyRemovableAppliedChips() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val filters = mutableStateOf(ReviewFilters(
+            ratingLevels = setOf(1f, 4f),
+            includeUnrated = true
+        ))
+        compose.setContent {
+            MaterialTheme {
+                ListReviewScreen(
+                    title = "Review",
+                    filters = filters.value,
+                    origins = emptyList(),
+                    matchCount = 1,
+                    total = 1,
+                    sortRevision = 0,
+                    items = listOf(1),
+                    itemForId = { ReviewListItem(it, "Alex", "", 0f, emptyList()) },
+                    judgmentMode = ReviewJudgmentMode.REACTIONS,
+                    candidates = emptyList(),
+                    scrollTarget = null,
+                    onSelectCandidate = {},
+                    onAddCandidate = { false },
+                    onBack = {},
+                    onFiltersChange = { filters.value = it },
+                    onRatingChange = { _, _ -> },
+                    onReactionChange = { _, _ -> },
+                    onSpeak = {},
+                    onMenuAction = {}
+                )
+            }
+        }
+
+        compose.onNodeWithTag("reviewAppliedReactionFilter-PASS").assertIsDisplayed()
+        compose.onNodeWithTag("reviewAppliedReactionFilter-MAYBE").assertIsDisplayed()
+        compose.onNodeWithTag("reviewAppliedUnratedFilter").assertIsDisplayed()
+        assertTrue(
+            compose.onAllNodesWithText(context.getString(R.string.review_filter_ratings_active, 3))
+                .fetchSemanticsNodes().isEmpty()
+        )
+
+        compose.onNodeWithTag("reviewAppliedUnratedFilter").performClick()
+        compose.runOnIdle { assertEquals(false, filters.value.includeUnrated) }
+        compose.onNodeWithTag("reviewAppliedReactionFilter-PASS").performClick()
+        compose.runOnIdle { assertEquals(setOf(4f), filters.value.ratingLevels) }
+        compose.onNodeWithTag("reviewAppliedReactionFilter-MAYBE").performClick()
+        compose.runOnIdle {
+            assertEquals(emptySet<Float>(), filters.value.ratingLevels)
+            assertEquals(false, filters.value.includeUnrated)
+        }
     }
 
     @Test
@@ -270,7 +326,7 @@ class ReviewScreenInteractionTest {
             assertEquals("Alex", filters.value.pattern)
             assertEquals(0f, filters.value.hideBelowRating)
         }
-        compose.onNodeWithText(context.getString(R.string.ok)).performClick()
+        androidx.test.espresso.Espresso.pressBack()
         compose.waitForIdle()
 
         compose.onNodeWithTag("reviewSearchAction").performClick()
@@ -321,7 +377,7 @@ class ReviewScreenInteractionTest {
         compose.onNodeWithText(context.getString(R.string.gender_male))
             .performTouchInput { click() }
         compose.runOnIdle { assertEquals(BabyNameProject.GenderSelection.MALE, filters.value.gender) }
-        compose.onNodeWithText(context.getString(R.string.ok)).performClick()
+        androidx.test.espresso.Espresso.pressBack()
         compose.onNodeWithTag("reviewSearchAction").performClick()
         compose.onNodeWithTag("reviewSearchInput").assert(hasText("Al"))
         compose.onNodeWithTag("reviewSearchInput").performImeAction()
