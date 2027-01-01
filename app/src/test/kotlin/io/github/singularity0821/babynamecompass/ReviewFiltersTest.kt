@@ -12,6 +12,29 @@ import org.junit.Test
 
 class ReviewFiltersTest {
     @Test
+    fun savedFiltersRoundTripWithoutOverwritingSort() {
+        val filters = ReviewFilters(
+            pattern = "Al",
+            gender = BabyNameProject.GenderSelection.FEMALE,
+            includeNeutral = true,
+            origins = setOf("France", "Ireland"),
+            originsLogic = BabyNameProject.OriginsLogic.AND,
+            ratingLevels = setOf(3f, 4.5f),
+            includeUnrated = true,
+            hideBelowRating = 4f,
+            sort = ReviewSort.RELEVANCE
+        )
+        assertEquals(
+            filters.copy(sort = ReviewSort.NAME_ASCENDING),
+            reviewFiltersFromJson(filters.toFilterJson(), ReviewSort.NAME_ASCENDING)
+        )
+        assertEquals(
+            ReviewFilters(),
+            reviewFiltersFromJson(ReviewFilters().toFilterJson(), ReviewSort.RANDOM)
+        )
+    }
+
+    @Test
     fun originOptionsCanBeDerivedOnlyFromShortlistNames() {
         val names = mapOf(
             1 to BabyName(
