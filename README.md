@@ -23,7 +23,7 @@ Whether you're choosing a name for a baby or exploring a new name for yourself, 
 ### Review and refine
 
 * Review names one at a time or in a list. Explore meanings, origins, and gender details; hear names with your device's text-to-speech.
-* Use half-star ratings or **Pass**, **Maybe**, and **Love** reactions. Add custom names, filter and sort candidates, restore removed names, and view top names.
+* Use half-star ratings or **Pass**, **Maybe**, and **Love** reactions. Add custom names, filter and sort candidates, restore removed names, and view top names. Each shortlist remembers its review filters and sort choice on this device; these preferences are not included in backups.
 
 ### Compare together
 
