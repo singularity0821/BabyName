@@ -14,8 +14,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -24,7 +25,6 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
@@ -169,6 +169,7 @@ class ReviewScreenInteractionTest {
             context.getString(R.string.review_search_action)
         ).performClick()
         compose.onNodeWithTag("reviewSearchInput").assertIsDisplayed()
+        compose.onNodeWithTag("reviewSearchInput").performTextInput("New name")
         compose.onNodeWithText(context.getString(R.string.review_add_name)).assertDoesNotExist()
         compose.onNodeWithTag("reviewSearchInput").performImeAction()
         compose.onNodeWithText(context.getString(R.string.shared_run_finish)).performClick()
@@ -325,9 +326,10 @@ class ReviewScreenInteractionTest {
             assertEquals("Alex", filters.value.pattern)
             assertEquals(0f, filters.value.hideBelowRating)
         }
-        compose.onRoot().performTouchInput { click(Offset(2f, 2f)) }
+        androidx.test.espresso.Espresso.pressBack()
         compose.waitForIdle()
 
+        compose.onNodeWithTag("reviewSearchAction").performClick()
         compose.onNodeWithContentDescription(context.getString(R.string.review_search_clear)).performClick()
         compose.runOnIdle { assertEquals("", filters.value.pattern) }
     }
@@ -363,30 +365,28 @@ class ReviewScreenInteractionTest {
         }
 
         compose.onNodeWithTag("reviewSearchAction").performClick()
-        compose.onNodeWithTag("reviewSearchInput").performClick().performTextInput("Al")
+        val initialSearchBounds =
+            compose.onNodeWithTag("reviewSearchContainer").getUnclippedBoundsInRoot()
+        assertTrue(initialSearchBounds.bottom - initialSearchBounds.top >= 280.dp)
+        compose.onNodeWithTag("reviewSearchInput").assertIsFocused().performTextInput("Al")
         compose.runOnIdle { assertEquals("Al", filters.value.pattern) }
         compose.onNodeWithTag("reviewSearchCandidate-1").assertIsDisplayed()
-        compose.onNodeWithTag("reviewSearchAction").assertDoesNotExist()
-
-        val rootBounds = compose.onRoot().getUnclippedBoundsInRoot()
-        val expandedSearchBounds =
-            compose.onNodeWithTag("reviewSearchContainer").getUnclippedBoundsInRoot()
-        assertTrue(
-            "Expanded review search should remain a docked panel",
-            (expandedSearchBounds.bottom - expandedSearchBounds.top).value <
-                (rootBounds.bottom - rootBounds.top).value * 0.75f
-        )
-
+        compose.onNodeWithTag("reviewSearchClose").performClick()
+        compose.onNodeWithTag("reviewSearchContainer").assertDoesNotExist()
+        compose.onNodeWithText(context.getString(R.string.review_filters_active)).performClick()
+        compose.onNodeWithText(context.getString(R.string.gender_male))
+            .performTouchInput { click() }
+        compose.runOnIdle { assertEquals(BabyNameProject.GenderSelection.MALE, filters.value.gender) }
+        androidx.test.espresso.Espresso.pressBack()
+        compose.onNodeWithTag("reviewSearchAction").performClick()
+        compose.onNodeWithTag("reviewSearchInput").assert(hasText("Al"))
         compose.onNodeWithTag("reviewSearchInput").performImeAction()
-        compose.waitForIdle()
-        val controlPanelBounds =
-            compose.onNodeWithTag("reviewControlPanel").getUnclippedBoundsInRoot()
-        val collapsedSearchBounds =
-            compose.onNodeWithTag("reviewSearchInput").getUnclippedBoundsInRoot()
-        assertTrue(
-            "A retained search term should have compact top spacing",
-            collapsedSearchBounds.top.value - controlPanelBounds.top.value <= 8f
-        )
+        compose.onNodeWithTag("reviewSearchContainer").assertDoesNotExist()
+        compose.onNodeWithTag("reviewSearchAction").assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.review_filters_active)).performClick()
+        compose.onNodeWithText(context.getString(R.string.gender_female))
+            .performTouchInput { click() }
+        compose.runOnIdle { assertEquals(BabyNameProject.GenderSelection.FEMALE, filters.value.gender) }
     }
 
     @Test

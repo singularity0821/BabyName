@@ -145,7 +145,7 @@
     <string name="review_view_list">List</string>
     <string name="review_view_flip">Card</string>
     <string name="review_search_no_matches">No names found in this review.</string>
-    <string name="review_search_filters_cleared">Gender and origin filters were cleared to show this name.</string>
+    <string name="review_search_filters_cleared">Conflicting filters were cleared to show this name.</string>
     <string name="review_add_name">Add name</string>
     <string name="review_add_failed">Could not add name: %1$s</string>
     <string name="backup_title">Backup and restore</string>

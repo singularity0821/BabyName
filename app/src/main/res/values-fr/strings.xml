@@ -146,7 +146,7 @@
     <string name="review_view_list">Liste</string>
     <string name="review_view_flip">Carte</string>
     <string name="review_search_no_matches">Aucun prénom trouvé dans cette liste.</string>
-    <string name="review_search_filters_cleared">Les filtres de genre et d’origine ont été effacés pour afficher ce prénom.</string>
+    <string name="review_search_filters_cleared">Les filtres incompatibles ont été effacés pour afficher ce prénom.</string>
     <string name="review_add_name">Ajouter le prénom</string>
     <string name="review_add_failed">Impossible d’ajouter le prénom : %1$s</string>
     <string name="review_no_visible_names">Aucun prénom n’est visible avec ces filtres. Modifie le filtre de note ou le seuil global.</string>

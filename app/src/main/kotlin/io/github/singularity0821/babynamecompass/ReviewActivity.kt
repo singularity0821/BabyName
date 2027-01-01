@@ -166,9 +166,6 @@ class ReviewActivity : AppCompatActivity() {
                     shortlistOriginNames(nexts, MainActivity.database::getName)
                         .sortedBy { Origins.getLocaleOriginName(this, it) }
                 }
-                val candidates = remember(visibleIds) {
-                    visibleIds.map { it to MainActivity.database.getName(it).name }
-                }
                 val shortlistCandidates = remember(currentListRevision, revision) {
                     nexts.map { it to MainActivity.database.getName(it).name }
                 }
@@ -194,7 +191,7 @@ class ReviewActivity : AppCompatActivity() {
                         reaction = currentId?.let { ratingReaction(scores[it] ?: 0f) },
                         canGoPrevious = visibleIndex > 0,
                         canGoNext = visibleIndex >= 0 && visibleIndex + 1 < visibleIds.size,
-                        candidates = candidates,
+                        candidates = shortlistCandidates,
                         filters = activeFilters,
                         origins = origins,
                         onSelectCandidate = { id -> selectCandidate(id) },
@@ -417,12 +414,11 @@ class ReviewActivity : AppCompatActivity() {
     }
 
     private fun selectCandidate(id: Int) {
-        if (!filters.matcher()(MainActivity.database.getName(id))) {
-            filters = filters.copy(
-                gender = BabyNameProject.GenderSelection.ALL,
-                includeNeutral = false,
-                origins = emptySet()
-            )
+        val updated = filters.revealing(
+            MainActivity.database.getName(id), scores[id], MainActivity.settings.judgmentMode
+        )
+        if (updated != filters) {
+            filters = updated
             ShortlistFilterPreference.set(this, project.iD, filters)
             Toast.makeText(this, R.string.review_search_filters_cleared, Toast.LENGTH_LONG).show()
         }

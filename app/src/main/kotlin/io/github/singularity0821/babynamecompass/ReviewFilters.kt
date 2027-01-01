@@ -126,6 +126,23 @@ internal data class ReviewFilters(
     }
 }
 
+internal fun ReviewFilters.revealing(
+    name: BabyName,
+    score: Float?,
+    judgmentMode: ReviewJudgmentMode
+): ReviewFilters {
+    val nameVisible = matcher()(name)
+    val ratingVisible = matchesRating(score, judgmentMode)
+    return copy(
+        gender = if (nameVisible) gender else BabyNameProject.GenderSelection.ALL,
+        includeNeutral = if (nameVisible) includeNeutral else false,
+        origins = if (nameVisible) origins else emptySet(),
+        ratingLevels = if (ratingVisible) ratingLevels else emptySet(),
+        includeUnrated = if (ratingVisible) includeUnrated else false,
+        hideBelowRating = if (ratingVisible) hideBelowRating else 0f
+    )
+}
+
 internal fun ReviewFilters.toFilterJson(): String = JSONObject()
     .put("pattern", pattern)
     .put("gender", gender.name)
