@@ -1836,23 +1836,18 @@ private fun ReviewFilterSheet(
                     }
                 }
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TextButton(onClick = {
-                    onChange(filters.copy(
-                        gender = BabyNameProject.GenderSelection.ALL,
-                        includeNeutral = false,
-                        origins = emptySet(),
-                        originsLogic = BabyNameProject.OriginsLogic.OR,
-                        ratingLevels = emptySet(),
-                        includeUnrated = false,
-                        hideBelowRating = 0f
-                    ))
-                }) {
-                    Text(stringResource(R.string.review_clear_filters))
-                }
-                TextButton(onClick = onDismiss) {
-                    Text(stringResource(R.string.ok))
-                }
+            TextButton(onClick = {
+                onChange(filters.copy(
+                    gender = BabyNameProject.GenderSelection.ALL,
+                    includeNeutral = false,
+                    origins = emptySet(),
+                    originsLogic = BabyNameProject.OriginsLogic.OR,
+                    ratingLevels = emptySet(),
+                    includeUnrated = false,
+                    hideBelowRating = 0f
+                ))
+            }) {
+                Text(stringResource(R.string.review_clear_filters))
             }
         }
     }
@@ -2021,7 +2016,33 @@ private fun AppliedReviewFilterChips(
                 }
             )
         }
-        if (selectedRatingCount > 0) {
+        if (judgmentMode == ReviewJudgmentMode.REACTIONS) {
+            listOf(
+                Reaction.LOVE to R.string.reaction_love,
+                Reaction.MAYBE to R.string.reaction_maybe,
+                Reaction.PASS to R.string.reaction_pass
+            ).forEach { (reaction, label) ->
+                val rating = reaction.toRating()
+                if (rating in selectedRatings) {
+                    FilterChip(
+                        selected = true,
+                        onClick = {
+                            onFiltersChange(filters.copy(ratingLevels = selectedRatings - rating))
+                        },
+                        label = { Text(stringResource(label)) },
+                        modifier = Modifier.testTag("reviewAppliedReactionFilter-${reaction.name}")
+                    )
+                }
+            }
+            if (filters.includeUnrated) {
+                FilterChip(
+                    selected = true,
+                    onClick = { onFiltersChange(filters.copy(includeUnrated = false)) },
+                    label = { Text(stringResource(R.string.review_filter_unrated)) },
+                    modifier = Modifier.testTag("reviewAppliedUnratedFilter")
+                )
+            }
+        } else if (selectedRatingCount > 0) {
             FilterChip(
                 selected = true,
                 onClick = {
