@@ -49,6 +49,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
@@ -64,8 +65,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.DockedSearchBar
 import androidx.compose.material3.SearchBarDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.Scaffold
@@ -98,6 +99,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.geometry.Offset
@@ -1862,12 +1865,12 @@ private fun ReviewFilterSheet(
 @Composable
 private fun ReviewSearchBar(
     pattern: String,
-    expanded: Boolean,
     candidates: List<Pair<Int, String>>,
     onPatternChange: (String) -> Unit,
-    onExpandedChange: (Boolean) -> Unit,
+    onDismiss: () -> Unit,
     onSelectCandidate: (Int) -> Unit,
-    onAddCandidate: (String) -> Boolean
+    onAddCandidate: (String) -> Boolean,
+    allowAddingCandidates: Boolean
 ) {
     val trimmed = pattern.trim()
     val matches = remember(candidates, trimmed) {
@@ -1876,80 +1879,87 @@ private fun ReviewSearchBar(
     val exactMatch = matches.any { it.second.equals(trimmed, ignoreCase = true) }
     val clearSearchDescription = stringResource(R.string.review_search_clear)
 
-    DockedSearchBar(
-        inputField = {
-            SearchBarDefaults.InputField(
-                query = pattern,
-                onQueryChange = onPatternChange,
-                onSearch = { onExpandedChange(false) },
-                expanded = expanded,
-                onExpandedChange = onExpandedChange,
-                placeholder = { Text(stringResource(R.string.review_search_placeholder)) },
-                modifier = Modifier.testTag("reviewSearchInput"),
-                leadingIcon = {
-                    Icon(
-                        painterResource(R.drawable.ic_review_search),
-                        contentDescription = null
-                    )
-                },
-                trailingIcon = {
-                    if (pattern.isNotEmpty()) {
-                        IconButton(
-                            onClick = { onPatternChange("") },
-                            modifier = Modifier.semantics {
-                                contentDescription = clearSearchDescription
+    Dialog(onDismissRequest = onDismiss) {
+        val focusRequester = remember { FocusRequester() }
+        LaunchedEffect(Unit) {
+            focusRequester.requestFocus()
+        }
+        Surface(
+            modifier = Modifier.fillMaxWidth().imePadding().testTag("reviewSearchContainer"),
+            shape = MaterialTheme.shapes.extraLarge,
+            tonalElevation = 6.dp
+        ) {
+            Column(modifier = Modifier.heightIn(min = 280.dp, max = 500.dp)) {
+                SearchBarDefaults.InputField(
+                    query = pattern,
+                    onQueryChange = onPatternChange,
+                    onSearch = { onDismiss() },
+                    expanded = true,
+                    onExpandedChange = { if (!it) onDismiss() },
+                    placeholder = { Text(stringResource(R.string.review_search_placeholder)) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .focusRequester(focusRequester)
+                        .testTag("reviewSearchInput"),
+                    leadingIcon = {
+                        IconButton(onClick = onDismiss, modifier = Modifier.testTag("reviewSearchClose")) {
+                            Icon(
+                                Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = stringResource(R.string.navigate_back)
+                            )
+                        }
+                    },
+                    trailingIcon = {
+                        if (pattern.isNotEmpty()) {
+                            IconButton(
+                                onClick = { onPatternChange("") },
+                                modifier = Modifier.semantics {
+                                    contentDescription = clearSearchDescription
+                                }
+                            ) {
+                                Text("×", fontSize = 22.sp)
                             }
-                        ) {
-                            Text("×", fontSize = 22.sp)
                         }
                     }
-                }
-            )
-        },
-        expanded = expanded,
-        onExpandedChange = onExpandedChange,
-        modifier = Modifier
-            .fillMaxWidth()
-            .testTag("reviewSearchContainer"),
-        tonalElevation = 0.dp,
-        shadowElevation = 0.dp
-    ) {
-        Text(
-            text = stringResource(R.string.review_pattern_help),
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        if (trimmed.isNotEmpty()) {
-            if (matches.isEmpty()) {
-                Text(
-                    stringResource(R.string.review_search_no_matches),
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
                 )
-            } else {
-                LazyColumn(modifier = Modifier.heightIn(max = 300.dp)) {
-                    items(matches, key = { it.first }) { candidate ->
-                        androidx.compose.material3.ListItem(
-                            headlineContent = { Text(candidate.second) },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .testTag("reviewSearchCandidate-${candidate.first}")
-                                .clickable {
-                                    onSelectCandidate(candidate.first)
-                                    onExpandedChange(false)
-                                }
+                Text(
+                    text = stringResource(R.string.review_pattern_help),
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                if (trimmed.isNotEmpty()) {
+                    if (matches.isEmpty()) {
+                        Text(
+                            stringResource(R.string.review_search_no_matches),
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
                         )
+                    } else {
+                        LazyColumn(modifier = Modifier.weight(1f, fill = false)) {
+                            items(matches, key = { it.first }) { candidate ->
+                                androidx.compose.material3.ListItem(
+                                    headlineContent = { Text(candidate.second) },
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .testTag("reviewSearchCandidate-${candidate.first}")
+                                        .clickable {
+                                            onSelectCandidate(candidate.first)
+                                            onDismiss()
+                                        }
+                                )
+                            }
+                        }
                     }
-                }
-            }
-            if (BabyNameDatabase.isValidCustomName(trimmed) && !exactMatch) {
-                TextButton(
-                    onClick = {
-                        if (onAddCandidate(trimmed)) onExpandedChange(false)
-                    },
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                ) {
-                    Text(stringResource(R.string.review_add_name))
+                    if (allowAddingCandidates && BabyNameDatabase.isValidCustomName(trimmed) && !exactMatch) {
+                        TextButton(
+                            onClick = {
+                                if (onAddCandidate(trimmed)) onDismiss()
+                            },
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                        ) {
+                            Text(stringResource(R.string.review_add_name))
+                        }
+                    }
                 }
             }
         }
@@ -2098,6 +2108,17 @@ private fun ReviewSurface(
             onDismiss = { showFilters = false }
         )
     }
+    if (searchExpanded) {
+        ReviewSearchBar(
+            pattern = filters.pattern,
+            candidates = candidates,
+            onPatternChange = { onFiltersChange(filters.copy(pattern = it)) },
+            onDismiss = { searchExpanded = false },
+            onSelectCandidate = onSelectCandidate,
+            onAddCandidate = onAddCandidate,
+            allowAddingCandidates = allowAddingCandidates
+        )
+    }
     val contentWindowInsets = if (viewMode == NameReviewMode.SCROLL) {
         ScaffoldDefaults.contentWindowInsets.only(
             WindowInsetsSides.Top + WindowInsetsSides.Horizontal
@@ -2134,16 +2155,14 @@ private fun ReviewSurface(
                 },
                 navigationIcon = { BackButton(onClick = onBack) },
                 actions = {
-                    if (!searchExpanded && filters.pattern.isBlank()) {
-                        IconButton(
-                            onClick = { searchExpanded = true },
-                            modifier = Modifier.testTag("reviewSearchAction")
-                        ) {
-                            Icon(
-                                painterResource(R.drawable.ic_review_search),
-                                contentDescription = stringResource(R.string.review_search_action)
-                            )
-                        }
+                    IconButton(
+                        onClick = { searchExpanded = true },
+                        modifier = Modifier.testTag("reviewSearchAction")
+                    ) {
+                        Icon(
+                            painterResource(R.drawable.ic_review_search),
+                            contentDescription = stringResource(R.string.review_search_action)
+                        )
                     }
                     if (menuActions.isNotEmpty()) {
                         Box {
@@ -2217,30 +2236,8 @@ private fun ReviewSurface(
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("reviewControlPanel")
-                    .padding(
-                        horizontal = 18.dp,
-                        vertical = if (filters.pattern.isNotBlank() && !searchExpanded) 6.dp else 12.dp
-                    )
+                    .padding(horizontal = 18.dp, vertical = 12.dp)
             ) {
-                if (searchExpanded || filters.pattern.isNotBlank()) {
-                    ReviewSearchBar(
-                        pattern = filters.pattern,
-                        expanded = searchExpanded,
-                        candidates = candidates,
-                        onPatternChange = { onFiltersChange(filters.copy(pattern = it)) },
-                        onExpandedChange = { searchExpanded = it },
-                        onSelectCandidate = { id ->
-                            onSelectCandidate(id)
-                            searchExpanded = false
-                        },
-                        onAddCandidate = onAddCandidate
-                    )
-                    Spacer(
-                        Modifier.height(
-                            if (filters.pattern.isNotBlank() && !searchExpanded) 4.dp else 8.dp
-                        )
-                    )
-                }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)

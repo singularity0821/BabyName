@@ -57,4 +57,27 @@ class ReviewSearchTest {
         assertFalse(ReviewFilters(gender = BabyNameProject.GenderSelection.FEMALE).matcher()(custom))
         assertFalse(ReviewFilters(origins = setOf("France")).matcher()(custom))
     }
+
+    @Test
+    fun revealingSearchResultClearsOnlyConflictingFilters() {
+        val name = BabyName(0, "Zoë", emptyArray())
+        val filters = ReviewFilters(
+            pattern = "Zo",
+            gender = BabyNameProject.GenderSelection.FEMALE,
+            ratingLevels = setOf(5f),
+            hideBelowRating = 4f,
+            sort = ReviewSort.RELEVANCE
+        )
+        val revealed = filters.revealing(name, 2f, ReviewJudgmentMode.STARS)
+        assertEquals(BabyNameProject.GenderSelection.ALL, revealed.gender)
+        assertTrue(revealed.ratingLevels.isEmpty())
+        assertEquals(0f, revealed.hideBelowRating)
+        assertEquals("Zo", revealed.pattern)
+        assertEquals(ReviewSort.RELEVANCE, revealed.sort)
+        assertEquals(revealed, revealed.revealing(name, 2f, ReviewJudgmentMode.STARS))
+
+        val nameOnlyConflict = filters.revealing(name, 5f, ReviewJudgmentMode.STARS)
+        assertEquals(setOf(5f), nameOnlyConflict.ratingLevels)
+        assertEquals(4f, nameOnlyConflict.hideBelowRating)
+    }
 }

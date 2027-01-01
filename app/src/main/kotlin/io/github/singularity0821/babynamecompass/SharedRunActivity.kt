@@ -1231,13 +1231,9 @@ internal fun SharedRunReviewContent(
 
     fun selectCandidate(reviewId: Int) {
         val candidate = candidatesByReviewId[reviewId] ?: return
-        if (!filters.matcher()(candidate.name)) {
-            filters = filters.copy(
-                gender = BabyNameProject.GenderSelection.ALL,
-                includeNeutral = false,
-                origins = emptySet()
-            )
-        }
+        filters = filters.revealing(
+            candidate.name, session.localState.ratings[candidate.candidateId]?.value, judgmentMode
+        )
         activeReviewId = reviewId
         scrollTarget = reviewId to ((scrollTarget?.second ?: 0) + 1)
     }

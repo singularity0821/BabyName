@@ -139,7 +139,7 @@
     <string name="review_view_list">Liste</string>
     <string name="review_view_flip">Karte</string>
     <string name="review_search_no_matches">In dieser Bewertung wurden keine Namen gefunden.</string>
-    <string name="review_search_filters_cleared">Geschlechts- und Herkunftsfilter wurden aufgehoben, damit dieser Name angezeigt wird.</string>
+    <string name="review_search_filters_cleared">Nicht passende Filter wurden aufgehoben, damit dieser Name angezeigt wird.</string>
     <string name="review_add_name">Namen hinzufügen</string>
     <string name="review_add_failed">Name konnte nicht hinzugefügt werden: %1$s</string>
     <string name="backup_title">Sichern und wiederherstellen</string>
