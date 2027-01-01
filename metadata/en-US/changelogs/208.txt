@@ -1,0 +1,4 @@
+* remember shortlist review filters and sorting
+* apply review filters immediately
+* improve review search with a focused, dismissible overlay
+* improve backup and restore handling of Android profile markers
